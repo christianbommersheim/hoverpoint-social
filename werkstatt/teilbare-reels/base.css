@@ -1,0 +1,5 @@
+@font-face{font-family:Arch;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Plex;src:url(node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2);font-weight:100 700}
+@font-face{font-family:Mono;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Arch,'Noto Color Emoji';background:#000}
+.a{position:absolute}.big{font-weight:900;font-stretch:88%;line-height:.96;letter-spacing:-.015em}

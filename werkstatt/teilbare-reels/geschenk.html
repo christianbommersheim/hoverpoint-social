@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<style>body{background:#C2231F;color:#FFF3DC}.t{left:70px;top:230px;width:910px;font-size:124px}
+.tag{left:90px;width:850px;height:250px;background:#FFF3DC;color:#3A0D0B;border-radius:30px 125px 125px 30px;transform-origin:800px 125px}.tag:after{content:'';position:absolute;right:44px;top:101px;width:48px;height:48px;border-radius:24px;background:#C2231F}
+.n{left:40px;top:38px;font-size:170px;color:#C2231F}.h{left:190px;top:46px;font-size:72px;white-space:nowrap}.s{left:190px;top:134px;font:600 42px/1.15 Plex;width:500px}
+#sp{left:130px;top:520px;background:#FFF3DC;color:#3A0D0B;border-radius:50px;padding:36px 50px;font-size:78px}#sp:after{content:'';position:absolute;left:400px;bottom:-46px;border:28px solid transparent;border-top-color:#FFF3DC;border-left-color:#FFF3DC}</style>
+<svg class=a width=1080 height=1920 id=bg></svg>
+<div id=t1 class="a big t">Diese Drohne darf an Heiligabend nicht fliegen.</div>
+<div id=t2 class="a big t" style="font-size:230px">Egal.</div><div id=t3 class="a big t">Du hast eine Kamera.</div><div id=t4 class="a big t" style="font-size:112px">Vor dem ersten Flug braucht sie:</div>
+<div id=sp class="a big">Aber ich wiege doch<br>unter 250 g!</div>
+<img id=d class=a>
+<svg id=ri class=a width=1080 height=1920><circle id=rc fill=none stroke=#FFD23F stroke-width=20 /></svg>
+<div id=box class=a style="left:190px;top:1130px;width:700px;height:440px"><svg class=a width=700 height=440><rect width=700 height=440 rx=14 fill=#F7C948 /><g fill=#E9A825 id=dots></g><rect x=290 width=120 height=440 fill=#1F6F5C /><rect width=700 height=26 fill=#00000022 /></svg></div>
+<svg id=lid class=a width=800 height=330 style="left:140px;top:870px;overflow:visible"><g transform="translate(400,165)"><path d="M0 0C-60-150-250-150-220-40-200 30-60 20 0 0Z M0 0C60-150 250-150 220-40 200 30 60 20 0 0Z" fill=#1F6F5C /><path d="M0 0C-50-90-170-110-170-50-160 0-50 10 0 0Z M0 0C50-90 170-110 170-50 160 0 50 10 0 0Z" fill=#175546 /><circle r=40 fill=#2B8C75 /></g><rect x=20 y=180 width=760 height=100 rx=14 fill=#FFD96B /><rect x=335 y=180 width=130 height=100 fill=#2B8C75 /></svg>
+<div id=g1 class="a tag" style="top:640px"><div class="a big n">1</div><div class="a big h">Registrierung</div><div class="a s">beim Luftfahrt-Bundesamt, 20 €</div></div>
+<div id=g2 class="a tag" style="top:930px"><div class="a big n">2</div><div class="a big h">e-ID</div><div class="a s">die Nummer muss an die Drohne</div></div>
+<div id=g3 class="a tag" style="top:1220px"><div class="a big n">3</div><div class="a big h">Haftpflicht</div><div class="a s">Pflicht für jede Drohne</div></div>
+<div id=fn class=a style="left:90px;top:1505px;width:840px;font:500 32px/1.3 Plex;color:#FFE0B8">Gilt für Kamera-Drohnen, die kein Spielzeug sind. Deutschland, Stand Dezember 2026. Vereinfacht.</div>
+<div id=end class=a style="inset:0;background:#1F6F5C"><div class="a big" style="left:70px;top:310px;width:910px;font-size:140px">Schick das allen, die eine Drohne verschenken.</div><img class=a src=img/logo1.png style="left:70px;top:1440px;width:98px"><img id=ei class=a src=img/daumen.png style="left:170px;top:960px;width:740px"><div class=a style="left:196px;top:1430px;width:780px;font:700 46px/1.25 Arch">Checkliste: hoverpoint.info/<br>drohne-zu-weihnachten</div></div>
+<script>const DUR=16.5,r=rng(7);let s='';for(let y=0;y<14;y++)for(let x=0;x<8;x++){const X=x*150+(y%2)*75,Y=y*145;s+=`<g transform="translate(${X},${Y})" stroke="#A91A18" stroke-width="7" stroke-linecap="round"><path d="M-24 0H24M-12-21L12 21M12-21L-12 21"/></g>`}$('bg').innerHTML=s;
+let q='';for(let y=0;y<6;y++)for(let x=0;x<10;x++)q+=`<circle cx=${x*76+(y%2)*38} cy=${y*80+50} r=13 />`;$('dots').innerHTML=q;
+function draw(t){const o=pr(t,2.3,.5),sh=t<2.3?Math.sin(t*34)*Math.max(0,Math.sin(t*5.2))*5:0;
+ pop($('t1'),t,-1,2.3);pop($('sp'),t,2.75,5);pop($('t2'),t,5.1,6.0);pop($('t3'),t,6.0,7.9);pop($('t4'),t,8.05,99);['t2','t3','t4','t1'].forEach(i=>$(i).style.transformOrigin='0 0');
+ const out=eio(pr(t,7.8,.4));
+ $('lid').style.transform=`translate(${eo(o)*560+sh}px,${-eo(o)*900+o*o*400+ (t<2.3?-165-10*Math.abs(Math.sin(t*5.2)):0)}px) rotate(${t<2.3?-5+sh:eo(o)*130}deg)`;$('lid').style.opacity=1-pr(t,2.7,.2);
+ $('box').style.transform=`translate(0,${out*1000+ (pr(t,5,.3)*0)}px) rotate(${sh*.4}deg)`;
+ const zm=eio(pr(t,5.8,.5))*(1-out),w=L(L(440,620,eo(o)),1000,zm),d=$('d');d.src='img/'+(t<5?'traurig':'schreck')+'.png';if(t<2.7&&t>2.3)d.src='img/lacht.png';
+ const asp=t<5?.609:.636;d.style.width=w+'px';d.style.left=540-w/2+sh+'px';d.style.top=L(L(925,820,back(o)),790,zm)+Math.sin(RT*4)*8*o-out*0+'px';d.style.opacity=t<2.25?1:1-out;d.style.zIndex=t>5.9?2:0;$('ri').style.zIndex=3;$('end').style.zIndex=9;
+ const a=pr(t,6.5,.35),cy=790+1000*.565+Math.sin(RT*4)*8;$('rc').setAttribute('cx',540);$('rc').setAttribute('cy',cy);$('rc').setAttribute('r',L(330,118,back(a)));$('ri').style.opacity=a>0&&t<7.8?1:0;
+ ['g1','g2','g3'].forEach((i,n)=>{const k=pr(t,8.5+n*1.15,.35),e=$(i);e.style.opacity=k>0?1:0;e.style.transform=`translateY(${(1-back(k))*-260}px) rotate(${Math.sin((t-8.5-n*1.15)*6)*6*Math.exp(-(t-8.5-n*1.15)*2.2)}deg)`});
+ $('fn').style.opacity=pr(t,8.5,.3);$('end').style.clipPath=`inset(${(1-eio(pr(t,13.4,.4)))*100}% 0 0 0)`;$('ei').style.rotate=Math.sin(RT*4)*4+'deg'}</script>

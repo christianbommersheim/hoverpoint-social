@@ -1,0 +1,50 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<style>#hook{left:70px;top:235px;width:900px;font-size:128px;color:#14213D}#num{left:70px;top:225px;font-size:250px;color:#14213D;font-stretch:80%;font-variant-numeric:tabular-nums}
+.cap{left:70px;top:235px;width:900px;font-size:112px;color:#fff}#end{inset:0;background:#FF5A36;color:#fff}</style>
+<canvas id=c width=1080 height=1920 class=a></canvas><div id=hook class="a big">Wie hoch sind 120 Meter wirklich?</div><div id=num class="a big"></div>
+<div id=c1 class="a big cap">Bis hierhin.<br>Höher nicht.</div><div id=c2 class="a big cap">Der Kölner Dom ist 37 m höher.</div><div id=c3 class="a big cap" style="font-size:104px">Der Fernsehturm?<br>Rund dreimal<br>so hoch.</div>
+<img id=d class=a src=img/froh.png><img id=d2 class=a src=img/schreck.png>
+<div id=end class=a><div class="a big" style="left:70px;top:330px;width:900px;font-size:136px">Schick das dem Kumpel, der „nur kurz höher“ will.</div><img class=a src=img/zwinkert.png style="left:230px;top:1010px;width:620px"><img class=a src=img/logo1.png style="left:70px;top:1440px;width:92px;filter:brightness(0) invert(1)"><div class=a style="left:190px;top:1452px;font:700 46px Arch">hoverpoint.info</div></div>
+<script>
+const DUR=17,G=1570,DY=840,c=$('c').getContext('2d');
+const keys=[[0,3.4],[1.7,3.4],[2.7,10],[3.5,10],[4.4,30],[5.2,30],[6.1,67],[6.9,67],[7.7,96],[8.5,96],[9.2,120]];
+function alt(t){for(let i=1;i<keys.length;i++)if(t<keys[i][0]){const[a,A]=keys[i-1],[b,B]=keys[i];return A*(B/A)**eio((t-a)/(b-a))}return 120}
+const mix=(a,b,k)=>'rgb('+a.map((x,i)=>Math.round(L(x,b[i],k)))+')';
+const INK='#14213D',LIT='#F6E7CB',SH='#D9B98C',RED='#E4572E',GR='#2F7F6B',GR2='#1F5F54';
+function P(p,f){c.fillStyle=f;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,-y):c.moveTo(x,-y));c.fill()}
+const R=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,-y-h,w,h)},C=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,-y,r,0,7);c.fill()};
+const obj=[
+{x:-1.15,h:1.8,n:'Du',m:'1,80 m',d(){R(-.2,0,.17,.85,INK);R(.03,0,.17,.85,INK);c.fillStyle=RED;c.beginPath();c.roundRect(-.28,-1.48,.56,.72,.14);c.fill();C(0,1.63,.17,'#F2B98F');c.fillStyle=INK;c.beginPath();c.arc(0,-1.68,.18,Math.PI,0);c.fill();R(.1,1.05,.42,.1,RED);R(.42,1.02,.22,.15,INK)}},
+{x:3.6,h:10,n:'10-m-Turm',m:'10 m',d(){R(-.5,0,.45,10,LIT);R(-.05,0,.25,10,SH);for(const y of[3,5,7.5,9.7]){R(-2.6,y,2.9,.28,INK);R(-.6,y+.28,.05,.8,RED);}for(let y=.4;y<9.6;y+=.5)R(.35,y,.6,.07,INK);R(.35,0,.07,9.8,INK);R(.9,0,.07,9.8,INK);R(-5.2,0,4,.22,'#26A6C9')}},
+{x:-13,h:30,n:'Alte Buche',m:'30 m',d(){P([[-1,0],[-.5,14],[.6,14],[1.1,0]],'#6B3F2A');C(0,21,9,GR2);C(-5,16,6,GR2);C(5.5,16,6.2,GR2);C(-1.8,22,7.4,GR);C(-5.5,17.5,4.6,GR);C(3,18,5,GR)}},
+{x:25,h:67,n:'Siegessäule',m:'67 m',d(){R(-9.4,0,18.8,7,SH);R(-9.4,0,12,7,LIT);R(-7.5,7,15,8,INK);for(let i=-7;i<8;i+=2.3)R(i,7,.9,8,LIT);R(-8,15,16,1.6,LIT);for(let i=0;i<4;i++){const w=3.6-i*.25,y=16.6+i*9.4;R(-w,y,2*w,9,SH);R(-w,y,w*1.2,9,LIT);R(-w-.3,y+8.6,2*w+.6,.8,'#C88A2B')}R(-4.4,54.2,8.8,1.8,INK);const g='#F2B134';P([[-2,56],[0,64],[2,56]],g);P([[-.5,62],[-6,66],[-4.5,60]],g);P([[.5,62],[6,66.4],[4.6,60]],g);C(0,65,1,g);R(1.6,62.5,.4,4.5,g)}},
+{x:-43,h:96,n:'Big Ben',m:'96 m',d(){R(-6,0,12,55,SH);R(-6,0,7.5,55,LIT);for(let i=-5;i<6;i+=2)R(i,3,.6,50,'#C08A55');R(-7,55,14,12,LIT);C(0,61,5,INK);C(0,61,4.4,'#fff');R(-.25,61,.5,3.8,INK);R(0,60.8,2.6,.5,INK);R(-6.4,67,12.8,5,'#C08A55');P([[-7,72],[-4,80],[4,80],[7,72]],INK);R(-3.6,80,7.2,4,LIT);P([[-4,84],[0,96],[4,84]],INK)}},
+{x:74,h:157,n:'Kölner Dom',m:'157 m',d(){const D='#3A4664',E='#56648A';R(-31,0,62,52,D);P([[-13,52],[0,72],[13,52]],D);for(const s of[-21,21]){R(s-11,0,22,88,D);R(s-11,0,12,88,E);for(const dx of[-10,10])P([[s+dx-2,86],[s+dx,104],[s+dx+2,86]],D);R(s-8,88,16,14,D);R(s-8,88,8.5,14,E);P([[s-9.5,102],[s,157],[s+9.5,102]],D);P([[s-9.5,102],[s,157],[s,102]],E);for(const y of[14,40,64]){for(const dx of[-5,5]){R(s+dx-1.8,y,3.6,12,'#FFD58A');P([[s+dx-1.8,y+12],[s+dx,y+17],[s+dx+1.8,y+12]],'#FFD58A')}}}C(0,40,6.4,'#FFD58A');C(0,40,2.4,D);P([[-5,0],[-5,15],[0,24],[5,15],[5,0]],'#1B2542')}},
+{x:-98,h:368,n:'Fernsehturm',m:'368 m',d(){P([[-16,0],[-5.5,40],[-4.2,200],[4.2,200],[5.5,40],[16,0]],'#C9D3E3');P([[0,0],[0,200],[4.2,200],[5.5,40],[16,0]],'#93A2BD');C(0,214,16,'#93A2BD');c.save();c.beginPath();c.arc(0,-214,16,0,7);c.clip();C(-5,219,15,'#E6EDF7');R(-16,206,32,4,INK);c.restore();R(-4,229,8,22,'#C9D3E3');for(let i=0;i<8;i++){const w=3-i*.28;R(-w,251+i*14.6,2*w,14.7,i%2?'#fff':RED)}}}];
+const r=rng(4),cloud=[...Array(16)].map((_,i)=>[(r()-.5)*2.2,6*1.32**i,r()*.5+.6]);
+function draw(t){
+ const a=alt(t),z=eio(pr(t,10.7,1.1)),z2=eio(pr(t,12.9,1.1));let s=(G-DY)/a;s=s*(212/(120*(1)) ?1:1);
+ const s1=(G-DY)/120,s2=(G-640)/157,s3=(G-610)/368;s=t<10.7?s:t<12.9?s1*(s2*.98/s1)**z:s2*.98*(s3/(s2*.98))**z2;
+ const k=cl(Math.log(a/3.4)/Math.log(120/3.4)),n=pr(t,10.7,1.4);
+ const g=c.createLinearGradient(0,0,0,G);const top=[255,196,120],A=mix(top,[70,190,214],k),B=mix([255,232,190],[214,240,235],k);
+ const A2=mix([70,190,214],[18,28,66],n),B2=mix([214,240,235],[255,120,84],n);g.addColorStop(0,n?A2:A);g.addColorStop(1,n?B2:B);c.fillStyle=g;c.fillRect(0,0,1080,1920);
+ c.fillStyle=n?'rgba(255,236,200,.95)':'rgba(255,255,255,.75)';c.beginPath();c.arc(L(850,900,n),L(L(720,600,k),760,n),L(90,64,n),0,7);c.fill();
+ c.globalAlpha=.75*(1-n*.75);for(const[x,h,q]of cloud){const X=540+x*h*s*.8+t*6,Y=G-h*s*1.15,w=h*s*.13*q;if(Y<-100||w<4||Y>G-60||w>170)continue;c.fillStyle='#fff';c.beginPath();c.ellipse(X,Y,w,w*.26,0,0,7);c.ellipse(X-w*.3,Y-w*.2,w*.42,w*.3,0,0,7);c.ellipse(X+w*.25,Y-w*.26,w*.36,w*.32,0,0,7);c.fill()}c.globalAlpha=1;
+ const cx=540-(t>10.7?L(0,L(30,0,z2),z)*s:0);
+ // Huegel
+ c.fillStyle=mix([150,190,150],[60,90,110],n);c.beginPath();c.moveTo(0,G);for(let x=0;x<=1080;x+=20)c.lineTo(x,G-60-38*Math.sin(x/170+1)-18*Math.sin(x/61));c.lineTo(1080,G);c.fill();
+ for(const i of[6,5,4,3,2,1,0]){const o=obj[i];const gk=i==0?1:i<5?cl((a-o.h*.5)/(o.h*.32)):i==5?pr(t,10.9,.6):pr(t,13.1,.7);if(gk<=0)continue;c.save();c.translate(cx+o.x*s,G);c.scale(s,s*eo(gk));o.d();c.restore()}
+ c.fillStyle=mix([47,127,107],[20,33,61],n);c.fillRect(0,G-2,1080,400);c.fillStyle=mix([38,104,90],[14,24,48],n);c.fillRect(0,G+70,1080,400);
+ // Beschriftung
+ const at=[.3,2.5,4.2,5.9,7.5,11.5,13.8],dx=[0,0,0,0,0,0,0];
+ obj.forEach((o,i)=>{const q=back(pr(t,at[i],.25)),off=i<5?1-pr(t,[2.1,3.9,5.6,7.2,9.2][i],.2):1;if(t<at[i]||off<=0)return;const X=cx+o.x*s,fs=i<5?1:.92;
+  c.save();c.globalAlpha=off;const ly=i==0?G+120:i>4?G+110:G+120;c.translate(cl(X,190,880),ly);c.scale(q*fs,q*fs);c.textAlign='center';c.font='900 60px Arch';const w=Math.max(c.measureText(o.n).width,170)+56;c.fillStyle='#fff';c.beginPath();c.roundRect(-w/2,-52,w,132,20);c.fill();c.fillStyle=INK;c.fillText(o.n,0,8);c.fillStyle='#D8431C';c.font='800 46px Arch';c.fillText(o.m,0,60);c.restore()});
+ // 120-m-Linie
+ const ln=pr(t,9.15,.25);if(ln>0){const y=G-120*s;c.strokeStyle='#FF3B1F';c.lineWidth=12;c.setLineDash([44,22]);c.beginPath();c.moveTo(0,y+70*(t<10.7?1:L(1,.35,cl(z+z2))));c.lineTo(1080*ln,y+70*(t<10.7?1:L(1,.35,cl(z+z2))));c.stroke();c.setLineDash([]);
+  if(t>10.7){const yy=y+70*L(1,.35,cl(z+z2));c.fillStyle='#FF3B1F';c.beginPath();c.roundRect(36,yy-36,190,72,14);c.fill();c.fillStyle='#fff';c.textAlign='center';c.font='900 48px Arch';c.fillText('120 m',131,yy+17)}}
+ const dw=t<10.7?300:L(300,L(230,120,z2),z),dy=G-120*s,y0=(t<9.2?DY:dy)+Math.sin(RT*5)*9-dw*.35,shk=t>9.2&&t<9.6?Math.sin(t*90)*14:0;
+ for(const[e,v]of[[$('d'),t<9.2],[$('d2'),t>=9.2]]){e.style.opacity=v?1:0;e.style.width=dw+'px';e.style.left=(t<10.7?L(560,390,pr(t,1.7,1)):L(390,L(440,560,z2),z))+shk+'px';e.style.top=y0+'px';e.style.rotate=Math.sin(RT*3)*3+'deg'}
+ $('hook').style.opacity=t<1.75?1:0;$('num').style.opacity=t>=1.75&&t<9.2?1:0;$('num').textContent=(a<10?Math.floor(a):Math.round(a))+' m';
+ pop($('c1'),t,9.2,10.75);pop($('c2'),t,11.3,12.95);pop($('c3'),t,13.4,14.9);for(const i of['c1','c2','c3'])$(i).style.transformOrigin='0 0';$('c1').style.color='#14213D';
+ $('end').style.clipPath=`circle(${eo(pr(t,14.9,.45))*2300}px at 600px ${dy}px)`;
+}</script>
