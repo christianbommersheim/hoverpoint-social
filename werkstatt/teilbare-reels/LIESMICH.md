@@ -20,3 +20,13 @@ Jede HTML-Seite (1080×1920) hat eine Funktion `draw(t)` und eine Länge `DUR`. 
 - Lesetempo großzügig: 25–50 Sekunden, jede Karte oder Aussage mindestens 3 Sekunden fertig sichtbar stehen lassen.
 - Text zwischen y=220 und y=1560, rechts 110 px frei (Bedienelemente der Plattformen).
 - Archivo 900, kräftige Flächen, jedes Reel mit eigener Farbwelt. Dateien unter 25 MB.
+
+## Schlussbild (seit 13.12.2026 Pflicht)
+Christian, 13.12.2026: Im End-Screen Hoverpoint mit Kontakt-/Downloadmöglichkeiten stärker hervorheben.
+- `endcard.html` (6 s): Logo + Name, Claim, App Store, Google Play, web.hoverpoint.info, QR-Code (hoverpoint.info), info@hoverpoint.info, @hoverpoint_app.
+- Rendern: `python3 shot.py endcard full`, Ton: `python3 audio_shop.py` (erzeugt auch out/endcard_n.wav).
+- Anhängen: `python3 splice.py <reel_mit_ton.mp4> <schnitt_s> <ziel.mp4>` – Reel bis Schnitt, Ton blendet aus, dann Schlussbild mit eigenem Ton.
+- Jedes neue Reel bekommt dieses Schlussbild; die eigene Schlussfrage (Kommentar/Weiterschicken) bleibt davor ca. 3 s stehen.
+
+## Shop-Reels
+`shop.html?v=a|b|c` (a Geschenkideen, b Ugly-Sweater-Abstimmung, c Kinder-Shirts). Produktbilder sind eigene Mockups aus den Merch-Motiven (merch/…), Farben beispielhaft. Preise vom 13.12.2026 (hoverpoint.myspreadshop.de) – vor Wiederverwendung prüfen.
