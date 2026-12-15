@@ -30,3 +30,6 @@ Christian, 13.12.2026: Im End-Screen Hoverpoint mit Kontakt-/Downloadmöglichkei
 
 ## Shop-Reels
 `shop.html?v=a|b|c` (a Geschenkideen, b Ugly-Sweater-Abstimmung, c Kinder-Shirts). Produktbilder sind eigene Mockups aus den Merch-Motiven (merch/…), Farben beispielhaft. Preise vom 13.12.2026 (hoverpoint.myspreadshop.de) – vor Wiederverwendung prüfen.
+
+## Karton-Check (seit 15.12.2026)
+Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und `python3 karton.py [k1 …]` (Ausgabe `out/Hoverpoint-Karton-Check-<Thema>-<n>.jpg`, Übersicht `/tmp/l/<k>.jpg`). Neue Folge = neuer Eintrag in `S` (Folienarten: cover, heisst, rows, check, falle, step, end). Logo und Name stehen auf jeder Folie. Herstellerangaben nur von der Herstellerseite, Regeln nur aus amtlichen Quellen; Fußzeile `DISH` bei Folgen mit Produktnamen.

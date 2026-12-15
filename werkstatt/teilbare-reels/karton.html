@@ -1,0 +1,124 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css>
+<style>
+body{height:auto;overflow:visible;background:#222}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;display:flex;flex-direction:column;padding:60px 72px 54px;color:var(--fg)}
+.top{display:flex;justify-content:space-between;align-items:center;height:64px;flex:none}
+.badge{display:flex;align-items:center;gap:14px;background:var(--acc);color:var(--ink);font:900 30px Arch;font-stretch:88%;letter-spacing:.06em;padding:13px 24px 11px 18px;border-radius:40px}
+.badge i{display:block;width:34px;height:28px;background:#C99A5B;border-radius:5px;position:relative;box-shadow:inset 0 -9px 0 #B08040}
+.badge i:after{content:'';position:absolute;left:14px;top:0;width:6px;height:28px;background:#FFF3DC}
+.cnt{font:700 30px Arch;opacity:.75}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:26px 0 20px}
+.mid.t{justify-content:flex-start;padding-top:44px}
+.h{font:900 var(--hs,118px)/.97 Arch;font-stretch:88%;letter-spacing:-.015em}
+.h2{font:900 var(--h2s,70px)/1.02 Arch;font-stretch:88%;letter-spacing:-.01em;color:var(--acc);margin-top:30px}
+.k{font:800 40px Arch;font-stretch:90%;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+.b{font:600 54px/1.24 Plex;margin-top:36px}
+.b.s{font-size:45px;opacity:.92}
+.foot{flex:none;display:flex;align-items:center;gap:18px;height:74px}
+.foot img{height:60px}
+.foot .n{font:900 34px Arch;font-stretch:90%}
+.foot .d{margin-left:auto;text-align:right;font:500 22px/1.3 Plex;opacity:.78;max-width:760px}
+/* Karton */
+.stage{position:relative;height:470px;flex:none;margin-top:36px}
+.box{position:absolute;left:0;bottom:0;width:640px;height:360px;background:linear-gradient(#CFA264,#BE8C4C);border-radius:12px;box-shadow:inset 0 -26px 0 rgba(0,0,0,.10)}
+.box:before{content:'';position:absolute;left:-14px;right:-14px;top:-34px;height:46px;background:#DDB57A;border-radius:10px}
+.box:after{content:'';position:absolute;left:286px;top:-34px;width:68px;height:150px;background:#FFF3DC;opacity:.92}
+.st{position:absolute;z-index:2;background:#fff;color:#14213D;font:900 34px Arch;font-stretch:88%;padding:11px 20px 9px;border-radius:9px;box-shadow:0 5px 0 rgba(0,0,0,.18);white-space:nowrap}
+.pose{position:absolute;right:-30px;bottom:-10px;width:470px}
+/* Aufkleber gross */
+.tag{align-self:flex-start;background:#fff;color:#14213D;font:900 86px/1 Arch;font-stretch:86%;padding:30px 40px 22px;border-radius:16px;box-shadow:0 9px 0 rgba(0,0,0,.2);transform:rotate(-2deg);margin:6px 0 22px}
+.lab{display:inline-block;font:900 34px Arch;font-stretch:90%;letter-spacing:.07em;padding:10px 20px 8px;border-radius:8px;margin-top:50px}
+.lab.y{background:var(--acc);color:var(--ink)}.lab.n{background:#fff;color:#C2231F}
+.tx{font:700 62px/1.16 Plex;margin-top:20px}
+.tx.s{font-weight:600;font-size:50px;line-height:1.25}
+/* Zeilen */
+.rows{margin-top:44px;display:flex;flex-direction:column;gap:34px}
+.r{display:flex;gap:26px;align-items:flex-start}
+.r .l{flex:none;width:236px;background:var(--acc);color:var(--ink);font:900 52px/1 Arch;font-stretch:86%;text-align:center;padding:20px 8px 15px;border-radius:12px}
+.r .l.w{width:236px;font-size:46px}
+.r .v{font:600 47px/1.22 Plex;padding-top:4px}
+.r .v b{font-weight:700}
+.ic{flex:none;width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2FBF71}
+.ic.x{background:rgba(255,255,255,.22)}.ic.w{background:#FFD23F}
+.ic svg{width:52px;height:52px}
+.src{font:500 30px/1.3 Plex;opacity:.8;margin-top:40px}
+/* Schluss */
+.cta{background:rgba(255,255,255,.13);border-radius:22px;padding:30px 34px;margin-top:34px}
+.cta .c1{font:900 46px/1.05 Arch;font-stretch:88%}
+.cta .c2{font:600 33px/1.3 Plex;margin-top:14px}
+.sp{flex:1;min-height:0;display:flex;justify-content:flex-end;align-items:flex-end;padding-top:18px}.sp img{height:330px;max-height:100%;object-fit:contain}
+</style><div id=r></div><script>
+const OK='<div class=ic><svg viewBox="0 0 24 24" fill=none stroke="#fff" stroke-width=3.4 stroke-linecap=round stroke-linejoin=round><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+const NO='<div class="ic x"><svg viewBox="0 0 24 24" fill=none stroke="#fff" stroke-width=3.4 stroke-linecap=round><path d="M6 12h12"/></svg></div>';
+const WA='<div class="ic w"><svg viewBox="0 0 24 24" fill=none stroke="#14213D" stroke-width=3.4 stroke-linecap=round><path d="M12 6v8M12 18.3v.2"/></svg></div>';
+const DIS='Deutschland, Stand Dezember 2026.<br>Vereinfacht, keine Rechtsberatung.';
+const DISH='Herstellerangaben: dji.com, Stand Dezember 2026. Unbezahlt,<br>ohne Verbindung zum Hersteller. Keine Rechtsberatung.';
+const T={
+ navy:{bg:'#14213D',fg:'#FFF3DC',acc:'#FFD23F',ink:'#14213D',logo:1},
+ petrol:{bg:'#0B6470',fg:'#FFF3DC',acc:'#FFD23F',ink:'#0A3A42',logo:1},
+ red:{bg:'#C2231F',fg:'#FFF3DC',acc:'#FFD23F',ink:'#3A0D0B',logo:1},
+ green:{bg:'#1F6F5C',fg:'#FFF3DC',acc:'#FFD23F',ink:'#0E3A30',logo:1},
+ plum:{bg:'#4A2C6B',fg:'#FFF3DC',acc:'#FFD23F',ink:'#27143C',logo:1},
+ orange:{bg:'#E8502E',fg:'#FFF8EC',acc:'#FFE27A',ink:'#3A0D0B',logo:1}};
+const carton=(st,pose)=>`<div class=stage><div class=box>${st.map(s=>`<div class=st style="left:${s[1]}px;top:${s[2]}px;transform:rotate(${s[3]}deg)">${s[0]}</div>`).join('')}</div><img class=pose src=img/${pose}.png></div>`;
+const end=(h,pose)=>({type:'end',h,pose});
+const S={
+k1:{t:'navy',dis:DIS,s:[
+ {type:'cover',h:'Was auf dem Drohnen-Karton steht.',hs:112,h2:'Und was es wirklich heißt.',st:[['„Unter 250 g“',34,70,-3],['„4K-Kamera“',330,54,2],['„15 km Reichweite“',60,170,2],['„Ab 14 Jahren“',300,262,-2]],pose:'cool'},
+ {type:'heisst',tag:'„Unter 250 g“',y:'Heißt',ty:'Kein Führerschein nötig.',n:'Heißt nicht',tn:'Keine Regeln. Mit Kamera musst du dich trotzdem beim Luftfahrt-Bundesamt registrieren, die e-ID an die Drohne kleben und eine Haftpflicht haben.'},
+ {type:'heisst',tag:'„4K-Kamera“',y:'Heißt',ty:'Schöne Bilder von oben.',n:'Heißt auch',tn:'Registrierung für 20 € – selbst wenn du nur im eigenen Garten fliegst. Und über fremden Wohngrundstücken geht es in der Regel nur mit Zustimmung.'},
+ {type:'heisst',tag:'„15 km Reichweite“',y:'Heißt',ty:'So weit reicht der Funk.',n:'Heißt nicht',tn:'So weit darfst du fliegen. Erlaubt ist nur, so weit du die Drohne selbst noch siehst. Und höchstens 120 Meter hoch.'},
+ {type:'heisst',tag:'„Ab 14 Jahren“',y:'Heißt',ty:'Das ist kein Spielzeug.',n:'Heißt nicht',tn:'Mit 14 allein losfliegen. Das Mindestalter ist 16. Jüngere fliegen nur unter direkter Aufsicht von jemandem, der selbst fliegen darf.'},
+ end('Schick das jemandem, der eine Drohne verschenkt.','daumen')]},
+k2:{t:'petrol',dis:DISH,s:[
+ {type:'cover',k:'DJI Neo 2',h:'151 Gramm. Startet aus der Hand.',hs:108,h2:'Und ist trotzdem kein Spielzeug.',st:[['151 g',40,66,-3],['Klasse C0',250,52,2],['4K-Kamera',70,168,2],['ab 16',370,250,-3]],pose:'zwinkert'},
+ {type:'rows',k:'DJI Neo 2',h:'Das steht drauf',hs:92,rows:[['151 g','Weit unter 250 Gramm.'],['C0','Die leichteste EU-Klasse.'],['Kamera','4K-Video – und damit ein Sensor, der Personen erfassen kann.'],['Ab 16','Laut DJI für Nutzer ab 16 Jahren geeignet.']]},
+ {type:'check',k:'DJI Neo 2',h:'Das brauchst du',hs:92,rows:[[OK,'<b>Registrierung</b> beim Luftfahrt-Bundesamt, 20 € – wegen der Kamera.'],[OK,'<b>e-ID</b> gut lesbar an der Drohne.'],[OK,'<b>Haftpflicht</b> – für jede Drohne Pflicht.'],[NO,'<b>Führerschein:</b> bei C0 nicht nötig.']]},
+ {type:'falle',k:'Die Falle',h:'Fürs Kind gekauft?',hs:104,b:'Unter 16 darf man sie nur unter direkter Aufsicht fliegen – von jemandem ab 16, der daneben steht.',b2:'Gilt genauso für die DJI Neo (135 g, C0).',pose:'schreck'},
+ end('Schick das jemandem, bei dem eine Neo unterm Baum liegt.','daumen')]},
+k3:{t:'red',dis:DISH,s:[
+ {type:'cover',k:'DJI Lito X1',h:'Steht „Plus“ auf dem Karton?',hs:116,h2:'Dann brauchst du einen Führerschein.',st:[['Fly More Combo Plus',30,62,-2],['C1',420,160,3],['Akku Plus',70,176,2],['249 g?',300,262,-3]],pose:'schreck'},
+ {type:'rows',k:'DJI Lito X1',h:'Eine Drohne, zwei Klassen',hs:84,rows:[['C0','Lito X1 einzeln · Combo mit zwei Akkus · Fly More Combo mit RC-N3 oder RC 2'],['C1','Fly More Combo <b>Plus</b> (DJI RC 2)']],src:'So gibt es DJI für die EU an.'},
+ {type:'rows',k:'DJI Lito X1',h:'Was das ändert',hs:92,rows:[['C0','Kein Führerschein nötig.'],['C1','EU-Kompetenznachweis A1/A3: online beim Luftfahrt-Bundesamt, 40 Fragen, 25 €.'],['Beide','Registrierung, e-ID an der Drohne und Haftpflicht.']]},
+ {type:'falle',k:'Die Falle',h:'Der große Akku.',hs:108,b:'Den Plus-Akku lässt DJI in der EU nur an der Drohne aus der Fly More Combo Plus zu. An eine C0-Lito gehört er nicht.',b2:'Die Lito 1 ist immer C0. Der Plus-Akku ist für sie in der EU nicht vorgesehen.',pose:'cool'},
+ end('Schick das jemandem, der eine Lito bekommen hat.','daumen')]},
+k4:{t:'green',dis:DIS,s:[
+ {type:'cover',h:'Drohne ausgepackt?',hs:132,h2:'5 Dinge, die heute schon vom Sofa aus gehen.',st:[['C0?',50,70,-3],['Kamera?',250,56,2],['e-ID',90,176,2],['Haftpflicht',300,256,-2]],pose:'herz'},
+ {type:'step',n:'1',h:'Karton-Check',b:'Such das C-Zeichen auf Karton und Drohne: C0 oder C1? Und hat sie eine Kamera?',b2:'Davon hängt ab, was du brauchst.'},
+ {type:'step',n:'2',h:'Registrieren',b:'Online beim Luftfahrt-Bundesamt, 20 €. Nötig mit Kamera oder ab 250 Gramm.',b2:'Du bekommst eine e-ID. Die kommt gut lesbar an die Drohne. Das kann dauern, also gleich anstoßen.'},
+ {type:'step',n:'3',h:'Haftpflicht prüfen',b:'Für jede Drohne Pflicht. Schau in deinen Vertrag: Sind Drohnen mitversichert?',b2:'Nicht jeder private Vertrag deckt sie ab.'},
+ {type:'step',n:'4',h:'Führerschein?',b:'C0: nicht nötig. C1 oder ab 250 Gramm: EU-Kompetenznachweis A1/A3.',b2:'Online beim Luftfahrt-Bundesamt, 40 Fragen, 25 €.'},
+ {type:'step',n:'5',h:'Ort prüfen',b:'Wo darfst du morgen fliegen? Die Karte in Hoverpoint zeigt dir die Geozonen an deinem Ort.',b2:'Kostenlos in der App und im Browser: web.hoverpoint.info'},
+ end('Schick das jemandem, der heute eine Drohne ausgepackt hat.','daumen')]},
+k5:{t:'plum',dis:DIS,s:[
+ {type:'cover',h:'Gebrauchte Drohne bekommen?',hs:118,h2:'Kein C-Zeichen drauf? Dann gelten andere Regeln.',st:[['C0?',60,66,-3],['C1?',240,54,3],['gebraucht',80,170,2],['600 g',340,250,-3]],pose:'traurig'},
+ {type:'falle',k:'Warum das zählt',h:'Stichtag 1. Januar 2024.',hs:96,b:'Seitdem dürfen für die offene Kategorie nur noch Drohnen mit C-Klasse neu in den Verkehr gebracht werden.',b2:'Ältere Drohnen ohne C-Zeichen darfst du weiter fliegen. Aber nicht mehr überall.',pose:''},
+ {type:'rows',k:'Ohne C-Zeichen',h:'Was gilt',hs:100,rows:[['Unter<br>250 g','Unterkategorie A1. Kein Führerschein nötig.'],['Ab<br>250 g','Nur noch A3: mindestens 150 m Abstand zu Wohn-, Gewerbe-, Industrie- und Erholungsgebieten. Dazu der EU-Kompetenznachweis A1/A3.']],wide:1},
+ {type:'falle',k:'Die Falle',h:'Stadtpark? Ortsrand?',hs:104,b:'Dort darf die gebrauchte 600-Gramm-Drohne ohne C-Zeichen nicht mehr fliegen. Sie braucht freies Feld, 150 m weg von Wohngebieten.',b2:'Registrierung, e-ID und Haftpflicht gelten wie bei jeder anderen.',pose:'traurig'},
+ end('Schick das jemandem, der gerade gebraucht kauft.','daumen')]},
+k6:{t:'orange',dis:DIS,s:[
+ {type:'cover',h:'Drohne fürs Kind?',hs:138,h2:'Spielzeug ist nur, was als Spielzeug gebaut wurde.',st:[['ab 8',60,66,-3],['Kein Spielzeug',220,54,2],['ab 14',80,172,3],['Kamera',330,252,-2]],pose:'lacht'},
+ {type:'check',k:'Echtes Spielzeug',h:'Unter 250 g, gebaut für Kinder unter 14',hs:70,rows:[[OK,'<b>Kein Mindestalter.</b>'],[OK,'<b>Keine Registrierung.</b>'],[OK,'<b>Kein Führerschein.</b>']],src:'Gemeint ist Spielzeug im Sinne der EU-Spielzeugrichtlinie.'},
+ {type:'check',k:'„Kein Spielzeug“ oder „ab 14“?',h:'Dann gilt sie nicht als Spielzeug',hs:74,rows:[[WA,'<b>Allein fliegen</b> erst ab 16.'],[WA,'<b>Jüngere</b> nur unter direkter Aufsicht.'],[WA,'<b>Mit Kamera:</b> Registrierung beim Luftfahrt-Bundesamt und e-ID.']]},
+ {type:'falle',k:'Gilt immer',h:'Haftpflicht.',hs:124,b:'Sie ist für jede Drohne Pflicht.',b2:'Und mit Kamera über Nachbars Garten in der Regel nur, wenn der Nachbar zustimmt.',pose:'froh'},
+ end('Schick das Eltern, die gerade eine Drohne verschenken.','daumen')]}
+};
+const PO=['froh','zwinkert','lacht','winkt','cool','griff','herz'];const nb=t=>t.replace(/(\d+) (€|Gramm|g\b|m\b|Meter|Fragen|km)/g,'$1&nbsp;$2').replace(/([Aa]b|[Uu]nter) (\d+)/g,'$1&nbsp;$2').replace(/DJI RC/g,'DJI&nbsp;RC').replace(/RC 2/g,'RC&nbsp;2').replace(/Lito (X1|1)/g,'Lito&nbsp;$1').replace(/Neo 2/g,'Neo&nbsp;2').replace(/(C-Klasse|C-Zeichen|C0-Lito|600-Gramm-Drohne|e-ID|Plus-Akku)/g,'<span style="white-space:nowrap">$1</span>');
+function slide(x,th,i,n,dis){
+ const cs=`background:${th.bg};--fg:${th.fg};--acc:${th.acc};--ink:${th.ink}`;
+ const top=`<div class=top><div class=badge><i></i>KARTON-CHECK</div><div class=cnt>${i+1} / ${n}</div></div>`;
+ const foot=`<div class=foot><img src=img/logo${th.logo}.png><div class=n>Hoverpoint</div><div class=d>${dis}</div></div>`;
+ let m='',cls='mid';
+ const H=(t,s)=>`<div class=h style="--hs:${s||118}px">${t}</div>`;
+ if(x.type=='cover'){cls+=' t';m=(x.k?`<div class=k>${x.k}</div>`:'')+H(x.h,x.hs)+`<div class=h2 style="--h2s:${x.h2s||64}px">${x.h2}</div><div style="flex:1"></div>`+carton(x.st,x.pose)}
+ if(x.type=='heisst'){cls+=' t';m=`<div class=tag>${x.tag}</div><div><span class="lab y">${x.y.toUpperCase()}</span></div><div class=tx>${x.ty}</div><div><span class="lab n">${x.n.toUpperCase()}</span></div><div class="tx s">${x.tn}</div>`}
+ if(x.type=='rows'){cls+=' t';m=`<div class=k>${x.k}</div>`+H(x.h,x.hs)+`<div class=rows>${x.rows.map(r=>`<div class=r><div class="l${x.wide?' w':''}">${r[0]}</div><div class=v>${r[1]}</div></div>`).join('')}</div>`+(x.src?`<div class=src>${x.src}</div>`:'')}
+ if(x.type=='check'){cls+=' t';m=`<div class=k>${x.k}</div>`+H(x.h,x.hs)+`<div class=rows style="gap:40px;margin-top:54px">${x.rows.map(r=>`<div class=r style="align-items:center">${r[0]}<div class=v style="font-size:50px;padding:0">${r[1]}</div></div>`).join('')}</div>`+(x.src?`<div class=src>${x.src}</div>`:'')}
+ if(x.type=='falle'){cls+=' t';m=`<div class=k>${x.k}</div>`+H(x.h,x.hs)+`<div class=b>${x.b}</div><div class="b s">${x.b2}</div>`+(x.pose?`<div style="flex:1"></div><img src=img/${x.pose}.png style="align-self:flex-end;width:420px;margin-bottom:-6px">`:'')}
+ if(x.type=='step'){cls+=' t';m=`<div style="display:flex;align-items:center;gap:26px;margin-top:20px"><div style="width:132px;height:132px;border-radius:50%;background:var(--acc);color:var(--ink);font:900 92px/132px Arch;text-align:center;flex:none">${x.n}</div><div class=h style="--hs:92px">${x.h}</div></div><div class=b style="font-size:60px;margin-top:56px">${x.b}</div><div class="b s" style="font-size:47px">${x.b2}</div>`}
+ if(x.type=='end'){cls+=' t';m=H(x.h,100)+`<div style="flex:1"></div><img src=img/${x.pose}.png style="align-self:center;width:520px;margin:10px 0 0"><div class=cta><div class=c1>Wo du fliegen darfst, zeigt dir Hoverpoint.</div><div class=c2>Kostenlos im App Store, bei Google Play und auf web.hoverpoint.info<br>Checkliste: hoverpoint.info/drohne-zu-weihnachten</div></div>`}
+ if(['heisst','rows','check','step'].includes(x.type))m+=`<div class=sp><img src=img/${x.pose||PO[i%PO.length]}.png></div>`;
+ return `<div class=p data-k="${i}" style="${cs}">${top}<div class="${cls}">${nb(m)}</div>${foot}</div>`}
+const q=new URLSearchParams(location.search).get('k');let h='';
+for(const k in S){if(q&&q!=k)continue;const d=S[k],th=T[d.t];h+=d.s.map((x,i)=>slide(x,th,i,d.s.length,d.dis).replace('class=p','class=p data-set='+k)).join('')}
+r.innerHTML=h</script>
