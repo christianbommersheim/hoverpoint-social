@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Archivo;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-standard-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Archivo;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-ext-standard-normal.woff2) format('woff2');font-weight:100 700;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Plex;src:url(node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-standard-normal.woff2) format('woff2');font-weight:100 700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#12151A;font-family:Plex,sans-serif;color:#12151A}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 80% 0%,rgba(13,181,203,.18),transparent 60%),radial-gradient(800px 700px at 0% 100%,rgba(245,178,62,.10),transparent 60%),#12151A}
+.card{position:absolute;left:44px;top:44px;width:992px;height:1262px;background:#FBFAF6;border-radius:40px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.band{height:188px;position:relative;padding:34px 44px 0 168px;color:#fff}
+.badge{position:absolute;left:40px;top:34px;width:106px;height:106px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;font:900 52px Archivo;letter-spacing:-1px}
+.band h1{font:900 66px/1 Archivo;letter-spacing:-1.5px;margin-top:6px;white-space:nowrap}
+.band .grp{font:600 22px Plex;letter-spacing:2.5px;text-transform:uppercase;opacity:.92}
+.flag{position:absolute;right:40px;top:38px;width:136px;height:102px;border-radius:12px;overflow:hidden;border:5px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.flag svg{width:100%;height:100%;display:block}
+.mid{display:flex;gap:26px;padding:28px 40px 0}
+.map{width:440px;height:374px;border-radius:26px;position:relative;flex:none}
+.map svg{position:absolute;inset:4px}
+.map .cap{position:absolute;font:600 19px Plex;color:#12151A;white-space:nowrap}
+.stats{flex:1;display:flex;flex-direction:column;gap:10px}
+.st{background:#fff;border-radius:18px;padding:14px 20px 13px;border:2px solid #ECE8DE}
+.st .k{font:600 18px Plex;letter-spacing:1.2px;text-transform:uppercase;color:#6B6F76}
+.st .v{font:800 44px/1.08 Archivo;letter-spacing:-.5px}
+.st .v small{font:600 20px Plex;color:#6B6F76;letter-spacing:0;margin-left:6px}
+.txt{padding:30px 44px 0}
+.src{position:absolute;left:40px;right:40px;bottom:120px;border-radius:20px;background:#12151A0D;border:2px dashed #12151A30;padding:16px 22px;font:400 25px/1.3 Plex;display:flex;gap:14px;align-items:center}.src b{font-weight:700}
+.blk{display:flex;gap:18px;margin-bottom:20px}
+.ic{width:58px;height:58px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center}
+.ic svg{width:32px;height:32px}
+.blk h3{font:800 22px Archivo;letter-spacing:1.5px;text-transform:uppercase;margin:1px 0 4px}
+.blk p{font:400 30px/1.32 Plex}
+.blk p b{font-weight:600}
+.foot{position:absolute;left:0;right:0;bottom:0;height:96px;background:#12151A;color:#fff;display:flex;align-items:center;padding:0 40px;gap:16px}
+.foot img{height:54px}
+.foot .n{font:800 30px Archivo;letter-spacing:-.3px}
+.foot .r{margin-left:auto;text-align:right;font:400 17px/1.3 Plex;color:#B8BEC6}
+/* Titel- und Schlussseiten */
+.full{position:absolute;inset:0;color:#fff;padding:80px 76px}
+.kick{font:700 24px Plex;letter-spacing:4px;text-transform:uppercase;color:#0DB5CB}
+.big{font:900 104px/0.98 Archivo;letter-spacing:-3px;margin-top:22px}
+.sub{font:400 36px/1.3 Plex;color:#DDE2E8;margin-top:28px;max-width:860px}
+.pill{display:inline-block;margin-top:30px;background:#F5B23E;color:#12151A;font:800 30px Archivo;padding:14px 26px;border-radius:999px}
+.fan{position:absolute;left:0;right:0;bottom:150px;height:470px}
+.fan .c{position:absolute;width:250px;height:330px;border-radius:26px;background:#FBFAF6;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden}
+.fan .c .t{height:84px;display:flex;align-items:center;padding:0 20px;font:900 34px Archivo;color:#fff;gap:12px}
+.fan .c .fl{margin:26px auto 0;width:170px;height:128px;border-radius:12px;overflow:hidden;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.fan .c .fl svg{width:100%;height:100%;display:block}
+.fan .c .nm{text-align:center;font:800 28px Archivo;margin-top:20px;color:#12151A}
+.brand{position:absolute;left:76px;right:76px;bottom:56px;display:flex;align-items:center;gap:18px}
+.brand img{height:64px}
+.brand .n{font:800 36px Archivo}
+.brand .r{margin-left:auto;font:400 22px/1.35 Plex;color:#B8BEC6;text-align:right}
+.dl{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+.dl div{background:#fff;color:#12151A;border-radius:18px;padding:16px 24px;font:800 28px Archivo}
+.dl div small{display:block;font:500 17px Plex;color:#6B6F76}
+.dl .o{background:transparent;color:#fff;border:3px solid #0DB5CB}
+.dl .o small{color:#9FE6EF}
+.drohnie{position:absolute}
+.leg{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;max-width:900px}
+.leg div{font:400 26px/1.3 Plex;color:#DDE2E8;display:flex;gap:12px;align-items:flex-start}
+.leg i{width:22px;height:22px;border-radius:6px;flex:none;margin-top:6px}
+</style></head><body><div id="bg"></div><div id="root"></div>
+<script>
+const P=new URLSearchParams(location.search), S=P.get('s');
+const ICON={
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
+ drone:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/></svg>',
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.3"/></svg>'};
+const fmt=n=>n.toLocaleString('de-DE');
+const hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const FOOTR='Vereinfacht, Stand Dez. 2026.<br>Vor dem Flug die amtliche Karte prüfen.';
+function foot(){return `<div class="foot"><img src="img/logo1.png"><div class="n">Hoverpoint</div><div class="r">${FOOTR}</div></div>`}
+function card(d,G){
+  const g=G[d.group], col=g.color;
+  const capL=d.capXY[0]>300?`right:${440-d.capXY[0]+8}px`:`left:${d.capXY[0]+22}px`;
+  return `<div class="card">
+  <div class="band" style="background:${col}"><div class="badge" style="color:${col}">${d.code}</div>
+   <div class="grp">${g.name}</div><h1 style="${d.name.length>12?'font-size:56px':''}">${d.name}</h1><div class="flag">${d.flag}</div></div>
+  <div class="mid">
+   <div class="map" style="background:${col}14">
+    <svg width="430" height="360" viewBox="0 0 430 360"><path d="${d.path}" fill="${col}" fill-opacity=".28" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="${d.capXY[0]}" cy="${d.capXY[1]}" r="9" fill="#12151A" stroke="#fff" stroke-width="3"/></svg>
+    <div class="cap" style="top:${d.capXY[1]-8}px;${capL}">${d.cap}</div>
+   </div>
+   <div class="stats">
+    <div class="st"><div class="k">Fläche</div><div class="v">${fmt(d.area)}<small>km²</small></div></div>
+    <div class="st"><div class="k">Einwohner je km²</div><div class="v">${fmt(d.density)}</div></div>
+    <div class="st"><div class="k">Höchster Gipfel</div><div class="v">${fmt(d.peak[1])}<small>m · ${d.peak[0]}</small></div></div>
+    <div class="st"><div class="k">Längster Tag (${d.cap})</div><div class="v">${hm(d.day)}<small>Std.</small></div></div>
+   </div>
+  </div>
+  <div class="txt">
+   <div class="blk"><div class="ic" style="background:${col}">${ICON.sun}</div><div><h3>Darum Urlaub</h3><p>${d.why}</p></div></div>
+   <div class="blk"><div class="ic" style="background:#12151A">${ICON.drone}</div><div><h3>Für Drohnenpiloten</h3><p>${d.motiv}<br><b>Gut zu wissen:</b> ${d.rule}</p></div></div>
+  </div><div class="src"><img src="img/logo0.png" style="height:44px"><div>Amtliche Geozonen in Hoverpoint, Quelle: <b>${d.src}</b></div></div>${foot()}</div>`;
+}
+function joker(G){
+  const col='#12151A';
+  return `<div class="card" style="background:#12151A;color:#fff">
+  <div class="band" style="background:linear-gradient(110deg,#0DB5CB,#3DBE7A)"><div class="badge" style="color:#0DB5CB;font-size:40px">E4</div>
+   <div class="grp">Joker · sticht jedes Land</div><h1>Hoverpoint</h1>
+   <div class="flag" style="background:#12151A;display:flex;align-items:center;justify-content:center"><img src="img/logo1.png" style="height:78px"></div></div>
+  <div class="mid">
+   <div class="map" style="background:rgba(13,181,203,.12)"><img src="img/cool.png" style="position:absolute;left:20px;top:40px;width:390px"></div>
+   <div class="stats">
+    <div class="st" style="background:#1C2129;border-color:#2A313B"><div class="k" style="color:#9FE6EF">Länder mit amtlichen Geozonen</div><div class="v">23</div></div>
+    <div class="st" style="background:#1C2129;border-color:#2A313B"><div class="k" style="color:#9FE6EF">Länder mit Drohnenregeln</div><div class="v">140</div></div>
+    <div class="st" style="background:#1C2129;border-color:#2A313B"><div class="k" style="color:#9FE6EF">Weitere Länder angefragt</div><div class="v">28</div></div>
+    <div class="st" style="background:#1C2129;border-color:#2A313B"><div class="k" style="color:#9FE6EF">Geozonen-Karte</div><div class="v">kostenlos</div></div>
+   </div>
+  </div>
+  <div class="txt">
+   <div class="blk"><div class="ic" style="background:#0DB5CB">${ICON.drone}</div><div><h3 style="color:#9FE6EF">Warum der Joker?</h3><p style="color:#E6EAEE">Im Urlaub zeigt dir Hoverpoint die <b>amtlichen Geozonen</b> des Landes auf der Karte, wie zu Hause. Dazu Wetter in Flughöhe und im Reise-Check die Regeln deines Urlaubslands.</p></div></div>
+   <div class="blk"><div class="ic" style="background:#3DBE7A">${ICON.info}</div><div><h3 style="color:#9FE6EF">So bekommst du ihn</h3><p style="color:#E6EAEE">App Store, Google Play oder im Browser auf <b>web.hoverpoint.info</b></p></div></div>
+  </div>${foot()}</div>`;
+}
+function fan(cards,G){
+  const pos=[[-14,190,70],[0,415,10],[14,640,70]];
+  return '<div class="fan">'+cards.map((d,i)=>{const [r,x,y]=pos[i];const col=G[d.group].color;
+   return `<div class="c" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><div class="t" style="background:${col}">${d.code}</div><div class="fl">${d.flag}</div><div class="nm">${d.name}</div></div>`}).join('')+'</div>';
+}
+function brand(r){return `<div class="brand"><img src="img/logo1.png"><div class="n">Hoverpoint</div><div class="r">${r}</div></div>`}
+function cover(n,D){
+  const G=D.groups,C=D.cards,by=c=>C.find(x=>x.code===c);
+  const parts=n==1?['A','B','C']:['D','E','F'];
+  const f=n==1?[by('C2'),by('A3'),by('B4')]:[by('D3'),by('D4'),by('F3')];
+  return `<div class="full"><div class="kick">Das Hoverpoint-Quartett · Teil ${n} von 2</div>
+  <div class="big">Wohin fliegst du im nächsten Urlaub?</div>
+  <div class="sub">23 Länder, in denen Hoverpoint die <b style="color:#fff">amtlichen Geozonen</b> zeigt. Als Quartett: Darum Urlaub, das gibt's für Drohnenpiloten, das solltest du wissen.</div>
+  <div class="leg">${parts.map(p=>`<div><i style="background:${G[p].color}"></i>${p}: ${G[p].name}</div>`).join('')}<div><i style="background:#fff"></i>Wischen für die Karten →</div></div>
+  ${fan(f,G)}${brand('Speichern für die<br>Urlaubsplanung')}</div>`;
+}
+function end(n){
+  if(n==1) return `<div class="full"><div class="kick">Teil 1 von 2</div>
+  <div class="big">Welches Land sticht bei dir?</div>
+  <div class="sub">Schreib deinen Trumpf in die Kommentare: Kennbuchstabe und Zahl reichen, z. B. <b style="color:#fff">C2</b>.</div>
+  <div class="pill">Teil 2: Skandinavien, Baltikum, Osteuropa</div>
+  <img class="drohnie" src="img/zwinkert.png" style="width:560px;right:40px;bottom:170px">
+  ${brand('App Store · Google Play<br>web.hoverpoint.info')}</div>`;
+  return `<div class="full"><div class="kick">Teil 2 von 2</div>
+  <div class="big">Welches Land fehlt dir noch?</div>
+  <div class="sub">28 weitere Länder sind bei den Behörden angefragt. Schreib in die Kommentare, wohin deine nächste Reise geht.</div>
+  <div class="dl"><div><small>iPhone & iPad</small>App Store</div><div><small>Android</small>Google Play</div><div class="o"><small>Im Browser</small>web.hoverpoint.info</div></div>
+  <img class="drohnie" src="img/winkt.png" style="width:520px;right:60px;bottom:170px">
+  ${brand('Fragen? info@hoverpoint.info<br>@hoverpoint_app')}</div>`;
+}
+fetch('data.json').then(r=>r.json()).then(D=>{
+  const root=document.getElementById('root');
+  if(S==='cover1')root.innerHTML=cover(1,D);
+  else if(S==='cover2')root.innerHTML=cover(2,D);
+  else if(S==='end1')root.innerHTML=end(1);
+  else if(S==='end2')root.innerHTML=end(2);
+  else if(S==='E4')root.innerHTML=joker(D.groups);
+  else root.innerHTML=card(D.cards.find(c=>c.code===S),D.groups);
+  document.fonts.ready.then(()=>{document.body.dataset.ok=1});
+});
+</script></body></html>
