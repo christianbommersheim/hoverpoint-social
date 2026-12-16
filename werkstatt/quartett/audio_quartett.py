@@ -63,9 +63,9 @@ def shop(n,D,H,P,k):
 def arp(b,ns,t,g,d=.06):
     for j,x in enumerate(ns):add(b,bell(x),t+j*d,g)
 
-D=53.6;P=3.8
+D=57.4;P=3.8
 for n,off in (('q1',0),('q2',2)):
     b=buf(D);mu(b,0,D,112,CH[off:]+CH[:off],.42,mel)
-    for k in range(1,14):
+    for k in range(1,15):
         t=k*P;add(b,whoosh(.5),t-.2,.38);add(b,popp(480+30*(k%5)),t+.25,.35)
     out(b,n,D)

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<script src="scenes.js"></script>
+<style>
+@font-face{font-family:Archivo;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-standard-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Archivo;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Plex;src:url(node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-ext-standard-normal.woff2) format('woff2');font-weight:100 700;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Plex;src:url(node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-standard-normal.woff2) format('woff2');font-weight:100 700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Plex,sans-serif;color:#12151A;overflow:hidden}
+body.slide{width:1080px;height:1350px;background:radial-gradient(900px 700px at 80% 0%,rgba(13,181,203,.20),transparent 60%),radial-gradient(800px 700px at 0% 100%,rgba(245,178,62,.10),transparent 60%),#12151A}
+body.print{width:900px;height:1257px;background:#fff}
+.card{position:absolute;width:900px;height:1257px;border-radius:44px;overflow:hidden;background:#FBFAF6}
+body.slide .card{left:90px;top:46px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+body.print .card{left:0;top:0;border-radius:0}
+.frame{position:absolute;inset:0;border-radius:44px;border:14px solid var(--c);pointer-events:none}
+body.print .frame{border-radius:0}
+.head{position:absolute;left:0;right:0;top:0;height:150px;background:var(--c);color:#fff;padding:26px 30px 0 148px}
+.badge{position:absolute;left:30px;top:28px;width:96px;height:96px;border-radius:22px;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;font:900 48px Archivo;letter-spacing:-1px}
+.head .grp{font:600 21px Plex;letter-spacing:2.5px;text-transform:uppercase;opacity:.95;margin-top:6px}
+.head h1{font:900 64px/1 Archivo;letter-spacing:-1.5px;margin-top:4px;white-space:nowrap}
+.flag{position:absolute;right:30px;top:30px;width:124px;height:93px;border-radius:12px;overflow:hidden;border:5px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.flag svg{width:100%;height:100%;display:block}
+.pic{position:absolute;left:14px;right:14px;top:150px;height:420px;overflow:hidden;background:#ddd}
+.why{position:absolute;left:0;right:0;bottom:0;padding:60px 30px 18px;background:linear-gradient(transparent,rgba(10,14,20,.78));color:#fff;font:800 36px/1.15 Archivo;letter-spacing:-.3px}
+.mini{position:absolute;right:22px;top:18px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.mini svg{position:absolute;inset:-5px;width:160px;height:160px}
+.vals{position:absolute;left:30px;right:30px;top:588px}
+.row{display:flex;align-items:center;height:62px;border-bottom:2px solid #E7E2D6;gap:14px}
+.row:last-child{border-bottom:0}
+.row .ic{width:42px;height:42px;border-radius:12px;background:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
+.row .ic svg{width:26px;height:26px}
+.row .k{font:600 25px Plex;flex:1;white-space:nowrap}
+.row .k small{font:400 19px Plex;color:#6B6F76;margin-left:6px}
+.row .v{font:800 36px Archivo;letter-spacing:-.5px;white-space:nowrap}
+.row .v small{font:600 19px Plex;color:#6B6F76;margin-left:5px;letter-spacing:0}
+.row .ar{width:34px;text-align:center;font:900 22px Archivo;color:var(--c)}
+.info{position:absolute;left:30px;right:30px;top:906px}
+.info p{font:400 25px/1.3 Plex;margin-bottom:10px;padding-left:132px;text-indent:-132px}
+.info p b{display:inline-block;width:132px;text-indent:0;font:800 16px/23px Archivo;letter-spacing:1.4px;text-transform:uppercase;color:var(--c);vertical-align:top;padding-top:3px}
+.foot{position:absolute;left:14px;right:14px;bottom:14px;height:78px;background:#12151A;color:#fff;display:flex;align-items:center;padding:0 20px;gap:12px}
+.foot img{height:46px}
+.foot .n{font:800 26px Archivo}
+.foot .r{margin-left:auto;text-align:right;font:400 16px/1.3 Plex;color:#B8BEC6}
+.foot .r b{color:#fff;font-weight:600}
+/* Rückseite */
+.back{background:#12151A}
+.back .pat{position:absolute;inset:0;opacity:.5}
+.back .mid{position:absolute;left:0;right:0;top:360px;text-align:center;color:#fff}
+.back .mid img{width:300px}
+.back .mid h2{font:900 82px Archivo;letter-spacing:-2px;margin-top:20px}
+.back .mid p{font:600 26px Plex;letter-spacing:5px;text-transform:uppercase;color:#0DB5CB;margin-top:10px}
+/* Regeln */
+.rules .txt{position:absolute;left:44px;right:44px;top:180px}
+.rules h3{font:800 22px Archivo;letter-spacing:2px;text-transform:uppercase;color:#0DB5CB;margin:22px 0 8px}
+.rules p,.rules li{font:400 28px/1.36 Plex}
+.rules ol{padding-left:34px}
+.rules li{margin-bottom:6px}
+.leg{display:grid;grid-template-columns:44px 1fr;gap:8px 12px;align-items:center;font:400 26px/1.3 Plex}
+.leg span{font:900 24px Archivo;color:#0DB5CB;text-align:center}
+/* Social */
+.full{position:absolute;inset:0;color:#fff;padding:76px 72px}
+.kick{font:700 24px Plex;letter-spacing:4px;text-transform:uppercase;color:#0DB5CB}
+.big{font:900 100px/0.98 Archivo;letter-spacing:-3px;margin-top:20px}
+.sub{font:400 34px/1.3 Plex;color:#DDE2E8;margin-top:26px;max-width:900px}
+.sub b{color:#fff}
+.fan{position:absolute;left:0;right:0;top:500px;height:600px}
+.fan .m{position:absolute;width:900px;height:1257px;transform-origin:0 0}
+.brand{position:absolute;left:72px;right:72px;bottom:50px;display:flex;align-items:center;gap:16px}
+.brand img{height:60px}.brand .n{font:800 34px Archivo}.brand .r{margin-left:auto;font:400 22px/1.35 Plex;color:#B8BEC6;text-align:right}
+.pill{display:inline-block;margin-top:28px;background:#F5B23E;color:#12151A;font:800 30px Archivo;padding:14px 26px;border-radius:999px}
+.dl{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.dl div{background:#fff;color:#12151A;border-radius:18px;padding:16px 24px;font:800 28px Archivo}
+.dl div small{display:block;font:500 17px Plex;color:#6B6F76}
+.dl .o{background:transparent;color:#fff;border:3px solid #0DB5CB}.dl .o small{color:#9FE6EF}
+</style></head><body><div id="root"></div>
+<script>
+const P=new URLSearchParams(location.search);
+const MODE=P.get('m')||'slide', S=P.get('s');
+document.body.className=MODE;
+const I={
+ pop:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3 2.4-5.5 5-5.5s5 2.5 5 5.5M13.5 20c.3-2.4 1.8-4.2 3.5-4.2 1.9 0 3.5 2 3.5 4.2"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.6 8.6-8 10-4.4-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg>',
+ wave:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>',
+ mtn:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>'};
+const fmt=n=>n.toLocaleString('de-DE'), hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const LOGO1='img/logo1.png';
+function card(d,G){
+  const col=G[d.group].color;
+  return `<div class="card" style="--c:${col}">
+  <div class="head"><div class="badge">${d.code}</div><div class="grp">${G[d.group].name}</div><h1 style="${d.name.length>12?'font-size:52px;margin-top:10px':''}">${d.name}</h1><div class="flag">${d.flag}</div></div>
+  <div class="pic">${scene(d.scene,d.code.charCodeAt(0)*10+ +d.code[1])}
+    <div class="mini"><svg viewBox="0 0 160 160"><path d="${d.path}" fill="${col}" stroke="#12151A" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${d.capXY[0]}" cy="${d.capXY[1]}" r="5" fill="#12151A" stroke="#fff" stroke-width="2"/></svg></div>
+    <div class="why">${d.why}</div></div>
+  <div class="vals">
+   <div class="row"><div class="ic">${I.pop}</div><div class="k">Platz zum Fliegen<small>Einw./km²</small></div><div class="v">${fmt(d.density)}</div><div class="ar">▼</div></div>
+   <div class="row"><div class="ic">${I.sun}</div><div class="k">Längster Flugtag<small>${d.cap}, 21.6.</small></div><div class="v">${hm(d.day)}<small>Std.</small></div><div class="ar">▲</div></div>
+   <div class="row"><div class="ic">${I.shield}</div><div class="k">Versicherungspflicht<small>privat</small></div><div class="v" style="font-size:${d.ins[1].length>10?30:36}px">${d.ins[1]}</div><div class="ar">▲</div></div>
+   <div class="row"><div class="ic">${I.wave}</div><div class="k">Küste<small>km</small></div><div class="v">${d.coast?fmt(d.coast):'–'}</div><div class="ar">▲</div></div>
+   <div class="row"><div class="ic">${I.mtn}</div><div class="k">Bergpanorama<small>${d.peak[0]}</small></div><div class="v">${fmt(d.peak[1])}<small>m</small></div><div class="ar">▲</div></div>
+  </div>
+  <div class="info">
+   <p><b>Highlights</b>${d.hl}</p>
+   <p><b>Beste Zeit</b>${d.time}</p>
+   <p><b>Anreise</b>${d.entry}</p>
+   <p><b>Achte auf</b>${d.rule}</p>
+  </div>
+  <div class="foot"><img src="${LOGO1}"><div class="n">Hoverpoint</div><div class="r">Geozonen in Hoverpoint: <b>${d.src}</b><br>Vereinfacht, Stand Dez. 2026</div></div>
+  <div class="frame"></div></div>`;
+}
+function joker(){
+  const col='#0DB5CB';
+  return `<div class="card" style="--c:${col};background:#12151A;color:#fff">
+  <div class="head" style="background:linear-gradient(110deg,#0DB5CB,#2FAE6B)"><div class="badge" style="font-size:40px">E4</div><div class="grp">Joker · sticht jede Karte</div><h1>Hoverpoint</h1><div class="flag" style="background:#12151A;display:flex;align-items:center;justify-content:center"><img src="${LOGO1}" style="height:70px"></div></div>
+  <div class="pic" style="background:linear-gradient(#0D1B33,#1E3B5C)">${scene('aurora',3)}<img src="img/cool.png" style="position:absolute;left:250px;top:60px;width:400px"><div class="why">Ein Joker für jedes Urlaubsland.</div></div>
+  <div class="vals">
+   ${[['Länder mit amtlichen Geozonen','23'],['Länder mit Drohnenregeln','140'],['Weitere Länder angefragt','28'],['Geozonen-Karte','kostenlos'],['Sticht','jede Karte']].map(([k,v],i)=>`<div class="row" style="border-color:#2A313B"><div class="ic">${[I.mtn,I.shield,I.wave,I.sun,I.pop][i]}</div><div class="k" style="color:#E6EAEE">${k}</div><div class="v">${v}</div><div class="ar">★</div></div>`).join('')}
+  </div>
+  <div class="info" style="color:#E6EAEE">
+   <p><b>Vor Ort</b>Amtliche Geozonen auf der Karte, wie zu Hause.</p>
+   <p><b>Regeln</b>Regeln des Landes, Regeln von Airlines und Reedereien für Drohne und Akkus.</p>
+   <p><b>Wetter</b>Wind in Flughöhe für deinen Startpunkt.</p>
+   <p><b>Laden</b>App Store, Google Play, web.hoverpoint.info</p>
+  </div>
+  <div class="foot" style="background:#0B0E12"><img src="${LOGO1}"><div class="n">Hoverpoint</div><div class="r">Alles für deinen Flug.<br>An einem Punkt.</div></div>
+  <div class="frame"></div></div>`;
+}
+function back(){
+  let pat='<svg class="pat" viewBox="0 0 900 1257">';
+  for(let y=0;y<1300;y+=150)for(let x=(y/150%2)*75;x<950;x+=150)pat+=`<circle cx="${x}" cy="${y}" r="52" fill="none" stroke="#0DB5CB" stroke-width="2" opacity=".35"/><circle cx="${x}" cy="${y}" r="26" fill="none" stroke="#F5B23E" stroke-width="2" opacity=".25"/>`;
+  pat+='</svg>';
+  return `<div class="card back" style="--c:#0DB5CB">${pat}<div class="mid"><img src="${LOGO1}"><h2>Hoverpoint</h2><p>Das Drohnen-Urlaubs-Quartett</p></div><div class="frame"></div></div>`;
+}
+function rules(){
+  return `<div class="card rules" style="--c:#0DB5CB">
+  <div class="head"><div class="badge" style="font-size:40px">?</div><div class="grp">Hoverpoint-Quartett</div><h1>So spielst du</h1></div>
+  <div class="txt">
+   <h3>Spielregeln</h3>
+   <ol><li>Karten mischen und gleichmäßig verteilen, Stapel verdeckt.</li>
+   <li>Wer dran ist, nennt einen Wert seiner obersten Karte.</li>
+   <li>Der beste Wert gewinnt alle Karten der Runde und ist als Nächstes dran.</li>
+   <li>Gleichstand: Die Karten bleiben liegen, der nächste Stich gewinnt sie mit.</li>
+   <li>Der Joker sticht jede Karte. Gewonnen hat, wer alle Karten hat.</li></ol>
+   <h3>Welcher Wert sticht?</h3>
+   <div class="leg"><span>▼</span><div><b>Platz zum Fliegen:</b> weniger Einwohner je km² sticht</div><span>▲</span><div><b>Längster Flugtag, Küste, Bergpanorama:</b> mehr sticht</div><span>▲</span><div><b>Versicherungspflicht:</b> jede Drohne &lt; ab 250 g &lt; ab 900 g bzw. ab A2/A3 &lt; ab 20 kg &lt; keine (privat)</div></div>
+   <h3>Quartett-Variante</h3>
+   <p>Sammle alle vier Karten einer Gruppe (A bis F), indem du andere nach Karten fragst.</p>
+   <h3 style="color:#E2574C">Wichtig</h3>
+   <p>Alle Angaben vereinfacht, Stand Dezember 2026. Versicherung immer selbst abschließen, wo sie Pflicht ist, und vor jedem Flug die amtliche Karte prüfen.</p>
+  </div>
+  <div class="foot"><img src="${LOGO1}"><div class="n">Hoverpoint</div><div class="r">Küste: gemessen auf der Karte 1:10 Mio.<br>Längster Tag: berechnet für die Hauptstadt</div></div>
+  <div class="frame"></div></div>`;
+}
+function brand(r){return `<div class="brand"><img src="${LOGO1}"><div class="n">Hoverpoint</div><div class="r">${r}</div></div>`}
+function fan(ids,D){
+  const C=D.cards,G=D.groups,pos=[[-12,80,120],[0,330,40],[12,580,90]];
+  return '<div class="fan">'+ids.map((c,i)=>{const [r,x,y]=pos[i];return `<div class="m" style="left:${x}px;top:${y}px;transform:rotate(${r}deg) scale(.42)">${card(C.find(k=>k.code===c),G)}</div>`}).join('')+'</div>';
+}
+function cover(n,D){
+  return `<div class="full"><div class="kick">Das Hoverpoint-Quartett · Teil ${n} von 2</div>
+  <div class="big">Wohin fliegst du im nächsten Urlaub?</div>
+  <div class="sub">23 Länder, in denen Hoverpoint die <b>amtlichen Geozonen</b> zeigt. Mit Highlights, bester Reisezeit und Regeln. Und zum Ausdrucken und Spielen.</div>
+  ${fan(n==1?['C2','A3','B2']:['D3','D4','F3'],D)}${brand('Speichern für die<br>Urlaubsplanung')}</div>`;
+}
+function end(n){
+  if(n==1)return `<div class="full"><div class="kick">Teil 1 von 2</div><div class="big">Welches Land sticht bei dir?</div>
+  <div class="sub">Schreib deinen Trumpf in die Kommentare. Buchstabe und Zahl reichen, z. B. <b>C2</b>.</div>
+  <div class="pill">Teil 2: Skandinavien, Baltikum, Osteuropa</div>
+  <img src="img/zwinkert.png" style="position:absolute;width:540px;right:50px;bottom:160px">${brand('App Store · Google Play<br>web.hoverpoint.info')}</div>`;
+  return `<div class="full"><div class="kick">Teil 2 von 2</div><div class="big">Welches Land fehlt dir noch?</div>
+  <div class="sub">28 weitere Länder sind bei den Behörden angefragt. Schreib in die Kommentare, wohin deine nächste Reise geht.</div>
+  <div class="dl"><div><small>iPhone & iPad</small>App Store</div><div><small>Android</small>Google Play</div><div class="o"><small>Im Browser</small>web.hoverpoint.info</div></div>
+  <img src="img/winkt.png" style="position:absolute;width:500px;right:60px;bottom:160px">${brand('Fragen? info@hoverpoint.info<br>@hoverpoint_app')}</div>`;
+}
+fetch('data2.json').then(r=>r.json()).then(D=>{
+  const root=document.getElementById('root');let h;
+  if(S==='cover1')h=cover(1,D);else if(S==='cover2')h=cover(2,D);else if(S==='end1')h=end(1);else if(S==='end2')h=end(2);
+  else if(S==='E4')h=joker();else if(S==='back')h=back();else if(S==='rules')h=rules();
+  else h=card(D.cards.find(c=>c.code===S),D.groups);
+  root.innerHTML=h;
+  Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.fonts.ready).then(()=>{document.body.dataset.ok=1});
+});
+</script></body></html>
