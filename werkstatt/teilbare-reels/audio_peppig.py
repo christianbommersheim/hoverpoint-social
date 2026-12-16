@@ -59,9 +59,10 @@ def track(D,key='a',bpm=124):
     y=y[:int(D*SR)];fo=int(1.5*SR);y[-fo:]*=np.linspace(1,0,fo);fi=int(.02*SR);y[:fi]*=np.linspace(0,1,fi)
     y=np.tanh(y*1.4)/np.tanh(1.4)
     return np.stack([y,flt(y,8000,'high')*.0+np.roll(y,int(.004*SR))],1)
-import soundfile as sf
-for spec in sys.argv[1:]:
-    name,D,key=spec.split(':');a=track(float(D),key);a/=np.abs(a).max()*1.05
-    sf.write(f'/tmp/{name}_p.wav',a,SR)
-    subprocess.run(f'ffmpeg -v error -y -i /tmp/{name}_p.wav -af loudnorm=I=-14:TP=-1.5:LRA=9 -ar 48000 out/{name}_peppig.wav',shell=True,check=True)
-    print(name)
+if __name__=="__main__":
+  import soundfile as sf
+  for spec in sys.argv[1:]:
+      name,D,key=spec.split(':');a=track(float(D),key);a/=np.abs(a).max()*1.05
+      sf.write(f'/tmp/{name}_p.wav',a,SR)
+      subprocess.run(f'ffmpeg -v error -y -i /tmp/{name}_p.wav -af loudnorm=I=-14:TP=-1.5:LRA=9 -ar 48000 out/{name}_peppig.wav',shell=True,check=True)
+      print(name)
