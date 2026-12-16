@@ -33,3 +33,6 @@ Christian, 13.12.2026: Im End-Screen Hoverpoint mit Kontakt-/Downloadmöglichkei
 
 ## Karton-Check (seit 15.12.2026)
 Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und `python3 karton.py [k1 …]` (Ausgabe `out/Hoverpoint-Karton-Check-<Thema>-<n>.jpg`, Übersicht `/tmp/l/<k>.jpg`). Neue Folge = neuer Eintrag in `S` (Folienarten: cover, heisst, rows, check, falle, step, end). Logo und Name stehen auf jeder Folie. Herstellerangaben nur von der Herstellerseite, Regeln nur aus amtlichen Quellen; Fußzeile `DISH` bei Folgen mit Produktnamen.
+
+## ProFlyCenter-Reels (16.12.2026)
+`pfc.html?v=a|b|c|d` (a Ablaufdatum, b Gleiche Drohne – andere Regeln, c A2-Quiz, d Drohnen-Level), gemeinsames Schlussbild `pfcend.html` (7 s, beide Logos, Kontakt beider Firmen, Provisionshinweis). Ton `audio_pfc.py`. Anhängen: `python3 splice.py <reel.mp4> <schnitt> <ziel.mp4> pfcend`. Logos weiß/schwarz: img/pfc_w.png, img/pfc_k.png. Ecke oben: beide Logos + „WERBUNG“.

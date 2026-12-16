@@ -1,0 +1,111 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<style>
+.sc{position:absolute;left:0;right:0;top:110px;bottom:0}
+.e{position:absolute;transform-origin:0 0}
+.k{font:800 34px Arch;letter-spacing:.12em;text-transform:uppercase}
+.h{font-weight:900;font-stretch:88%;line-height:.98;letter-spacing:-.015em;color:#fff}
+.t{font:500 54px/1.22 Plex;color:#fff}
+.t b{font-weight:700}
+.card{background:#fff;border-radius:36px;color:#14213D;padding:34px 40px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.chip{display:inline-block;border-radius:999px;padding:14px 28px;font:800 36px Arch}
+#top{left:60px;top:118px;height:92px;border-radius:24px;background:rgba(10,14,20,.55);backdrop-filter:blur(6px);display:flex;align-items:center;gap:18px;padding:0 24px;z-index:9}
+#top img{height:58px}#top .x{font:700 40px Arch;color:#fff;opacity:.8}
+#ad{right:60px;top:138px;z-index:9;background:#fff;color:#14213D;font:800 26px Arch;letter-spacing:.1em;padding:10px 18px;border-radius:12px}
+.gold{background:linear-gradient(135deg,#F7D774,#C9962B);color:#1C1406}
+.opt{left:70px;width:940px;height:150px;border-radius:34px;background:#fff;color:#14213D;font:800 66px/150px Arch;padding-left:50px}
+.opt .l{display:inline-block;width:80px;color:#8A90A0}
+</style>
+<div id=root></div>
+<div id=top class=a><img src=img/logo1.png><div class=x>×</div><img src=img/pfc_w.png style="height:52px"></div><div id=ad class=a>WERBUNG</div>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'a';
+const DJI=`<div class="chip gold">✓ Offizielle DJI Academy</div>`;
+const R={
+a:{bg:['#2B0A16','#7A1630'],sc:[
+ [0,4.6,`<div class="e h" data-a=.1 style="left:70px;top:330px;width:950px;font-size:132px">Dein Drohnen&shy;führerschein hat ein <span style="color:#FFD166">Ablaufdatum.</span></div><div class="e k" data-a=1.4 style="left:70px;top:270px;color:#FF8FA3">Schon nachgeschaut?</div><img class=e data-a=.9 src=img/schreck.png style="left:250px;top:900px;width:600px">`],
+ [4.6,11.4,`<div class="e h" data-a=.1 style="left:70px;top:290px;width:940px;font-size:96px">Die ersten EU-Führerscheine aus 2021 laufen gerade ab.</div>
+  <div class="e card" data-a=1 style="left:120px;top:800px;width:840px;height:470px;padding:40px 46px"><div class=k style="color:#8A90A0;font-size:28px">EU-Fernpilotenzeugnis</div><div style="font:900 64px Arch;margin-top:12px">A1/A3 · A2</div><div style="font:500 40px Plex;margin-top:30px">Ausgestellt: <b>2021</b></div><div style="font:500 40px Plex;margin-top:8px">Gültig bis: <b>2026</b></div></div>
+  <div class="e" data-a=2.6 style="left:330px;top:1300px;border:12px solid #E63946;color:#E63946;font:900 92px Arch;padding:6px 26px;border-radius:20px;rotate:-12deg;background:rgba(255,255,255,.85)">ABGELAUFEN</div>`],
+ [11.4,18.6,`<div class="e h" data-a=.1 style="left:70px;top:300px;font-size:150px">5 Jahre.</div><div class="e t" data-a=.7 style="left:70px;top:470px;width:900px">So lange gelten die EU-Nachweise. Dann ist Schluss.</div>
+  ${['A1/A3','A2','STS'].map((x,i)=>`<div class="e card" data-a=${1.4+i*.6} style="left:70px;top:${760+i*200}px;width:940px;height:160px;display:flex;align-items:center;justify-content:space-between;font:900 70px Arch"><span>${x}</span><span style="color:#E63946">5 Jahre</span></div>`).join('')}`],
+ [18.6,25.4,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:120px">Abgelaufen?</div><div class="e t" data-a=.8 style="left:70px;top:460px;width:920px;font-size:62px">Dann heißt es: <b style="color:#FFD166">komplette Prüfung neu.</b></div>
+  <div class="e card" data-a=2.2 style="left:70px;top:820px;width:940px"><div class=k style="color:#2A9D8F;font-size:30px">Rechtzeitig verlängern</div><div style="font:500 48px/1.25 Plex;margin-top:14px">Möglich, sobald <b>weniger als 12 Monate</b> übrig sind. Ablaufdatum steht in deinem LBA-Konto.</div></div>`],
+ [25.4,33.4,`<div class="e k" data-a=.1 style="left:70px;top:290px;color:#FFD166">Beim ProFlyCenter</div><div class="e h" data-a=.3 style="left:70px;top:350px;width:940px;font-size:112px">A2 Online Refresh</div>
+  <div class="e" data-a=1 style="left:70px;top:600px;font:900 220px Arch;color:#FFD166">29 €</div>
+  <div class="e card" data-a=1.8 style="left:70px;top:880px;width:940px;font:500 44px/1.4 Plex">✓ Verlängert <b>A2 und A1/A3</b> um 5 Jahre<br>✓ Neue Karte inklusive<br>✓ Online, in deinem Tempo<br><span style="font-size:32px;color:#6B6F76">Dein A2 muss am Kurstag noch gültig sein.</span></div>
+  <div class="e" data-a=2.8 style="left:70px;top:1400px">${DJI}</div>`],
+ [33.4,40.6,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:104px">Nie wieder verpassen.</div><div class="e t" data-a=.6 style="left:70px;top:520px;width:940px">Trag deine Nachweise in <b style="color:#5CE1E6">Hoverpoint</b> ein. Die Fristen behältst du kostenlos im Blick.</div>
+  <div class="e card" data-a=1.4 style="left:120px;top:820px;width:840px;padding:30px 36px"><div style="font:800 40px Arch">Nachweise & Fristen</div>
+  ${[['A1/A3','noch 214 Tage','#2A9D8F'],['A2','noch 214 Tage','#2A9D8F'],['Haftpflicht','noch 26 Tage','#E9A12A']].map(([a,b,c])=>`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;font:600 40px Plex"><span>${a}</span><span style="background:${c};color:#fff;border-radius:999px;padding:6px 20px;font:700 32px Plex">${b}</span></div>`).join('')}
+  <div style="font:400 26px Plex;color:#8A90A0;margin-top:18px">Beispiel</div></div>`],
+ [40.6,44.2,`<div class="e h" data-a=.1 style="left:70px;top:330px;width:940px;font-size:118px">Wann läuft deiner ab?</div><div class="e t" data-a=.8 style="left:70px;top:620px;width:920px;font-size:60px;color:#FFD166">Schreib das Jahr in die Kommentare.</div><img class=e data-a=.5 src=img/zwinkert.png style="left:240px;top:830px;width:600px">`],
+],dur:44.2},
+b:{bg:['#0D3B2E','#1C6B4F'],sc:[
+ [0,4.4,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:1000px;font-size:124px;white-space:nowrap">Gleiche Drohne.</div><div class="e h" data-a=.9 style="left:70px;top:430px;width:1000px;font-size:124px;white-space:nowrap;color:#FFD166">Andere Regeln.</div><div class="e t" data-a=1.7 style="left:70px;top:620px;width:900px">Was dir der A2-Schein bringt.</div><img class=e data-a=1.2 src=img/cool.png style="left:240px;top:800px;width:600px">`],
+ [4.4,10.8,`<div class="e k" data-a=.1 style="left:70px;top:290px;color:#FFD166">Ohne A2 · Unterkategorie A3</div><div class="e h" data-a=.3 style="left:70px;top:350px;width:940px;font-size:96px">150 m Abstand.</div><div class="e t" data-a=.8 style="left:70px;top:470px;width:940px;font-size:44px">Zu Wohn-, Gewerbe-, Industrie- und Erholungsgebieten. Weit weg von Menschen.</div><svg id=m1 class=e data-a=1 width=940 height=760 style="left:70px;top:720px"></svg>`],
+ [10.8,17.6,`<div class="e k" data-a=.1 style="left:70px;top:290px;color:#FFD166">Mit A2 · C2-Drohne</div><div class="e h" data-a=.3 style="left:70px;top:350px;width:940px;font-size:96px">30 m zu Menschen.</div><div class="e t" data-a=.8 style="left:70px;top:470px;width:940px;font-size:44px">Unbeteiligte Personen. Im Langsamflugmodus sogar <b>5 m</b>.</div><svg id=m2 class=e data-a=1 width=940 height=760 style="left:70px;top:720px"></svg>`],
+ [17.6,25,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:104px">So kommst du hin:</div>
+  ${[['1','A1/A3 online beim LBA','Voraussetzung'],['2','A2-Kurs beim ProFlyCenter','online 179 € · Prüfung per Zoom'],['3','Praktisches Selbststudium','unter A3-Bedingungen']].map(([n,a,b],i)=>`<div class="e card" data-a=${.8+i*.9} style="left:70px;top:${560+i*260}px;width:940px;display:flex;gap:30px;align-items:center"><div style="width:110px;height:110px;border-radius:30px;background:#1C6B4F;color:#fff;font:900 70px/110px Arch;text-align:center;flex:none">${n}</div><div><div style="font:800 46px Arch">${a}</div><div style="font:500 36px Plex;color:#6B6F76;margin-top:6px">${b}</div></div></div>`).join('')}`],
+ [25,31.6,`<div class="e k" data-a=.1 style="left:70px;top:290px;color:#FFD166">Das ProFlyCenter</div><div class="e" data-a=.3 style="left:70px;top:350px"><img src=img/pfc_w.png style="width:620px"></div>
+  <div class="e" data-a=1 style="left:70px;top:600px;font:900 160px Arch;color:#FFD166">3.890</div><div class="e t" data-a=1.4 style="left:70px;top:780px;width:900px">haben den A2-Online-Kurs schon gebucht.</div>
+  <div class="e t" data-a=2.2 style="left:70px;top:960px;width:900px;font-size:44px">Über 15.000 Teilnehmer insgesamt, laut ProFlyCenter.</div>
+  <div class="e" data-a=3 style="left:70px;top:1130px">${DJI}</div><div class="e" data-a=3.4 style="left:70px;top:1240px"><div class="chip" style="background:#fff;color:#14213D">DJI Gold-Partner</div></div>`],
+ [31.6,38.2,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:96px">A2 in der Tasche?</div><div class="e t" data-a=.6 style="left:70px;top:430px;width:940px">Dann ab in <b style="color:#5CE1E6">Hoverpoint</b>: Nachweis hinterlegen, Geozonen prüfen, losfliegen.</div>
+  ${['Nachweis im Pilotenprofil','Geozonen auf der Karte','Wind in Flughöhe'].map((x,i)=>`<div class="e chip" data-a=${1.3+i*.5} style="left:70px;top:${760+i*130}px;background:#5CE1E6;color:#0B2B2F">✓ ${x}</div>`).join('')}<img class=e data-a=1 src=img/daumen.png style="left:300px;top:1150px;width:480px">`],
+ [38.2,42,`<div class="e h" data-a=.1 style="left:70px;top:330px;width:940px;font-size:118px">Hast du A2 schon?</div><div class="e t" data-a=.8 style="left:70px;top:620px;width:920px;font-size:60px;color:#FFD166">Ja oder Nein in die Kommentare.</div><img class=e data-a=.5 src=img/zwinkert.png style="left:240px;top:830px;width:600px">`],
+],dur:42},
+c:{bg:['#1E1046','#4B2A9A'],quiz:true,dur:40.2},
+d:{bg:['#06122B','#0E2C66'],sc:[
+ [0,4.4,`<div class="e k" data-a=.1 style="left:70px;top:290px;color:#5CE1E6">Level up</div><div class="e h" data-a=.3 style="left:70px;top:350px;width:950px;font-size:142px">Welches Drohnen-Level hast du?</div><img class=e data-a=1 src=img/cool.png style="left:240px;top:900px;width:600px">`],
+ ...[['1','A1/A3','Der Start','Online-Kompetenznachweis beim LBA. Pflicht für Drohnen ab 250 g.','#2FAE6B',''],
+     ['2','A2','Näher ran','30 m zu Unbeteiligten, 5 m im Langsamflug. Für C2-Drohnen.','#E9A12A','ProFlyCenter: online 179 € · vor Ort 329 €'],
+     ['3','STS','Die Profiliga','Standardszenarien STS-01/02 in der speziellen Kategorie. Für Aufträge und Einsätze.','#E2574C','ProFlyCenter: Praxis vor Ort 799 € (nach dem Theorie-Kurs)']].map(([n,a,b,c,col,p],i)=>[4.4+i*7.2,11.6+i*7.2,
+  `<div class="e" data-a=.2 style="right:-30px;top:900px;font:900 760px/1 Arch;color:${col}2E">${n}</div><div class="e k" data-a=.1 style="left:70px;top:290px;color:${col}">Level ${n}</div><div class="e h" data-a=.3 style="left:70px;top:350px;font-size:190px">${a}</div><div class="e h" data-a=.6 style="left:70px;top:540px;font-size:90px;color:${col}">${b}</div>
+   <div class="e t" data-a=1.2 style="left:70px;top:700px;width:940px;font-size:48px">${c}</div>
+   <div class=e data-a=.2 style="left:70px;top:1000px;width:940px;height:64px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden"><div class=xp data-l=${i} style="height:100%;width:0;background:${col};border-radius:999px"></div></div><div class="e k" data-a=.4 style="left:70px;top:1084px;color:#fff;font-size:30px">XP ${['33','66','100'][i]} %</div>
+   ${p?`<div class="e card" data-a=2 style="left:70px;top:1180px;width:940px;font:700 40px/1.3 Plex">${p}</div>`:''}`]),
+ [26,32.4,`<div class="e k" data-a=.1 style="left:70px;top:290px;color:#B464E8">Bonus-Level</div><div class="e h" data-a=.3 style="left:70px;top:350px;width:940px;font-size:110px">Spezialisieren.</div>
+  ${['Foto & Video','Thermografie','BOS & Feuerwehr','Kitzrettung'].map((x,i)=>`<div class="e chip" data-a=${1+i*.5} style="left:70px;top:${620+i*140}px;background:#B464E8;color:#fff;font-size:44px;padding:18px 34px">★ ${x}</div>`).join('')}
+  <div class="e t" data-a=3.2 style="left:70px;top:1220px;width:940px;font-size:42px">Kurse dazu beim ProFlyCenter.</div><div class="e" data-a=3.6 style="left:70px;top:1330px">${DJI}</div>`],
+ [32.4,38.4,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:1000px;font-size:92px">Auf jedem Level dabei:</div><div class="e" data-a=.6 style="left:70px;top:440px;display:flex;align-items:center;gap:24px"><img src=img/logo1.png style="height:120px"><span class=h style="font-size:110px;color:#5CE1E6">Hoverpoint</span></div>
+  <div class="e t" data-a=1.2 style="left:70px;top:680px;width:940px">Geozonen, Wetter, Flugbuch und Nachweise in einer App. Von einem Piloten für Piloten.</div><img class=e data-a=1.4 src=img/daumen.png style="left:300px;top:1000px;width:480px">`],
+ [38.4,42.2,`<div class="e h" data-a=.1 style="left:70px;top:330px;width:940px;font-size:118px">1, 2 oder 3?</div><div class="e t" data-a=.8 style="left:70px;top:500px;width:920px;font-size:60px;color:#5CE1E6">Schreib dein Level in die Kommentare.</div><img class=e data-a=.5 src=img/zwinkert.png style="left:240px;top:830px;width:600px">`],
+],dur:42.2}};
+const C=R[V];document.body.style.background=`linear-gradient(${C.bg[0]},${C.bg[1]})`;
+const root=$('root');
+if(C.quiz){
+ const Q=[['Mit A2 und C2-Drohne: Abstand zu Unbeteiligten?',['5 m','30 m','50 m'],1,'30 m. Im Langsamflugmodus reichen 5 m.'],
+          ['Wie lange gilt das A2-Fernpilotenzeugnis?',['2 Jahre','5 Jahre','10 Jahre'],1,'5 Jahre. Danach verlängern oder neu prüfen.'],
+          ['Wie viele Fragen hat die A2-Theorieprüfung?',['20','30','40'],1,'30 Fragen in 45 Minuten, 75 % zum Bestehen.']];
+ C.sc=[[0,4.2,`<div class="e h" data-a=.1 style="left:70px;top:280px;width:950px;font-size:124px">Würdest du die A2-Prüfung bestehen?</div><div class="e t" data-a=1.2 style="left:70px;top:820px;width:900px;color:#FFD166">3 Fragen. Je 3 Sekunden.</div><img class=e data-a=.8 src=img/cool.png style="left:240px;top:960px;width:600px">`]];
+ Q.forEach((q,i)=>{const t0=4.2+i*9.2;C.sc.push([t0,t0+9.2,`<div class="e k" data-a=.1 style="left:70px;top:290px;color:#FFD166">Frage ${i+1} von 3</div><div class="e h" data-a=.2 style="left:70px;top:350px;width:720px;font-size:84px">${q[0]}</div>
+  ${q[1].map((o,j)=>`<div class="e opt" data-a=${.6+j*.15} data-q=${j==q[2]?1:0} style="top:${760+j*185}px"><span class=l>${'ABC'[j]}</span>${o}</div>`).join('')}
+  <svg class=e data-a=2.3 data-b=5.6 width=200 height=200 style="left:820px;top:270px"><circle cx=100 cy=100 r=84 fill=#14213D /><circle class=rc cx=100 cy=100 r=84 fill=none stroke=#FFD166 stroke-width=20 transform="rotate(-90 100 100)"/><text class=rt x=100 y=136 text-anchor=middle fill=#fff style="font:900 96px Arch"></text></svg>
+  <div class="e card" data-a=6.1 style="left:70px;top:1340px;width:940px;font:700 46px/1.25 Plex">${q[3]}</div>`])});
+ C.sc.push([31.8,40.2,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:110px">Wie viele hattest du?</div><div class="e t" data-a=.6 style="left:70px;top:540px;width:920px;color:#FFD166">Schreib's in die Kommentare.</div>
+  <div class="e card" data-a=1.5 style="left:70px;top:700px;width:940px"><div class=k style="color:#C9962B;font-size:30px">Sicher bestehen</div><div style="font:800 52px/1.2 Arch;margin-top:10px">A2-Kurs beim ProFlyCenter</div><div style="font:500 40px Plex;margin-top:8px">online 179 € · Prüfung per Zoom</div></div>
+  <div class="e card" data-a=2.4 style="left:70px;top:1040px;width:940px"><div class=k style="color:#0DB5CB;font-size:30px">Kostenlos üben</div><div style="font:800 52px/1.2 Arch;margin-top:10px">Prüfungstrainer in Hoverpoint</div><div style="font:500 40px Plex;margin-top:8px">web.hoverpoint.info/pruefung</div></div><div class="e" data-a=3.2 style="left:70px;top:1380px">${DJI}</div>`]);
+}
+root.innerHTML=C.sc.map(([a,b,h],i)=>`<div class=sc id=s${i} data-a=${a} data-b=${b}>${h}</div>`).join('');
+window.DUR=C.dur;
+const houses=(sv,r,col)=>{let s=`<rect width=940 height=760 rx=40 fill="#7FB77E"/><path d="M0 560 C 300 520 600 600 940 540 L940 760 L0 760Z" fill="#6AA36A"/>`;
+ [[80,90],[200,70],[780,110],[860,640],[90,650],[700,670]].forEach(([x,y])=>s+=`<rect x=${x} y=${y} width=70 height=56 fill="#E9E2D3"/><polygon points="${x-6},${y} ${x+35},${y-34} ${x+76},${y}" fill="#B4532A"/>`);
+ return s};
+function draw(t){
+ C.sc.forEach(([a,b],i)=>{const s=$('s'+i),u=t-a,inn=eo(pr(t,a,.35)),out=pr(t,b-.3,.3);s.style.display=t>=a-.01&&t<b?'block':'none';s.style.transform=`translateY(${(1-inn)*240}px)`;s.style.opacity=Math.min(inn*1.6,1)*(1-out);
+  s.querySelectorAll('.e').forEach(e=>pop(e,u,+e.dataset.a,e.dataset.b?+e.dataset.b:99));
+  s.querySelectorAll('.xp').forEach(x=>{const l=+x.dataset.l;x.style.width=(L(l*33.3,(l+1)*33.3,eio(pr(u,.6,1.6))))+'%'});
+  if(C.quiz&&i>=1&&i<=3){const rv=u>5.9;s.querySelectorAll('.opt').forEach(o=>{const ok=o.dataset.q==1;o.style.background=rv?(ok?'#2BD96B':'#fff'):'#fff';o.style.color=rv&&ok?'#fff':'#14213D';o.style.opacity=rv&&!ok?.35:o.style.opacity});
+   const cd=u-2.6,l=cl(1-cd/3);s.querySelector('.rc').style.strokeDasharray=527.8*l+' 999';s.querySelector('.rt').textContent=Math.max(1,Math.ceil(3-cl(cd,0,2.99)))}
+  if(V=='b'&&(i==1||i==2)){const sv=s.querySelector('svg');const k=eo(pr(u,1.2,1.6));
+   let h=houses();if(i==1){h+=`<rect x=0 y=0 width=940 height=760 rx=40 fill="#E2574C" opacity=".0"/>`;
+    h+=`<circle cx=470 cy=380 r=${330*k} fill="#E2574C" fill-opacity=".18" stroke="#E2574C" stroke-width=6 stroke-dasharray="20 12"/><text x=470 y=${380-330*k+56} text-anchor=middle fill="#fff" style="font:900 52px Arch">150 m</text>`;
+    h+=`<text x=470 y=740 text-anchor=middle fill="#14213D" style="font:700 30px Plex">Weit draußen, ohne Menschen in der Nähe</text>`}
+   else{h+=`<g>${[[300,420],[620,330],[560,520],[360,300]].map(([x,y])=>`<circle cx=${x} cy=${y-26} r=14 fill="#14213D"/><rect x=${x-12} y=${y-12} width=24 height=40 rx=10 fill="#14213D"/>`).join('')}</g>`;
+    h+=`<circle cx=470 cy=380 r=${120*k} fill="#2FAE6B" fill-opacity=".22" stroke="#fff" stroke-width=6 stroke-dasharray="20 12"/><text x=470 y=${380-120*k-14} text-anchor=middle fill="#fff" style="font:900 48px Arch">30 m</text><circle cx=470 cy=380 r=${26*eo(pr(u,2.6,.8))} fill="none" stroke="#FFD166" stroke-width=6/><text x=470 y=${380+70} text-anchor=middle fill="#FFD166" style="font:900 36px Arch;opacity:${pr(u,2.6,.5)}">5 m</text>`;
+    h+=`<text x=470 y=740 text-anchor=middle fill="#14213D" style="font:700 30px Plex">Mehr Motive, näher an der Stadt</text>`}
+   h+=`<g transform="translate(470 ${380+10*Math.sin(t*3)})"><rect x=-34 y=-12 width=68 height=24 rx=10 fill="#14213D"/><rect x=-80 y=-4 width=160 height=8 rx=4 fill="#14213D"/><ellipse cx=-80 cy=-10 rx=30 ry=5 fill="#14213D" opacity=".7"/><ellipse cx=80 cy=-10 rx=30 ry=5 fill="#14213D" opacity=".7"/></g>`;
+   sv.innerHTML=h}
+ });
+}
+</script>
