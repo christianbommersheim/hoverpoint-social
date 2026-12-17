@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<style>
+.sc{position:absolute;left:0;right:0;top:110px;bottom:0}
+.e{position:absolute;transform-origin:0 0}
+.k{font:800 34px Arch;letter-spacing:.12em;text-transform:uppercase;color:#A3D41E}
+.h{font-weight:900;font-stretch:88%;line-height:.98;letter-spacing:-.015em;color:#fff}
+.t{font:500 54px/1.22 Plex;color:#fff}
+.t b{font-weight:700;color:#A3D41E}
+.g{color:#A3D41E}
+.card{background:#fff;border-radius:36px;color:#1A1A18;padding:34px 40px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.chip{display:inline-block;border-radius:999px;padding:16px 30px;font:800 42px Arch;background:#A3D41E;color:#1A1A18}
+#top{left:60px;top:118px;height:96px;border-radius:24px;background:rgba(0,0,0,.55);display:flex;align-items:center;gap:18px;padding:0 24px;z-index:9}
+#top img{height:58px}#top img+div+img{height:84px}#top .x{font:700 40px Arch;color:#fff;opacity:.8}
+#ad{right:60px;top:142px;z-index:9;background:#fff;color:#1A1A18;font:800 26px Arch;letter-spacing:.1em;padding:10px 18px;border-radius:12px}
+.num{font:900 120px Arch;color:#A3D41E;width:150px;flex:none}
+</style>
+<div id=root></div>
+<div id=top class=a><img src=img/logo1.png><div class=x>×</div><img src=img/bvcp_w.png style="height:80px"></div><div id=ad class=a>WERBUNG</div>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'a';
+const LOGO=`<img src=img/bvcp_w.png style="width:300px">`;
+const R={
+a:{bg:['#141412','#22261A'],sc:[
+ [0,4.4,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:950px;font-size:136px">Neue Drohnen&shy;regeln?</div><div class="e t" data-a=1 style="left:70px;top:620px;width:920px;font-size:64px">Wer redet da eigentlich <b>für dich</b> mit?</div><img class=e data-a=.7 src=img/schreck.png style="left:250px;top:930px;width:580px">`],
+ [4.4,11,`<div class="e k" data-a=.1 style="left:70px;top:290px">Am Tisch sitzen</div>${['EASA','Verkehrs&shy;ministerium','LBA','DFS','Hersteller'].map((x,i)=>`<div class="e chip" data-a=${.4+i*.45} style="left:70px;top:${370+i*150}px;background:#fff">${x}</div>`).join('')}
+  <div class="e h" data-a=3.2 style="left:70px;top:1150px;width:940px;font-size:110px">Und die <span class=g>Piloten?</span></div>`],
+ [11,17.6,`<div class="e" data-a=.1 style="left:70px;top:300px">${LOGO}</div><div class="e h" data-a=.6 style="left:70px;top:660px;width:940px;font-size:96px">Der BVCP vertritt eure Interessen.</div><div class="e t" data-a=1.4 style="left:70px;top:900px;width:940px">In Deutschland <b>und</b> in Europa.</div>`],
+ [17.6,24.2,`<div class="e k" data-a=.1 style="left:70px;top:290px">Das Ziel</div><div class="e h" data-a=.3 style="left:70px;top:350px;width:940px;font-size:120px">Klarere Flug&shy;regeln.</div><div class="e t" data-a=1.2 style="left:70px;top:680px;width:940px">Und du erfährst <b>früh</b>, was sich für dich ändert.</div><img class=e data-a=1.6 src=img/daumen.png style="left:300px;top:960px;width:480px">`],
+ [24.2,31,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:96px">Je mehr mitmachen, desto lauter die Stimme.</div><div class="e" data-a=.8 style="left:70px;top:680px;font:900 230px Arch;color:#A3D41E"><span class=cnt data-n=1800>0</span>+</div><div class="e t" data-a=1.2 style="left:70px;top:940px;width:940px">Pilotinnen und Piloten sind schon Mitglied im BVCP.</div>`],
+ [31,37.4,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:112px">Welche Drohnen&shy;regel würdest du sofort ändern?</div><div class="e t" data-a=.8 style="left:70px;top:760px;width:920px;font-size:60px;color:#A3D41E">Schreib's in die Kommentare.</div><img class=e data-a=.5 src=img/zwinkert.png style="left:240px;top:930px;width:600px">`],
+],dur:37.4},
+b:{bg:['#A3D41E','#82AA18'],dark:true,sc:[
+ [0,4.4,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:950px;font-size:128px;color:#1A1A18">5 Dinge, die du als BVCP-Mitglied bekommst.</div><div class="e t" data-a=1.1 style="left:70px;top:880px;width:920px;color:#1A1A18">Speichern. Du brauchst es später.</div><img class=e data-a=.8 src=img/cool.png style="left:250px;top:1020px;width:560px">`],
+ ...[['1','Schulungen günstiger','10 bis 15 % weniger bei anerkannten Schulungspartnern.'],
+     ['2','Versicherung zu Rahmentarifen','Drohnen-Haftpflicht und Kasko über eine unabhängige Agentur.'],
+     ['3','Erstberatung beim Anwalt','Partneranwalt für Luftfahrt-, Medien- und Urheberrecht.'],
+     ['4','Früh Bescheid wissen','Neue Gesetze und Regeln kommen direkt zu dir.'],
+     ['5','Community','Treffen mit Piloten in der Nähe, regional bis international.']].map(([n,a,b],i)=>[4.4+i*6.2,10.6+i*6.2,
+  `<div class="e k" data-a=.1 style="left:70px;top:290px;color:#1A1A18">Vorteil ${n} von 5</div><div class="e" data-a=.2 style="left:70px;top:340px;font:900 320px/1 Arch;color:#1A1A18">${n}</div>
+   <div class="e card" data-a=.6 style="left:70px;top:720px;width:940px;background:#1A1A18;color:#fff"><div style="font:900 72px/1.05 Arch;color:#A3D41E">${a}</div><div style="font:500 48px/1.3 Plex;margin-top:18px">${b}</div></div>`]),
+ [35.4,42,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:112px;color:#1A1A18">Und das kostet?</div>
+  <div class="e card" data-a=.6 style="left:70px;top:520px;width:940px;background:#1A1A18;color:#fff"><div style="font:900 150px Arch;color:#A3D41E">58 €</div><div style="font:600 50px Plex">im Jahr</div><div style="font:500 42px/1.4 Plex;margin-top:20px;color:#D1EC8C">Schüler & Studierende 29 €<br>einmalig 25 € Aufnahme</div></div>
+  <div class="e t" data-a=1.8 style="left:70px;top:1180px;width:940px;color:#1A1A18;font-weight:700">Speichern und an deinen Drohnen-Buddy schicken.</div>`],
+],dur:42},
+c:{bg:['#141412','#262622'],sc:[
+ [0,4.4,`<div class="e k" data-a=.1 style="left:70px;top:290px">POV</div><div class="e h" data-a=.3 style="left:70px;top:350px;width:950px;font-size:120px">Jemand postet dein Drohnen&shy;video. Ohne zu fragen.</div>
+  <div class="e card" data-a=1.2 style="left:170px;top:900px;width:740px;padding:24px"><div style="height:380px;border-radius:24px;background:linear-gradient(#7FC7EE,#2E8FB0 60%,#4F8C4D)"></div><div style="font:700 38px Plex;margin-top:18px">@fremder_account</div><div style="font:500 32px Plex;color:#6B6F76">1,2 Mio. Aufrufe · dein Name: nirgends</div></div>`],
+ [4.4,10.8,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:130px">Und jetzt?</div>${['Ignorieren?','Wütend kommentieren?','Anwalt? Aber welcher?'].map((x,i)=>`<div class="e chip" data-a=${.6+i*.6} style="left:70px;top:${560+i*160}px;background:#fff">${x}</div>`).join('')}<img class=e data-a=2.4 src=img/griff.png style="left:600px;top:1080px;width:420px">`],
+ [10.8,18,`<div class="e k" data-a=.1 style="left:70px;top:290px">Als BVCP-Mitglied</div><div class="e h" data-a=.3 style="left:70px;top:350px;width:940px;font-size:104px">Erstberatung beim Partner&shy;anwalt.</div>
+  <div class="e" data-a=1.2 style="left:70px;top:720px;display:flex;flex-direction:column;gap:24px">${['Luftfahrtrecht','Medienrecht','Urheberrecht'].map(x=>`<div class=chip>✓ ${x}</div>`).join('')}</div>`],
+ [18,24.4,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:104px">Und wenn's ernst wird?</div><div class="e t" data-a=.8 style="left:70px;top:600px;width:940px">Bessere Konditionen, wenn du anwaltlich vertreten werden musst.</div>
+  <div class="e t" data-a=1.8 style="left:70px;top:820px;width:940px;font-size:46px;color:#B8BEC6">Gilt genauso bei Fragen zu Fluggenehmigungen und Luftfahrtrecht.</div>`],
+ [24.4,31,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:104px">Dazu: Versicherung, Schulungen, Community.</div><div class="e" data-a=1 style="left:70px;top:720px;font:900 160px Arch;color:#A3D41E">58 €</div><div class="e t" data-a=1.3 style="left:70px;top:900px;width:940px">im Jahr. Schüler & Studierende 29 €.</div>`],
+ [31,37.4,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:112px">Wurde dir schon mal ein Video geklaut?</div><div class="e t" data-a=.8 style="left:70px;top:640px;width:920px;font-size:60px;color:#A3D41E">Ja oder Nein in die Kommentare.</div><img class=e data-a=.5 src=img/zwinkert.png style="left:240px;top:900px;width:600px">`],
+],dur:37.4},
+d:{bg:['#0E0F0C','#1F241A'],sc:[
+ [0,4.4,`<div class="e h" data-a=.1 style="left:70px;top:320px;width:1000px;font-size:124px;white-space:nowrap">1 Pilot meckert.</div><div class="e h" data-a=1.2 style="left:70px;top:470px;width:1000px;font-size:124px;white-space:nowrap;color:#8A8F86">Keiner hört zu.</div><img class=e data-a=.8 src=img/traurig.png style="left:250px;top:860px;width:580px">`],
+ [4.4,11,`<div class="e" data-a=.1 style="left:70px;top:300px;font:900 260px/1 Arch;color:#A3D41E"><span class=cnt data-n=1800>0</span>+</div><div class="e h" data-a=.9 style="left:70px;top:580px;width:950px;font-size:116px">Piloten reden mit.</div><div class="e h" data-a=1.9 style="left:70px;top:720px;width:950px;font-size:116px;color:#A3D41E">Dann hört man zu.</div><img class=e data-a=1.4 src=img/lacht.png style="left:300px;top:980px;width:480px">`],
+ [11,17.6,`<div class="e" data-a=.1 style="left:70px;top:300px">${LOGO}</div><div class="e h" data-a=.6 style="left:70px;top:660px;width:940px;font-size:96px">Bundesverband Copter Piloten e.V.</div><div class="e t" data-a=1.3 style="left:70px;top:900px;width:940px">Seit 2016. Sitz in Köln.</div>`],
+ [17.6,24.2,`<div class="e k" data-a=.1 style="left:70px;top:290px">Das Motto</div><div class="e h" data-a=.3 style="left:70px;top:350px;width:950px;font-size:150px">Fly safe –<br><span class=g>have fun!</span></div><img class=e data-a=1 src=img/herz.png style="left:280px;top:860px;width:520px">`],
+ [24.2,30.8,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:110px">Ich bin selbst Mitglied.</div><div class="e t" data-a=.8 style="left:70px;top:560px;width:940px">Weil Regeln uns alle betreffen. Auch, wenn du nur privat fliegst.</div><div class="e t" data-a=1.8 style="left:70px;top:860px;width:940px;font-size:46px;color:#B8BEC6">Christian, Entwickler von Hoverpoint</div>`],
+ [30.8,36.6,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:120px">Bist du schon dabei?</div><div class="e t" data-a=.8 style="left:70px;top:580px;width:920px;font-size:60px;color:#A3D41E">Ja oder Noch nicht? Ab in die Kommentare.</div><img class=e data-a=.5 src=img/winkt.png style="left:260px;top:860px;width:560px">`],
+],dur:36.6}};
+const C=R[V];document.body.style.background=`linear-gradient(${C.bg[0]},${C.bg[1]})`;
+$('root').innerHTML=C.sc.map(([a,b,h],i)=>`<div class=sc id=s${i} data-a=${a} data-b=${b}>${h}</div>`).join('');
+window.DUR=C.dur;
+function draw(t){
+ C.sc.forEach(([a,b],i)=>{const s=$('s'+i),u=t-a,inn=eo(pr(t,a,.35)),out=pr(t,b-.3,.3);s.style.display=t>=a-.01&&t<b?'block':'none';s.style.transform=`translateY(${(1-inn)*240}px)`;s.style.opacity=Math.min(inn*1.6,1)*(1-out);
+  s.querySelectorAll('.e').forEach(e=>pop(e,u,+e.dataset.a,99));
+  s.querySelectorAll('.cnt').forEach(c=>{c.textContent=Math.round(+c.dataset.n*eo(pr(u,.4,1.8))).toLocaleString('de-DE')});
+ });
+}
+</script>

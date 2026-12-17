@@ -36,3 +36,6 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 
 ## ProFlyCenter-Reels (16.12.2026)
 `pfc.html?v=a|b|c|d` (a Ablaufdatum, b Gleiche Drohne – andere Regeln, c A2-Quiz, d Drohnen-Level), gemeinsames Schlussbild `pfcend.html` (7 s, beide Logos, Kontakt beider Firmen, Provisionshinweis). Ton `audio_pfc.py`. Anhängen: `python3 splice.py <reel.mp4> <schnitt> <ziel.mp4> pfcend`. Logos weiß/schwarz: img/pfc_w.png, img/pfc_k.png. Ecke oben: beide Logos + „WERBUNG“.
+
+## BVCP-Reels (17.12.2026)
+`bvcp.html?v=a|b|c|d` (a Wer redet mit, b 5 Vorteile, c Video geklaut, d 1.800 Stimmen), Schlussbild `bvcpend.html` (BVCP-Grün #A3D41E, Schwarz). Logos von bvcp.de (img/bvcp_w.png, img/bvcp_k.png). Musik mit `audio_schnitt.py` auf die Schnitte gelegt, Schlussbild per `splice.py … bvcpend` angehängt, Ton danach ersetzt.
