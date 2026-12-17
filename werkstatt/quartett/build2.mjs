@@ -92,10 +92,13 @@ const L = [
  ['F4','bg','100','Bulgarien',110994,6.4,['Musala',2925],['Sofia',42.70,23.32],'schwarzmeer',
   'Schwarzes Meer und Gebirge.','Schwarzmeerküste · Rosental · Plowdiw','Juni bis September',
   'Flüge in Sperr- und Beschränkungsgebieten 7 Tage vorher anmelden.','CAA Bulgaria'],
+ ['F5','ro','642','Rumänien',238397,19.0,['Moldoveanu',2544],['Bukarest',44.43,26.10],'karpaten',
+  'Karpaten, Burgen und Serpentinen.','Siebenbürgen · Transfăgărășan · Maramureș','Juni bis September',
+  'Vor jedem Flug die NOTAMs prüfen. Luftbilder brauchen oft eine Genehmigung des Militärs.','ROMATSA'],
 ];
 const INSC = { DE:'all', AT:'all', CH:'g250', LI:'g250', BE:'g900', NL:'kg20', LU:'all', FR:'none', ES:'all', PT:'g900', IE:'kg20', GB:'none',
-  DK:'g250', SE:'kg20', NO:'all', IS:'kg20', FI:'kg20', EE:'kg20', LV:'a2', CZ:'kg20', SK:'all', SI:'kg20', BG:'kg20' };
-if (L.length !== 23) throw new Error('Anzahl');
+  DK:'g250', SE:'kg20', NO:'all', IS:'kg20', FI:'kg20', EE:'kg20', LV:'a2', CZ:'kg20', SK:'all', SI:'kg20', BG:'kg20', RO:'kg20' };
+if (L.length !== 24) throw new Error('Anzahl');
 
 function dayLen(lat) {
   const decl = 23.44 * Math.PI / 180, phi = lat * Math.PI / 180, h0 = -0.833 * Math.PI / 180;
@@ -103,6 +106,7 @@ function dayLen(lat) {
   return Math.round(2 * Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI / 15 * 60);
 }
 const keepPart = (num, lon, lat) => {
+  if (num === '642') return true;
   if (num === '620') return lon > -10;
   if (num === '724') return lat > 35.5;
   if (num === '578') return lon > 4 && lat < 72;
@@ -124,7 +128,7 @@ const out = L.map(([code, iso2, num, name, area, pop, peak, cap, scene, why, hl,
   const g = mainParts(f);
   const proj = d3.geoMercator().fitExtent([[6, 6], [154, 154]], g);
   const ins = INS[INSC[iso2.toUpperCase()]];
-  return { code, group: code[0], iso2, name, density: Math.round(pop * 1e6 / area), day: dayLen(cap[1]), coast: coast(num),
+  return { code, neu: code === 'F5', group: code[0], iso2, name, density: Math.round(pop * 1e6 / area), day: dayLen(cap[1]), coast: coast(num),
     peak, ins, scene, why, hl, time, rule, src, cap: cap[0],
     path: d3.geoPath(proj)(g), capXY: proj([cap[2], cap[1]]),
     flag: fs.readFileSync(`node_modules/flag-icons/flags/4x3/${iso2}.svg`, 'utf8'),

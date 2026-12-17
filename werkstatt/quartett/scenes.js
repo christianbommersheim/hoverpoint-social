@@ -110,10 +110,14 @@
     tatra: () => sky('#7DBDEA', '#E2F1FB') + ridge(250, 190, '#7D879A', 9, true, '#fff') + ridge(300, 90, '#5E6B80', 8, true) + hills(340, 40, '#4E8A50', 2.2) + pines(30, 330, 420, '#2B5534', 0, 900, 20) + castle(620, 330, .55, '#CFC6B5', '#6B4A3C'),
     smaragd: () => sky('#8CCDF0', '#E8F6FD') + ridge(220, 150, '#8996AA', 8, true, '#fff') + hills(290, 80, '#4E8C4E', 2, 2) + `<path d="M380 420 C 420 360, 360 330, 430 290 C 480 260, 460 250, 520 240 L560 240 C 520 260, 540 280, 500 300 C 450 330, 520 370, 520 420Z" fill="#20B8A0"/>` + waves(300, 410, '#BFF5EA', 5) + pines(22, 320, 420, '#285833', 0, 360, 22) + pines(18, 320, 420, '#285833', 560, 900, 22),
     schwarzmeer: () => sky('#77C2EC', '#E4F4FC') + sun(180, 80, 36) + ridge(220, 110, '#7E8EA0', 7, true, '#fff', 450, 900) + rectG(260, '#1E6FA6') + waves(265, 400, '#C2E4F5', 16) + `<polygon points="560,260 640,230 900,220 900,420 700,420" fill="#B78C61"/><path d="M640 230 C 750 220, 840 215, 900 220 L900 240 C 820 240, 740 245, 650 250Z" fill="#6FA55A"/>` + `<path d="M0 420 L0 370 C 200 360, 400 390, 520 420Z" fill="#EFD8A4"/>`,
+  karpaten: () => sky('#7FC3EC', '#E6F4FC') + sun(770, 80, 34) + cloud(250, 70, 1) + ridge(230, 170, '#7F8CA4', 9, true, '#fff') + ridge(275, 90, '#5F7390', 8, true) + hills(320, 70, '#5E9A55', 1.3, .4) +
+      `<path d="M640 420 C 560 400, 720 380, 640 365 S 560 350, 650 338 S 720 325, 620 315 S 560 306, 640 298" stroke="#3E3A3A" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M640 420 C 560 400, 720 380, 640 365 S 560 350, 650 338 S 720 325, 620 315 S 560 306, 640 298" stroke="#F3EBDD" stroke-width="2" stroke-dasharray="8 8" fill="none"/>` +
+      `<path d="M80 420 L110 300 C 130 270, 200 262, 230 290 L260 420Z" fill="#8E8170"/>` + castle(118, 285, .78, '#F1EBDF', '#B4532A') +
+      pines(16, 340, 420, '#2B5534', 260, 560, 20) + pines(14, 330, 420, '#2B5534', 740, 900, 20),
   };
   const DRONE = { rhein: [300, 120], alpsee: [460, 150], peak: [690, 160], burgberg: [640, 110], ardennen: [600, 140], tulpen: [430, 140], burgtal: [300, 120],
     lavendel: [340, 130], kueste: [420, 130], bogen: [230, 120], klippen: [300, 150], highlands: [330, 130], duenen: [430, 120], schweden: [250, 120],
-    fjord: [450, 180], vulkan: [740, 150], aurora: [450, 230], altstadt: [700, 160], strand: [360, 140], felsen: [760, 140], tatra: [450, 130], smaragd: [700, 120], schwarzmeer: [430, 120] };
+    fjord: [450, 180], vulkan: [740, 150], aurora: [450, 230], altstadt: [700, 160], strand: [360, 140], felsen: [760, 140], tatra: [450, 130], smaragd: [700, 120], schwarzmeer: [430, 120], karpaten: [430, 150] };
   window.scene = function (name, k = 7) {
     seed = k * 7919 + 17;
     const [dx, dy] = DRONE[name] || [450, 120];

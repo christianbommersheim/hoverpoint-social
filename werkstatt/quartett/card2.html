@@ -43,6 +43,11 @@ body.print .frame{border-radius:0}
 .foot .n{font:800 26px Archivo}
 .foot .r{margin-left:auto;text-align:right;font:400 16px/1.3 Plex;color:#B8BEC6}
 .foot .r b{color:#fff;font-weight:600}
+.neuband{position:absolute;left:-92px;top:44px;width:380px;transform:rotate(-34deg);background:#F5B23E;color:#12151A;text-align:center;font:900 34px/1 Archivo;letter-spacing:3px;padding:12px 0 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:3}
+.neuband small{display:block;font:700 15px Plex;letter-spacing:1.5px;margin-top:4px}
+.frame.neu::after{content:'';position:absolute;inset:0;border:7px solid #F5B23E;border-radius:30px}
+body.print .frame.neu::after{border-radius:0}
+.goldpill{display:inline-block;background:#F5B23E;color:#12151A;font:800 30px Archivo;padding:12px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(245,178,62,.35)}
 /* Rückseite */
 .back{background:#12151A}
 .back .pat{position:absolute;inset:0;opacity:.5}
@@ -89,8 +94,8 @@ const LOGO1='img/logo1.png';
 function card(d,G){
   const col=G[d.group].color;
   return `<div class="card" style="--c:${col}">
-  <div class="head"><div class="badge">${d.code}</div><div class="grp">${G[d.group].name}</div><h1 style="${d.name.length>12?'font-size:52px;margin-top:10px':''}">${d.name}</h1><div class="flag">${d.flag}</div></div>
-  <div class="pic">${scene(d.scene,d.code.charCodeAt(0)*10+ +d.code[1])}
+  <div class="head"><div class="badge">${d.code}</div><div class="grp">${G[d.group].name}${d.neu?' · <span style="color:#FFE3A6">Neu dabei</span>':''}</div><h1 style="${d.name.length>12?'font-size:52px;margin-top:10px':''}">${d.name}</h1><div class="flag">${d.flag}</div></div>
+  <div class="pic">${scene(d.scene,d.code.charCodeAt(0)*10+ +d.code[1])}${d.neu?'<div class="neuband">NEU<small>LAND NR. 24</small></div>':''}
     <div class="mini"><svg viewBox="0 0 160 160"><path d="${d.path}" fill="${col}" stroke="#12151A" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${d.capXY[0]}" cy="${d.capXY[1]}" r="5" fill="#12151A" stroke="#fff" stroke-width="2"/></svg></div>
     <div class="why">${d.why}</div></div>
   <div class="vals">
@@ -107,7 +112,7 @@ function card(d,G){
    <p><b>Achte auf</b>${d.rule}</p>
   </div>
   <div class="foot"><img src="${LOGO1}"><div class="n">Hoverpoint</div><div class="r">Geozonen in Hoverpoint: <b>${d.src}</b><br>Vereinfacht, Stand Dez. 2026</div></div>
-  <div class="frame"></div></div>`;
+  <div class="frame${d.neu?' neu':''}"></div></div>`;
 }
 function joker(){
   const col='#0DB5CB';
@@ -115,7 +120,7 @@ function joker(){
   <div class="head" style="background:linear-gradient(110deg,#0DB5CB,#2FAE6B)"><div class="badge" style="font-size:40px">E4</div><div class="grp">Joker · sticht jede Karte</div><h1>Hoverpoint</h1><div class="flag" style="background:#12151A;display:flex;align-items:center;justify-content:center"><img src="${LOGO1}" style="height:70px"></div></div>
   <div class="pic" style="background:linear-gradient(#0D1B33,#1E3B5C)">${scene('aurora',3)}<img src="img/cool.png" style="position:absolute;left:250px;top:60px;width:400px"><div class="why">Ein Joker für jedes Urlaubsland.</div></div>
   <div class="vals">
-   ${[['Länder mit amtlichen Geozonen','23'],['Länder mit Drohnenregeln','140'],['Weitere Länder angefragt','28'],['Geozonen-Karte','kostenlos'],['Sticht','jede Karte']].map(([k,v],i)=>`<div class="row" style="border-color:#2A313B"><div class="ic">${[I.mtn,I.shield,I.wave,I.sun,I.pop][i]}</div><div class="k" style="color:#E6EAEE">${k}</div><div class="v">${v}</div><div class="ar">★</div></div>`).join('')}
+   ${[['Länder mit amtlichen Geozonen','24'],['Länder mit Drohnenregeln','140'],['Neuestes Land','Rumänien'],['Geozonen-Karte','kostenlos'],['Sticht','jede Karte']].map(([k,v],i)=>`<div class="row" style="border-color:#2A313B"><div class="ic">${[I.mtn,I.shield,I.wave,I.sun,I.pop][i]}</div><div class="k" style="color:#E6EAEE">${k}</div><div class="v">${v}</div><div class="ar">★</div></div>`).join('')}
   </div>
   <div class="info" style="color:#E6EAEE">
    <p><b>Vor Ort</b>Amtliche Geozonen auf der Karte, wie zu Hause.</p>
@@ -145,7 +150,7 @@ function rules(){
    <h3>Welcher Wert sticht?</h3>
    <div class="leg"><span>▼</span><div><b>Platz zum Fliegen:</b> weniger Einwohner je km² sticht</div><span>▲</span><div><b>Längster Flugtag, Küste, Bergpanorama:</b> mehr sticht</div><span>▲</span><div><b>Versicherungspflicht:</b> jede Drohne &lt; ab 250 g &lt; ab 900 g bzw. ab A2/A3 &lt; ab 20 kg &lt; keine (privat)</div></div>
    <h3>Quartett-Variante</h3>
-   <p>Sammle alle vier Karten einer Gruppe (A bis F), indem du andere nach Karten fragst.</p>
+   <p>Sammle alle Karten einer Gruppe (A bis F), indem du andere nach Karten fragst. Gruppe F hat mit Rumänien fünf Karten, dort reichen vier.</p>
    <h3 style="color:#E2574C">Wichtig</h3>
    <p>Alle Angaben vereinfacht, Stand Dezember 2026. Versicherung immer selbst abschließen, wo sie Pflicht ist, und vor jedem Flug die amtliche Karte prüfen.</p>
   </div>
@@ -153,23 +158,24 @@ function rules(){
   <div class="frame"></div></div>`;
 }
 function brand(r){return `<div class="brand"><img src="${LOGO1}"><div class="n">Hoverpoint</div><div class="r">${r}</div></div>`}
-function fan(ids,D){
-  const C=D.cards,G=D.groups,pos=[[-12,80,120],[0,330,40],[12,580,90]];
+function fan(ids,D,pos=[[-12,80,120],[0,330,40],[12,580,90]]){
+  const C=D.cards,G=D.groups;
   return '<div class="fan">'+ids.map((c,i)=>{const [r,x,y]=pos[i];return `<div class="m" style="left:${x}px;top:${y}px;transform:rotate(${r}deg) scale(.42)">${card(C.find(k=>k.code===c),G)}</div>`}).join('')+'</div>';
 }
 function cover(n,D){
   return `<div class="full"><div class="kick">Das Hoverpoint-Quartett · Teil ${n} von 2</div>
   <div class="big">Wohin fliegst du im nächsten Urlaub?</div>
-  <div class="sub">23 Länder, in denen Hoverpoint die <b>amtlichen Geozonen</b> zeigt. Mit Highlights, bester Reisezeit und Regeln. Und zum Ausdrucken und Spielen.</div>
-  ${fan(n==1?['C2','A3','B2']:['D3','D4','F3'],D)}${brand('Speichern für die<br>Urlaubsplanung')}</div>`;
+  <div class="sub">24 Länder, in denen Hoverpoint die <b>amtlichen Geozonen</b> zeigt. Mit Highlights, bester Reisezeit und Regeln. Und zum Ausdrucken und Spielen.</div>
+  ${n==1?fan(['C2','A3','B2'],D):fan(['D3','D4','F5'],D,[[-12,60,130],[12,600,100],[0,330,30]])}
+  <div class="goldpill" style="position:absolute;left:72px;top:${n==1?1150:1160}px">${n==1?'Neu in Teil 2: Rumänien, Land Nr. 24':'Neu dabei: Rumänien, Land Nr. 24'}</div>${brand('Speichern für die<br>Urlaubsplanung')}</div>`;
 }
 function end(n){
   if(n==1)return `<div class="full"><div class="kick">Teil 1 von 2</div><div class="big">Welches Land sticht bei dir?</div>
   <div class="sub">Schreib deinen Trumpf in die Kommentare. Buchstabe und Zahl reichen, z. B. <b>C2</b>.</div>
-  <div class="pill">Teil 2: Skandinavien, Baltikum, Osteuropa</div>
+  <div class="pill">Teil 2: Skandinavien, Baltikum, Osteuropa</div><br><div class="goldpill" style="margin-top:16px">Und neu: Rumänien</div>
   <img src="img/zwinkert.png" style="position:absolute;width:540px;right:50px;bottom:160px">${brand('App Store · Google Play<br>web.hoverpoint.info')}</div>`;
   return `<div class="full"><div class="kick">Teil 2 von 2</div><div class="big">Welches Land fehlt dir noch?</div>
-  <div class="sub">28 weitere Länder sind bei den Behörden angefragt. Schreib in die Kommentare, wohin deine nächste Reise geht.</div>
+  <div class="sub">Weitere Länder sind bei den Behörden angefragt. Neu dabei: <b>Rumänien</b>. Schreib in die Kommentare, wohin deine nächste Reise geht.</div>
   <div class="dl"><div><small>iPhone & iPad</small>App Store</div><div><small>Android</small>Google Play</div><div class="o"><small>Im Browser</small>web.hoverpoint.info</div></div>
   <img src="img/winkt.png" style="position:absolute;width:500px;right:60px;bottom:160px">${brand('Fragen? info@hoverpoint.info<br>@hoverpoint_app')}</div>`;
 }
