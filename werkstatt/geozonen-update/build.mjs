@@ -11,18 +11,18 @@ const countries = feature(topo, topo.objects.countries).features;
 const land = feature(landTopo, landTopo.objects.land);
 
 // ISO-3166 numerisch
-const LIVE = ['276','040','756','438','442','250','724','208','528','752','578','233','372','056','246','620','100','826','203','703','428','352','705'];
-const REQ = ['616','348','642','191','300','196','470','440','688','008','070','499','492','268', // Europa (+ Kosovo über Name)
-  '392','344','158','702','764','458','554', // Asien & Pazifik
+const LIVE = ['276','040','756','438','442','250','724','208','528','752','578','233','372','056','246','620','100','826','203','703','428','352','705','642'];
+const REQ = ['616','348','191','300','196','470','440','688','008','070','499','492','268','792', // Europa (+ Kosovo über Name)
+  '392','344','158','702','764','458','554','512','144','462','036', // Asien & Pazifik
   '710','404','646', // Afrika
-  '124','188','304']; // Amerika & Arktis
-const isReq = f => REQ.includes(f.id) || f.properties.name === 'Kosovo';
+  '124','188','304','388','060','052','591','780','170']; // Amerika & Arktis
+const isReq = f => (REQ.includes(f.id) && f.properties.name !== 'Ashmore and Cartier Is.') || f.properties.name === 'Kosovo';
 const isLive = f => LIVE.includes(f.id);
 
 const liveF = countries.filter(isLive);
 const reqF = countries.filter(isReq);
-if (liveF.length !== 23) throw new Error('live ' + liveF.length);
-if (reqF.length !== 28) throw new Error('req ' + reqF.length);
+if (liveF.length !== 24) throw new Error('live ' + liveF.length);
+if (reqF.length !== 38) throw new Error('req ' + reqF.length);
 
 // Live-Länder: nur die Teile in und um Europa einfärben (keine Überseegebiete, kein Spitzbergen)
 function europeanParts(f) {
@@ -67,6 +67,11 @@ const woDots = [
   [121, 23.7], // Taiwan
   [29.9, -2.0], // Ruanda
   [-84.1, 9.9], // Costa Rica
+  [73.5, 3.2], // Malediven
+  [-64.75, 32.3], // Bermuda
+  [-59.55, 13.15], // Barbados
+  [-61.3, 10.5], // Trinidad und Tobago
+  [-77.3, 18.1], // Jamaika
 ].map(([lon, lat]) => { const [x, y] = dot(wo, lon, lat); return `<circle class="d req" cx="${x}" cy="${y}" r="5.5"/>`; }).join('');
 
 const html = `<!doctype html><meta charset="utf8">
@@ -98,10 +103,10 @@ svg{display:block}
 <svg class="a" width="1080" height="1350" style="opacity:.13"><g fill="none" stroke="#0DB5CB" stroke-width="2.5"><circle cx="965" cy="120" r="150"/><circle cx="965" cy="120" r="250"/><circle cx="965" cy="120" r="350"/></g></svg>
 
 <div class="a" style="left:96px;top:62px;display:flex;align-items:center;gap:16px"><img src="logo1.png" style="width:74px"><div style="font-family:Arch;font-weight:900;font-stretch:88%;font-size:44px;letter-spacing:-.01em">Hoverpoint</div></div>
-<div class="a mono mu" style="right:96px;top:86px">Stand 15.12.2026</div>
+<div class="a mono mu" style="right:96px;top:86px">Stand 18.12.2026</div>
 
 <div class="a mono tq" style="left:96px;top:164px">Geozonen-Update</div>
-<div class="a h" style="left:96px;top:198px;width:${W}px"><span class="tq">23</span> Länder live.<br><span class="am">28</span> weitere angefragt.</div>
+<div class="a h" style="left:96px;top:198px;width:${W}px"><span class="tq">24</span> Länder live.<br><span class="am">38</span> weitere angefragt.</div>
 
 <div class="a col" style="left:96px;top:${EY}px;width:292px;height:${EH}px">
 <div class="leg"><i style="background:#0DB5CB"></i>Geozonen live</div>
@@ -109,9 +114,9 @@ svg{display:block}
 <div class="rule"></div>
 <div class="mono mu" style="font-size:19px;letter-spacing:.1em">Angefragt in</div>
 <div class="r"><b>15</b>Europa</div>
-<div class="r"><b>7</b>Asien &amp; Pazifik</div>
+<div class="r"><b>11</b>Asien &amp; Pazifik</div>
 <div class="r"><b>3</b>Afrika</div>
-<div class="r"><b>3</b>Amerika &amp; Arktis</div>
+<div class="r"><b>9</b>Amerika &amp; Arktis</div>
 </div>
 
 <div class="a panel" style="left:${96 + W - EW}px;width:${EW}px;top:${EY}px;height:${EH}px">
