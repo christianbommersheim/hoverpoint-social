@@ -1,0 +1,137 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<style>
+body{background:#0B0E12}
+.sc{position:absolute;inset:0}
+.e{position:absolute;transform-origin:50% 50%}
+.k{font:800 34px Arch;letter-spacing:.12em;text-transform:uppercase;color:#0DB5CB}
+.h{font-weight:900;font-stretch:88%;line-height:.98;letter-spacing:-.015em;color:#fff}
+.t{font:500 50px/1.24 Plex;color:#DDE3EA}
+.t b{font-weight:700;color:#fff}
+.g{color:#F5B23E}.c{color:#0DB5CB}
+.shot{border-radius:34px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 4px rgba(13,181,203,.55);background:#111}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.tag{display:inline-block;border-radius:999px;padding:12px 26px;font:800 34px Arch;letter-spacing:.04em}
+.free{background:#2FAE6B;color:#fff}.pro{background:#F5B23E;color:#12151A}.beta{background:#E2574C;color:#fff}.biz{background:#5B7CFA;color:#fff}
+#hud{left:60px;top:150px;right:60px;height:110px;z-index:9;display:flex;align-items:center;gap:22px}
+#hud img{height:70px}
+#nr{font:900 92px/1 Arch;color:#fff;min-width:250px}
+#nr small{font:800 40px Arch;color:#8A96A3}
+#dots{display:flex;gap:9px;margin-left:auto}
+#dots i{width:22px;height:22px;border-radius:50%;background:#2A323C}
+#dots i.on{background:#0DB5CB}#dots i.cur{background:#F5B23E;transform:scale(1.35)}
+#cap{left:60px;right:60px;bottom:120px;font:500 24px Plex;color:#8A96A3;z-index:9}
+.flash{position:absolute;inset:0;background:#fff;pointer-events:none;z-index:20}
+.svgroof{border-radius:34px;background:linear-gradient(#8FCBEF,#D8EEF9);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 4px rgba(13,181,203,.55)}
+.ch{position:absolute;left:0;top:0;width:100%;height:100%}
+</style>
+<div id=bg class=a style="inset:0"></div>
+<div id=root></div>
+<div id=hud class=a><img src=img/logo1.png><div id=nr></div><div id=dots></div></div>
+<div id=cap class=a></div>
+<div id=fl class=flash style="opacity:0"></div>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'a';
+const SH=(src,x,y,w,h,a=.25)=>`<div class="e shot" data-a=${a} data-kb=1 style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src=img/neu/${src}.jpg></div>`;
+const T=(cls,txt)=>`<span class="tag ${cls}">${txt}</span>`;
+const CH=(x,y,txt,a=.9)=>`<div class=e data-a=${a} style="left:${x}px;top:${y}px">${txt}</div>`;
+const ROOF=(a=.25)=>`<div class="e svgroof" data-a=${a} style="left:60px;top:900px;width:960px;height:640px"><svg viewBox="0 0 960 640" class=ch>
+ <polygon points="0,640 0,470 960,420 960,640" fill="#6FA963"/>
+ <polygon points="120,520 300,250 760,230 860,480" fill="#A0442E"/><polygon points="120,520 860,480 860,560 120,600" fill="#E9E2D3"/>
+ <polygon points="300,250 760,230 740,200 330,215" fill="#7A3226"/>
+ ${[...Array(3)].map((_,r)=>[...Array(7)].map((_,c)=>{const u0=.12+c*.11,u1=u0+.1,v0=.18+r*.25,v1=v0+.22;const P=(u,v)=>{const l=[120+(300-120)*(1-v),520+(250-520)*(1-v)],rr=[860+(760-860)*(1-v),480+(230-480)*(1-v)];return[(l[0]+(rr[0]-l[0])*u).toFixed(1),(l[1]+(rr[1]-l[1])*u).toFixed(1)]};return `<polygon class=pv data-i=${r*7+c} points="${[P(u0,v0),P(u1,v0),P(u1,v1),P(u0,v1)].map(p=>p.join(',')).join(' ')}" fill="#1E2C4A" stroke="#9FB4D8" stroke-width="2"/>`}).join('')).join('')}
+ <rect x="600" y="140" width="40" height="80" fill="#5B4A44"/>
+ <text x="480" y="625" text-anchor=middle font-family=Arch font-weight=800 font-size=30 fill="#12151A">Modulfeld 3 × 7 · übernimmt die Dachneigung</text></svg></div>`;
+const R={
+a:{n:14,cap:{12:'3D-Modell: „House FT“ von stefanotoneatto (Sketchfab), CC BY 4.0',13:'3D-Modell: „House FT“ von stefanotoneatto (Sketchfab), CC BY 4.0'},sc:[
+ // [start, end, nr|null, html]
+ [0,3.6,null,`<div class="e k" data-a=.05 style="left:70px;top:330px">Hoverpoint · diese Woche neu</div>
+   <div class="e h" data-a=.1 style="left:70px;top:400px;width:960px;font-size:150px">1 Entwickler.</div>
+   <div class="e h" data-a=.5 style="left:70px;top:550px;width:960px;font-size:150px">5 Tage.</div>
+   <div class="e h" data-a=.9 style="left:70px;top:700px;width:1000px;font-size:132px;white-space:nowrap"><span class=g>14</span> Neuerungen.</div>
+   <div class="e t" data-a=1.5 style="left:70px;top:880px;width:940px;font-size:52px"><b>Nr. 12</b> dürfen bisher nur ausgewählte Tester.</div>
+   <img class=e data-a=1.2 src=img/lacht.png style="left:300px;top:1100px;width:520px">`],
+ [3.6,6.8,1,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:96px">Spot-Vorschläge an deiner Route</div>${SH('route1',60,640,960,600)}
+   <div class="e t" data-a=.7 style="left:70px;top:1290px;width:940px">Burgen, Brücken, Staumauern – mit <b>Geozonen-Ampel</b>.</div>${CH(70,1470,T('free','Bis 5 km kostenlos'),1)}`],
+ [6.8,10,2,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">Lohnt sich der Umweg?</div>${SH('route2',60,560,960,640)}
+   <div class="e t" data-a=.7 style="left:70px;top:1250px;width:940px">Umweg in <b>Fahrzeit und Kilometern</b>, Filter „Umweg höchstens“.</div>${CH(70,1470,T('pro','Pro'),1)}`],
+ [10,13.2,3,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">Probeflug: starte, wo du willst</div>${SH('sim4',60,600,960,620)}
+   <div class="e t" data-a=.7 style="left:70px;top:1270px;width:940px">Ort oder Koordinaten eintippen, <b>losfliegen</b>.</div>${CH(70,1450,T('free','Frei fliegen kostenlos')+' '+T('beta','3D: Beta'),1)}`],
+ [13.2,16.4,4,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">Hoverpoint Academy</div><div class=e data-a=.25 style="left:60px;top:560px;width:960px;display:grid;grid-template-columns:1fr 1fr;gap:20px">${[1,2,3,4,5,6].map(i=>`<img src=img/neu/ac${i}.jpg style="width:470px;border-radius:20px;box-shadow:0 0 0 3px rgba(13,181,203,.5)">`).join('')}</div>
+   <div class="e t" data-a=.7 style="left:70px;top:1450px;width:940px">Lehrvideos zu den Funktionen – <b>direkt in App und Web-App</b>.</div>`],
+ [16.4,19.6,5,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">Rumänien ist dabei</div>
+   <div class="e" data-a=.25 data-kb=1 style="left:250px;top:540px;width:580px;height:810px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)"><img src=img/neu/ro.jpg style="width:100%;height:100%"></div>
+   <div class="e t" data-a=.7 style="left:70px;top:1400px;width:940px"><b>Land Nr. 24</b> mit amtlichen Geozonen.</div>`],
+ [19.6,22.8,6,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">Flugbuch aus Excel</div>${SH('imp2',60,560,960,600)}
+   <div class="e t" data-a=.7 style="left:70px;top:1220px;width:940px">Vorlage laden, Flüge eintragen, <b>als CSV importieren</b>.</div>`],
+ [22.8,26,7,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">Neu im Hangar: C5 und C6</div>
+   <div class=e data-a=.3 style="left:70px;top:620px;display:flex;gap:30px">${['C0','C1','C2','C3','C4'].map(c=>`<div style="width:160px;height:160px;border-radius:30px;border:5px solid #2A323C;color:#5D6874;font:900 70px/150px Arch;text-align:center">${c}</div>`).join('')}</div>
+   <div class=e data-a=.8 style="left:70px;top:830px;display:flex;gap:30px">${['C5','C6'].map(c=>`<div style="width:330px;height:240px;border-radius:36px;background:#0DB5CB;color:#fff;font:900 130px/240px Arch;text-align:center">${c}</div>`).join('')}</div>
+   <div class="e t" data-a=1.2 style="left:70px;top:1130px;width:940px">Zusatzklassen für Drohnen der <b>speziellen Kategorie</b>.</div>`],
+ [26,29.2,8,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">Kontrolle? QR zeigen.</div>
+   <div class="e" data-a=.3 style="left:290px;top:560px;width:500px;height:500px;border-radius:40px;background:#fff;padding:40px"><img src=img/qr.png style="width:100%;height:100%"></div>
+   <div class="e t" data-a=.8 style="left:70px;top:1110px;width:940px">Im Nachweis-QR jetzt mit der <b>Policennummer je Drohne</b>.</div>`],
+ [29.2,32.4,9,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">Grüezi, Schweiz!</div>
+   <div class="e" data-a=.3 style="left:390px;top:560px;width:300px;height:300px;background:#D52B1E;border-radius:30px"><div style="position:absolute;left:125px;top:55px;width:50px;height:190px;background:#fff"></div><div style="position:absolute;left:55px;top:125px;width:190px;height:50px;background:#fff"></div></div>
+   <div class="e t" data-a=.8 style="left:70px;top:930px;width:940px">Im Piloten-Profil: Land der Registrierung wählen – für die Schweiz mit <b>UAS-Betreibernummer (CHE…)</b>.</div>`],
+ [32.4,35.6,10,`<div class="e k" data-a=.05 style="left:70px;top:300px;color:#8EA6FF">Hoverpoint Business</div><div class="e h" data-a=.1 style="left:70px;top:350px;width:960px;font-size:96px">3D-Aufnahme fliegen</div>${SH('karti2',150,580,780,770)}
+   <div class="e t" data-a=.7 style="left:70px;top:1390px;width:940px">Zwei Raster über Kreuz, Kamera schräg, <b>Flughöhe automatisch</b>.</div>`],
+ [35.6,38.8,11,`<div class="e k" data-a=.05 style="left:70px;top:300px;color:#8EA6FF">Hoverpoint Business</div><div class="e h" data-a=.1 style="left:70px;top:350px;width:960px;font-size:96px">Dach messen im Drohnenfoto</div>${SH('foto1',60,640,960,640)}
+   <div class="e t" data-a=.7 style="left:70px;top:1330px;width:940px">Kanten, Flächen, <b>Dachneigung</b> – direkt im Bericht.</div>`],
+ [38.8,42,12,`<div class="e k" data-a=.05 style="left:70px;top:300px;color:#8EA6FF">Hoverpoint Business</div><div class="e h" data-a=.1 style="left:70px;top:350px;width:960px;font-size:96px">Aus Fotos wird ein 3D-Modell</div>${SH('m3d1',60,640,960,650)}
+   <div class="e t" data-a=.7 style="left:70px;top:1340px;width:940px">Gerechnet auf Servern in <b>Frankfurt</b>.</div>${CH(70,1470,T('beta','BETA · Tester gesucht'),1)}`],
+ [42,45.2,13,`<div class="e k" data-a=.05 style="left:70px;top:300px;color:#8EA6FF">Hoverpoint Business</div><div class="e h" data-a=.1 style="left:70px;top:350px;width:960px;font-size:96px">Dein Kunde misst selbst</div>${SH('portal2',60,640,960,660)}
+   <div class="e t" data-a=.7 style="left:70px;top:1350px;width:940px">Per Link, <b>ohne Konto</b>, mit PDF.</div>`],
+ [45.2,48.4,14,`<div class="e k" data-a=.05 style="left:70px;top:300px;color:#8EA6FF">Hoverpoint Business</div><div class="e h" data-a=.1 style="left:70px;top:350px;width:960px;font-size:96px">Solarmodule in echter Größe aufs Dach</div>${ROOF()}
+   <div class="e t" data-a=.7 style="left:70px;top:1590px;width:940px;font-size:44px">Warnt, wenn es über den Rand ragt.</div>`],
+ [48.4,52.4,null,`<div class="e h" data-a=.05 style="left:70px;top:340px;width:960px;font-size:120px">Welche Nummer probierst du <span class=g>zuerst?</span></div>
+   <div class="e t" data-a=.8 style="left:70px;top:760px;width:940px;font-size:58px"><b>Zahl in die Kommentare.</b><br>Und schick's deinem Flug-Buddy.</div>
+   <img class=e data-a=.5 src=img/zwinkert.png style="left:280px;top:1060px;width:520px">`],
+],dur:52.4},
+b:{n:6,cap:{3:'3D-Modell: „House FT“ von stefanotoneatto (Sketchfab), CC BY 4.0',4:'3D-Modell: „House FT“ von stefanotoneatto (Sketchfab), CC BY 4.0',5:'3D-Modell: „House FT“ von stefanotoneatto (Sketchfab), CC BY 4.0'},sc:[
+ [0,4,null,`<div class="e k" data-a=.05 style="left:70px;top:330px;color:#8EA6FF">Für Dachdecker, Solarteure, Gutachter</div>
+   <div class="e h" data-a=.1 style="left:70px;top:400px;width:960px;font-size:130px">Dein Kunde misst sein Dach <span class=g>selbst.</span></div>
+   <div class="e t" data-a=1.1 style="left:70px;top:830px;width:940px;font-size:56px">Im 3D-Modell. Per Link. Ohne Konto.</div>${SH('portal2',60,1030,960,620,1.4)}`],
+ [4,8.4,1,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">1 · Fotos fliegen</div>${SH('karti2',150,560,780,770)}
+   <div class="e t" data-a=.7 style="left:70px;top:1380px;width:940px">Kartierung „3D-Aufnahme (Gebäude)“: Flughöhe stellt sich <b>automatisch</b> ein.</div>`],
+ [8.4,12.8,2,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">2 · Hochladen, rechnen lassen</div>
+   <div class="e" data-a=.3 style="left:60px;top:620px;width:960px;height:420px;border-radius:34px;background:#141A22;box-shadow:0 0 0 4px rgba(13,181,203,.55);padding:50px">
+     <div style="font:800 46px Arch;color:#fff">3D-Modell selbst erstellen <span class="tag beta" style="font-size:26px;vertical-align:middle">BETA</span></div>
+     <div style="font:500 36px Plex;color:#9AA5B1;margin-top:18px">66 Fotos · Qualität Standard · Server in Frankfurt</div>
+     <div style="margin-top:44px;height:44px;border-radius:22px;background:#2A323C;overflow:hidden"><div id=bar style="height:100%;width:0;background:linear-gradient(90deg,#0DB5CB,#2FAE6B)"></div></div>
+     <div id=pct style="font:800 40px Arch;color:#0DB5CB;margin-top:16px">0 %</div></div>
+   <div class="e t" data-a=.8 style="left:70px;top:1110px;width:940px">Abgerechnet über <b>Credits</b>, Kosten und Dauer siehst du vor dem Start.</div>`],
+ [12.8,17.2,3,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">3 · Messen im Modell</div>${SH('m3d1',60,560,960,660)}
+   <div class="e t" data-a=.7 style="left:70px;top:1270px;width:940px">Flächen, Kanten, Winkel, Höhe – <b>Dachneigung aus dem Modell</b>.</div>`],
+ [17.2,21.6,4,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">4 · Link an den Kunden</div>${SH('portal1',60,560,960,440)}
+   <div class="e t" data-a=.7 style="left:70px;top:1060px;width:940px">Kundenportal: <b>90 Tage gültig</b>, jederzeit sperrbar.</div>`],
+ [21.6,26,5,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">5 · Kunde misst, du siehst es</div>${SH('portal2',60,560,960,660)}
+   <div class="e t" data-a=.7 style="left:70px;top:1270px;width:940px">Er speichert ein <b>PDF</b>, seine Messungen landen in deinem Auftrag.</div>`],
+ [26,30.4,6,`<div class="e h" data-a=.05 style="left:70px;top:330px;width:960px;font-size:100px">6 · Solarmodule anlegen</div>${ROOF()}
+   <div class="e t" data-a=.7 style="left:70px;top:620px;width:940px">Modulfeld, Dachfenster, Rechteck – <b>in echter Größe</b> auf dem Dach.</div>`],
+ [30.4,35.2,null,`<div class="e tag beta" data-a=.05 style="left:70px;top:330px;font-size:40px">BETA</div>
+   <div class="e h" data-a=.2 style="left:70px;top:430px;width:960px;font-size:110px">Ich suche <span class=g>Tester.</span></div>
+   <div class="e t" data-a=.8 style="left:70px;top:700px;width:940px;font-size:56px">Du fliegst Dächer oder PV? Schreib mir:<br><b class=c>info@hoverpoint.info</b></div>
+   <img class=e data-a=.6 src=img/winkt.png style="left:300px;top:1050px;width:500px">`],
+],dur:35.2}};
+const C=R[V];
+$('bg').style.background='radial-gradient(1100px 900px at 85% 10%,rgba(13,181,203,.22),transparent 60%),radial-gradient(900px 800px at 0% 100%,rgba(245,178,62,.12),transparent 60%),#0B0E12';
+$('root').innerHTML=C.sc.map(([a,b,n,h],i)=>`<div class=sc id=s${i}>${h}</div>`).join('');
+$('dots').innerHTML=[...Array(C.n)].map(()=>'<i></i>').join('');
+window.DUR=C.dur;
+function draw(t){
+ let cur=null;
+ C.sc.forEach(([a,b,n],i)=>{const s=$('s'+i),u=t-a,inn=eo(pr(t,a,.22)),out=pr(t,b-.18,.18);const vis=t>=a-.01&&t<b;s.style.display=vis?'block':'none';
+  if(vis)cur=n;
+  s.style.transform=`translateX(${(1-inn)*160}px) scale(${1+.04*(1-inn)})`;s.style.opacity=Math.min(inn*1.8,1)*(1-out);
+  s.querySelectorAll('.e').forEach(e=>pop(e,u,+e.dataset.a,99));
+  s.querySelectorAll('[data-kb] img').forEach(im=>{im.style.transform=`scale(${1.02+.09*cl(u/(b-a))})`});
+  s.querySelectorAll('.pv').forEach(p=>{p.style.opacity=cl((u-.6-(+p.dataset.i)*.05)/.15)});
+  const bar=s.querySelector('#bar');if(bar){const k=eio(pr(u,.6,3.2));bar.style.width=(k*100)+'%';s.querySelector('#pct').textContent=k>=1?'Modell fertig ✓':Math.round(k*100)+' %'}
+ });
+ // Flash on cuts
+ let f=0;C.sc.forEach(([a])=>{if(a>0){const d=t-a;if(d>=0&&d<.12)f=Math.max(f,.35*(1-d/.12))}});$('fl').style.opacity=f;
+ const hud=$('hud');hud.style.opacity=cur?1:0;
+ if(cur){$('nr').innerHTML=`Nr. ${cur}<small> / ${C.n}</small>`;[...$('dots').children].forEach((d,i)=>d.className=i+1<cur?'on':i+1==cur?'cur':'')}
+ $('cap').textContent=(cur&&C.cap[cur])||(V=='b'&&t<4?C.cap[3]:'');
+}
+</script>

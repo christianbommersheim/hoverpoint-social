@@ -2,13 +2,13 @@ import json,numpy as np,sys,asyncio,subprocess,os
 from playwright.async_api import async_playwright
 # shot.py name mode ; mode: t1,t2,..  -> Kontaktbogen | full
 name,mode=sys.argv[1:3]
-W=json.load(open('warp.json')).get(name);page={'chat2':'chat','shopa':'shop','shopb':'shop','shopc':'shop','pfca':'pfc','pfcb':'pfc','pfcc':'pfc','pfcd':'pfc','bvcpa':'bvcp','bvcpb':'bvcp','bvcpc':'bvcp','bvcpd':'bvcp','wochea':'woche','wocheb':'woche'}.get(name,name)
+W=json.load(open('warp.json')).get(name);page={'chat2':'chat','shopa':'shop','shopb':'shop','shopc':'shop','pfca':'pfc','pfcb':'pfc','pfcc':'pfc','pfcd':'pfc','bvcpa':'bvcp','bvcpb':'bvcp','bvcpc':'bvcp','bvcpd':'bvcp','neua':'neu','neub':'neu'}.get(name,name)
 def wi(T):return float(np.interp(T,[w[1] for w in W],[w[0] for w in W])) if W else T
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
         pg=await b.new_page(viewport=dict(width=1080,height=1920));pg.on('console',lambda m:print('C',m.text) if m.type=='error' else 0);pg.on('pageerror',lambda e:print('E',e))
-        await pg.goto(f'http://localhost:8123/{page}.html'+('?v=2' if name=='chat2' else '?v='+name[-1] if name.startswith('shop') or name.startswith('pfc') or name.startswith('bvcp') or name.startswith('woche') else ''));await pg.evaluate('document.fonts.ready')
+        await pg.goto(f'http://localhost:8123/{page}.html'+('?v=2' if name=='chat2' else '?v='+name[-1] if name.startswith('shop') or name.startswith('pfc') or name.startswith('bvcp') or name.startswith('neu') else ''));await pg.evaluate('document.fonts.ready')
         if name in('signal','sicht'):await pg.wait_for_function('window.ready',timeout=120000)
         await pg.evaluate("Promise.all(['froh','schreck','traurig','cool','herz','lacht','zwinkert','griff','schlaf','daumen'].map(n=>{const i=new Image;i.src='img/'+n+'.png';(window.K??=[]).push(i);return i.decode()}))")
         await pg.evaluate("Promise.all([400,600,700,800,900].flatMap(w=>[document.fonts.load(w+' 40px Arch'),document.fonts.load(w+' 40px Plex')]))")
