@@ -10,10 +10,11 @@ def pad(b,c,t,d,g=.06):
 D=35.5;b=buf(D);CH=[[62,66,69,74],[59,62,66,71],[55,59,62,67],[57,61,64,69]]
 cuts=[5,13.6,22,30.4]
 for i,(a,e) in enumerate(zip([0]+cuts,cuts+[D])):
-    beat(b,a,e,100,CH[i%4:]+CH[:i%4],.42 if i!=2 else .32);pad(b,[c-12 for c in CH[i%4]],a,e-a+.6)
+    beat(b,a,e,100,CH[i%4:]+CH[:i%4],.42 if i!=2 else .32);pad(b,[c-12 for c in CH[i%4]],a,e-a+.6,.025)  # Brummen leiser (Christian, 18.12.)
 for k,t in enumerate(cuts):add(b,whoosh(.6),t-.35,.35);arp(b,[74+k*2,78+k*2,81+k*2],t+.1,.18)
 for k in range(3):add(b,popp(560+80*k),5.9+k*1.3,.45);add(b,bell(79+k*3),5.95+k*1.3,.15)
 for t in[23.5,27.6]:add(b,bell(86),t,.12)
+for c in(0,1):b[:,c]-=.5*flt(b[:,c],120)  # Tiefen unter 120 Hz ca. 6 dB leiser
 out(b,'wochea',D)
 # b: Chat – Blasen-Plopps, Beat, Wetter-Check, Schluss
 def chat(n,D,me,dr,cuts,bpm,ch):
