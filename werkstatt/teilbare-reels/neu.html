@@ -114,6 +114,7 @@ b:{n:6,cap:{3:'3D-Modell: „House FT“ von stefanotoneatto (Sketchfab), CC BY 
    <img class=e data-a=.6 src=img/winkt.png style="left:300px;top:1050px;width:500px">`],
 ],dur:35.2}};
 const C=R[V];
+{const D=V=='a'?[5,...Array(14).fill(5.3),4.8]:[8,11,11,11,11,11,11,10];let t=0;C.sc.forEach((x,i)=>{x[0]=+t.toFixed(2);t+=D[i];x[1]=+t.toFixed(2)});C.dur=+t.toFixed(2);}
 $('bg').style.background='radial-gradient(1100px 900px at 85% 10%,rgba(13,181,203,.22),transparent 60%),radial-gradient(900px 800px at 0% 100%,rgba(245,178,62,.12),transparent 60%),#0B0E12';
 $('root').innerHTML=C.sc.map(([a,b,n,h],i)=>`<div class=sc id=s${i}>${h}</div>`).join('');
 $('dots').innerHTML=[...Array(C.n)].map(()=>'<i></i>').join('');
@@ -126,7 +127,7 @@ function draw(t){
   s.querySelectorAll('.e').forEach(e=>pop(e,u,+e.dataset.a,99));
   s.querySelectorAll('[data-kb] img').forEach(im=>{im.style.transform=`scale(${1.02+.09*cl(u/(b-a))})`});
   s.querySelectorAll('.pv').forEach(p=>{p.style.opacity=cl((u-.6-(+p.dataset.i)*.05)/.15)});
-  const bar=s.querySelector('#bar');if(bar){const k=eio(pr(u,.6,3.2));bar.style.width=(k*100)+'%';s.querySelector('#pct').textContent=k>=1?'Modell fertig ✓':Math.round(k*100)+' %'}
+  const bar=s.querySelector('#bar');if(bar){const k=eio(pr(u,.8,(b-a)*.65));bar.style.width=(k*100)+'%';s.querySelector('#pct').textContent=k>=1?'Modell fertig ✓':Math.round(k*100)+' %'}
  });
  // Flash on cuts
  let f=0;C.sc.forEach(([a])=>{if(a>0){const d=t-a;if(d>=0&&d<.12)f=Math.max(f,.35*(1-d/.12))}});$('fl').style.opacity=f;
