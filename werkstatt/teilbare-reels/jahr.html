@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><style>body{height:auto;overflow:visible;background:#000}
+/* Post „Dein Drohnenjahr 2026“ (4:5, 1080×1350), Karussell mit 4 Seiten. Logo und Name auf jeder Seite. */
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0F1B3D;color:#FFF6E0}
+.lg{left:64px;top:56px;display:flex;align-items:center;gap:14px;font:800 40px Arch}.lg img{height:62px}
+.pg{right:64px;top:70px;font:700 30px Plex;opacity:.7}
+.h{font-weight:900;font-stretch:88%;line-height:.96;letter-spacing:-.015em}
+.row{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid rgba(255,246,224,.25);padding:20px 4px 14px;font:600 44px Plex}
+.row b{font:900 64px Arch;color:#FFC93C}.ln{flex:0 0 300px;border-bottom:5px dashed #FFC93C;height:56px}
+.f{left:64px;bottom:52px;font:600 32px/1.3 Plex;width:952px}
+.btn{display:flex;align-items:center;gap:18px;background:#fff;color:#0F1B3D;border-radius:24px;padding:16px 26px;font:900 34px Arch;width:560px}
+.btn small{display:block;font:600 24px Plex;opacity:.65}
+.ic{width:56px;height:56px;border-radius:14px;background:#0DB5CB;display:flex;align-items:center;justify-content:center;flex:none}
+</style><div id=r></div><script>
+const lg=(n)=>`<div class="a lg"><img src=img/logo1.png>Hoverpoint</div><div class="a pg">${n} / 4</div>`;
+let h=`<div class=p style="background:radial-gradient(circle at 80% 20%,#28407F,#0F1B3D 65%)">${lg(1)}
+<div class="a h" style="left:64px;top:190px;width:952px;font-size:150px">Dein Drohnen&shy;jahr 2026.</div>
+<div class="a h" style="left:64px;top:700px;font-size:96px;color:#FFC93C">In 6 Zahlen.</div>
+<img class=a src=img/lacht.png style="left:330px;top:830px;width:520px">
+<div class="a f" style="font-size:40px">Ausfüllen, Screenshot, teilen. Oder deine Zahlen in die Kommentare. →</div></div>`;
+h+=`<div class=p>${lg(2)}<div class="a h" style="left:64px;top:160px;width:952px;font-size:84px">So sah Drohnies Jahr aus.</div><div class=a style="left:64px;top:340px;font:600 32px Plex;color:#FFC93C">Beispiel, frei erfunden</div>
+<div class=a style="left:64px;top:390px;width:952px">${[['Flüge','212'],['Stunden in der Luft','31'],['Bäume, die plötzlich da standen','3'],['Updates kurz vor dem Start','17'],['Mal „nur noch ein Akku“','48'],['Vorsatz 2027','Erst Wetter']].map(([a,b])=>`<div class=row><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+<img class=a src=img/zwinkert.png style="left:800px;top:1090px;width:210px"><div class="a f">Und deins? Wisch weiter. →</div></div>`;
+h+=`<div class=p style="background:#FFC93C;color:#0F1B3D">${lg(3).replace('logo1','logo0')}<div class="a h" style="left:64px;top:170px;width:952px;font-size:92px">Dein Jahr. Trag ein:</div>
+<div class=a style="left:64px;top:330px;width:952px">${['Flüge','Stunden in der Luft','Neue Spots','Drohnen im Hangar','Schönster Flug','Vorsatz 2027'].map(a=>`<div class=row style="border-color:rgba(15,27,61,.2)"><span>${a}</span><span class=ln style="border-color:#0F1B3D"></span></div>`).join('')}</div>
+<img class=a src=img/daumen.png style="left:400px;top:960px;width:280px"><div class="a f" style="font-size:38px">Screenshot, ausfüllen, in deine Story. Oder schreib deine Flüge in die Kommentare. 👇</div></div>`;
+h+=`<div class=p style="background:linear-gradient(160deg,#0F1B3D,#12305E)">${lg(4)}<div class="a h" style="left:64px;top:160px;width:952px;font-size:92px">Keine Lust zu zählen?</div>
+<div class=a style="left:64px;top:280px;width:952px;font:500 38px/1.3 Plex">Führst du dein Flugbuch in Hoverpoint, rechnet es mit: In der App macht der <b>Jahresrückblick</b> ein Bild zum Teilen daraus, im Browser die <b>Bilanz als Bild</b>.</div>
+<div class=a style="left:600px;top:470px;width:416px;height:520px;background:#fff;border-radius:34px;color:#0F1B3D;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.35)"><div style="font:800 26px Arch;letter-spacing:.1em;color:#0DB5CB">JAHRESRÜCKBLICK</div><div style="font:900 60px Arch;margin:6px 0 16px">2026</div>
+${[['48','Flüge'],['9,5 h','in der Luft'],['2','Drohnen']].map(([a,b])=>`<div style="display:flex;align-items:baseline;gap:14px;margin-top:10px"><span style="font:900 64px Arch">${a}</span><span style="font:600 30px Plex;color:#5B6475">${b}</span></div>`).join('')}<div style="font:500 22px Plex;color:#8A90A0;margin-top:18px">Beispiel, nachgebaut</div></div>
+<div class=a style="left:64px;top:480px;display:flex;flex-direction:column;gap:18px">
+<div class=btn style="width:500px"><div class=ic><svg width=32 height=32 viewBox="0 0 24 24" fill=#fff><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5z"/></svg></div><div><small>iPhone & iPad</small>App Store</div></div>
+<div class=btn style="width:500px"><div class=ic><svg width=32 height=32 viewBox="0 0 24 24" fill=#fff><path d="M6 3l14 9-14 9z"/></svg></div><div><small>Android</small>Google Play</div></div>
+<div class=btn style="width:500px"><div class=ic><svg width=32 height=32 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2.4><circle cx=12 cy=12 r=9 /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><div><small>Im Browser</small>web.hoverpoint.info</div></div></div>
+<div class=a style="left:64px;top:1040px;display:flex;gap:30px;align-items:center"><img src=img/qr.png style="width:200px;border-radius:16px;border:8px solid #fff"><div style="font:700 36px/1.35 Plex">hoverpoint.info<br><span style="font-weight:500;font-size:30px;opacity:.85">Flugbuch kostenlos nutzbar,<br>einiges mit Pro · Link in der Bio</span></div></div></div>`;
+r.innerHTML=h</script>

@@ -1,0 +1,82 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<style>
+.sc{position:absolute;inset:0}
+.e{position:absolute;transform-origin:0 0}
+.k{font:800 34px Arch;letter-spacing:.12em;text-transform:uppercase}
+.h{font-weight:900;font-stretch:88%;line-height:.98;letter-spacing:-.015em}
+.t{font:500 52px/1.24 Plex}.t b{font-weight:700}
+.card{background:#fff;border-radius:36px;color:#14213D;padding:34px 40px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.chip{display:inline-block;border-radius:999px;padding:12px 26px;font:800 34px Arch}
+.foot{left:70px;width:900px;font:500 28px/1.3 Plex;opacity:.82}
+#top{left:56px;top:104px;height:84px;border-radius:24px;background:rgba(8,12,20,.5);display:flex;align-items:center;gap:14px;padding:0 24px 0 14px;z-index:9}
+#top img{height:60px}#top b{font:800 40px Arch;color:#fff;letter-spacing:-.01em}
+.ph{background:#0E1420;border-radius:60px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.scr{border-radius:42px;overflow:hidden;position:relative;background:#fff}
+.b{width:fit-content;max-width:700px;font:600 46px/1.18 Plex,'Noto Color Emoji';padding:20px 30px;border-radius:36px;margin-bottom:16px}
+.bd{background:#fff;color:#14213D;border-bottom-left-radius:8px}.bi{background:#FFC93C;color:#14213D;border-bottom-right-radius:8px;margin-left:auto}
+.dot{display:inline-block;width:16px;height:16px;border-radius:8px;background:#7A5AF8;margin:6px 4px}
+</style>
+<div id=root></div>
+<div id=top class=a><img src=img/logo1.png><b>Hoverpoint</b></div>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'a';
+const coin=(r,c='#C9A227')=>`<svg width=${2*r+8} height=${2*r+8} style="vertical-align:middle"><circle cx=${r+4} cy=${r+4} r=${r} fill="#E8C55A" stroke="#B48A1C" stroke-width=${Math.max(2,r*.12)}/><circle cx=${r+4} cy=${r+4} r=${r*.62} fill="#D7D9DE" stroke="#B48A1C" stroke-width=${Math.max(1,r*.05)}/></svg>`;
+const drone=(s=1,col='#0B1D3A')=>`<svg width=${200*s} height=${70*s} viewBox="-100 -35 200 70"><rect x=-26 y=-10 width=52 height=22 rx=9 fill="${col}"/><rect x=-80 y=-4 width=160 height=8 rx=4 fill="${col}"/><ellipse cx=-80 cy=-12 rx=26 ry=5 fill="${col}" opacity=".6"/><ellipse cx=80 cy=-12 rx=26 ry=5 fill="${col}" opacity=".6"/><circle cx=0 cy=16 r=7 fill="${col}"/></svg>`;
+const R={
+a:{bg:'linear-gradient(180deg,#0B2A66 0%,#1E5BB8 55%,#F29E4C 100%)',col:'#fff',dur:35,sc:[
+ [0,5,`<div class="e k" data-a=-1 style="left:70px;top:250px;color:#FFD58A">Siehst du sie noch?</div>
+  <div class="e h" data-a=-1 style="left:70px;top:310px;width:950px;font-size:112px;color:#fff">In 120 m Höhe ist deine Drohne so groß wie eine <span style="color:#FFD58A">1-€-Münze in 9 m.</span></div>
+  <div class="e" data-a=-1 style="left:110px;top:900px;width:860px;display:flex;align-items:center;justify-content:space-between"><div style="text-align:center">${drone(1.6,'#0B1D3A')}<div style="font:800 40px Arch;color:#fff;margin-top:20px">in 120 m</div></div><div style="font:900 120px Arch;color:#FFD58A">=</div><div style="text-align:center;position:relative">${coin(110)}<div style="font:800 40px Arch;color:#fff;margin-top:12px">in 9 m</div><div class=a style="left:0;right:0;top:84px;font:900 64px Arch;color:#6B4E0A">1 €</div></div></div><div class="e" data-a=.4 style="left:80px;top:1380px;font:600 38px Plex;color:#fff;width:900px">Mini-Drohne, rund 30 cm breit. Gerechnet, vereinfacht.</div>`],
+ [5,13.6,`<div class="e h" data-a=.1 style="left:70px;top:260px;width:940px;font-size:96px;color:#fff">Und je weiter sie wegfliegt …</div>
+  ${[['120 m','9 m',96],['300 m','23 m',38],['500 m','39 m',22]].map(([a,b,r],i)=>`<div class="e card" data-a=${.9+i*1.3} style="left:70px;top:${560+i*290}px;width:940px;height:250px;display:flex;align-items:center;gap:30px"><div style="width:250px"><div class=k style="color:#1E5BB8;font-size:26px">Drohne weg</div><div style="font:900 78px Arch">${a}</div></div><div style="width:210px;text-align:center">${coin(r)}</div><div><div class=k style="color:#B07A10;font-size:26px">wie Münze in</div><div style="font:900 78px Arch">${b}</div></div></div>`).join('')}
+  <div class="e foot" data-a=1 style="top:1460px;color:#fff">Gleicher Sehwinkel. 1-€-Münze: 23,25 mm (EZB). Drohnenbreite Beispielwert.</div>`],
+ [13.6,22,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#FFD58A">Die Regel</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:108px;color:#fff">Du musst sie sehen. Mit eigenen Augen.</div>
+  <div class="e card" data-a=1.2 style="left:70px;top:680px;width:940px;font:500 44px/1.32 Plex">✓ Ständig Sichtkontakt, <b>ohne Hilfsmittel</b><br>✓ Du siehst Flugweg, Menschen und Hindernisse<br>✗ Der Bildschirm der Fernsteuerung zählt nicht<div style="font:500 34px/1.3 Plex;color:#5B6475;margin-top:18px">Ausnahmen: Beobachter direkt neben dir oder Follow-me-Modus.</div></div>
+  <div class="e foot" data-a=2 style="top:1420px;color:#fff">Offene Kategorie, EU-Verordnung 2019/947, Art. 2 und 4. Stand Dezember 2026, vereinfacht.</div>`],
+ [22,30.4,`<div class="e h" data-a=.1 style="left:70px;top:250px;width:940px;font-size:88px;color:#fff">Erst ausprobieren? Im Probeflug.</div>
+  <div class="e ph" data-a=.5 style="left:170px;top:460px;width:740px;height:900px"><div class=scr style="height:856px"><svg id=map width=696 height=856></svg>
+   <div class=a style="left:20px;top:20px;right:20px;background:rgba(255,255,255,.94);border-radius:24px;padding:14px 20px;display:flex;justify-content:space-between;font:700 30px Plex;color:#14213D"><span>Probeflug</span><span id=hud>Höhe 0 m · 0 m weg</span></div>
+   <div id=chk class=a style="left:20px;bottom:20px;right:20px;display:flex;flex-wrap:wrap;gap:10px"></div>
+   <div id=warn class=a style="left:40px;right:40px;top:120px;background:#F28C28;color:#fff;border-radius:22px;padding:16px 22px;font:800 34px Arch;opacity:0">⚠ Sichtweite kritisch – hol sie näher ran</div></div></div>
+  <div class="e foot" data-a=1 style="top:1395px;color:#fff;font:600 36px/1.3 Plex;opacity:1">Hoverpoint prüft live Höhe, Sichtweite, Geozonen, Wind und Akku. <b>Freies Fliegen kostenlos.</b></div>
+  <div class="e foot" data-a=1.4 style="top:1500px;color:#fff;font-size:26px">In der App und im Browser · Bildschirm nachgebaut, vereinfacht.</div>`],
+ [30.4,35,`<div class="e h" data-a=.1 style="left:70px;top:290px;width:940px;font-size:104px;color:#fff">Ab wie vielen Metern ist deine weg?</div><div class="e t" data-a=.8 style="left:70px;top:740px;width:920px;color:#FFD58A;font-size:60px;font-weight:700">Zahl in die Kommentare. 👇</div>
+  <div class="e t" data-a=1.4 style="left:70px;top:860px;width:920px;color:#fff;font-size:44px">Und schick das dem, der immer „nur kurz da rüber“ fliegt.</div><img class=e data-a=.5 src=img/zwinkert.png style="left:260px;top:1080px;width:560px">`],
+]},
+b:{bg:'linear-gradient(180deg,#2A1260 0%,#5B2BC8 100%)',col:'#fff',dur:34.5,sc:[
+ [0,21.4,`<div class="e h" data-a=-1 style="left:70px;top:230px;width:950px;font-size:80px;color:#fff">Tag 2 mit der neuen Drohne. <span style="color:#FFC93C">Sie schreibt dir.</span></div>
+  <div class="e ph" data-a=-1 style="left:60px;top:470px;width:960px;height:1090px;padding:18px"><div class=scr style="height:1054px;background:#EFEAFB"><div class=a style="left:0;right:0;top:0;height:130px;background:#1B0E40;z-index:3"><div class=a style="left:26px;top:16px;width:98px;height:98px;border-radius:50px;background:#7A5AF8;overflow:hidden"><img id=av class=a style="width:116px;left:-9px;top:14px" src=img/froh.png></div><div class=a style="left:144px;top:18px;font:800 46px Arch;color:#fff">Drohnie</div><div id=st class=a style="left:144px;top:74px;font:500 30px Plex;color:#C9B8FF">online</div><div id=bp class=a style="right:30px;top:40px;font:800 40px Arch;color:#FF8A8A"></div></div><div id=li class=a style="left:0;right:0;padding:0 26px"></div></div></div>`],
+ [21.4,30.6,`<div class="e h" data-a=.1 style="left:70px;top:240px;width:940px;font-size:84px;color:#fff">Erst schauen, dann fliegen: der Wetter-Check.</div>
+  <div class="e ph" data-a=.5 style="left:120px;top:540px;width:840px;height:680px"><div class=scr style="height:636px;padding:28px 30px;color:#14213D">
+   <div style="font:800 40px Arch">Wetter-Check</div><div style="font:500 28px Plex;color:#5B6475;margin:4px 0 18px">Dein Startplatz · Wind in 10 m und in Flughöhe</div>
+   ${[['10 Uhr','12','19','#2FAE6B','Gut'],['11 Uhr','15','24','#2FAE6B','Gut'],['12 Uhr','22','34','#E9A12A','Vorsicht'],['13 Uhr','28','41','#E9A12A','Vorsicht'],['14 Uhr','34','52','#E2574C','Kritisch']].map(([h,w,g,c,l],i)=>`<div class=wr data-i=${i} style="display:flex;align-items:center;gap:14px;padding:16px 0;border-top:2px solid #EEF0F4;font:600 32px Plex"><span style="width:130px">${h}</span><span style="width:150px">💨 ${w}</span><span style="width:190px;color:#5B6475">Böen ${g}</span><span style="background:${c};color:#fff;border-radius:999px;padding:6px 18px;font:800 26px Arch;white-space:nowrap">${l}</span></div>`).join('')}
+   <div style="font:500 24px Plex;color:#8A90A0;margin-top:16px">km/h · Beispielwerte</div></div></div>
+  <div class="e foot" data-a=1 style="top:1280px;color:#fff;font:600 40px/1.3 Plex;opacity:1">Wind, Böen, Regen, Sicht und Kp-Index, Stunde für Stunde mit Flugampel. <b>12 Stunden kostenlos</b>, 7 Tage mit Pro.</div>
+  <div class="e foot" data-a=1.4 style="top:1480px;color:#fff;font-size:26px">In der App und im Browser · Bildschirm nachgebaut, vereinfacht.</div>`],
+ [30.6,34.5,`<div class="e h" data-a=.1 style="left:70px;top:280px;width:940px;font-size:98px;color:#fff">Wie viele Tage bis zum ersten Flug?</div><div class="e t" data-a=.8 style="left:70px;top:730px;width:920px;color:#FFC93C;font-size:60px;font-weight:700">Zahl in die Kommentare. 👇</div>
+  <div class="e t" data-a=1.4 style="left:70px;top:850px;width:920px;color:#fff;font-size:44px">Und schick das jemandem, der gerade auspackt.</div><img class=e data-a=.5 src=img/herz.png style="left:260px;top:1060px;width:560px">`],
+]}};
+const C=R[V];document.body.style.background=C.bg;
+root.innerHTML=C.sc.map(([a,b,h],i)=>`<div class=sc id=s${i}>${h}</div>`).join('');window.DUR=C.dur;
+// Chat (b)
+const M=[['i','Heute fliegen wir! 🎉',0],['d','Ich hab 12 % Akku.',2.0,'schreck'],['i','Hast du nicht geladen?',3.6],['d','Du hast mich nur ausgepackt. 📦',5.0,'traurig'],['i','ok … laden',7.0],['d','Und ein Update hab ich auch. 🙃',8.4,'zwinkert'],['i','Wie lange dauert das?',10.2],['d','Sag ich dir, wenn’s fertig ist.',11.6,'lacht'],['i','Und dann los?',13.6],['d','Hast du schon nach dem Wind geschaut? 🌬️',15.0,'froh'],['i','…',17.0],['d','Ich warte. 💙',18.2,'herz']];
+let els=[],ty;if(V=='b'){els=M.map(m=>{const e=document.createElement('div');e.className='b b'+m[0];e.textContent=m[1];$('li').append(e);return e});ty=document.createElement('div');ty.className='b bd';ty.innerHTML='<i class=dot></i><i class=dot></i><i class=dot></i>';$('li').append(ty)}
+function chat(t){let av='froh',typing=false;M.forEach((m,i)=>{const e=els[i],v=t>=m[2];e.style.display=v?'block':'none';if(v){e.style.scale=m[2]<=0?1:L(.6,1,back(pr(t,m[2],.22)));e.style.transformOrigin=m[0]=='i'?'100% 100%':'0 100%';if(m[3])av=m[3]}else if(m[0]=='d'&&t>m[2]-.8&&(!i||t>=M[i-1][2]+.3))typing=true});
+ ty.style.display=typing?'block':'none';[...ty.children].forEach((d,i)=>d.style.translate='0 '+-7*Math.max(0,Math.sin((window.RT||t)*11-i*.9))+'px');
+ const h=$('li').offsetHeight;$('li').style.top=Math.min(160,1054-h-20)+'px';$('av').src='img/'+av+'.png';$('st').textContent=typing?'schreibt …':'online';
+ const p=t<7?12:Math.min(100,Math.round(12+(t-7)*4));$('bp').textContent='🔋 '+p+' %';$('bp').style.color=p<30?'#FF8A8A':'#7CF0A9'}
+function sim(u){const k=cl((u-.8)/6.5),d=Math.round(L(20,520,eio(k))),hh=Math.round(L(0,95,eo(cl(k*2))));
+ $('hud').textContent=`Höhe ${hh} m · ${d} m weg`;const bad=d>380;$('warn').style.opacity=bad?1:0;
+ $('chk').innerHTML=[['Höhe ≤ 120 m',1],['Sichtweite',!bad],['Geozonen',1],['Wind',1],['Akku',1]].map(([n,o])=>`<span class=chip style="font-size:26px;padding:8px 18px;background:${o?'#2FAE6B':'#F28C28'};color:#fff">${o?'✓':'⚠'} ${n}</span>`).join('');
+ const px=L(348,640,k),py=L(640,170,k),s=L(1.2,.55,k);
+ let m=`<rect width=696 height=836 fill="#BFE3A8"/><path d="M0 300 C200 260 420 360 696 280 L696 420 C440 470 220 380 0 430Z" fill="#A9D490"/><path d="M-20 600 C200 560 500 650 720 560" stroke="#F4EBD0" stroke-width=26 fill="none"/><g fill="#5E9C57">${[[90,150],[150,190],[520,520],[600,470],[110,700],[560,740]].map(([x,y])=>`<circle cx=${x} cy=${y} r=34 />`).join('')}</g>`;
+ m+=`<circle cx=348 cy=690 r=18 fill="#1E5BB8" stroke="#fff" stroke-width=6 /><line x1=348 y1=690 x2=${px} y2=${py} stroke="#1E5BB8" stroke-width=4 stroke-dasharray="12 10"/><g transform="translate(${px} ${py}) scale(${s})">${'<rect x=-26 y=-10 width=52 height=22 rx=9 fill="#0B1D3A"/><rect x=-80 y=-4 width=160 height=8 rx=4 fill="#0B1D3A"/>'}</g>`;$('map').innerHTML=m}
+function draw(t){
+ C.sc.forEach(([a,b],i)=>{const s=$('s'+i),u=t-a,inn=a==0?1:eo(pr(t,a,.35)),out=b>=C.dur?0:pr(t,b-.3,.3);s.style.display=t>=a-.01&&t<b?'block':'none';s.style.transform=`translateY(${(1-inn)*220}px)`;s.style.opacity=Math.min(inn*1.6,1)*(1-out);
+  s.querySelectorAll('.e').forEach(e=>pop(e,u,+e.dataset.a));
+  if(V=='a'&&i==3)sim(u);
+  if(V=='b'&&i==0)chat(t);
+  if(V=='b'&&i==1)s.querySelectorAll('.wr').forEach(r=>{r.style.opacity=cl((u-1-.35*r.dataset.i)*3)});
+ });
+}
+</script>

@@ -39,3 +39,9 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 
 ## BVCP-Reels (17.12.2026)
 `bvcp.html?v=a|b|c|d` (a Wer redet mit, b 5 Vorteile, c Video geklaut, d 1.800 Stimmen), Schlussbild `bvcpend.html` (BVCP-Grün #A3D41E, Schwarz). Logos von bvcp.de (img/bvcp_w.png, img/bvcp_k.png). Musik mit `audio_schnitt.py` auf die Schnitte gelegt, Schlussbild per `splice.py … bvcpend` angehängt, Ton danach ersetzt.
+
+## Wochenpaket 22.–27.12.2026 (gebaut 18.12.2026)
+- `woche.html?v=a|b` (in shot.py als `wochea`/`wocheb`): a „Siehst du sie noch?“ (Sichtweite, Münzvergleich, Probeflug), b „Chat mit Drohnie – Tag 2“ (Chat im Handy, danach Wetter-Check). Szenen-System wie pfc.html; Szene 0 ist ab dem ersten Bild fertig (data-a=-1). Logo + Name oben links durchgehend (#top).
+- Ton: `python3 audio_woche.py` (Bausteine aus audio.py), dann `bash mux.sh wochea Sichtweite` und `python3 splice.py out/Hoverpoint-Reel-Sichtweite.mp4 35 <ziel>.mp4` (b: Schnitt 34.5).
+- Post „Dein Drohnenjahr 2026“: `jahr.html`, `python3 jahr.py` (4 Seiten 4:5, Logo + Name auf jeder Seite).
+- Achtung SVG in Vorlagen: unquotierte Attribute vor `/>` (z. B. `fill=none/>`) brechen das SVG – Werte in Anführungszeichen setzen.
