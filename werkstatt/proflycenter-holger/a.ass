@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Archivo Black,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,2,2,70,70,490,1
+Style: Title,Archivo Black,82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,8,70,70,300,1
+Style: Lower,Archivo Black,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,3,14,0,1,70,70,640,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.00,Sub,,0,0,0,,{\fad(60,60)}Ja, Leute,
+Dialogue: 0,0:00:01.00,0:00:03.00,Sub,,0,0,0,,{\fad(60,60)}hoher Besuch im {\c&H3EB2F5&}ProFlyCenter!
+Dialogue: 0,0:00:03.00,0:00:04.60,Sub,,0,0,0,,{\fad(60,60)}Christian ist hier von {\c&H3EB2F5&}Hoverpoint
+Dialogue: 0,0:00:04.60,0:00:06.80,Sub,,0,0,0,,{\fad(60,60)}oder {\c&H3EB2F5&}Hoverpoint{\c&HFFFFFF&} himself
+Dialogue: 0,0:00:06.80,0:00:08.60,Sub,,0,0,0,,{\fad(60,60)}und wir wollen mit der
+Dialogue: 0,0:00:08.60,0:00:10.40,Sub,,0,0,0,,{\fad(60,60)}{\c&H3EB2F5&}Matrice 5T{\c&HFFFFFF&} draußen fliegen,
+Dialogue: 0,0:00:10.40,0:00:12.70,Sub,,0,0,0,,{\fad(60,60)}das ist jetzt so die neueste Drohne
+Dialogue: 0,0:00:12.70,0:00:14.70,Sub,,0,0,0,,{\fad(60,60)}und die soll auf jeden Fall mal kennenlernen.
+Dialogue: 0,0:00:14.73,0:00:16.23,Sub,,0,0,0,,{\fad(60,60)}Ich meine sogar,
+Dialogue: 0,0:00:16.23,0:00:17.83,Sub,,0,0,0,,{\fad(60,60)}du hast da die Daten noch gar nicht
+Dialogue: 0,0:00:17.83,0:00:19.23,Sub,,0,0,0,,{\fad(60,60)}im {\c&H3EB2F5&}Hoverpoint{\c&HFFFFFF&} eingegeben?
+Dialogue: 0,0:00:19.23,0:00:20.53,Sub,,0,0,0,,{\fad(60,60)}Nein, die Daten sind noch nicht drin.
+Dialogue: 0,0:00:20.57,0:00:22.27,Sub,,0,0,0,,{\fad(60,60)}Das heißt, die bekommst du nachher gleich
+Dialogue: 0,0:00:22.27,0:00:24.77,Sub,,0,0,0,,{\fad(60,60)}und dann ist auch die {\c&H3EB2F5&}Hoverpoint-App
+Dialogue: 0,0:00:24.77,0:00:27.47,Sub,,0,0,0,,{\fad(60,60)}mit der {\c&H3EB2F5&}Matrice 5T{\c&HFFFFFF&} auf dem neuesten Stand.
+Dialogue: 0,0:00:27.47,0:00:28.57,Sub,,0,0,0,,{\fad(60,60)}Wir freuen uns drauf,
+Dialogue: 0,0:00:28.57,0:00:30.35,Sub,,0,0,0,,{\fad(60,60)}wir zeigen nachher was vom Flug draußen.
+Dialogue: 0,0:00:31.00,0:00:33.00,Sub,,0,0,0,,{\fad(60,60)}Jetzt sehen wir, wo die Checklisten
+Dialogue: 0,0:00:33.00,0:00:35.70,Sub,,0,0,0,,{\fad(60,60)}bei {\c&H3EB2F5&}Hoverpoint{\c&HFFFFFF&} genau hilfreich sind.
+Dialogue: 0,0:00:36.00,0:00:37.40,Sub,,0,0,0,,{\fad(60,60)}… besser die Konturen erkennen,
+Dialogue: 0,0:00:37.40,0:00:40.60,Sub,,0,0,0,,{\fad(60,60)}es gibt verschiedene {\c&H3EB2F5&}Farbpaletten.
+Dialogue: 0,0:00:41.60,0:00:43.40,Sub,,0,0,0,,{\fad(60,60)}Jetzt sind wir gerade {\c&H3EB2F5&}100 Meter{\c&HFFFFFF&} hoch.
+Dialogue: 0,0:00:43.60,0:00:46.00,Sub,,0,0,0,,{\fad(60,60)}Das ist schon echt krass.
+Dialogue: 0,0:00:46.10,0:00:49.80,Sub,,0,0,0,,{\fad(60,60)}Ganz ehrlich, das ist {\c&H3EB2F5&}schon krass.
+Dialogue: 1,0:00:00.00,0:00:04.20,Title,,0,0,0,,{\fad(120,120)}Ich durfte die\N{\c&H3EB2F5&}Matrice 5T{\c&HFFFFFF&} fliegen.
+Dialogue: 1,0:00:01.00,0:00:06.80,Lower,,0,0,0,,{\fad(120,120)}Holger Glur · ProFlyCenter

@@ -1,0 +1,18 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Archivo Black,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,2,2,70,70,490,1
+Style: Title,Archivo Black,82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,8,70,70,300,1
+Style: Lower,Archivo Black,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,3,14,0,1,70,70,560,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.15,0:00:04.57,Title,,0,0,0,,{\fad(120,120)}POV: Du darfst die\N{\c&H3EB2F5&}Matrice 5T{\c&HFFFFFF&} fliegen.
+Dialogue: 1,0:00:04.82,0:00:09.17,Title,,0,0,0,,{\fad(120,120)}Wärmebild live\Nauf der Fernsteuerung.
+Dialogue: 1,0:00:09.42,0:00:13.80,Title,,0,0,0,,{\fad(120,120)}Vorher in {\c&H3EB2F5&}Hoverpoint{\c&HFFFFFF&}:\NLuftraum checken.
+Dialogue: 1,0:00:14.05,0:00:18.40,Title,,0,0,0,,{\fad(120,120)}Und hoch auf\N{\c&H3EB2F5&}100 Meter.
+Dialogue: 1,0:00:18.65,0:00:22.50,Title,,0,0,0,,{\fad(120,120)}Training im {\c&H3EB2F5&}ProFlyCenter{\c&HFFFFFF&},\Nder DJI Academy.
+Dialogue: 1,0:00:22.75,0:00:27.10,Title,,0,0,0,,{\fad(120,120)}Holger und ich\Nnach dem Flug.
