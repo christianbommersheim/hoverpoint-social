@@ -4,7 +4,7 @@ s=[
 (0.0,1.0,'Ja, Leute,'),(1.0,3.0,f'hoher Besuch im {AM}ProFlyCenter!'),
 (3.0,4.6,f'Christian ist hier von {AM}Hoverpoint'),(4.6,6.8,f'oder {AM}Hoverpoint{W} himself'),
 (6.8,8.6,'und wir wollen mit der'),(8.6,10.4,f'{AM}Matrice 5T{W} draußen fliegen,'),
-(10.4,12.7,'das ist jetzt so die neueste Drohne'),(12.7,14.7,'und die sollst du auf jeden Fall mal kennenlernen.'),
+(10.4,12.7,'das ist jetzt so die neueste Drohne'),(12.7,14.7,'und die soll er auf jeden Fall mal kennenlernen.'),
 (14.7+o3,16.2+o3,'Ich meine sogar,'),(16.2+o3,17.8+o3,'du hast da die Daten noch gar nicht'),(17.8+o3,19.2+o3,f'im {AM}Hoverpoint{W} eingegeben?'),
 (19.2+o3,20.5+o3,'Nein, die Daten sind noch nicht drin.'),
 (20.5+o4,22.2+o4,'Das heißt, die bekommst du nachher gleich'),(22.2+o4,24.7+o4,f'und dann ist auch die {AM}Hoverpoint-App'),
