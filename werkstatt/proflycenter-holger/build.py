@@ -39,7 +39,8 @@ def clip(src,a,b,out,audio=True):
     c=['ffmpeg','-v','error','-y','-ss',str(a),'-to',str(b),'-i',src,'-vf','scale=1080:1920,setsar=1,fps=30']+ENC
     c+=(AUD if audio else ['-an']);run(c+[out])
 def still(img,dur,out,zoom=True):
-    vf=f"zoompan=z='1+0.06*on/({int(dur*30)})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(dur*30)}:s=1080x1920:fps=30" if zoom else 'fps=30'
+    n=int(dur*30)
+    vf=f"scale=4320:7680:flags=lanczos,zoompan=z='1+0.05*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps=30" if zoom else 'fps=30'
     run(['ffmpeg','-v','error','-y','-loop','1','-i',img,'-t',str(dur),'-vf',vf]+ENC+['-an',out])
 def ass_time(t):
     h=int(t//3600);m=int(t%3600//60);s=t%60;return f"{h}:{m:02d}:{s:05.2f}"
