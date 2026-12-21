@@ -52,3 +52,4 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 - Karussell `uhrpost.html?s=0…8`, `python3 uhrpost.py` (9 Bilder 4:5).
 - Texte nennen kein Startdatum („Hoverpoint für Wear OS · Apple Watch folgt“).
 - 21.12. abends: drei weitere Reels (f Polarlichter/Kp, g „Ich fliege hier“, h Handy gegen Uhr). Uhr jetzt als echtes Foto: `watchP(id,n,da[,cx,cy,K])` mit Unsplash-Fotos `img/uhr/foto{3,9,0}.jpg` (Unsplash-Lizenz, frei nutzbar; IDs photo-1722153105551-cfea928e80de, photo-1722152845711-be94a0751c8c, photo-1787834964347-33cf5c999ca6). Bildschirm-Ellipse und Drehwinkel je Foto in `FP` (−13°, −20°, −2°). `frame.png`/`genwatch2.py` = gezeichnete Uhr, nicht mehr in Gebrauch.
+- 21.12. 20 Uhr: i Business-Kitzrettung, j Business-Einsatz (Uhr 1.3, Branch claude/uhr-business, StoreShots v13_*). Dynamische Uhr-Elemente über Q(id) je Uhr (doppelte IDs behoben).

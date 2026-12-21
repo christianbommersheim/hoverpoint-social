@@ -2,7 +2,7 @@ import json,numpy as np,sys,asyncio,subprocess,os
 from playwright.async_api import async_playwright
 # shot.py name mode ; mode: t1,t2,..  -> Kontaktbogen | full
 name,mode=sys.argv[1:3]
-W=json.load(open('warp.json')).get(name);page={'chat2':'chat','shopa':'shop','shopb':'shop','shopc':'shop','pfca':'pfc','pfcb':'pfc','pfcc':'pfc','pfcd':'pfc','bvcpa':'bvcp','bvcpb':'bvcp','bvcpc':'bvcp','bvcpd':'bvcp','neua':'neu','neub':'neu','uhra':'uhr','uhrb':'uhr','uhrc':'uhr','uhrd':'uhr','uhre':'uhr','uhrf':'uhr','uhrg':'uhr','uhrh':'uhr'}.get(name,name)
+W=json.load(open('warp.json')).get(name);page={'chat2':'chat','shopa':'shop','shopb':'shop','shopc':'shop','pfca':'pfc','pfcb':'pfc','pfcc':'pfc','pfcd':'pfc','bvcpa':'bvcp','bvcpb':'bvcp','bvcpc':'bvcp','bvcpd':'bvcp','neua':'neu','neub':'neu','uhra':'uhr','uhrb':'uhr','uhrc':'uhr','uhrd':'uhr','uhre':'uhr','uhrf':'uhr','uhrg':'uhr','uhrh':'uhr','uhri':'uhr','uhrj':'uhr'}.get(name,name)
 def wi(T):return float(np.interp(T,[w[1] for w in W],[w[0] for w in W])) if W else T
 async def main():
     async with async_playwright() as p:

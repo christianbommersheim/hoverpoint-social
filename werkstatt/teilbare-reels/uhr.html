@@ -74,6 +74,15 @@ S.dusk=`<div class=it><div style="position:absolute;top:80px;left:0;right:0" cla
 S.kp7=`<div class=it><div style="position:absolute;top:74px;left:0;right:0;font:600 30px Plex;color:#E2574C">Sonnensturm</div><div style="position:absolute;top:118px;left:0;right:0;font:700 120px Plex;color:#E2574C">Kp 7</div><div style="position:absolute;top:262px;left:60px;right:60px;font:600 30px/1.25 Plex">GPS kann ungenau werden</div><div style="position:absolute;top:340px;left:70px;right:70px;height:14px;border-radius:7px;background:linear-gradient(90deg,#2FAE6B,#E9A12A,#E2574C)"><div style="position:absolute;left:76%;top:-8px;width:8px;height:30px;border-radius:4px;background:#fff"></div></div></div>`;
 S.live=`<div class=it><div style="position:absolute;top:84px;left:0;right:0" class=wtit>Ich fliege hier</div><div id=lt style="position:absolute;top:140px;left:167px;width:120px;height:66px;border-radius:33px;background:#2a2f36"><div id=lk style="position:absolute;top:7px;left:7px;width:52px;height:52px;border-radius:26px;background:#cfd6de"></div></div><div id=ls style="position:absolute;top:236px;left:60px;right:60px;font:600 30px/1.3 Plex;color:#9aa4ae">Aus</div><div style="position:absolute;top:330px;left:70px;right:70px;font:500 24px/1.3 Plex;color:#6b747e">Anonym, endet von selbst</div></div>`;
 S.akku=`<div class=it><div style="position:absolute;top:96px;left:0;right:0;font:600 30px Plex;color:#cfd6de">Rest ca.</div><div style="position:absolute;top:130px;left:0;right:0;font:700 120px Plex;color:#4FC3D0">14 min</div><div style="position:absolute;top:286px;left:0;right:0;font:500 28px Plex;color:#9aa4ae">Akku 2 · Flug 12:08</div></div>`;
+
+S.alarm=`<div class=it><div style="position:absolute;top:70px;left:0;right:0;font:600 28px Plex;color:#F2A33A">🗓️ Neuer Einsatz</div><div style="position:absolute;top:112px;left:50px;right:50px;font:700 34px/1.2 Plex">Kitzsuche Wiese am Bach</div><div style="position:absolute;top:200px;left:0;right:0;font:500 28px Plex;color:#cfd6de">Morgen · 05:30</div>
+ <div id=al1 class=wchip style="position:absolute;top:262px;left:70px;width:150px;background:#1E9AA8;color:#fff;font-size:28px;padding:14px 0">Zusagen</div><div class=wchip style="position:absolute;top:262px;left:234px;width:150px;background:#2a2f36;color:#cfd6de;font-size:28px;padding:14px 0">Absagen</div>
+ <div id=al2 style="position:absolute;top:350px;left:0;right:0;font:600 26px Plex;color:#6CF0A4;opacity:0">✓ Du hast zugesagt</div></div>`;
+S.fund=`<div class=it><div style="position:absolute;top:70px;left:0;right:0;font:600 30px Plex;color:#E8742C">Kitz 1</div><svg id=farr class=a style="left:152px;top:112px" width=150 height=150 viewBox="-75 -75 150 150"><path d="M0 -68 L46 36 L0 14 L-46 36Z" fill="#E8742C"/></svg>
+ <div id=fdist style="position:absolute;top:262px;left:0;right:0;font:700 62px Plex">42 m</div>
+ <div id=fb1 class=wchip style="position:absolute;top:346px;left:92px;right:92px;background:#2FAE6B;color:#fff;font-size:28px;padding:12px 0">Gesichert</div><div id=fb2 class=wchip style="position:absolute;top:346px;left:92px;right:92px;background:#1d3b2c;color:#6CF0A4;font-size:28px;padding:12px 0;opacity:0">✓ Gesichert</div></div>`;
+S.ziel=`<div class=it><div style="position:absolute;top:74px;left:0;right:0" class=wtit>Zum Einsatzort</div><svg id=zarr class=a style="left:152px;top:116px" width=150 height=150 viewBox="-75 -75 150 150"><path d="M0 -68 L46 36 L0 14 L-46 36Z" fill="#4FC3D0"/></svg>
+ <div id=zdist style="position:absolute;top:266px;left:0;right:0;font:700 62px Plex">1,8 km</div><div style="position:absolute;top:346px;left:0;right:0;font:500 26px Plex;color:#9aa4ae">Treffpunkt Hofeinfahrt · 05:15</div></div>`;
 const it=k=>k.startsWith('img:')?`<div class=it><img src="img/uhr/${k.slice(4)}.png"></div>`:S[k];
 
 const W2=(id)=>watchP(id,[3,9,0][(+id.slice(1)||1)%3],.35);
@@ -245,6 +254,41 @@ R.h={bg:'linear-gradient(180deg,#14141A 0%,#2B2B38 100%)',dur:40,sc:[
 Object.assign(WD,{f:{f0:{it:['kp7'],sh:[1.2,3.0]},f1:{it:['kp','kp7'],sw:[3.4],sh:[4.0]}},
  g:{g1:{it:['live'],tap:[[2.4,227,173]]},g2:{it:['live'],tap:[[1.0,227,173]]}},
  h:{h1:{it:['akku']},h2:{it:['akku']},h3:{it:['vib'],sh:[1.0,2.8]}}});
+
+R.i={bg:'linear-gradient(180deg,#1A1408 0%,#5E4A1C 55%,#A8B86A 100%)',dur:52,sc:[
+ [0,5,`<div class="e h" data-a=-1 style="left:70px;top:250px;width:950px;font-size:104px;color:#fff">Die Drohne findet das Kitz. <span style="color:#F5C26B">Aber wo genau liegt es im hohen Gras?</span></div>
+  ${watchP('i0',9,-1,540,1180,.7)}`],
+ [5,13,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#F5C26B">5:24 Uhr · Wiese am Bach</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:92px;color:#fff">Jeder Fund landet sofort auf der Uhr.</div>
+  ${watchP('i1',3,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Offen, wer läuft hin, gesichert – für das ganze Team.</div>`],
+ [13,23,`<div class="e h" data-a=.2 style="left:70px;top:260px;width:940px;font-size:92px;color:#fff">Antippen. <span style="color:#F5C26B">Der Pfeil führt dich hin.</span></div>
+  ${watchP('i2',0,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Kurz vorm Ziel vibriert die Uhr. Hände frei für Handschuhe und Korb.</div>`],
+ [23,31,`<div class="e h" data-a=.2 style="left:70px;top:260px;width:940px;font-size:92px;color:#fff">Und wer ist wo?</div>
+  ${watchP('i3',9,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Helfer mit geteiltem Standort, mit Entfernung.</div>`],
+ [31,39,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#F5C26B">Für Vereine & Teams</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:92px;color:#fff">Einsatz, Funde, Team – in Hoverpoint Business.</div>
+  <div class="e card" data-a=1 style="left:70px;top:650px;width:940px;font:500 44px/1.45 Plex">✓ Einsatz planen und zusagen<br>✓ Funde live für alle<br>✓ Zeiten gehen in den Einsatzbericht<br>✓ Helfer ohne Konto per Treffpunkt-Link</div>`],
+ [39,45,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:96px;color:#fff">Jedes gerettete Kitz zählt. 🦌</div><div class="e t" data-a=.8 style="left:70px;top:560px;width:920px;color:#fff;font-size:48px">Die Saison beginnt im Frühjahr. Jetzt ist die Zeit, das Team aufzustellen.</div>${watchP('i5',3,.5,540,1180,.62)}`],
+ [45,52,`<div class="e h" data-a=.1 style="left:70px;top:290px;width:940px;font-size:96px;color:#fff">Bist du bei der Kitzrettung dabei?</div><div class="e t" data-a=.8 style="left:70px;top:620px;width:920px;color:#F5C26B;font-size:60px;font-weight:700">Verein oder Region in die Kommentare. 👇</div>
+  <div class="e t" data-a=1.3 style="left:70px;top:820px;width:920px;color:#fff;font-size:44px">Und schick das eurer Einsatzleitung.</div><img class=e data-a=.5 src=img/herz.png style="left:330px;top:980px;width:420px">
+  <div class="e foot" data-a=1.6 style="top:1500px;color:#fff;font-size:28px">Hoverpoint Business für Wear OS · Beispieldaten, Bildschirme teils nachgebaut</div>`]]};
+R.j={bg:'linear-gradient(180deg,#0B1424 0%,#1C3354 60%,#2F5C88 100%)',dur:50,sc:[
+ [0,5,`<div class="e h" data-a=-1 style="left:70px;top:250px;width:950px;font-size:104px;color:#fff">Drohnen-Team im Einsatz? <span style="color:#7FD3FF">Die WhatsApp-Gruppe kann einpacken.</span></div>
+  ${watchP('j0',3,-1,540,1180,.7)}`],
+ [5,13,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#7FD3FF">1 · Neuer Einsatz</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:92px;color:#fff">Die Uhr brummt. Ein Tipp: zugesagt.</div>
+  ${watchP('j1',9,.4)}`],
+ [13,21,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#7FD3FF">2 · Hinfahren</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:92px;color:#fff">Zeit, Ort, Treffpunkt – und der Weg.</div>
+  ${watchP('j2',0,.4)}`],
+ [21,29,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#7FD3FF">3 · Angekommen</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:92px;color:#fff">„Ich bin vor Ort“ – die Zeit läuft mit.</div>
+  ${watchP('j3',3,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Ankunft und Ende gehen direkt in den Einsatzbericht.</div>`],
+ [29,37,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#7FD3FF">4 · Vor dem Start</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:92px;color:#fff">Die Firmen-Checkliste am Handgelenk.</div>
+  ${watchP('j4',9,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Eure eigene Liste, abgehakt im ganzen Team.</div>`],
+ [37,44,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#7FD3FF">5 · Fertig</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:92px;color:#fff">Ein Tipp. Bericht und Unterschrift in der App.</div>
+  <div class="e card" data-a=1 style="left:70px;top:640px;width:940px;font:500 44px/1.45 Plex">✓ Einsätze mit Zu- und Absagen<br>✓ Zeiten automatisch im Bericht<br>✓ Firmen-Checklisten<br>✓ Live-Lage für die Einsatzleitung</div>
+  <div class="e foot" data-a=1.8 style="top:1180px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Hoverpoint Business – für Vereine, Firmen und Teams.</div>`],
+ [44,50,`<div class="e h" data-a=.1 style="left:70px;top:290px;width:940px;font-size:96px;color:#fff">Wie organisiert ihr eure Einsätze?</div><div class="e t" data-a=.8 style="left:70px;top:560px;width:920px;color:#7FD3FF;font-size:58px;font-weight:700">WhatsApp, Excel oder Zettel? 👇</div>
+  <div class="e t" data-a=1.3 style="left:70px;top:760px;width:920px;color:#fff;font-size:44px">Schick das deiner Einsatzleitung.</div><img class=e data-a=.5 src=img/zwinkert.png style="left:330px;top:920px;width:420px">
+  <div class="e foot" data-a=1.6 style="top:1500px;color:#fff;font-size:28px">Hoverpoint Business für Wear OS · Beispieldaten, Bildschirme teils nachgebaut</div>`]]};
+Object.assign(WD,{i:{i0:{it:['fund'],sh:[2.2]},i1:{it:['img:funde']},i2:{it:['img:funde','fund'],sw:[2.4],tap:[[1.8,227,230]],sh:[6.2]},i3:{it:['img:team']},i5:{it:['fund']}},
+ j:{j0:{it:['alarm'],sh:[1.0,2.6]},j1:{it:['alarm'],sh:[.8],tap:[[3.0,145,292]]},j2:{it:['img:einsatz','ziel'],sw:[3.0]},j3:{it:['img:vor_ort']},j4:{it:['img:checkliste']}}});
 const C=R[V],WW=WD[V];document.body.style.background=C.bg;
 root.innerHTML=C.sc.map(([a,b,h],i)=>`<div class=sc id=s${i}>${h}</div>`).join('');window.DUR=C.dur;
 for(const id in WW)$(id+'v').innerHTML=WW[id].it.map(it).join('');
@@ -255,9 +299,14 @@ function uw(id,u){const w=WW[id];if(!w)return;const its=$(id+'v').children;let p
  let s=0;(w.sh||[]).forEach(t=>{const k=u-t;if(k>0&&k<.7)s=Math.sin(k*90)*14*(1-k/.7)});$(id).style.translate=s+'px 0';if($(id+'bg'))$(id+'bg').style.translate=s+'px 0';
  [0,1].forEach(j=>{const b=$(id+'b'+j);let o=0;(w.sh||[]).forEach(t=>{const k=u-t-j*.08;if(k>0&&k<.7)o=Math.max(o,(1-k/.7))});b.style.opacity=o});
  if(id=='i7'||id=='e1'||id=='e2'||id=='e0'){const k=id=='e2'?.85+.15*eio(pr(u,0,6)):id=='e0'?0:eio(pr(u,.3,id=='e1'?9:5.5)),x=L(120,40,k),y=L(-120,-30,k);$('heli').setAttribute('transform',`translate(${x} ${y})`);$('rl').textContent='CHX16 · '+(L(4.8,1.6,k)).toFixed(1).replace('.',',')+' km · 450 m'}
- if(id=='g1'||id=='g2'){const t0=id=='g1'?2.5:1.1,k=eio(pr(u,t0,.3));$('lt').style.background=k>.5?'#1E9AA8':'#2a2f36';$('lk').style.left=7+54*k+'px';$('ls').textContent=k>.5?'An · andere sehen dich':'Aus';$('ls').style.color=k>.5?'#6CF0A4':'#9aa4ae'}
- if(id=='i8'){$('arr').style.rotate=(Math.sin(u*1.3)*18-8)+'deg';$('dist').textContent=Math.round(L(320,40,eio(pr(u,.6,4.6))))+' m'}
- if(id=='i9'||id=='c2'){const k=pr(u,2.5,.3);$('bk1').style.opacity=1-k;$('bk2').style.opacity=k}}
+ const Q=x=>$(id).querySelector('#'+x);
+ if(id=='g1'||id=='g2'){const t0=id=='g1'?2.5:1.1,k=eio(pr(u,t0,.3));Q('lt').style.background=k>.5?'#1E9AA8':'#2a2f36';Q('lk').style.left=7+54*k+'px';Q('ls').textContent=k>.5?'An · andere sehen dich':'Aus';Q('ls').style.color=k>.5?'#6CF0A4':'#9aa4ae'}
+ if(id=='i0'||id=='i5'){Q('fdist').textContent='42 m';Q('fb1').style.opacity=1;Q('fb2').style.opacity=0}
+ if(id=='i2'){const k=eio(pr(u,3,3.4));Q('farr').style.rotate=(Math.sin(u*1.4)*14+10)+'deg';Q('fdist').textContent=Math.round(L(42,2,k))+' m';const g=pr(u,7.3,.3);Q('fb1').style.opacity=1-g;Q('fb2').style.opacity=g}
+ if(id=='j1'){const k=pr(u,3.1,.3);Q('al1').style.opacity=1;Q('al2').style.opacity=k}
+ if(id=='j2'){Q('zarr').style.rotate=(Math.sin(u*1.1)*12-6)+'deg';Q('zdist').textContent=(L(1.8,1.2,eio(pr(u,3.4,4)))).toFixed(1).replace('.',',')+' km'}
+ if(id=='i8'){Q('arr').style.rotate=(Math.sin(u*1.3)*18-8)+'deg';Q('dist').textContent=Math.round(L(320,40,eio(pr(u,.6,4.6))))+' m'}
+ if(id=='i9'||id=='c2'){const k=pr(u,2.5,.3);Q('bk1').style.opacity=1-k;Q('bk2').style.opacity=k}}
 const M=[['d','Hey. Ich bin’s. Oben. 🚁',.8,'winkt'],['i','Seh dich doch.',2.4],['d','Nein. Du schaust aufs Handy.',3.8,'traurig'],['d','Seit 6 Minuten.',5.4,'traurig'],['i','Ich check nur den Akku!',7.2],['d','Den kenn ich. Schau MICH an. 😤',8.8,'schreck'],['i','Und der Wind?',10.8],['d','Spürst du den nicht?',12.2,'zwinkert'],['i','…',14.0],['d','Zieh die Uhr an. Die brummt, wenn’s eng wird. 💙',15.4,'herz'],['i','Und dann schau ich nur noch dich an?',18.4],['d','Na endlich. 😎',20.0,'cool']];
 let els=[],ty;if(V=='c'){els=M.map(m=>{const e=document.createElement('div');e.className='b b'+m[0];e.textContent=m[1];$('li').append(e);return e});ty=document.createElement('div');ty.className='b bd';ty.innerHTML='<i class=dot></i><i class=dot></i><i class=dot></i>';$('li').append(ty)}
 function chat(t){let av='froh',typing=false;M.forEach((m,i)=>{const e=els[i],v=t>=m[2];e.style.display=v?'block':'none';if(v){e.style.scale=L(.6,1,back(pr(t,m[2],.22)));e.style.transformOrigin=m[0]=='i'?'100% 100%':'0 100%';if(m[3])av=m[3]}else if(m[0]=='d'&&t>m[2]-.8&&(!i||t>=M[i-1][2]+.3))typing=true});
