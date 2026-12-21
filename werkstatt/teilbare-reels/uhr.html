@@ -10,7 +10,7 @@
 #top img{height:60px}#top b{font:800 40px Arch;color:#fff;letter-spacing:-.01em}
 .card{background:#fff;border-radius:36px;color:#14213D;padding:30px 38px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 /* Uhr */
-.wt{position:absolute}
+.wt{position:absolute;z-index:1}.sc>.e:not(.wt),.sc>.a{z-index:3}.h,.t,.k,.foot,.card{z-index:3}
 .st{position:absolute;border-radius:46px;background:linear-gradient(90deg,#15181c,#2b3037 45%,#1b1f24);box-shadow:inset 0 0 0 3px rgba(255,255,255,.04)}
 .st i{position:absolute;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:11px;background:#0c0e11}
 .cs{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#7a818b,#2d3238 48%,#111417 72%);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 4px rgba(255,255,255,.08)}
@@ -35,14 +35,21 @@
 <script>
 const V=new URLSearchParams(location.search).get('v')||'a';
 // Uhr: id, Durchmesser, x, y
-const watch=(id,D,x,y,da)=>{const sw=D*.56,sh=D*.46,sd=D*.8,bz=D*.9;return `<div class="wt e" id=${id} data-a=${da} style="left:${x}px;top:${y}px;width:${D}px;height:${D}px">
- <div class=st style="left:${(D-sw)/2}px;top:${-sh+D*.18}px;width:${sw}px;height:${sh}px;border-radius:46px 46px 30px 30px"></div>
- <div class=st style="left:${(D-sw)/2}px;top:${D-D*.18}px;width:${sw}px;height:${sh}px;border-radius:30px 30px 46px 46px">${[.45,.62,.79].map(k=>`<i style="top:${k*sh}px"></i>`).join('')}</div>
- <div class=bt style="left:${D-10}px;top:${D*.3}px;height:${D*.14}px"></div><div class=bt style="left:${D-10}px;top:${D*.56}px;height:${D*.14}px"></div>
- <div class=cs style="left:0;top:0;width:${D}px;height:${D}px"></div>
- <div class=bz style="left:${(D-bz)/2}px;top:${(D-bz)/2}px;width:${bz}px;height:${bz}px"></div>
+const watch=(id,D,x,y,da)=>{const k=D/600,sd=480*k;return `<div class="wt e" id=${id} data-a=${da} style="left:${x}px;top:${y}px;width:${D}px;height:${D}px">
+ <img src=img/uhr/frame.png style="position:absolute;left:${-200*k}px;top:${-700*k}px;width:${1000*k}px;filter:drop-shadow(0 ${30*k}px ${40*k}px rgba(0,0,0,.55))">
  <div class=sr style="left:${(D-sd)/2}px;top:${(D-sd)/2}px;width:${sd}px;height:${sd}px"><div class=sv id=${id}v style="scale:${sd/454}"></div></div>
- ${[0,1].map(k=>`<div class=vb id=${id}b${k} style="left:${-30-k*40}px;top:${-30-k*40}px;width:${D+60+k*80}px;height:${D+60+k*80}px"></div>`).join('')}
+ <img src=img/uhr/glare.png style="position:absolute;left:${-200*k}px;top:${-700*k}px;width:${1000*k}px;pointer-events:none">
+ ${[0,1].map(j=>`<div class=vb id=${id}b${j} style="left:${-30-j*40}px;top:${-30-j*40}px;width:${D+60+j*80}px;height:${D+60+j*80}px"></div>`).join('')}
+ <div class=tap id=${id}t></div></div>`};
+
+const FP={3:[540,1001,364,347,-13],9:[540,1010,404,407,-20],0:[540,948,360,358,-2]};
+const watchP=(id,n,da,cx=540,cy=1095,K=.82)=>{const[fx,fy,frx,fry,fa]=FP[n],rx=frx*K,ry=fry*K,sx=2*rx/454,sy=2*ry/454,il=cx-fx*K,itp=cy-fy*K;return `<div class=bgp id=${id}bg style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src=img/uhr/foto${n}.jpg style="position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;filter:blur(28px) brightness(.55);display:${K<.7?"none":"block"}">
+ <img src=img/uhr/foto${n}.jpg style="position:absolute;left:${il}px;top:${itp}px;width:${1080*K}px;height:${1920*K}px;-webkit-mask-image:radial-gradient(ellipse 51% 41% at ${(fx/1080*100).toFixed(1)}% ${(fy/1920*100).toFixed(1)}%,#000 55%,transparent 100%)">
+ <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 30%,rgba(0,0,0,0) 42%,rgba(0,0,0,0) 72%,rgba(0,0,0,.7) 100%)"></div></div>
+ <div class="wt" id=${id} style="left:${cx-rx}px;top:${cy-ry}px;width:${2*rx}px;height:${2*ry}px">
+ <div class=sr data-a=${fa} style="left:0;top:0;width:${2*rx}px;height:${2*ry}px;filter:brightness(.93) contrast(1.04);transform:rotate(${fa}deg)"><div class=sv id=${id}v data-sx=${sx} data-sy=${sy} style="transform:scale(${sx},${sy})"></div>
+  <div style="position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 ${rx*.12}px ${rx*.03}px rgba(0,0,0,.85);background:radial-gradient(ellipse at 30% 22%,rgba(255,255,255,.13),rgba(255,255,255,0) 45%)"></div></div>
+ ${[0,1].map(j=>`<div class=vb id=${id}b${j} style="left:${-30-j*40}px;top:${-30-j*40}px;width:${2*rx+60+j*80}px;height:${2*ry+60+j*80}px"></div>`).join('')}
  <div class=tap id=${id}t></div></div>`};
 // nachgebaute Uhr-Bildschirme (454 px), Stil wie die echte App
 const S={
@@ -63,9 +70,13 @@ S.vib=S.vib;
 
 S.sun=`<div class=it><div style="position:absolute;top:80px;left:0;right:0;font:600 30px Plex;color:#F2A33A">Sonnenuntergang</div><div style="position:absolute;top:122px;left:0;right:0;font:700 110px Plex">15 min</div><div style="position:absolute;top:262px;left:0;right:0;font:600 32px Plex">um 16:27</div><div style="position:absolute;top:318px;left:80px;right:80px;font:500 26px/1.3 Plex;color:#9aa4ae">Jetzt ist dein Licht.</div></div>`;
 S.dusk=`<div class=it><div style="position:absolute;top:80px;left:0;right:0" class=wtit>Licht & GPS</div><div style="position:absolute;top:130px;left:0;right:0;font:600 30px Plex;color:#cfd6de">Dämmerung endet</div><div style="position:absolute;top:172px;left:0;right:0;font:700 100px Plex">17:08</div><div style="position:absolute;top:300px;left:70px;right:70px;font:500 26px/1.3 Plex;color:#9aa4ae">Danach: Nachtflug</div></div>`;
+
+S.kp7=`<div class=it><div style="position:absolute;top:74px;left:0;right:0;font:600 30px Plex;color:#E2574C">Sonnensturm</div><div style="position:absolute;top:118px;left:0;right:0;font:700 120px Plex;color:#E2574C">Kp 7</div><div style="position:absolute;top:262px;left:60px;right:60px;font:600 30px/1.25 Plex">GPS kann ungenau werden</div><div style="position:absolute;top:340px;left:70px;right:70px;height:14px;border-radius:7px;background:linear-gradient(90deg,#2FAE6B,#E9A12A,#E2574C)"><div style="position:absolute;left:76%;top:-8px;width:8px;height:30px;border-radius:4px;background:#fff"></div></div></div>`;
+S.live=`<div class=it><div style="position:absolute;top:84px;left:0;right:0" class=wtit>Ich fliege hier</div><div id=lt style="position:absolute;top:140px;left:167px;width:120px;height:66px;border-radius:33px;background:#2a2f36"><div id=lk style="position:absolute;top:7px;left:7px;width:52px;height:52px;border-radius:26px;background:#cfd6de"></div></div><div id=ls style="position:absolute;top:236px;left:60px;right:60px;font:600 30px/1.3 Plex;color:#9aa4ae">Aus</div><div style="position:absolute;top:330px;left:70px;right:70px;font:500 24px/1.3 Plex;color:#6b747e">Anonym, endet von selbst</div></div>`;
+S.akku=`<div class=it><div style="position:absolute;top:96px;left:0;right:0;font:600 30px Plex;color:#cfd6de">Rest ca.</div><div style="position:absolute;top:130px;left:0;right:0;font:700 120px Plex;color:#4FC3D0">14 min</div><div style="position:absolute;top:286px;left:0;right:0;font:500 28px Plex;color:#9aa4ae">Akku 2 · Flug 12:08</div></div>`;
 const it=k=>k.startsWith('img:')?`<div class=it><img src="img/uhr/${k.slice(4)}.png"></div>`:S[k];
 
-const W2=(id)=>watch(id,500,290,800,.35);
+const W2=(id)=>watchP(id,[3,9,0][(+id.slice(1)||1)%3],.35);
 const IT=[
  ['Flugampel auf einen Blick','Grün, gelb oder rot – bevor du auspackst.',{it:['img:start']}],
  ['Wind auch in 120 m Höhe','Böen, Regen, Temperatur. Wind in Flughöhe mit Pro.',{it:['img:2_wetter']}],
@@ -83,7 +94,7 @@ const R={
 a:{bg:'linear-gradient(180deg,#05131D 0%,#0B3B47 55%,#14777C 100%)',dur:TB+12,sc:[
  [0,T0,`<div class="e h" data-a=-1 style="left:70px;top:250px;width:950px;font-size:100px;color:#fff">Ich hab meine Drohnen-App auf die <span style="color:#7FE7D9">Uhr</span> gebracht.</div>
   <div class="e t" data-a=-1 style="left:70px;top:600px;width:920px;color:#FFD58A;font-size:58px;font-weight:700">10 Dinge, die sie im Flug für dich erledigt 👇</div>
-  ${watch('h0',480,300,1000,-1)}`],
+  ${watchP('h0',3,-1)}`],
  ...IT.map(([t,sub],i)=>[T0+i*ST,T0+(i+1)*ST,`<div class="e" data-a=-1 style="left:70px;top:236px;font:900 150px/1 Arch;color:transparent;-webkit-text-stroke:4px #7FE7D9">${i+1}</div><div class="e k" data-a=-1 style="left:${i<9?190:290}px;top:290px;color:#7FE7D9">von 10</div>
   <div class="e h" data-a=.1 style="left:70px;top:420px;width:940px;font-size:88px;color:#fff">${t}</div>
   ${W2('i'+i)}
@@ -98,16 +109,16 @@ a:{bg:'linear-gradient(180deg,#05131D 0%,#0B3B47 55%,#14777C 100%)',dur:TB+12,sc
 b:{bg:'linear-gradient(180deg,#2A1408 0%,#7A3514 55%,#D9782E 100%)',dur:52,sc:[
  [0,5,`<div class="e h" data-a=-1 style="left:70px;top:250px;width:950px;font-size:118px;color:#fff">„Ihren Nachweis, bitte.“</div>
   <div class="e t" data-a=-1 style="left:70px;top:560px;width:920px;color:#FFD58A;font-size:58px;font-weight:700">Deine Drohne: in der Luft.<br>Dein Handy: im Auto. 🙃</div>
-  ${watch('w0',460,310,1040,-1)}`],
+  ${watchP('w0',9,-1)}`],
  [5,15,`<div class="e h" data-a=.1 style="left:70px;top:250px;width:940px;font-size:104px;color:#fff">Was machst du?</div>
   ${[['A','Zum Auto rennen.','(Die Drohne fliegt ja noch …)'],['B','Diskutieren.','„Ich hab das aber gemacht!“'],['C','Auf die Uhr schauen.','Ernsthaft?']].map(([l,a,b],i)=>`<div class="e card opt" data-a=${.8+i*.9} data-i=${i} style="left:70px;top:${480+i*250}px;width:940px;height:210px;display:flex;align-items:center;gap:34px"><div style="width:120px;height:120px;border-radius:60px;background:#D9782E;color:#fff;font:900 70px/120px Arch;text-align:center;flex:none">${l}</div><div><div style="font:800 54px Arch">${a}</div><div style="font:500 34px Plex;color:#5B6475">${b}</div></div></div>`).join('')}
   <div class="e t" data-a=3.6 style="left:70px;top:1260px;width:920px;color:#FFD58A;font-size:52px;font-weight:700">Schreib A, B oder C. 👇</div>
   <div class=a id=cdw style="left:800px;top:1230px;width:150px;height:150px"><svg width=150 height=150><circle cx=75 cy=75 r=62 fill=none stroke="rgba(255,255,255,.2)" stroke-width=12 /><circle id=cd cx=75 cy=75 r=62 fill=none stroke="#FFD58A" stroke-width=12 stroke-linecap=round transform="rotate(-90 75 75)" stroke-dasharray="390 400"/></svg><div id=cdn class=a style="left:0;right:0;top:36px;text-align:center;font:900 70px Arch;color:#fff"></div></div>`],
  [15,23,`<div class="e h" data-a=.1 style="left:70px;top:250px;width:940px;font-size:104px;color:#fff"><span style="color:#FFD58A">C.</span> Natürlich.</div>
-  ${watch('w1',520,280,700,.4)}
+  ${watchP('w1',0,.4)}
   <div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">„Nachweise“ antippen – der QR-Code ist da.</div>`],
  [23,33,`<div class="e h" data-a=.1 style="left:70px;top:250px;width:940px;font-size:104px;color:#fff">Scannen. Fertig.</div>
-  ${watch('w2',430,90,680,.3)}
+  ${watchP('w2',3,.3,330,950,.55)}
   <div class="e" data-a=1.2 style="left:600px;top:540px;width:390px;height:780px;background:#0E1420;border-radius:52px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.4)"><div style="background:#fff;border-radius:38px;height:748px;padding:30px 26px;color:#14213D;font-family:Plex">
    <div style="font:800 30px Arch">Nachweis</div><div style="font:500 22px Plex;color:#5B6475;margin-bottom:16px">web.hoverpoint.info</div>
    ${[['Pilot','Max Muster'],['Kompetenz','A1/A3 ✓'],['Betreiber-Nr.','DEU…'],['Versicherung','✓ hinterlegt'],['Drohne','DJI Mini 4 Pro']].map(([a,b],i)=>`<div class=row data-i=${i} style="border-top:2px solid #EEF0F4;padding:14px 0"><div style="font:500 20px Plex;color:#8A90A0">${a}</div><div style="font:700 28px Plex">${b}</div></div>`).join('')}
@@ -118,7 +129,7 @@ b:{bg:'linear-gradient(180deg,#2A1408 0%,#7A3514 55%,#D9782E 100%)',dur:52,sc:[
   <div class="e card" data-a=1 style="left:70px;top:640px;width:940px;font:500 44px/1.4 Plex">✓ Einmal übers Handy anmelden<br>✓ Dann über WLAN oder LTE der Uhr<br>✓ Link verfällt nach kurzer Zeit<br>✓ Kostenlos in der Uhr-App</div>
   <div class="e foot" data-a=2 style="top:1250px;color:#fff;font-size:28px">Welche Unterlagen du beim Fliegen dabeihaben musst, regelt dein Land. Der QR-Code zeigt deine Angaben aus der App.</div>`],
  [41,46,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:100px;color:#fff">Kein Suchen. Kein Handy. <span style="color:#FFD58A">Nur dein Handgelenk.</span></div>
-  ${watch('w3',420,330,900,.6)}`],
+  ${watchP('w3',3,.6)}`],
  [46,52,`<div class="e h" data-a=.1 style="left:70px;top:290px;width:940px;font-size:100px;color:#fff">Wurdest du beim Fliegen schon mal kontrolliert?</div><div class="e t" data-a=.8 style="left:70px;top:860px;width:920px;color:#FFD58A;font-size:60px;font-weight:700">Ja oder nein – in die Kommentare. 👇</div>
   <div class="e t" data-a=1.3 style="left:70px;top:1040px;width:920px;color:#fff;font-size:44px">Und schick das dem, der seine Unterlagen immer vergisst.</div><img class=e data-a=.5 src=img/lacht.png style="left:350px;top:1180px;width:380px">
   <div class="e foot" data-a=1.6 style="top:1520px;color:#fff;font-size:28px">Hoverpoint für Wear OS · Apple Watch folgt</div>`],
@@ -131,33 +142,33 @@ R.c={bg:'linear-gradient(180deg,#2A1260 0%,#5B2BC8 100%)',dur:44,sc:[
  [0,24,`<div class="e h" data-a=-1 style="left:70px;top:230px;width:950px;font-size:80px;color:#fff">Deine Drohne schreibt dir. <span style="color:#FFC93C">Mitten im Flug.</span></div>
   <div class="e ph" data-a=-1 style="left:60px;top:470px;width:960px;height:1090px;padding:18px"><div class=scr style="height:1054px;background:#EFEAFB"><div class=a style="left:0;right:0;top:0;height:130px;background:#1B0E40;z-index:3"><div class=a style="left:26px;top:16px;width:98px;height:98px;border-radius:50px;background:#7A5AF8;overflow:hidden"><img id=av class=a style="width:116px;left:-9px;top:14px" src=img/froh.png></div><div class=a style="left:144px;top:18px;font:800 46px Arch;color:#fff">Drohnie</div><div id=st class=a style="left:144px;top:74px;font:500 30px Plex;color:#C9B8FF">online · 80 m über dir</div></div><div id=li class=a style="left:0;right:0;padding:0 26px"></div></div></div>`],
  [24,32,`<div class="e h" data-a=.1 style="left:70px;top:250px;width:940px;font-size:92px;color:#fff">Augen oben. <span style="color:#FFC93C">Infos am Handgelenk.</span></div>
-  ${watch('c1',500,290,780,.4)}
+  ${watchP('c1',9,.4)}
   <div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Akku, Rückweg, Flugwetter – die Uhr brummt, wenn’s eng wird.</div>`],
  [32,38,`<div class="e h" data-a=.1 style="left:70px;top:250px;width:940px;font-size:92px;color:#fff">Und nach der Landung: ein Tipp.</div>
-  ${watch('c2',500,290,780,.4)}
+  ${watchP('c2',0,.4)}
   <div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Flug steht im Flugbuch.</div>`],
  [38,44,`<div class="e h" data-a=.1 style="left:70px;top:280px;width:940px;font-size:96px;color:#fff">Wie oft schaust du im Flug aufs Handy?</div><div class="e t" data-a=.8 style="left:70px;top:740px;width:920px;color:#FFC93C;font-size:60px;font-weight:700">Ehrliche Zahl in die Kommentare. 👇</div>
   <div class="e t" data-a=1.3 style="left:70px;top:930px;width:920px;color:#fff;font-size:44px">Und schick das dem, der nie hochschaut.</div><img class=e data-a=.5 src=img/herz.png style="left:310px;top:1060px;width:460px">
   <div class="e foot" data-a=1.6 style="top:1520px;color:#fff;font-size:28px">Hoverpoint für Wear OS · Apple Watch folgt</div>`]]};
 R.d={bg:'linear-gradient(180deg,#1B1446 0%,#8A3D6B 50%,#F2A33A 100%)',dur:36,sc:[
  [0,5,`<div class="e h" data-a=-1 style="left:70px;top:260px;width:950px;font-size:116px;color:#fff">Golden Hour verpasst? <span style="color:#FFD58A">Schon wieder?</span></div>
-  ${watch('d0',480,300,1000,-1)}`],
+  ${watchP('d0',3,-1)}`],
  [5,13,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#FFD58A">Auf der Uhr</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:96px;color:#fff">Wann das Licht golden wird.</div>
-  ${watch('d1',500,290,790,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Für deinen Standort, jeden Tag neu.</div>`],
+  ${watchP('d1',9,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Für deinen Standort, jeden Tag neu.</div>`],
  [13,21,`<div class="e h" data-a=.2 style="left:70px;top:280px;width:940px;font-size:96px;color:#fff">15 Minuten vor Sonnenuntergang <span style="color:#FFD58A">tippt sie dich an.</span></div>
-  ${watch('d2',500,290,800,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Akku rein, Drohne hoch – jetzt.</div>`],
+  ${watchP('d2',0,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Akku rein, Drohne hoch – jetzt.</div>`],
  [21,29,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#FFD58A">Und danach?</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:96px;color:#fff">Nachtflug braucht ein grünes Blinklicht.</div>
-  ${watch('d3',500,290,800,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Ein Blick genügt: Wann ist es dunkel?</div><div class="e foot" data-a=1.3 style="top:1530px;color:#fff;font-size:26px">Offene Kategorie, EU-Regeln, Stand Dezember 2026, vereinfacht.</div>`],
+  ${watchP('d3',3,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Ein Blick genügt: Wann ist es dunkel?</div><div class="e foot" data-a=1.3 style="top:1530px;color:#fff;font-size:26px">Offene Kategorie, EU-Regeln, Stand Dezember 2026, vereinfacht.</div>`],
  [29,36,`<div class="e h" data-a=.1 style="left:70px;top:290px;width:940px;font-size:100px;color:#fff">Sonnenaufgang oder Sonnenuntergang?</div><div class="e t" data-a=.8 style="left:70px;top:740px;width:920px;color:#FFD58A;font-size:60px;font-weight:700">Was fliegst du lieber? 👇</div>
   <div class="e t" data-a=1.3 style="left:70px;top:860px;width:920px;color:#fff;font-size:44px">Und schick das dem, der immer zu spät kommt.</div><img class=e data-a=.5 src=img/cool.png style="left:310px;top:1020px;width:460px">
   <div class="e foot" data-a=1.6 style="top:1520px;color:#fff;font-size:28px">Hoverpoint für Wear OS · Apple Watch folgt · Bildschirme teils nachgebaut</div>`]]};
 R.e={bg:'linear-gradient(180deg,#0A0F1A 0%,#1A2740 60%,#3A2030 100%)',dur:42,sc:[
- [0,5,`<div class="e h" data-a=-1 style="left:70px;top:260px;width:950px;font-size:112px;color:#fff">Den Hubschrauber hörst du erst, <span style="color:#F2A33A">wenn er schon da ist.</span></div>
-  ${watch('e0',460,310,1040,-1)}`],
+ [0,5,`<div class="e h" data-a=-1 style="left:70px;top:260px;width:950px;font-size:90px;color:#fff">Den Hubschrauber hörst du erst, <span style="color:#F2A33A">wenn er schon da ist.</span></div>
+  ${watchP('e0',9,-1)}`],
  [5,15,`<div class="e h" data-a=.2 style="left:70px;top:260px;width:940px;font-size:96px;color:#fff">Deine Uhr sieht ihn vorher.</div>
-  ${watch('e1',540,270,700,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Flugverkehr per ADS-B: Richtung, Abstand, Höhe. Norden ist oben.</div>`],
+  ${watchP('e1',0,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Flugverkehr per ADS-B: Richtung, Abstand, Höhe. Norden ist oben.</div>`],
  [15,23,`<div class="e h" data-a=.2 style="left:70px;top:260px;width:940px;font-size:96px;color:#fff">Im Warnbereich <span style="color:#F2A33A">brummt sie.</span></div>
-  ${watch('e2',540,270,700,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Radius und Höhe stellst du in der App ein.</div>`],
+  ${watchP('e2',3,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Radius und Höhe stellst du in der App ein.</div>`],
  [23,31,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#F2A33A">Und dann?</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:96px;color:#fff">Bemannte Luftfahrt hat immer Vorrang.</div>
   <div class="e card" data-a=1 style="left:70px;top:660px;width:940px;font:500 46px/1.4 Plex">↓ Sinken<br>↔ Abstand halten<br>⏚ Im Zweifel landen</div>
   <div class="e foot" data-a=1.8 style="top:1160px;color:#fff;font-size:28px">Offene Kategorie, EU-Verordnung 2019/947, vereinfacht.</div>`],
@@ -170,16 +181,70 @@ R.e={bg:'linear-gradient(180deg,#0A0F1A 0%,#1A2740 60%,#3A2030 100%)',dur:42,sc:
 Object.assign(WD,{c:{c1:{it:['vib'],sh:[1.2,3.4]},c2:{it:['buch'],tap:[[2.6,227,290]]}},
  d:{d0:{it:['img:licht_gps']},d1:{it:['img:licht_gps']},d2:{it:['sun'],sh:[1.4,3.2]},d3:{it:['dusk']}},
  e:{e0:{it:['radar']},e1:{it:['radar']},e2:{it:['radar'],sh:[1.0,2.6,4.2]}}});
+
+R.f={bg:'linear-gradient(180deg,#020814 0%,#0B2A3A 45%,#1C6B55 75%,#5B2A6E 100%)',dur:47,sc:[
+ [0,5,`<div class="e h" data-a=-1 style="left:70px;top:250px;width:950px;font-size:108px;color:#fff">Polarlichter über Deutschland? <span style="color:#7CF0A9">Dann pass mit der Drohne auf.</span></div>
+  ${watchP('f0',9,-1)}`],
+ [5,14,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#7CF0A9">Was steckt dahinter?</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:92px;color:#fff">Ein Sonnensturm. Gemessen im Kp-Index.</div>
+  <div class="e card" data-a=1.2 style="left:70px;top:660px;width:940px;font:500 44px/1.4 Plex">${[['0–3','ruhig','#2FAE6B'],['4–5','unruhig bis Sturm','#E9A12A'],['6–9','starker Sturm','#E2574C']].map(([a,b,c])=>`<div style="display:flex;align-items:center;gap:26px;padding:10px 0"><span style="background:${c};color:#fff;border-radius:999px;padding:6px 22px;font:800 40px Arch;min-width:150px;text-align:center">Kp ${a}</span>${b}</div>`).join('')}</div>
+  <div class="e foot" data-a=2 style="top:1130px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Bei sehr starken Stürmen sind Polarlichter sogar bei uns zu sehen.</div>`],
+ [14,23,`<div class="e h" data-a=.2 style="left:70px;top:260px;width:940px;font-size:92px;color:#fff">Und deine Drohne? <span style="color:#7CF0A9">Navigiert per GPS.</span></div>
+  <div class="e t" data-a=1 style="left:70px;top:560px;width:920px;color:#fff;font-size:48px">Bei hohem Kp kann das Satellitensignal ungenauer werden: Position driftet, Rückkehr-Punkt sitzt daneben.</div>
+  <div class="e foot" data-a=2 style="top:1000px;color:#fff;font-size:28px">Vereinfacht. Wie stark es wirkt, hängt von Ort, Drohne und Sturm ab.</div>`],
+ [23,31,`<div class="e h" data-a=.2 style="left:70px;top:260px;width:940px;font-size:92px;color:#fff">Deine Uhr kennt den Kp-Wert.</div>
+  ${watchP('f1',0,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Ab Kp 4 warnt Hoverpoint – auf der Uhr und in der App.</div>`],
+ [31,39,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#7CF0A9">Bei hohem Kp</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:92px;color:#fff">Drei Dinge, die du tun kannst.</div>
+  <div class="e card" data-a=1 style="left:70px;top:620px;width:940px;font:500 46px/1.45 Plex">① In Sichtweite und niedrig bleiben<br>② Rückkehr-Punkt vor dem Start prüfen<br>③ Im Zweifel: Polarlichter vom Boden genießen 😉</div>`],
+ [39,47,`<div class="e h" data-a=.1 style="left:70px;top:290px;width:940px;font-size:100px;color:#fff">Hast du schon mal Polarlichter gesehen?</div><div class="e t" data-a=.8 style="left:70px;top:760px;width:920px;color:#7CF0A9;font-size:60px;font-weight:700">Wo? Ort in die Kommentare. 👇</div>
+  <div class="e t" data-a=1.3 style="left:70px;top:880px;width:920px;color:#fff;font-size:44px">Und schick das jemandem, der nachts fliegen will.</div><img class=e data-a=.5 src=img/zwinkert.png style="left:330px;top:1040px;width:420px">
+  <div class="e foot" data-a=1.6 style="top:1520px;color:#fff;font-size:28px">Hoverpoint für Wear OS · Apple Watch folgt · Bildschirme teils nachgebaut</div>`]]};
+R.g={bg:'linear-gradient(180deg,#0E2A12 0%,#2F6B2A 55%,#9BBF4A 100%)',dur:44,sc:[
+ [0,5,`<div class="e h" data-a=-1 style="left:70px;top:250px;width:950px;font-size:112px;color:#fff">Zwei Drohnen. Ein Feld. <span style="color:#FFE27A">Keiner weiß vom anderen.</span></div>
+  <div class="e" data-a=-1 style="left:0;top:820px;width:1080px;height:600px">${[[240,140,0],[760,300,1]].map(([x,y,k])=>`<div class=a id=dr${k} style="left:${x}px;top:${y}px">${'<svg width=220 height=80 viewBox="-110 -40 220 80"><rect x=-28 y=-11 width=56 height=24 rx=10 fill="#0B1D3A"/><rect x=-90 y=-4 width=180 height=8 rx=4 fill="#0B1D3A"/><ellipse cx=-90 cy=-12 rx=30 ry=6 fill="#0B1D3A" opacity=".5"/><ellipse cx=90 cy=-12 rx=30 ry=6 fill="#0B1D3A" opacity=".5"/></svg>'}</div>`).join('')}</div>`],
+ [5,14,`<div class="e h" data-a=.2 style="left:70px;top:260px;width:940px;font-size:92px;color:#fff">Ein Tipp auf der Uhr: <span style="color:#FFE27A">„Ich fliege hier“.</span></div>
+  ${watchP('g1',3,.4)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Anonym, ohne Namen. Endet nach dem Flug von selbst.</div>`],
+ [14,24,`<div class="e h" data-a=.2 style="left:70px;top:260px;width:940px;font-size:92px;color:#fff">Andere Piloten sehen dich in der App.</div>
+  <div class="e ph" data-a=.6 style="left:190px;top:520px;width:700px;height:860px;padding:20px"><div class=scr style="height:820px;background:#CFE7B5"><svg width=660 height=820><path d="M0 250 C200 220 420 330 660 240 L660 400 C420 450 200 360 0 420Z" fill="#B7DA98"/><path d="M-20 600 C200 560 470 650 680 560" stroke="#F4EBD0" stroke-width=24 fill="none"/><g id=pp></g></svg>
+   <div class=a style="left:18px;top:18px;right:18px;background:rgba(255,255,255,.95);border-radius:22px;padding:14px 20px;font:700 30px Plex;color:#14213D">Piloten in der Nähe</div>
+   <div id=pc class=a style="left:18px;right:18px;bottom:18px;background:#fff;border-radius:22px;padding:16px 20px;font:600 28px Plex;color:#14213D;opacity:0">🚁 Pilot-3F9A fliegt hier · seit 4 min</div></div></div>
+  <div class="e foot" data-a=1.6 style="top:1420px;color:#fff;font:600 38px/1.3 Plex;opacity:1">So weißt du, wer schon in der Luft ist.</div><div class="e foot" data-a=1.9 style="top:1530px;color:#fff;font-size:26px">Bildschirm nachgebaut, vereinfacht.</div>`],
+ [24,32,`<div class="e k" data-a=.1 style="left:70px;top:250px;color:#FFE27A">Warum das zählt</div><div class="e h" data-a=.2 style="left:70px;top:310px;width:940px;font-size:92px;color:#fff">Zwei Drohnen, gleicher Spot, gleiche Höhe.</div>
+  <div class="e t" data-a=1 style="left:70px;top:620px;width:920px;color:#fff;font-size:50px">Abstand halten geht nur, wenn man voneinander weiß. Und manchmal wird daraus ein neuer Flugbuddy. 🤝</div>`],
+ [32,38,`<div class="e h" data-a=.1 style="left:70px;top:300px;width:940px;font-size:100px;color:#fff">Kein Handy rausholen. <span style="color:#FFE27A">Nur ein Tipp.</span></div>${watchP('g2',9,.5)}`],
+ [38,44,`<div class="e h" data-a=.1 style="left:70px;top:290px;width:940px;font-size:100px;color:#fff">Wie oft triffst du andere Piloten am Spot?</div><div class="e t" data-a=.8 style="left:70px;top:760px;width:920px;color:#FFE27A;font-size:60px;font-weight:700">Nie, selten oder ständig? 👇</div>
+  <div class="e t" data-a=1.3 style="left:70px;top:880px;width:920px;color:#fff;font-size:44px">Markier deinen Flugbuddy.</div><img class=e data-a=.5 src=img/winkt.png style="left:330px;top:1000px;width:420px">
+  <div class="e foot" data-a=1.6 style="top:1520px;color:#fff;font-size:28px">Hoverpoint für Wear OS · Apple Watch folgt</div>`]]};
+R.h={bg:'linear-gradient(180deg,#14141A 0%,#2B2B38 100%)',dur:40,sc:[
+ [0,5,`<div class="e h" data-a=-1 style="left:70px;top:250px;width:950px;font-size:116px;color:#fff">Akku checken im Flug: <span style="color:#FF6B6B">Handy</span> gegen <span style="color:#4FC3D0">Uhr.</span></div>
+  <div class="e t" data-a=-1 style="left:70px;top:640px;width:920px;color:#fff;font-size:54px;font-weight:700">Wer ist schneller? Tipp ab 👇</div>`],
+ [5,22,`<div class="e h" data-a=.1 style="left:70px;top:240px;width:940px;font-size:80px;color:#fff">3 … 2 … 1 … los!</div>
+  <div class=a style="left:540px;top:400px;width:4px;height:1150px;background:rgba(255,255,255,.2)"></div>
+  <div class="e k" data-a=.2 style="left:70px;top:420px;color:#FF6B6B">📱 Handy</div><div class="e k" data-a=.2 style="left:600px;top:420px;color:#4FC3D0">⌚ Uhr</div>
+  <div id=hl class=a style="left:70px;top:500px;width:440px;font:600 40px/1.35 Plex;color:#fff"></div>
+  <div id=ht class=a style="left:70px;top:1380px;font:900 110px Arch;color:#FF6B6B">0,0 s</div>
+  <div id=wr class=a style="left:600px;top:500px;width:420px;font:600 40px/1.35 Plex;color:#fff"></div>
+  <div id=wt class=a style="left:600px;top:1380px;font:900 110px Arch;color:#4FC3D0">0,0 s</div>
+  ${watchP('h1',3,.2,790,1040,.48)}`],
+ [22,30,`<div class="e h" data-a=.2 style="left:70px;top:260px;width:940px;font-size:96px;color:#fff"><span style="color:#4FC3D0">Uhr gewinnt.</span> Und deine Augen bleiben oben.</div>
+  ${watchP('h2',0,.5)}<div class="e foot" data-a=1 style="top:1440px;color:#fff;font:600 38px/1.3 Plex;opacity:1">Akku, Rückweg und Warnungen direkt am Handgelenk.</div>`],
+ [30,35,`<div class="e t" data-a=.1 style="left:70px;top:300px;width:920px;color:#fff;font-size:56px;font-weight:700">Und bei 30 % brummt sie sowieso von selbst.</div>${watchP('h3',3,.4)}`],
+ [35,40,`<div class="e h" data-a=.1 style="left:70px;top:290px;width:940px;font-size:104px;color:#fff">Team Handy oder Team Uhr?</div><div class="e t" data-a=.8 style="left:70px;top:620px;width:920px;color:#4FC3D0;font-size:60px;font-weight:700">📱 oder ⌚ in die Kommentare 👇</div>
+  <img class=e data-a=.5 src=img/lacht.png style="left:330px;top:820px;width:420px">
+  <div class="e foot" data-a=1.4 style="top:1440px;color:#fff;font-size:28px">Zeiten gestellt, nicht gemessen. Hoverpoint für Wear OS · Apple Watch folgt</div>`]]};
+Object.assign(WD,{f:{f0:{it:['kp7'],sh:[1.2,3.0]},f1:{it:['kp','kp7'],sw:[3.4],sh:[4.0]}},
+ g:{g1:{it:['live'],tap:[[2.4,227,173]]},g2:{it:['live'],tap:[[1.0,227,173]]}},
+ h:{h1:{it:['akku']},h2:{it:['akku']},h3:{it:['vib'],sh:[1.0,2.8]}}});
 const C=R[V],WW=WD[V];document.body.style.background=C.bg;
 root.innerHTML=C.sc.map(([a,b,h],i)=>`<div class=sc id=s${i}>${h}</div>`).join('');window.DUR=C.dur;
 for(const id in WW)$(id+'v').innerHTML=WW[id].it.map(it).join('');
 function uw(id,u){const w=WW[id];if(!w)return;const its=$(id+'v').children;let pos=0;(w.sw||[]).forEach(t=>pos+=eio(pr(u,t,.45)));
  [...its].forEach((e,k)=>e.style.transform=`translateX(${(k-pos)*454}px)`);
- const tp=$(id+'t');tp.style.opacity=0;const sv=$(id+'v'),sc=parseFloat(sv.style.scale),off=sv.parentElement.offsetLeft;
- (w.tap||[]).forEach(([t,x,y])=>{const k=pr(u,t,.5);if(u>=t&&k<1){tp.style.left=off+x*sc+'px';tp.style.top=off+y*sc+'px';tp.style.opacity=(1-k)*.9;tp.style.scale=L(.5,1.3,eo(k))}});
- let s=0;(w.sh||[]).forEach(t=>{const k=u-t;if(k>0&&k<.7)s=Math.sin(k*90)*14*(1-k/.7)});$(id).style.translate=s+'px 0';
+ const tp=$(id+'t');tp.style.opacity=0;const sv=$(id+'v'),scx=+sv.dataset.sx||parseFloat(sv.style.scale),scy=+sv.dataset.sy||scx,ofx=sv.parentElement.offsetLeft,ofy=sv.parentElement.offsetTop;
+ const ra=(+sv.parentElement.dataset.a||0)*Math.PI/180;(w.tap||[]).forEach(([t,x,y])=>{const k=pr(u,t,.5);if(u>=t&&k<1){const qx=(x-227)*scx,qy=(y-227)*scy,W2=sv.parentElement.offsetWidth/2,H2=sv.parentElement.offsetHeight/2;tp.style.left=ofx+W2+qx*Math.cos(ra)-qy*Math.sin(ra)+'px';tp.style.top=ofy+H2+qx*Math.sin(ra)+qy*Math.cos(ra)+'px';tp.style.opacity=(1-k)*.9;tp.style.scale=L(.5,1.3,eo(k))}});
+ let s=0;(w.sh||[]).forEach(t=>{const k=u-t;if(k>0&&k<.7)s=Math.sin(k*90)*14*(1-k/.7)});$(id).style.translate=s+'px 0';if($(id+'bg'))$(id+'bg').style.translate=s+'px 0';
  [0,1].forEach(j=>{const b=$(id+'b'+j);let o=0;(w.sh||[]).forEach(t=>{const k=u-t-j*.08;if(k>0&&k<.7)o=Math.max(o,(1-k/.7))});b.style.opacity=o});
  if(id=='i7'||id=='e1'||id=='e2'||id=='e0'){const k=id=='e2'?.85+.15*eio(pr(u,0,6)):id=='e0'?0:eio(pr(u,.3,id=='e1'?9:5.5)),x=L(120,40,k),y=L(-120,-30,k);$('heli').setAttribute('transform',`translate(${x} ${y})`);$('rl').textContent='CHX16 · '+(L(4.8,1.6,k)).toFixed(1).replace('.',',')+' km · 450 m'}
+ if(id=='g1'||id=='g2'){const t0=id=='g1'?2.5:1.1,k=eio(pr(u,t0,.3));$('lt').style.background=k>.5?'#1E9AA8':'#2a2f36';$('lk').style.left=7+54*k+'px';$('ls').textContent=k>.5?'An · andere sehen dich':'Aus';$('ls').style.color=k>.5?'#6CF0A4':'#9aa4ae'}
  if(id=='i8'){$('arr').style.rotate=(Math.sin(u*1.3)*18-8)+'deg';$('dist').textContent=Math.round(L(320,40,eio(pr(u,.6,4.6))))+' m'}
  if(id=='i9'||id=='c2'){const k=pr(u,2.5,.3);$('bk1').style.opacity=1-k;$('bk2').style.opacity=k}}
 const M=[['d','Hey. Ich bin’s. Oben. 🚁',.8,'winkt'],['i','Seh dich doch.',2.4],['d','Nein. Du schaust aufs Handy.',3.8,'traurig'],['d','Seit 6 Minuten.',5.4,'traurig'],['i','Ich check nur den Akku!',7.2],['d','Den kenn ich. Schau MICH an. 😤',8.8,'schreck'],['i','Und der Wind?',10.8],['d','Spürst du den nicht?',12.2,'zwinkert'],['i','…',14.0],['d','Zieh die Uhr an. Die brummt, wenn’s eng wird. 💙',15.4,'herz'],['i','Und dann schau ich nur noch dich an?',18.4],['d','Na endlich. 😎',20.0,'cool']];
@@ -193,6 +258,11 @@ function draw(t){
   s.querySelectorAll('.wt').forEach(w=>uw(w.id,u));
   if(V=='b'&&i==1){const r=cl(1-(u-4.2)/5);$('cd').setAttribute('stroke-dasharray',`${390*r} 400`);$('cdw').style.opacity=u<4.2?0:1;$('cdn').textContent=u<4.2?'':Math.max(0,Math.ceil(5-(u-4.2)));s.querySelectorAll('.opt').forEach(o=>{if(u>9.3&&o.dataset.i!='2')o.style.opacity=.35})}
   if(V=='c'&&i==0)chat(t);
+  if(V=='g'&&i==0){$('dr0').style.translate=`${Math.sin(u*.9)*120}px ${Math.cos(u*1.3)*40}px`;$('dr1').style.translate=`${-Math.sin(u*.8)*140}px ${Math.sin(u*1.1)*50}px`}
+  if(V=='g'&&i==2){const k=pr(u,1.4,.6);$('pp').innerHTML=`<circle cx=330 cy=520 r=${18+40*k} fill="rgba(79,195,208,${.35*(1-k)})"/><circle cx=330 cy=520 r=18 fill="#1E9AA8" stroke="#fff" stroke-width=6 />`+(u>1?`<circle cx=470 cy=330 r=14 fill="#F2A33A" stroke="#fff" stroke-width=5 />`:'');$('pc').style.opacity=cl((u-2)*3)}
+  if(V=='h'&&i==1){const P=[[0,'Handschuh aus …'],[1.8,'Handy aus der Jacke …'],[3.6,'Entsperren … Face ID klappt nicht 🙄'],[6.0,'PIN eintippen …'],[8.0,'App öffnen …'],[9.6,'Zum Flug wischen …'],[11.6,'Akku: 14 min ✔']];const W=[[0,'Handgelenk drehen …'],[1.3,'Akku: 14 min ✔']];
+   $('hl').innerHTML=P.filter(p=>u>=p[0]).map(p=>'• '+p[1]).join('<br>');$('wr').innerHTML=W.filter(p=>u>=p[0]).map(p=>'• '+p[1]).join('<br>');
+   $('ht').textContent=Math.min(u,11.6).toFixed(1).replace('.',',')+' s';$('wt').textContent=Math.min(u,1.3).toFixed(1).replace('.',',')+' s';$('h1').style.opacity=u>1.3?1:.35}
   s.querySelectorAll('.bar').forEach(x=>0);
   s.querySelectorAll('.row').forEach(r=>{r.style.opacity=cl((u-1.8-.3*r.dataset.i)*3)});
  });

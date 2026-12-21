@@ -10,7 +10,7 @@
 #top img{height:60px}#top b{font:800 40px Arch;color:#fff;letter-spacing:-.01em}
 .card{background:#fff;border-radius:36px;color:#14213D;padding:30px 38px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 /* Uhr */
-.wt{position:absolute}
+.wt{position:absolute;z-index:1}body>#root>.a{z-index:3}.h,.t,.k,.foot,.card{z-index:3}
 .st{position:absolute;border-radius:46px;background:linear-gradient(90deg,#15181c,#2b3037 45%,#1b1f24);box-shadow:inset 0 0 0 3px rgba(255,255,255,.04)}
 .st i{position:absolute;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:11px;background:#0c0e11}
 .cs{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#7a818b,#2d3238 48%,#111417 72%);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 4px rgba(255,255,255,.08)}
@@ -35,14 +35,20 @@
 <script>
 const V=new URLSearchParams(location.search).get('v')||'a';
 // Uhr: id, Durchmesser, x, y
-const watch=(id,D,x,y,da)=>{const sw=D*.56,sh=D*.46,sd=D*.8,bz=D*.9;return `<div class="wt e" id=${id} data-a=${da} style="left:${x}px;top:${y}px;width:${D}px;height:${D}px">
- <div class=st style="left:${(D-sw)/2}px;top:${-sh+D*.18}px;width:${sw}px;height:${sh}px;border-radius:46px 46px 30px 30px"></div>
- <div class=st style="left:${(D-sw)/2}px;top:${D-D*.18}px;width:${sw}px;height:${sh}px;border-radius:30px 30px 46px 46px">${[.45,.62,.79].map(k=>`<i style="top:${k*sh}px"></i>`).join('')}</div>
- <div class=bt style="left:${D-10}px;top:${D*.3}px;height:${D*.14}px"></div><div class=bt style="left:${D-10}px;top:${D*.56}px;height:${D*.14}px"></div>
- <div class=cs style="left:0;top:0;width:${D}px;height:${D}px"></div>
- <div class=bz style="left:${(D-bz)/2}px;top:${(D-bz)/2}px;width:${bz}px;height:${bz}px"></div>
+const watch=(id,D,x,y,da)=>{const k=D/600,sd=480*k;return `<div class="wt e" id=${id} data-a=${da} style="left:${x}px;top:${y}px;width:${D}px;height:${D}px">
+ <img src=img/uhr/frame.png style="position:absolute;left:${-200*k}px;top:${-700*k}px;width:${1000*k}px;filter:drop-shadow(0 ${30*k}px ${40*k}px rgba(0,0,0,.55))">
  <div class=sr style="left:${(D-sd)/2}px;top:${(D-sd)/2}px;width:${sd}px;height:${sd}px"><div class=sv id=${id}v style="scale:${sd/454}"></div></div>
- ${[0,1].map(k=>`<div class=vb id=${id}b${k} style="left:${-30-k*40}px;top:${-30-k*40}px;width:${D+60+k*80}px;height:${D+60+k*80}px"></div>`).join('')}
+ <img src=img/uhr/glare.png style="position:absolute;left:${-200*k}px;top:${-700*k}px;width:${1000*k}px;pointer-events:none">
+ ${[0,1].map(j=>`<div class=vb id=${id}b${j} style="left:${-30-j*40}px;top:${-30-j*40}px;width:${D+60+j*80}px;height:${D+60+j*80}px"></div>`).join('')}
+ <div class=tap id=${id}t></div></div>`};
+const FP={3:[540,1001,364,347,-13],9:[540,1010,404,407,-20],0:[540,948,360,358,-2]};
+const watchP=(id,n,da)=>{const K=.6,[fx,fy,frx,fry,fa]=FP[n],cx=540,cy=770,rx=frx*K,ry=fry*K,sx=2*rx/454,sy=2*ry/454,il=cx-fx*K,itp=cy-fy*K;return `<div class=bgp id=${id}bg style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src=img/uhr/foto${n}.jpg style="position:absolute;left:-60px;top:-60px;width:1200px;height:1500px;filter:blur(28px) brightness(.55)">
+ <img src=img/uhr/foto${n}.jpg style="position:absolute;left:${il}px;top:${itp}px;width:${1080*K}px;height:${1920*K}px;-webkit-mask-image:radial-gradient(ellipse 51% 41% at ${(fx/1080*100).toFixed(1)}% ${(fy/1920*100).toFixed(1)}%,#000 55%,transparent 100%)">
+ <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.2) 32%,rgba(0,0,0,0) 45%,rgba(0,0,0,0) 70%,rgba(0,0,0,.8) 100%)"></div></div>
+ <div class="wt" id=${id} style="left:${cx-rx}px;top:${cy-ry}px;width:${2*rx}px;height:${2*ry}px">
+ <div class=sr data-a=${fa} style="left:0;top:0;width:${2*rx}px;height:${2*ry}px;filter:brightness(.93) contrast(1.04);transform:rotate(${fa}deg)"><div class=sv id=${id}v data-sx=${sx} data-sy=${sy} style="transform:scale(${sx},${sy})"></div>
+  <div style="position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 ${rx*.12}px ${rx*.03}px rgba(0,0,0,.85);background:radial-gradient(ellipse at 30% 22%,rgba(255,255,255,.13),rgba(255,255,255,0) 45%)"></div></div>
+ ${[0,1].map(j=>`<div class=vb id=${id}b${j} style="left:${-30-j*40}px;top:${-30-j*40}px;width:${2*rx+60+j*80}px;height:${2*ry+60+j*80}px"></div>`).join('')}
  <div class=tap id=${id}t></div></div>`};
 // nachgebaute Uhr-Bildschirme (454 px), Stil wie die echte App
 const S={
@@ -95,7 +101,7 @@ const P=[
 const n=+new URLSearchParams(location.search).get('s')||0,[k,t,sub,scr]=P[n];
 root.innerHTML=`${k=='cover'||k=='end'?'':`<div class=a style="left:70px;top:210px;font:900 130px/1 Arch;color:transparent;-webkit-text-stroke:4px #7FE7D9">${k}</div>`}
 <div class="a h" style="left:70px;top:${k=='cover'||k=='end'?220:360}px;width:940px;font-size:${k=='cover'?90:84}px;color:#fff">${t}</div>
-${watch('p',380,350,650,0)}
+${watchP('p',[3,9,0][n%3],0)}
 <div class=a style="left:70px;top:1165px;width:940px;font:600 38px/1.3 Plex;color:#fff">${sub}</div>
 <div class=a style="left:70px;top:1270px;font:500 22px Plex;color:rgba(255,255,255,.7)">${n+1}/${P.length} · Uhr-Bildschirme echt, teils nachgebaut</div>`;
 $('pv').innerHTML=it(scr);$('top').style.top='60px';
