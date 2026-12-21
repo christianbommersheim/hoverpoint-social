@@ -45,3 +45,9 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 - Ton: `python3 audio_woche.py` (Bausteine aus audio.py), dann `bash mux.sh wochea Sichtweite` und `python3 splice.py out/Hoverpoint-Reel-Sichtweite.mp4 35 <ziel>.mp4` (b: Schnitt 34.5).
 - Post „Dein Drohnenjahr 2026“: `jahr.html`, `python3 jahr.py` (4 Seiten 4:5, Logo + Name auf jeder Seite).
 - Achtung SVG in Vorlagen: unquotierte Attribute vor `/>` (z. B. `fill=none/>`) brechen das SVG – Werte in Anführungszeichen setzen.
+
+## Uhr-App-Reels (21.12.2026, vorbereitet, Starttermin offen – bestimmt Google)
+- `uhr.html?v=a|b|c|d|e` (shot.py: `uhra`…`uhre`): a „10 Dinge“ (80 s + Schlussbild), b Nachweis-Kontrolle mit A/B/C-Frage, c Chat mit Drohnie, d Golden Hour, e Hubschrauber/ADS-B. Uhr-Rahmen `watch()`, echte Uhr-Bildschirme aus den Wear-StoreShots in `img/uhr/`, nachgebaute in `S` (vib, rueck, buch, kp, radar, sun, dusk). Ablauf je Uhr in `WD` (Wischen `sw`, Tippen `tap`, Brummen `sh`).
+- Ton `python3 audio_uhr.py`, dann `bash mux.sh uhra A`, `python3 splice.py out/Hoverpoint-Reel-A.mp4 80 <ziel>` (b 52, c 44, d 36, e 42), danach Musik −6 dB (≈ −20 LUFS wie Werbewelle 18.12.).
+- Karussell `uhrpost.html?s=0…8`, `python3 uhrpost.py` (9 Bilder 4:5).
+- Texte nennen kein Startdatum („Hoverpoint für Wear OS · Apple Watch folgt“).

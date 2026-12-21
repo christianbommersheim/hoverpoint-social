@@ -1,0 +1,103 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<style>
+.sc{position:absolute;inset:0}
+.e{position:absolute;transform-origin:0 0}
+.k{font:800 34px Arch;letter-spacing:.12em;text-transform:uppercase}
+.h{font-weight:900;font-stretch:88%;line-height:.98;letter-spacing:-.015em}
+.t{font:500 52px/1.24 Plex}.t b{font-weight:700}
+.foot{left:70px;width:900px;font:500 28px/1.3 Plex;opacity:.82}
+#top{left:56px;top:104px;height:84px;border-radius:24px;background:rgba(8,12,20,.5);display:flex;align-items:center;gap:14px;padding:0 24px 0 14px;z-index:9}
+#top img{height:60px}#top b{font:800 40px Arch;color:#fff;letter-spacing:-.01em}
+.card{background:#fff;border-radius:36px;color:#14213D;padding:30px 38px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+/* Uhr */
+.wt{position:absolute}
+.st{position:absolute;border-radius:46px;background:linear-gradient(90deg,#15181c,#2b3037 45%,#1b1f24);box-shadow:inset 0 0 0 3px rgba(255,255,255,.04)}
+.st i{position:absolute;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:11px;background:#0c0e11}
+.cs{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#7a818b,#2d3238 48%,#111417 72%);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 4px rgba(255,255,255,.08)}
+.bz{position:absolute;border-radius:50%;background:#07090b;box-shadow:inset 0 0 0 2px #22272d}
+.sr{position:absolute;border-radius:50%;overflow:hidden;background:#000}
+.sv{position:absolute;left:0;top:0;width:454px;height:454px;transform-origin:0 0}
+.it{position:absolute;left:0;top:0;width:454px;height:454px;background:#000;color:#fff;font-family:Plex;text-align:center}
+.it img{width:454px;height:454px;display:block}
+.bt{position:absolute;width:22px;border-radius:6px;background:linear-gradient(90deg,#3a4048,#15181c)}
+.tap{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:60px;border:8px solid #fff;opacity:0;pointer-events:none}
+.vb{position:absolute;border:6px solid;border-color:transparent #FFD58A transparent #FFD58A;border-radius:50%;opacity:0}
+.wtit{font:600 30px Plex;color:#4FC3D0}
+.wchip{display:inline-block;border-radius:999px;padding:16px 30px;font:700 30px Plex}
+.ph{background:#0E1420;border-radius:60px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.scr{border-radius:42px;overflow:hidden;position:relative;background:#fff}
+.b{width:fit-content;max-width:700px;font:600 46px/1.18 Plex,'Noto Color Emoji';padding:20px 30px;border-radius:36px;margin-bottom:16px}
+.bd{background:#fff;color:#14213D;border-bottom-left-radius:8px}.bi{background:#FFC93C;color:#14213D;border-bottom-right-radius:8px;margin-left:auto}
+.dot{display:inline-block;width:16px;height:16px;border-radius:8px;background:#7A5AF8;margin:6px 4px}
+</style>
+<div id=root></div>
+<div id=top class=a><img src=img/logo1.png><b>Hoverpoint</b></div>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'a';
+// Uhr: id, Durchmesser, x, y
+const watch=(id,D,x,y,da)=>{const sw=D*.56,sh=D*.46,sd=D*.8,bz=D*.9;return `<div class="wt e" id=${id} data-a=${da} style="left:${x}px;top:${y}px;width:${D}px;height:${D}px">
+ <div class=st style="left:${(D-sw)/2}px;top:${-sh+D*.18}px;width:${sw}px;height:${sh}px;border-radius:46px 46px 30px 30px"></div>
+ <div class=st style="left:${(D-sw)/2}px;top:${D-D*.18}px;width:${sw}px;height:${sh}px;border-radius:30px 30px 46px 46px">${[.45,.62,.79].map(k=>`<i style="top:${k*sh}px"></i>`).join('')}</div>
+ <div class=bt style="left:${D-10}px;top:${D*.3}px;height:${D*.14}px"></div><div class=bt style="left:${D-10}px;top:${D*.56}px;height:${D*.14}px"></div>
+ <div class=cs style="left:0;top:0;width:${D}px;height:${D}px"></div>
+ <div class=bz style="left:${(D-bz)/2}px;top:${(D-bz)/2}px;width:${bz}px;height:${bz}px"></div>
+ <div class=sr style="left:${(D-sd)/2}px;top:${(D-sd)/2}px;width:${sd}px;height:${sd}px"><div class=sv id=${id}v style="scale:${sd/454}"></div></div>
+ ${[0,1].map(k=>`<div class=vb id=${id}b${k} style="left:${-30-k*40}px;top:${-30-k*40}px;width:${D+60+k*80}px;height:${D+60+k*80}px"></div>`).join('')}
+ <div class=tap id=${id}t></div></div>`};
+// nachgebaute Uhr-Bildschirme (454 px), Stil wie die echte App
+const S={
+ vib:`<div class=it style="background:#000"><div style="position:absolute;inset:14px;border-radius:50%;border:14px solid #2a2f36"></div><svg class=a style="left:0;top:0" width=454 height=454><circle cx=227 cy=227 r=206 fill="none" stroke="#F2A33A" stroke-width=14 stroke-dasharray="${2*Math.PI*206*.3} 2000" transform="rotate(-90 227 227)" stroke-linecap=round /></svg>
+  <div style="position:absolute;top:96px;left:0;right:0;font:600 30px Plex;color:#cfd6de">Akku</div><div style="position:absolute;top:132px;left:0;right:0;font:700 112px Plex;color:#F2A33A">30 %</div>
+  <div style="position:absolute;top:272px;left:60px;right:60px;font:500 30px/1.3 Plex;color:#fff">Rest ca. 11 min<br><span style="color:#9aa4ae;font-size:26px">Zeit für den Rückweg</span></div></div>`,
+ rueck:`<div class=it><div style="position:absolute;top:70px;left:0;right:0" class=wtit>Rückweg</div><svg id=arr class=a style="left:142px;top:120px" width=170 height=170 viewBox="-85 -85 170 170"><path d="M0 -78 L52 40 L0 16 L-52 40Z" fill="#4FC3D0"/></svg>
+  <div style="position:absolute;top:296px;left:0;right:0;font:700 64px Plex" id=dist>320 m</div><div style="position:absolute;top:376px;left:0;right:0;font:500 26px Plex;color:#9aa4ae">zum Startpunkt</div></div>`,
+ buch:`<div class=it><div style="position:absolute;top:78px;left:0;right:0" class=wtit>Gelandet</div><div style="position:absolute;top:118px;left:0;right:0;font:700 74px Plex">18:24</div><div style="position:absolute;top:208px;left:0;right:0;font:500 28px Plex;color:#9aa4ae">DJI Mini 4 Pro · Akku 2</div>
+  <div id=bk1 class=wchip style="position:absolute;top:262px;left:72px;right:72px;background:#1E9AA8;color:#fff">Ins Flugbuch</div><div id=bk2 class=wchip style="position:absolute;top:262px;left:72px;right:72px;background:#1d3b2c;color:#6CF0A4;opacity:0">✓ Im Flugbuch</div>
+  <div style="position:absolute;top:350px;left:0;right:0;font:500 24px Plex;color:#6b747e">Später in der App</div></div>`,
+};
+
+S.kp=`<div class=it><div style="position:absolute;top:74px;left:0;right:0" class=wtit>Weltraumwetter</div><div style="position:absolute;top:118px;left:0;right:0;font:700 120px Plex;color:#6CF0A4">Kp 2</div><div style="position:absolute;top:262px;left:0;right:0;font:600 32px Plex">ruhig · GPS ok</div><div style="position:absolute;top:322px;left:70px;right:70px;height:14px;border-radius:7px;background:linear-gradient(90deg,#2FAE6B,#E9A12A,#E2574C)"><div style="position:absolute;left:18%;top:-8px;width:8px;height:30px;border-radius:4px;background:#fff"></div></div><div style="position:absolute;top:356px;left:0;right:0;font:500 24px Plex;color:#9aa4ae">Warnung ab Kp 4</div></div>`;
+S.radar=`<div class=it><div style="position:absolute;top:44px;left:0;right:0;font:600 26px Plex;color:#4FC3D0">Verkehr · Pro</div><svg class=a style="left:57px;top:80px" width=340 height=340 viewBox="-170 -170 340 340"><circle r=160 fill="none" stroke="#2a3a44" stroke-width=3 /><circle r=100 fill="rgba(242,163,58,.08)" stroke="#F2A33A" stroke-width=3 stroke-dasharray="10 8"/><circle r=50 fill="none" stroke="#2a3a44" stroke-width=3 /><text y=-140 text-anchor=middle fill="#9aa4ae" font-size=22 font-family=Plex>N</text><circle r=9 fill="#4FC3D0"/><g id=heli><circle r=12 fill="#F2A33A"/><line x1=0 y1=0 x2=-30 y2=24 stroke="#F2A33A" stroke-width=5 stroke-linecap=round /></g><g transform="translate(-120 -60)"><circle r=9 fill="#cfd6de"/><line x1=0 y1=0 x2=26 y2=-14 stroke="#cfd6de" stroke-width=4 /></g></svg>
+ <div id=rl style="position:absolute;top:378px;left:60px;right:60px;font:700 26px Plex;color:#F2A33A">CHX16 · 2,3 km · 450 m</div></div>`;
+S.vib=S.vib;
+
+S.sun=`<div class=it><div style="position:absolute;top:80px;left:0;right:0;font:600 30px Plex;color:#F2A33A">Sonnenuntergang</div><div style="position:absolute;top:122px;left:0;right:0;font:700 110px Plex">15 min</div><div style="position:absolute;top:262px;left:0;right:0;font:600 32px Plex">um 16:27</div><div style="position:absolute;top:318px;left:80px;right:80px;font:500 26px/1.3 Plex;color:#9aa4ae">Jetzt ist dein Licht.</div></div>`;
+S.dusk=`<div class=it><div style="position:absolute;top:80px;left:0;right:0" class=wtit>Licht & GPS</div><div style="position:absolute;top:130px;left:0;right:0;font:600 30px Plex;color:#cfd6de">Dämmerung endet</div><div style="position:absolute;top:172px;left:0;right:0;font:700 100px Plex">17:08</div><div style="position:absolute;top:300px;left:70px;right:70px;font:500 26px/1.3 Plex;color:#9aa4ae">Danach: Nachtflug</div></div>`;
+const it=k=>k.startsWith('img:')?`<div class=it><img src="img/uhr/${k.slice(4)}.png"></div>`:S[k];
+
+const W2=(id)=>watch(id,500,290,800,.35);
+const IT=[
+ ['Flugampel auf einen Blick','Grün, gelb oder rot – bevor du auspackst.',{it:['img:start']}],
+ ['Wind auch in 120 m Höhe','Böen, Regen, Temperatur. Wind in Flughöhe mit Pro.',{it:['img:2_wetter']}],
+ ['Goldene Stunde im Blick','Wann das Licht perfekt ist – und wann es dunkel wird.',{it:['img:licht_gps']}],
+ ['Kp-Index für dein GPS','Sonnensturm? Die Uhr sagt dir, ob GPS zicken könnte.',{it:['kp']}],
+ ['Checkliste am Handgelenk','Abhaken, während die Drohne kalibriert.',{it:['img:5_checkliste']}],
+ ['Akku wählen, Flug starten','Die Flugzeit deiner Akkus kommt aus dem Hangar der App.',{it:['img:flug_akku','img:flug_laeuft'],sw:[3.2],tap:[[2.4,227,300]]}],
+ ['Brummt bei 50, 30 und 20 %','Deine Augen bleiben bei der Drohne.',{it:['img:3_flug','vib'],sw:[1.0],sh:[1.3,3.4]}],
+ ['Flugverkehr in der Nähe','Hubschrauber im Anflug? Richtung und Abstand live. Mit Pro.',{it:['radar'],sh:[2.6]}],
+ ['Pfeil zurück zum Start','Entfernung und Richtung zu deinem Startpunkt.',{it:['rueck']}],
+ ['Ein Tipp ins Flugbuch','Gelandet – Flug ist eingetragen.',{it:['buch'],tap:[[2.6,227,290]]}],
+];
+const T0=5,ST=6.3,TB=T0+IT.length*ST;
+
+document.body.style.cssText='width:1080px;height:1350px;background:linear-gradient(180deg,#05131D 0%,#0B3B47 60%,#14777C 100%)';
+const P=[
+ ['cover','Deine Drohnen-App jetzt am Handgelenk.','7 Dinge, die die Hoverpoint-Uhr beim Fliegen kann. Speichern! 📌','img:flug_laeuft'],
+ ['1','Flugampel und Wetter','Grün, gelb oder rot. Wind in 120 m mit Pro.','img:start'],
+ ['2','Goldene Stunde & Kp','Bestes Licht und GPS-Lage für deinen Standort.','img:licht_gps'],
+ ['3','Akku aus dem Hangar','Flugzeit deiner Akkus – Uhr brummt bei 50, 30 und 20 %.','vib'],
+ ['4','Flugverkehr per ADS-B','Richtung und Abstand live, Warnung per Vibration. Mit Pro.','radar'],
+ ['5','Rückweg zum Start','Pfeil und Entfernung zu deinem Startpunkt.','rueck'],
+ ['6','Ein Tipp ins Flugbuch','Gelandet – Flug ist eingetragen.','buch'],
+ ['7','Nachweis-QR','Kontrolle? Code zeigen. Auch ohne Handy, über WLAN oder LTE der Uhr.','img:4_nachweis'],
+ ['end','Welche Funktion nutzt du zuerst?','Nummer in die Kommentare 👇 · Hoverpoint für Wear OS · Apple Watch folgt','img:menue'],
+];
+const n=+new URLSearchParams(location.search).get('s')||0,[k,t,sub,scr]=P[n];
+root.innerHTML=`${k=='cover'||k=='end'?'':`<div class=a style="left:70px;top:210px;font:900 130px/1 Arch;color:transparent;-webkit-text-stroke:4px #7FE7D9">${k}</div>`}
+<div class="a h" style="left:70px;top:${k=='cover'||k=='end'?220:360}px;width:940px;font-size:${k=='cover'?90:84}px;color:#fff">${t}</div>
+${watch('p',380,350,650,0)}
+<div class=a style="left:70px;top:1165px;width:940px;font:600 38px/1.3 Plex;color:#fff">${sub}</div>
+<div class=a style="left:70px;top:1270px;font:500 22px Plex;color:rgba(255,255,255,.7)">${n+1}/${P.length} · Uhr-Bildschirme echt, teils nachgebaut</div>`;
+$('pv').innerHTML=it(scr);$('top').style.top='60px';
+document.querySelectorAll('.e').forEach(e=>e.style.opacity=1);
+</script>
