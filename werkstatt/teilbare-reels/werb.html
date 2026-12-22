@@ -1,0 +1,103 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<style>
+body{background:#0B0E12}
+.sc{position:absolute;inset:0}
+.e{position:absolute;transform-origin:50% 50%}
+.k{font:800 34px Arch;letter-spacing:.12em;text-transform:uppercase;color:#0DB5CB}
+.h{font-weight:900;font-stretch:88%;line-height:1;letter-spacing:-.015em;color:#fff}
+.t{font:500 50px/1.26 Plex;color:#DDE3EA}
+.t b{font-weight:700;color:#F5B23E}
+.g{color:#F5B23E}.c{color:#0DB5CB}
+.card{width:900px;border-radius:30px;background:#141A22;box-shadow:0 0 0 3px rgba(13,181,203,.5),0 30px 80px rgba(0,0,0,.5);padding:34px 40px;font:500 34px/1.3 Plex;color:#C9D1DA}
+.card .top{display:flex;justify-content:space-between;font:700 24px Plex;color:#8A96A3;margin-bottom:14px}
+.card .top span:first-child{border:2px solid #8A96A3;border-radius:8px;padding:2px 10px}
+.card b{display:block;font:800 44px/1.12 Arch;color:#fff;margin-bottom:10px}
+.card .row{display:flex;gap:18px;margin-top:22px;font:700 26px Plex}
+.card .row span{border-radius:999px;padding:8px 20px;background:#0DB5CB;color:#08262B}
+.card .row span.o{background:transparent;border:2px solid #3A4552;color:#9AA5B1}
+.li{display:flex;gap:22px;align-items:flex-start;font:600 46px/1.22 Plex;color:#fff;margin-bottom:30px}
+.li i{flex:none;width:52px;height:52px;border-radius:50%;background:#2FAE6B;font:900 34px/52px Arch;font-style:normal;text-align:center;color:#fff;margin-top:2px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:960px}
+.vs div{border-radius:26px;padding:28px 30px;font:600 40px/1.2 Plex;min-height:250px}
+.vs .l{background:#2A1C1E;color:#E7A9A3;box-shadow:inset 0 0 0 3px #6B3A3A}
+.vs .r{background:#13272A;color:#fff;box-shadow:inset 0 0 0 3px #0DB5CB}
+.vs small{display:block;font:800 26px Arch;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.vs .l small{color:#E2574C}.vs .r small{color:#0DB5CB}
+.tag{display:inline-block;border-radius:999px;padding:10px 24px;font:800 30px Arch;background:#F5B23E;color:#12151A}
+#cage .bar{transform-box:fill-box;transform-origin:50% 0}
+</style>
+<div id=bg style="position:absolute;inset:0;background:radial-gradient(1100px 900px at 85% 10%,rgba(13,181,203,.2),transparent 60%),radial-gradient(900px 800px at 0% 100%,rgba(245,178,62,.12),transparent 60%),#0B0E12"></div>
+<div id=root></div>
+<img src=img/logo1.png style="position:absolute;left:60px;top:150px;height:70px;z-index:9">
+<div style="position:absolute;left:150px;top:160px;font:900 46px Arch;color:#fff;z-index:9">Hoverpoint</div>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'a';
+const CARD=(a,ttl,txt)=>`<div class="e card" data-a=${a} style="left:90px;top:XXpx"><div class=top><span>Anzeige</span><span>Partner von Hoverpoint</span></div><b>${ttl}</b>${txt}<div class=row><span>Mehr erfahren</span><span class=o>Ausblenden</span><span class=o>Warum sehe ich das?</span></div></div>`;
+const CAGE=`<svg id=cage class=e data-a=.1 viewBox="0 0 720 760" style="left:180px;top:720px;width:720px;height:760px">
+ <rect x="20" y="20" width="680" height="34" rx="14" fill="#5D6874"/><rect x="20" y="706" width="680" height="34" rx="14" fill="#5D6874"/>
+ ${[0,1,2,3,4,5,6].map(i=>`<rect class=bar data-i=${i} x="${60+i*100}" y="40" width="22" height="680" rx="11" fill="#8A96A3"/>`).join('')}
+</svg>`;
+const DRO=(src,x,y,w,a=.2,id='')=>`<img class=e ${id?`id=${id}`:''} data-a=${a} src=img/${src}.png style="left:${x}px;top:${y}px;width:${w}px">`;
+const LI=(a,txt,ic='✓')=>`<div class=li data-a=${a}><i>${ic}</i><span>${txt}</span></div>`;
+const R={
+a:{d:[6,6.5,6,6.5,6.5,7,7,8,6],sc:[
+ `<div class="e h" data-a=.05 style="left:70px;top:320px;width:950px;font-size:118px">Drohnie<br>sitzt fest.</div>
+  <div class="e t" data-a=.8 style="left:70px;top:580px;width:940px">Er will zu allen Drohnenpiloten. Aber er kommt nicht raus.</div>${DRO('traurig',300,900,480,.3)}${CAGE}`,
+ `<div class="e h" data-a=.05 style="left:70px;top:320px;width:950px;font-size:96px">Warum?</div>
+  <div class="e t" data-a=.4 style="left:70px;top:450px;width:940px"><b>Server, Karten, Wetter, Speicher:</b> Hoverpoint kostet jeden Monat Geld.</div>${DRO('traurig',300,900,480,.1)}${CAGE}
+  ${['Server','Karten','Wetter','Speicher'].map((s,i)=>`<div class="e tag" data-a=${1+i*.4} style="left:${120+(i%2)*470}px;top:${1500+Math.floor(i/2)*90}px;background:#E2574C;color:#fff">${s} · jeden Monat</div>`).join('')}`,
+ `<div class="e h" data-a=.05 style="left:70px;top:320px;width:950px;font-size:96px">Ich mache das allein.</div>
+  <div class="e t" data-a=.6 style="left:70px;top:450px;width:940px">Hoverpoint entwickle ich allein. Und die Grundfunktionen sind <b>kostenlos</b>.</div>${DRO('traurig',300,900,480,.1)}${CAGE}`,
+ `<div class="e h" data-a=.05 style="left:70px;top:320px;width:950px;font-size:96px">Der Schlüssel:<br><span class=g>Partner-Hinweise.</span></div>`+CARD(.6,'A2-Kurs: mehr Spielraum für deine Drohne','Du hast den A1/A3 und eine C2-Drohne im Hangar? Hier kannst du den A2 machen.').replace('XX',620)+DRO('schreck',360,1240,360,1.4),
+ `<div class="e h" data-a=.05 style="left:70px;top:320px;width:950px;font-size:96px">So funktioniert's</div>
+  <div class="e t" data-a=.5 style="left:70px;top:450px;width:940px">Buchst du über so einen Hinweis einen Kurs, bekomme ich eine <b>kleine Provision.</b></div>
+  <div class="e h" data-a=1.8 style="left:70px;top:720px;width:950px;font-size:84px">Du zahlst<br><span class=c>keinen Cent mehr.</span></div>${DRO('daumen',300,1080,480,2.6)}`,
+ `<div class="e h" data-a=.05 style="left:70px;top:320px;width:950px;font-size:90px">Jeder passende Hinweis bricht einen Stab.</div>${DRO('schreck',300,900,480,.1,'dr5')}${CAGE.replace('id=cage','id=cage5')}`,
+ `<div class="e h" data-a=.05 style="left:70px;top:320px;width:950px;font-size:110px"><span class=g>Frei!</span></div>
+  <div class="e t" data-a=.6 style="left:70px;top:460px;width:940px">Drohnie fliegt zu noch mehr Piloten: <b>neue Funktionen, neue Länder</b>, und die Grundversion bleibt kostenlos.</div>
+  ${DRO('winkt',300,860,480,.3,'fly')}<div id=dots class=e data-a=.2 style="left:0;top:780px;width:1080px;height:900px"></div>`,
+ `<div class="e h" data-a=.05 style="left:70px;top:320px;width:950px;font-size:84px">Und du siehst nur, was passt:</div>
+  <div class=e data-a=.3 style="left:70px;top:560px;width:940px">${LI(.5,'Nur <b class=g>Kurse und Dienstleistungen</b>, keine Produkte')}${LI(1.3,'Passend zu deinem <b class=g>nächsten Schritt</b>')}${LI(2.1,'Ehrlich markiert als <b class=g>„Anzeige“</b>')}${LI(2.9,'Jederzeit <b class=g>ausblendbar</b>')}</div>`,
+ `<div class="e h" data-a=.05 style="left:70px;top:340px;width:950px;font-size:110px">Danke, dass du Drohnie <span class=g>fliegen lässt.</span></div>${DRO('herz',300,900,480,.6)}`,
+]},
+b:{d:[6.5,7,7,7,7,7,8,7],sc:[
+ `<div class="e h" data-a=.05 style="left:70px;top:330px;width:950px;font-size:110px">„Hoverpoint hat ja <span class=g>Werbung!</span>“</div>
+  <div class="e t" data-a=1.4 style="left:70px;top:640px;width:940px;font-size:60px"><b>Stimmt. Aber anders.</b></div>${DRO('schreck',300,920,480,.4)}`,
+ ...[['Zeigt dir irgendwas.','Nur, wenn es zu deinem nächsten Schritt passt.'],['Produkte, Apps, Spiele.','Nur Kurse und Dienstleistungen aus der Drohnenwelt.'],['Sieht aus wie Inhalt.','Klar markiert: „Anzeige“ und „Warum sehe ich das?“'],['Bleibt einfach stehen.','Ausblenden, dann ist für Wochen Ruhe.'],['Irgendein Werbenetz.','Partner, die ich selbst aussuche.']].map(([l,r],i)=>
+ `<div class="e k" data-a=.05 style="left:70px;top:330px">${i+1} von 5</div>
+  <div class="e h" data-a=.1 style="left:70px;top:390px;width:950px;font-size:80px">Werbung oder Hinweis?</div>
+  <div class="e vs" data-a=.5 style="left:60px;top:620px"><div class=l><small>Klassische Werbung</small>${l}</div><div class=r><small>Hoverpoint</small>${r}</div></div>${DRO(i%2?'cool':'daumen',340,1000,400,1.4)}`),
+ `<div class="e h" data-a=.05 style="left:70px;top:330px;width:950px;font-size:90px">Ein Beispiel:</div>
+  <div class="e t" data-a=.4 style="left:70px;top:450px;width:940px">Du hast den <b>A1/A3</b> und eine <b>C2-Drohne</b> im Hangar. Dann zeigt dir Hoverpoint, wo du den A2 machen kannst.</div>`+CARD(1.4,'A2-Kurs: mehr Spielraum für deine Drohne','Hinweis passend zu deinem Hangar.').replace('XX',830),
+ `<div class="e h" data-a=.05 style="left:70px;top:340px;width:950px;font-size:96px">Der richtige Hinweis spart dir <span class=g>Suchen.</span></div>
+  <div class="e t" data-a=.9 style="left:70px;top:680px;width:940px">Und er hält Hoverpoint am Laufen, denn ich entwickle es allein.</div>${DRO('lacht',300,960,480,1.4)}`,
+]},
+c:{d:[6.5,6,9,8,7,7,6],sc:[
+ `<div class="e h" data-a=.05 style="left:70px;top:330px;width:950px;font-size:100px">„Ich zahle für Pro und sehe trotzdem <span class=g>Anzeigen?!</span>“</div>${DRO('schreck',300,920,480,.6)}`,
+ `<div class="e h" data-a=.05 style="left:70px;top:340px;width:950px;font-size:120px">Fair.</div>
+  <div class="e t" data-a=.6 style="left:70px;top:500px;width:940px;font-size:60px">Darum hab ich es <b>geändert.</b></div>${DRO('zwinkert',300,920,480,.9)}`,
+ `<div class="e h" data-a=.05 style="left:70px;top:330px;width:950px;font-size:84px">Mit Pro: <span class=g>deutlich weniger</span> Partner-Hinweise.</div>
+  <div class=e data-a=.3 style="left:70px;top:640px;width:940px">${LI(.6,'Höchstens <b class=g>einer am Tag</b>')}${LI(1.6,'Nur passend zu deinem <b class=g>nächsten Schritt</b>')}${LI(2.6,'Auf der Startseite <b class=g>viel seltener</b>')}${LI(3.6,'Ausblenden hält <b class=g>doppelt so lange</b>')}</div>`,
+ `<div class="e h" data-a=.05 style="left:70px;top:330px;width:950px;font-size:90px">Warum nicht ganz weg?</div>
+  <div class="e t" data-a=.6 style="left:70px;top:560px;width:940px">Weil manche Hinweise <b>echt helfen</b>. Zum Beispiel die STS-Schulung, wenn du gerade an einer SORA arbeitest.</div>`+CARD(1.8,'STS-Schulung','Passend zu deiner SORA.').replace('XX',960),
+ `<div class="e h" data-a=.05 style="left:70px;top:340px;width:950px;font-size:90px">Und weil Partner Hoverpoint <span class=g>mitfinanzieren.</span></div>
+  <div class="e t" data-a=.8 style="left:70px;top:660px;width:940px">Neben deinem Abo. Dafür bekommst du <b>neue Funktionen</b>, statt dass die App stehen bleibt.</div>${DRO('daumen',300,1000,480,1.4)}`,
+ `<div class="e h" data-a=.05 style="left:70px;top:340px;width:950px;font-size:90px">Gilt mit dem <span class=c>neuesten Update.</span></div>
+  <div class="e t" data-a=.7 style="left:70px;top:560px;width:940px">„Warum sehe ich das?“ an jedem Hinweis erklärt dir, warum er gerade da ist.</div>${DRO('cool',300,960,480,1.2)}`,
+ `<div class="e h" data-a=.05 style="left:70px;top:340px;width:950px;font-size:110px">Danke, dass du dabei bist.</div>${DRO('herz',300,900,480,.6)}`,
+]}};
+const C=R[V];let t0=0;C.T=C.d.map(x=>{const a=t0;t0+=x;return[a,t0]});window.DUR=t0;
+document.getElementById('root').innerHTML=C.sc.map((h,i)=>`<div class=sc id=s${i}>${h}</div>`).join('');
+if(V=='a'){const d=document.querySelector('#s6 #dots');let s='';for(let i=0;i<40;i++){const x=(i*397)%1000+40,y=(i*211)%820+40;s+=`<i data-i=${i} style="position:absolute;left:${x}px;top:${y}px;width:22px;height:22px;border-radius:50%;background:#0DB5CB;opacity:0"></i>`}d.innerHTML=s}
+function draw(t){C.T.forEach(([a,b],i)=>{const s=$('s'+i),u=t-a,vis=t>=a-.01&&t<b,inn=eo(pr(t,a,.3)),out=pr(t,b-.25,.25);s.style.display=vis?'block':'none';if(!vis)return;
+ s.style.opacity=Math.min(inn*1.8,1)*(1-out);s.style.transform=`translateY(${(1-inn)*60}px)`;
+ s.querySelectorAll('.e,.li').forEach(e=>pop(e,u,+e.dataset.a,99));
+ // cage break in scene 5 of a
+ if(V=='a'&&i==5){s.querySelectorAll('.bar').forEach(br=>{const k=+br.dataset.i,st=1+k*.55,p=cl((u-st)/.6);br.style.transform=`translate(${(k-3)*p*120}px,${p*p*900}px) rotate(${(k-3)*p*40}deg)`;br.style.opacity=1-p});
+  const dr=s.querySelector('#dr5');dr.src=u>4.6?'img/froh.png':'img/schreck.png'}
+ if(V=='a'&&i==6){const f=s.querySelector('#fly');f.style.transform=`translate(${Math.sin(u*1.3)*60}px,${-u*40+Math.sin(u*2.2)*20}px) rotate(${Math.sin(u*1.3)*6}deg)`;
+  s.querySelectorAll('#dots i').forEach(d=>{d.style.opacity=cl((u-1-(+d.dataset.i)*.08)/.3)})}
+ // gentle float for Drohnie
+ s.querySelectorAll('img.e:not(#fly)').forEach(im=>{im.style.translate=`0 ${Math.sin(u*2)*10}px`});
+})}
+</script>
