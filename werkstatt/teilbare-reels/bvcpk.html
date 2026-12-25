@@ -1,0 +1,71 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><style>
+body{height:auto;overflow:visible;background:#000}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;background:#1A1A18;color:#F7F7F2}
+.p.g{background:#A3D41E;color:#1A1A18}
+.hd{position:absolute;left:64px;right:64px;top:52px;height:80px;display:flex;align-items:center;gap:18px;font:800 34px Arch}
+.hd img{height:56px}.hd .x{opacity:.6}.hd .w{margin-left:auto;border-radius:999px;padding:8px 18px;font:800 22px Arch;letter-spacing:.08em;background:#F7F7F2;color:#1A1A18}
+.g .hd .w{background:#1A1A18;color:#F7F7F2}
+.big{position:absolute;left:72px;width:936px;font-weight:900;font-stretch:88%;line-height:.98;letter-spacing:-.015em}
+.gr{color:#A3D41E}.g .gr{color:#1A1A18}
+.sub{position:absolute;left:72px;width:920px;font:600 54px/1.3 Plex}
+.ft{position:absolute;left:72px;right:160px;bottom:44px;font:500 24px/1.3 Plex;opacity:.75}
+.nr{position:absolute;right:72px;bottom:44px;font:800 26px Arch;opacity:.8}
+.row{display:flex;gap:30px;align-items:flex-start;margin-bottom:64px}
+.row i{flex:none;width:96px;height:96px;border-radius:24px;line-height:96px!important;background:#A3D41E;color:#1A1A18;font:900 40px/74px Arch;font-style:normal;text-align:center}
+.g .row i{background:#1A1A18;color:#A3D41E}
+.row b{display:block;font:800 64px/1.08 Arch;margin-bottom:8px}.row span{font:500 44px/1.28 Plex;opacity:.92}
+.vs{position:absolute;left:72px;width:936px;border-radius:30px;padding:40px 44px}
+.vs.l{background:#2C2C28;color:#C9C9C0}.vs.r{background:#A3D41E;color:#1A1A18}
+.vs small{display:block;font:800 26px Arch;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;opacity:.8}
+.vs div{font:700 64px/1.15 Arch}
+.tl{position:absolute;left:72px;width:936px}
+.tl .it{display:flex;gap:28px;margin-bottom:36px}.tl .m{flex:none;width:190px;font:900 40px Arch;color:#A3D41E}.tl .t{font:600 38px/1.25 Plex}
+.stamp{position:absolute;border-radius:999px;padding:14px 30px;font:900 40px Arch;background:#A3D41E;color:#1A1A18}
+</style><div id=r></div><script>
+const HD=(g)=>`<div class=hd><img src=img/logo${g?0:1}.png><span>Hoverpoint</span><span class=x>×</span><img src=img/bvcp_${g?'k':'w'}.png style="height:62px"><span class=w>WERBUNG</span></div>`;
+const FT=`<div class=ft>Werbung: Der BVCP ist Kooperationspartner von Hoverpoint. Ich bin selbst Mitglied.<br>Angaben laut bvcp.de, Stand Dezember 2026.</div>`;
+const NR=(i,n)=>`<div class=nr>${i}/${n}</div>`;
+const P=(g,inner,i,n,ft=true)=>`<div class="p${g?' g':''}">${HD(g)}${inner}${ft?FT:''}${n?NR(i,n):''}</div>`;
+const RW=(ic,b,s)=>`<div class=row><i>${ic}</i><div><b>${b}</b><span>${s}</span></div></div>`;
+const DR=(n,x,y,w)=>`<img src=img/${n}.png style="position:absolute;left:${x}px;top:${y}px;width:${w}px">`;
+const S={};
+// K1: Was steckt in 58 €?
+S.k1=[
+ P(1,`<div class=big style="top:220px;font-size:150px">Was steckt in 58 € im Jahr?</div><div class=sub style="top:640px;font-weight:700">Die BVCP-Mitgliedschaft für Drohnenpiloten, einmal ehrlich aufgedröselt. 👉</div>${DR('cool',560,820,440)}`,1,6,false),
+ P(0,`<div class=big style="top:200px;font-size:96px">1 · Günstiger lernen</div><div style="position:absolute;left:72px;top:380px;width:936px">${RW('A2','30 € Rabatt','auf den Online-Kurs mit Prüfung zum Fernpilotenzeugnis A2')}${RW('½','40 € Rabatt','auf A2 mit halbem Praxistag')}${RW('SK','294 € Rabatt','auf den Workshop zu Genehmigungen in der speziellen Kategorie')}</div>`,2,6),
+ P(0,`<div class=big style="top:200px;font-size:96px">2 · Günstiger versichert</div><div class=sub style="top:400px"><b class=gr>10 % Rabatt</b> auf die Drohnen-Haftpflicht bei versichertedrohne.de, dem Versicherungspartner des BVCP.</div><div class=sub style="top:800px">Dazu Mitgliederpreise im BVCP-Shop, zum Beispiel für den Fernpiloten-Ausweis im Scheckkartenformat.</div>`,3,6),
+ P(0,`<div class=big style="top:200px;font-size:96px">3 · Mitreden</div><div style="position:absolute;left:72px;top:380px;width:936px">${RW('🗳','Abstimmungen','zur Verbandsarbeit')}${RW('🛠','Fachgruppen','in denen du mitarbeiten kannst')}${RW('📢','Eine Stimme','gegenüber Politik und Behörden')}</div>`,4,6),
+ P(0,`<div class=big style="top:200px;font-size:96px">4 · Leute treffen</div><div style="position:absolute;left:72px;top:380px;width:936px">${RW('☕','Stammtische','mit Piloten in deiner Nähe')}${RW('🎪','Events','und Foren')}${RW('✍️','Mitmachen','eigene Events und Beiträge einstellen')}</div>`,5,6),
+ P(1,`<div class=big style="top:200px;font-size:110px">Und das kostet's:</div><div style="position:absolute;left:72px;top:380px;width:936px">${RW('€','58 € im Jahr','für Privatmitglieder')}${RW('½','50 % weniger','für Jugendliche, Azubis und Studierende')}${RW('+','25 € einmalig','Aufnahmegebühr')}</div><div class=sub style="top:1110px;font-weight:800">bvcp.de/mitglied-werden</div>`,6,6),
+];
+// K2: Was der BVCP 2026 bewegt hat
+S.k2=[
+ P(0,`<div class=big style="top:220px;font-size:140px">Wer hat 2026 für dich <span class=gr>mitgeredet?</span></div><div class=sub style="top:700px">Neue Gesetze, neue Zonen, neue Strategien. Was der BVCP dazu gesagt hat. 👉</div>${DR('lacht',560,880,420)}`,1,5,false),
+ P(0,`<div class=big style="top:200px;font-size:84px">Oktober: <span class=gr>Kritische Infrastruktur</span></div><div class=sub style="top:420px">Der Bundesrat bringt einen Gesetzentwurf aus Hessen in den Bundestag: Unerlaubte Überflüge kritischer Anlagen sollen strafbar werden.</div><div class=sub style="top:860px"><b class=gr>Der BVCP fordert klare Grenzen,</b> damit normale Piloten nicht aus Versehen zu Straftätern werden.</div>`,2,5),
+ P(0,`<div class=big style="top:200px;font-size:84px">Herbst: <span class=gr>Drohnenabwehr</span></div><div class=sub style="top:420px">Betreiber kritischer Anlagen sollen Drohnen erkennen und notfalls abwehren dürfen.</div><div class=sub style="top:760px"><b class=gr>Der BVCP will klare Schutzzonen</b> und Schutz davor, dass rechtmäßige Flüge gestört werden.</div>`,3,5),
+ P(0,`<div class=big style="top:200px;font-size:84px">November: <span class=gr>EU Drone Summit</span></div><div class=sub style="top:420px">In Brüssel zieht die EU-Kommission eine kritische Zwischenbilanz ihrer Drohnenstrategie.</div><div class=sub style="top:760px"><b class=gr>Der BVCP sagt:</b> Genehmigungen dauern zu lange, und jedes Land legt die Regeln anders aus.</div>`,4,5),
+ P(1,`<div class=big style="top:220px;font-size:120px">Regeln betreffen alle. Auch dich.</div><div class=sub style="top:640px;font-weight:700">Darum ist es gut, wenn jemand für Piloten mitredet. Ich bin selbst Mitglied.</div><div class=sub style="top:900px;font-weight:800">Mehr: bvcp.de</div>${DR('daumen',560,960,400)}`,5,5),
+];
+// K3: 5 Ausreden
+S.k3=[
+ P(1,`<div class=big style="top:220px;font-size:140px">„Ein Verband? Brauch ich nicht.“</div><div class=sub style="top:700px;font-weight:700">5 Sätze, die ich oft höre. Und was dahintersteckt. 👉</div>${DR('zwinkert',560,860,420)}`,1,7,false),
+ ...[['„Ich fliege doch nur privat.“','Die Drohnenregeln gelten für alle. Ob Hobby oder Beruf: Wer bei EASA und Behörden mitredet, redet auch für dich.'],
+     ['„Das ist nur was für Profis.“','Es gibt eine eigene Privatmitgliedschaft: 58 € im Jahr, für Jugendliche, Azubis und Studierende die Hälfte.'],
+     ['„Da hab ich eh nichts zu sagen.“','Mitglieder stimmen über die Verbandsarbeit ab und können in Fachgruppen mitarbeiten.'],
+     ['„Bringt mir doch nichts.“','Rabatte auf Schulungen, 10 % auf die Drohnen-Haftpflicht bei versichertedrohne.de, Mitgliederpreise im Shop.'],
+     ['„Ich kenn da eh keinen.“','Stammtische, Foren und Events. Da lernst du Piloten aus deiner Gegend kennen.']].map(([a,b],i)=>
+ P(0,`<div class="vs l" style="top:220px"><small>Ausrede ${i+1}</small><div>${a}</div></div><div class="vs r" style="top:620px"><small>Und in echt</small><div style="font:600 52px/1.28 Plex">${b}</div></div>`,i+2,7)),
+ P(1,`<div class=big style="top:220px;font-size:120px">Welche Ausrede war deine? 👇</div><div class=sub style="top:560px;font-weight:700">Schick das deinem Drohnen-Buddy, der immer „brauch ich nicht“ sagt.</div><div class=sub style="top:820px;font-weight:800">bvcp.de/mitglied-werden</div>${DR('lacht',560,940,420)}`,7,7),
+];
+// K4: Was macht der BVCP eigentlich?
+S.k4=[
+ P(0,`<div class=big style="top:220px;font-size:140px">Was macht der BVCP <span class=gr>eigentlich?</span></div><div class=sub style="top:700px">Der Bundesverband Copter Piloten in 4 Bildern. 👉</div>${DR('froh',600,900,400)}`,1,6,false),
+ P(0,`<div class=big style="top:200px;font-size:96px">Er redet mit.</div><div class=sub style="top:380px">Bei Politik und Behörden, wenn es um neue Regeln, Zonen und Gesetze für Drohnen geht. In Deutschland und in Europa.</div><div class="stamp" style="left:72px;top:900px">Safety First</div>`,2,6),
+ P(0,`<div class=big style="top:200px;font-size:96px">Er bildet aus.</div><div class=sub style="top:380px">Kurse zum Fernpilotenzeugnis A2, zu STS und Workshops zu Genehmigungen in der speziellen Kategorie. Offen für alle, für Mitglieder günstiger.</div><div class="stamp" style="left:72px;top:960px">Learn to fly</div>`,3,6),
+ P(0,`<div class=big style="top:200px;font-size:96px">Er verhandelt.</div><div class=sub style="top:380px">Mit Partnern wie versichertedrohne.de. Für Mitglieder gibt es 10 % Rabatt auf die Drohnen-Haftpflicht.</div>`,4,6),
+ P(0,`<div class=big style="top:200px;font-size:96px">Er verbindet.</div><div class=sub style="top:380px">Stammtische, Foren, Events und die Initiative AERIAL CULTURE: Fliegen mit Verantwortung.</div><div class="stamp" style="left:72px;top:900px">Fliegen mit Verantwortung</div>`,5,6),
+ P(1,`<div class=big style="top:220px;font-size:120px">Ich bin dabei. Du auch?</div><div class=sub style="top:560px;font-weight:700">58 € im Jahr, die Hälfte für Jugendliche, Azubis und Studierende.</div><div class=sub style="top:800px;font-weight:800">bvcp.de/mitglied-werden</div>${DR('herz',560,920,420)}`,6,6),
+];
+const K=new URLSearchParams(location.search).get('k')||'k1';
+document.getElementById('r').innerHTML=S[K].join('');
+</script>
