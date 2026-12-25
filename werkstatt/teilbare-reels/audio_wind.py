@@ -16,7 +16,6 @@ for i,(a,e) in enumerate(zip([0]+cuts,cuts+[D])):
     g=.4 if i not in(1,) else .3
     beat(b,a,e,104,CH[i%4:]+CH[:i%4],g);pad(b,[c-12 for c in CH[i%4]],a,e-a+.6)
 for k,t in enumerate(cuts):add(b,whoosh(.6),t-.35,.35);arp(b,[72+k*2,76+k*2,79+k*2],t+.1,.16)
-add(b,wind(5.5,.5),.2,0)                       # Hook: leiser Wind
 add(b,whoosh(1.4),6.6,.55,.2);add(b,whoosh(1.6),7.9,.45,-.2)  # Hinflug: schnell mit dem Wind
 add(b,wind(7.2,.9,200,1200),10.3)               # Rückflug: Gegenwind
 for j in range(4):add(b,popp(380),10.4+j*1.65,.35)  # Akku 20 → 16 %

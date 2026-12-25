@@ -56,6 +56,6 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 - 21.12. 20 Uhr: i Business-Kitzrettung, j Business-Einsatz (Uhr 1.3, Branch claude/uhr-business, StoreShots v13_*). Dynamische Uhr-Elemente über Q(id) je Uhr (doppelte IDs behoben).
 
 ## Teilbares Reel 25.12.2026 (ab 22.12. nur noch 1 Reel pro Woche)
-- `wind.html` (shot.py: `wind`): „Hinflug: 15 s. Rückflug: 75 s.“ – Rückflug gegen den Wind (Rechenbeispiel 12 m/s Drohne, 8 m/s Wind, 300 m), Zeitraffer-Karte, Rechnung, nachgebauter Wetter-Check mit Wind in Flughöhe, drei Tipps, Kommentarfrage. Farbwelt Petrol, Hervorhebung #F5B23E.
+- `wind.html` (shot.py: `wind`): „Hinflug: 15 s. Rückflug: 75 s.“ – Rückflug gegen den Wind; Auflösung „Gegenwind“ erst ab 18 s (Christian, 25.12.: nicht vorher verraten, Leute am Reel halten) (Rechenbeispiel 12 m/s Drohne, 8 m/s Wind, 300 m), Zeitraffer-Karte, Rechnung, nachgebauter Wetter-Check mit Wind in Flughöhe, drei Tipps, Kommentarfrage. Farbwelt Petrol, Hervorhebung #F5B23E.
 - Ton `python3 audio_wind.py`, dann Musik −6 dB: `ffmpeg -i out/wind_n.wav -af volume=-6dB …` (zurück nach out/wind_n.wav), `bash mux.sh wind Rueckflug`.
 - Leise Schlussbild-Variante `endcardq`: `cp out/endcard.mp4 out/endcardq.mp4`, `ffmpeg -i out/endcard_n.wav -af volume=-6dB out/endcardq_n.wav`, dann `python3 splice.py out/Hoverpoint-Reel-Rueckflug.mp4 41.5 <ziel>.mp4 endcardq`. Ergebnis 47,5 s, ca. −20 LUFS.
