@@ -10,14 +10,14 @@
 .pfcw img,.pfcw video{display:block;width:100%;height:auto}
 .pfcw .hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(680px,86vh);display:flex;flex-direction:column;justify-content:center;background:#F5F5F2}
 .pfcw .hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2}
-.pfcw .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(245,245,242,.97) 0,rgba(245,245,242,.93) 38%,rgba(245,245,242,.35) 62%,rgba(245,245,242,0) 80%)}
-.pfcw .hero>div{max-width:600px}
+.pfcw .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(245,245,242,.97) 0,rgba(245,245,242,.95) 48%,rgba(245,245,242,.4) 68%,rgba(245,245,242,0) 84%)}
+.pfcw .hero>div{max-width:min(600px,54%)}
 .pfcw .hero p{font-size:clamp(17px,1.5vw,19px)}
 .pfcw .tag{display:inline-block;font:600 13px/1 "IBM Plex Mono",monospace;color:var(--acc);border:1px solid currentColor;border-radius:99px;padding:8px 13px;margin-bottom:20px}
 .pfcw .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.pfcw a.b{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;background:var(--acc);color:#fff;border:1px solid var(--acc)}
-.pfcw a.b.s{background:transparent;color:var(--ink);border-color:var(--ink)}
-.pfcw a.b:hover{background:#084950;color:#fff;border-color:#084950}
+.pfcw a.b{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;background:var(--acc);color:#fff!important;border:1px solid var(--acc)}
+.pfcw a.b.s{background:transparent;color:var(--ink)!important;border-color:var(--ink)}
+.pfcw a.b:hover{background:#084950;color:#fff!important;border-color:#084950}
 .pfcw a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .pfcw .why dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin:36px 0 0}
 .pfcw .why dl>div{border-top:2px solid var(--ink);padding-top:18px}
@@ -43,7 +43,7 @@
 .pfcw .open p{margin:0;max-width:none;color:var(--ink)}
 .pfcw .cred{color:#5A666D}
 @media(max-width:900px){.pfcw .visit .g{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}.pfcw .visit .t{grid-column:1/-1}.pfcw .cards,.pfcw .app ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.pfcw .hero{padding-top:0;padding-bottom:36px;min-height:0;display:block}.pfcw .hero>img{position:static;height:auto;aspect-ratio:4/3;width:100vw;max-width:none;margin:0 -20px 28px}.pfcw .hero::before{display:none}.pfcw .why dl,.pfcw .cards,.pfcw .app ul{grid-template-columns:minmax(0,1fr)}.pfcw .visit .g{gap:16px}}
+@media(max-width:640px){.pfcw .hero{padding-top:0;padding-bottom:36px;min-height:0;display:block}.pfcw .hero>img{position:static;height:auto;aspect-ratio:4/3;width:100vw;max-width:none;margin:0 -20px 28px}.pfcw .hero::before{display:none}.pfcw .hero>div{max-width:none}.pfcw .why dl,.pfcw .cards,.pfcw .app ul{grid-template-columns:minmax(0,1fr)}.pfcw .visit .g{gap:16px}}
 </style>
 <div class="pfcw hp27-info">
 <section class="hero">
