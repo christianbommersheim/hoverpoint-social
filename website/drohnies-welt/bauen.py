@@ -3,6 +3,7 @@ import re,os,shutil,zipfile
 H=os.path.dirname(os.path.abspath(__file__));P=H+'/plugin/drohnies-welt'
 U='/wp-content/plugins/drohnies-welt/'
 s=open(H+'/quelle.html',encoding='utf-8').read()
+s=s.replace('/*MALBUCH*/',open(H+'/malbuch.js',encoding='utf-8').read())
 s=re.sub(r'(?<=["\'(`])(a|dl)/(?=[\w$])',U+r'\1/',s)
 s=s.replace('https://hoverpoint.info'+U,'https://hoverpoint.info'+U)
 open(P+'/seite.html','w',encoding='utf-8').write(s)
