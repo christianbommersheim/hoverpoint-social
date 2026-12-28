@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Drohnies Welt
  * Description: Zeigt auf der Seite /drohnie/ Drohnies eigene Webseite (ohne Theme, ohne Statistik). Quelle: Repo hoverpoint-social, Ordner website/drohnies-welt.
- * Version: 1.2.1
+ * Version: 1.3.0
  * Author: Hoverpoint
  */
 if (!defined('ABSPATH')) exit;
