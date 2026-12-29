@@ -74,3 +74,9 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 - `retro.html` (Canvas plus WebGL-Röhrenfilter), `de.js` (Umriss Deutschland aus world-atlas), Ton `python3 audio_retro.py` (80 BPM, eigene Musik, schon auf −20 LUFS).
 - Rendern in zwei Teilen parallel: `python3 shot.py retro full 0 630 _1` und `python3 shot.py retro full 630 1305 _2`, dann mit `out/endcard.mp4` per concat zusammenfügen (Schlussbild-Ton −6 dB), Zielrate ca. 3300 kbit/s.
 - `shot.py <seite> full <von> <bis> <Endung>` rendert jetzt auch Teilstücke.
+
+## Jahrzehnte-Reels 1995, 2005, 2015 (29.12.2026)
+- `dekaden.html?v=95|05|15` (shot.py: `d95`, `d05`, `d15`), gleicher Ablauf wie `retro.html`. Je Jahrzehnt ein Block `E['95']` usw. mit Hintergründen, Zeichnungen `M`, Logos `L`, Flug-Check `C`, Finale `H`.
+- Ton `python3 audio_dek.py` (Eurodance 140, Electro mit Klingelton 120, Tropical House 120), schon auf −20 LUFS.
+- 1995 hat Bandrauschen: vor dem Endkodieren `hqdn3d=2:1.5:3:3`, Zielrate 3650 kbit/s, sonst über 25 MB.
+- Standbilder aus den Videos mit `scale=in_color_matrix=bt709` ziehen, sonst grünstichig.
