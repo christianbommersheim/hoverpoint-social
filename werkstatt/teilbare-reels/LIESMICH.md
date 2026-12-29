@@ -81,3 +81,8 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 - 1995 hat Bandrauschen: vor dem Endkodieren `hqdn3d=2:1.5:3:3`, Zielrate 3650 kbit/s, sonst über 25 MB.
 - Standbilder aus den Videos mit `scale=in_color_matrix=bt709` ziehen, sonst grünstichig.
 - **2025** (`?v=25`, `d25`, Ton `python3 audio_dek.py 25`): Glas-Optik, Chatbot als Flug-Check, am Ende Abstimmung über alle fünf Jahrzehnte (`img/jz/`). Zielrate 3400 kbit/s.
+
+## Zeitreise-Reels 1975, 1965, 1955, 40er und 30er (Hollywood), 1927 (29.12.2026)
+- `dekaden.html?v=75|65|55|40|30|27` (shot.py: `d75` usw.). 30er und 40er bewusst als Hollywood-Zeitreise ohne Deutschlandkarte.
+- Musik aus Suno („Hoverpoint 1975 Disco“ usw., MP3 unter Downloads auf dem Laptop). `suno_schnitt.py` legt sie auf die Szenenschnitte: Dateien nach `musik/`, braucht librosa und ffmpeg mit rubberband. Das Finale ist das echte Ende des Stücks.
+- Filmkorn: vor dem Endkodieren `hqdn3d=1.5:1.2:2.5:2.5`, Zielrate 3650 kbit/s.
