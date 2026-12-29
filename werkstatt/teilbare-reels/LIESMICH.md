@@ -86,3 +86,7 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 - `dekaden.html?v=75|65|55|40|30|27` (shot.py: `d75` usw.). 30er und 40er bewusst als Hollywood-Zeitreise ohne Deutschlandkarte.
 - Musik aus Suno („Hoverpoint 1975 Disco“ usw., MP3 unter Downloads auf dem Laptop). `suno_schnitt.py` legt sie auf die Szenenschnitte: Dateien nach `musik/`, braucht librosa und ffmpeg mit rubberband. Das Finale ist das echte Ende des Stücks.
 - Filmkorn: vor dem Endkodieren `hqdn3d=1.5:1.2:2.5:2.5`, Zielrate 3650 kbit/s.
+
+## Zeitreise-Reels 1910, 1905, 1895 (29.12.2026)
+- `dekaden.html?v=10|05x|1895` (shot.py: `d10`, `d05x`, `d1895`; `05` ist 2005). 1910 statt 1915, damit niemand an den Ersten Weltkrieg denkt.
+- Musik selbst erzeugt: `audio_kaiser.py 10|05|1895` (Ragtime-Klavier, Spieluhr-Walzer, Drehorgel-Polka), schreibt `out/dXX_n.wav`.
