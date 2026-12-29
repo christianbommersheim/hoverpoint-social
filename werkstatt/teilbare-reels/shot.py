@@ -9,7 +9,7 @@ async def main():
         b=await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
         pg=await b.new_page(viewport=dict(width=1080,height=1920));pg.on('console',lambda m:print('C',m.text) if m.type=='error' else 0);pg.on('pageerror',lambda e:print('E',e))
         await pg.goto(f'http://localhost:8123/{page}.html'+('?v=2' if name=='chat2' else '?v='+name[-1] if name.startswith('shop') or name.startswith('pfc') or name.startswith('bvcp') or name.startswith('neu') or name.startswith('uhr') else ''));await pg.evaluate('document.fonts.ready')
-        if name in('signal','sicht'):await pg.wait_for_function('window.ready',timeout=120000)
+        if name in('signal','sicht','dach'):await pg.wait_for_function('window.ready',timeout=120000)
         await pg.evaluate("Promise.all(['froh','winkt','schreck','traurig','cool','herz','lacht','zwinkert','griff','schlaf','daumen'].map(n=>{const i=new Image;i.src='img/'+n+'.png';(window.K??=[]).push(i);return i.decode()}))")
         await pg.evaluate("Promise.all([400,600,700,800,900].flatMap(w=>[document.fonts.load(w+' 40px Arch'),document.fonts.load(w+' 40px Plex')]))")
         go=lambda t:pg.evaluate("async([T,t])=>{window.RT=T;draw(t);await Promise.all([...document.images].map(i=>i.src?i.decode().catch(()=>0):0))}",[t,wi(t)])

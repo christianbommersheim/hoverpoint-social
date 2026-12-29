@@ -64,3 +64,8 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 - `cockpit.html` (shot.py: `cockpit`): Chat, Zettel und Excel fliegen los und werden zu den Karten im Cockpit; danach Lücke, Piloten, Zuteilung, Pilotenhandy, Lücke zu, Frage. Schnitte 5,5 / 13 / 17,5 / 23 / 29 / 36 / 40, Länge 44 s + Schlussbild.
 - Bildschirme sind echte Aufnahmen der Business-Demo (`python3 cockpit_aufnahme.py 560`, Ausgabe p_*.png und s_*.png nach `img/cockpit/`). Die Uhr der Aufnahme steht auf Mo 15.03.2027, der Einsatz ist Di 16.03.; für einen Termin nach dem 16.03. neu aufnehmen.
 - Ton `bash cockpit_ton.sh` (nach `endcard full` und `audio_shop.py`), dann `bash mux.sh cockpit Cockpit` und `python3 splice.py out/Hoverpoint-Reel-Cockpit.mp4 44 <ziel>.mp4 endcardq`.
+
+## Business-Reel 29.12.2026: „Dach messen ohne Leiter?“ (Entwurf)
+- `dach.html` (shot.py: `dach`, three.js): Schätzfrage A/B/C → Rasterflug mit Fotozähler → Punktwolke wird Modell → Draufsicht 102 m² → echte Dachfläche 125 m² → Hoverpoint Business in vier Schritten → Frage. 42,5 s plus Schlussbild.
+- Das Haus ist ein eigenes Modell, die Zahlen folgen aus seinen Maßen: Traufe 12,00 m, Sparrenlänge 5,20 m, 35°. Draufsicht 12,00 × 8,52 = 102,2 m², Dach 2 × 62,4 = 124,8 m². Maße oben im Skript ändern, dann stimmen Bild und Schilder; die Überschriften und die Tafel von Hand anpassen.
+- Ton `python3 audio_dach.py` (nutzt die Bausteine aus audio_uhr.py), Musik −6 dB, `bash mux.sh dach Dach`, `python3 splice.py out/Hoverpoint-Reel-Dach.mp4 42.5 <ziel>.mp4 endcardq`, danach auf rund 3,6 Mbit/s verkleinern (unter 25 MB).
