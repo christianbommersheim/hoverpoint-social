@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Rundflug in 3D – Hoverpoint</title>
+<meta name="description" content="Flieg mit: Eine Drohne zerlegt sich in ihre Teile, fliegt um Geozonen herum und zeigt dir, was Hoverpoint kann.">
+<link rel="canonical" href="https://hoverpoint.info/rundflug/">
+<meta name="theme-color" content="#eaf5f7">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Rundflug in 3D – Hoverpoint"><meta property="og:description" content="Flieg mit und sieh, was Hoverpoint kann.">
+<meta property="og:url" content="https://hoverpoint.info/rundflug/"><meta property="og:image" content="https://hoverpoint.info/wp-content/plugins/hoverpoint-rundflug/a/teilen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/wp-content/plugins/hoverpoint-rundflug/a/icon.png">
+<link rel="preload" href="/wp-content/plugins/hoverpoint-rundflug/a/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(/wp-content/plugins/hoverpoint-rundflug/a/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/wp-content/plugins/hoverpoint-rundflug/a/plex.woff2) format("woff2");font-weight:100 700;font-display:swap}
+/* Marke: Petrol #053D45, Türkis #0DB5CB, Knopf #007886, heller Grund #EAF5F7. Ampelfarben nur für Zonen. */
+:root{--petrol:#053d45;--tuerkis:#0db5cb;--knopf:#007886;--hell:#eaf5f7;--ink:#10161b;--text:#3b4a50}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--hell);color:var(--ink);font:17px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.wort{font-family:Archivo,system-ui,sans-serif;margin:0;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h1,h2{font-weight:750;font-size:clamp(33px,4.4vw,60px)}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0;max-width:44ch;color:var(--text)}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;background:var(--knopf);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#00626e}
+/* Bühne: Hintergründe scrollen, darüber die feste 3D-Ebene, darüber die Texte */
+#buehne{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
+section{position:relative;overflow-x:clip}
+.vorn,.hinten{position:sticky;top:0;height:100vh;height:100svh;padding:0 clamp(18px,4vw,60px)}
+.vorn{z-index:2}.hinten{z-index:0;margin-bottom:-100vh;margin-bottom:-100svh}
+.wort{font-weight:850;font-stretch:125%;font-size:14.7vw;line-height:.8;letter-spacing:-.045em;text-align:center;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:26px;padding:12px clamp(18px,4vw,60px);transition:color .3s}
+nav b{font:750 20px Archivo,sans-serif;margin-right:auto}nav img{width:40px;height:40px;background:#fff;border-radius:10px;padding:3px}
+nav a{text-decoration:none;font-weight:500;padding:10px 0}nav .marke{display:flex;align-items:center;gap:11px;margin-right:auto;padding:0}
+nav .btn{min-height:44px;padding:0 20px;white-space:nowrap}
+nav.dunkel{color:#fff}nav .weg{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:22px}nav.ende .weg{display:none}
+@media(max-width:760px){nav .l{display:none}nav{gap:12px}nav:not(.ende) .btn{display:none}nav .btn{padding:0 15px;font-size:15px}}
+</style>
+<nav id="nav"><a class="marke" href="https://hoverpoint.info/" aria-label="Zu hoverpoint.info"><img src="/wp-content/plugins/hoverpoint-rundflug/a/logo.png" alt=""><b>Hoverpoint</b></a>
+<a class="l" href="#teile">Funktionen</a><a class="l" href="#flug">Geozonen</a><a class="l" href="#preise">Preise</a>
+<a class="weg" id="weg" href="#landen">Überspringen</a><a class="btn" href="https://web.hoverpoint.info/">Im Browser testen</a></nav>
+<canvas id="buehne" aria-hidden="true"></canvas>
+
+<style>
+#start{height:190vh}
+#start .hinten{display:grid;place-items:center;padding:0}
+#start .wort{color:var(--tuerkis);padding-bottom:9vh}
+#start .vorn{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding-bottom:clamp(26px,6vh,64px)}
+#start h1{max-width:11ch}#start .r{max-width:390px;display:grid;gap:18px;justify-items:start}
+@media(max-width:760px){#start .vorn{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:14px}#start .wort{padding-bottom:36vh}}
+</style>
+<section id="start">
+<div class="hinten"><div class="wort" aria-hidden="true">Hoverpoint</div></div>
+<div class="vorn"><h1>Wo darfst du fliegen?</h1>
+<div class="r"><p>Geozonen, Luftraum, NOTAMs und Wind für deinen Startpunkt, aus amtlichen Quellen auf einer Karte.</p><a class="btn" href="https://web.hoverpoint.info/">Kostenlos im Browser testen</a></div></div>
+</section>
+
+<style>
+#app{height:230vh;background:#fff}
+#app .vorn{display:flex;flex-direction:column;justify-content:center;gap:30px}
+#app h2{font-size:clamp(50px,9.6vw,150px);font-weight:850;font-stretch:112%;line-height:.9;letter-spacing:-.04em}
+#app h2 span{display:block;will-change:transform}
+@media(max-width:760px){#app .vorn{justify-content:flex-end;padding-bottom:9vh}}
+</style>
+<section id="app"><div class="vorn">
+<h2><span>Eine App</span><span>statt fünf.</span></h2>
+<p>Geozonen, NOTAM, Wind, Antrag und Flugbuch lagen früher in verschiedenen Apps. In Hoverpoint liegen sie auf einer Karte. Ohne Werbetracker, ohne Datenverkauf.</p>
+</div></section>
+
+<style>
+#teile{height:380vh}
+#teile h2{position:absolute;top:13vh;max-width:18ch}
+.teil{position:absolute;left:0;top:0;width:186px;opacity:0;font-size:15px;line-height:1.42}
+.teil p{margin-top:5px}
+.teil::before{content:"";display:block;width:2px;height:34px;background:var(--tuerkis);margin-bottom:10px}
+.hoch .teil{width:min(56vw,330px)}.hoch .teil::before{display:none}.hoch .teil p{margin-top:1px;font-size:14px;line-height:1.34}
+.hoch #teile h2{top:82px;font-size:29px}
+</style>
+<section id="teile"><div class="vorn"><h2>Jedes Teil hat seine Aufgabe.</h2><div id="labels"></div></div></section>
+
+<style>
+#flug{height:500vh;background:var(--petrol);color:#fff}
+#flug p{color:#cfe6ea}#flug h2{font-size:clamp(29px,3vw,42px)}
+#flug .vorn{display:flex;align-items:center}
+.schritte{display:grid;width:min(390px,100%)}
+.schritt{grid-area:1/1;opacity:0;display:grid;gap:16px;align-content:center}
+.schild{justify-self:start;font-weight:600;font-size:15px;border-radius:18px;padding:5px 14px;color:#fff}
+.karte{position:absolute;right:clamp(18px,4vw,60px);bottom:clamp(20px,6vh,60px);width:336px;background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px;font-size:15px}
+.karte div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.karte span{color:#56636c;white-space:nowrap}.karte b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.karte small{display:block;font-size:13px;color:#56636c;margin-top:8px;line-height:1.4}
+.zone{position:absolute;left:0;top:0;font-size:14px;font-weight:600;padding:4px 12px;border-radius:14px;color:#fff;white-space:nowrap;opacity:0}
+@media(max-width:900px){#flug .vorn{align-items:flex-start;padding-top:82px}.schritt{gap:9px}#flug .schritt h2{font-size:29px}#flug .schritt p{font-size:15.5px}.karte{left:18px;right:18px;width:auto;padding:11px 16px;bottom:14px}.karte small{margin-top:3px}.zone{font-size:13px;padding:2px 9px}}
+</style>
+<section id="flug"><div class="vorn">
+<div class="schritte">
+<div class="schritt"><span class="schild" style="background:#1f7a45">Frei</span><h2>Meistens darfst du fliegen.</h2><p>Grün ist frei, und das ist meist der größte Teil. Hier startest du nach den allgemeinen Regeln.</p></div>
+<div class="schritt"><span class="schild" style="background:#a86a00">Mit Auflagen</span><h2>Am Wohngebiet gelten Regeln.</h2><p>Mit Zustimmung oder etwas Abstand geht es trotzdem. Hoverpoint sagt dir, was zu tun ist.</p></div>
+<div class="schritt"><span class="schild" style="background:#c62828">Nur mit Erlaubnis</span><h2>Ums Naturschutzgebiet herum.</h2><p>Brauchst du eine Erlaubnis, findet der Antrags-Assistent die zuständige Stelle und füllt den Antrag mit dir aus.</p></div>
+</div>
+<div id="zonen" aria-hidden="true"></div>
+<div class="karte" id="karte" style="opacity:0"><div><span>Geozone</span><b>Keine</b></div><div><span>Nächste Zone</span><b id="nah">Wohngebiet, 240 m</b></div><div><span>Höhe</span><b id="hoehe">58 m</b></div><small>Beispiel mit gezeichneter Landschaft, keine echten Zonen oder Messwerte.</small></div>
+</div></section>
+
+<style>
+#preise{height:300vh}
+#preise .vorn{display:grid;grid-template-columns:1fr minmax(250px,24vw) 1fr;align-items:center;gap:30px;max-width:1360px;margin:auto}
+.preis{display:grid;gap:12px;justify-items:start}.preis:first-child{text-align:right;justify-items:end}
+.preis b{font:800 clamp(38px,5vw,72px)/1 Archivo,sans-serif;letter-spacing:-.035em}.preis b small{font:500 17px "IBM Plex Sans",sans-serif;letter-spacing:0}
+.preis h3{font-size:24px}
+@media(max-width:760px){#preise .vorn{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;align-items:start;gap:14px;padding-bottom:22px}#preise .vorn>i{grid-column:1/3;height:100%}.preis:first-child{text-align:left;justify-items:start;order:1}.preis{order:2;gap:6px}.preis p{font-size:14.5px;line-height:1.4}.preis b{font-size:33px}.preis b small{display:block;margin-top:3px;font-size:14px}}
+</style>
+<section id="preise"><div class="vorn">
+<div class="preis"><h3>Free</h3><b>0 €</b><p>Karte, Geozonen und Wetter in 26 Ländern, NOTAMs, Flugbuch und Reise-Check. Für immer kostenlos.</p></div>
+<i></i>
+<div class="preis"><h3>Pro</h3><b>47,99 € <small>im Jahr</small></b><p>Wegpunkt-Editor, Mission Control, Flugverkehr live und 7 Tage Wetter. 14 Tage gratis testen.</p></div>
+</div></section>
+
+<style>
+#landen{height:200vh;background:var(--tuerkis)}
+#landen .hinten{display:flex;align-items:flex-end;justify-content:center;padding:0 0 9vh}
+#landen .wort{color:#fff}
+#landen .vorn{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-top:15vh}
+#landen .btn{background:var(--petrol)}#landen .btn.hell{background:#fff;color:var(--petrol)}.los{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#landen p{color:#04262c}
+footer{position:relative;z-index:2;background:var(--petrol);color:#cfe6ea;padding:26px clamp(18px,4vw,60px);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+footer span{margin-left:auto}
+@media(max-width:760px){#landen .hinten{padding-bottom:17vh}footer span{margin:0}}
+</style>
+<section id="landen">
+<div class="hinten"><div class="wort" aria-hidden="true">Hoverpoint</div></div>
+<div class="vorn"><h2>Guten Flug.</h2><p>Kostenlos für Android, iPhone und im Browser.</p><div class="los"><a class="btn" href="https://play.google.com/store/apps/details?id=de.bommersheim.hoverpoint&amp;referrer=utm_source%3Dhoverpoint_kampagne%26utm_medium%3Dlink%26utm_campaign%3Drundflug">Google Play</a><a class="btn" href="https://apps.apple.com/de/app/id6798033658?pt=129262103&amp;ct=rundflug&amp;mt=8">App Store</a><a class="btn hell" href="https://web.hoverpoint.info/">Im Browser testen</a></div></div>
+</section>
+<style>.ohne section{height:auto!important;padding:90px 0}.ohne .vorn{position:static;height:auto}.ohne #teile h2,.ohne .teil{position:static;opacity:1;width:auto;margin-bottom:18px}.ohne .schritte{gap:40px}.ohne .schritt{grid-area:auto;opacity:1}.ohne #buehne,.ohne .karte,.ohne #zonen{display:none}</style>
+<footer><a href="https://hoverpoint.info/">hoverpoint.info</a><a href="https://hoverpoint.info/impressum/">Impressum</a><a href="https://hoverpoint.info/datenschutzerklaerung/">Datenschutz</a><span>3D-Darstellung: three.js (MIT-Lizenz)</span></footer>
+
+<script src="/wp-content/plugins/hoverpoint-rundflug/a/three-0.160.0.min.js"></script>
+<script src="/wp-content/plugins/hoverpoint-rundflug/szene.js?v=0.1.0"></script>
+</body></html>
