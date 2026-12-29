@@ -59,3 +59,8 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 - `wind.html` (shot.py: `wind`): „Hinflug: 15 s. Rückflug: 75 s.“ – Rückflug gegen den Wind; Auflösung „Gegenwind“ erst ab 18 s (Christian, 25.12.: nicht vorher verraten, Leute am Reel halten) (Rechenbeispiel 12 m/s Drohne, 8 m/s Wind, 300 m), Zeitraffer-Karte, Rechnung, nachgebauter Wetter-Check mit Wind in Flughöhe, drei Tipps, Kommentarfrage. Farbwelt Petrol, Hervorhebung #F5B23E.
 - Ton `python3 audio_wind.py`, dann Musik −6 dB: `ffmpeg -i out/wind_n.wav -af volume=-6dB …` (zurück nach out/wind_n.wav), `bash mux.sh wind Rueckflug`.
 - Leise Schlussbild-Variante `endcardq`: `cp out/endcard.mp4 out/endcardq.mp4`, `ffmpeg -i out/endcard_n.wav -af volume=-6dB out/endcardq_n.wav`, dann `python3 splice.py out/Hoverpoint-Reel-Rueckflug.mp4 41.5 <ziel>.mp4 endcardq`. Ergebnis 47,5 s, ca. −20 LUFS.
+
+## Business-Reel „Morgen, 9 Uhr. Wer fliegt?“ (29.12.2026)
+- `cockpit.html` (shot.py: `cockpit`): Chat, Zettel und Excel fliegen los und werden zu den Karten im Cockpit; danach Lücke, Piloten, Zuteilung, Pilotenhandy, Lücke zu, Frage. Schnitte 5,5 / 13 / 17,5 / 23 / 29 / 36 / 40, Länge 44 s + Schlussbild.
+- Bildschirme sind echte Aufnahmen der Business-Demo (`python3 cockpit_aufnahme.py 560`, Ausgabe p_*.png und s_*.png nach `img/cockpit/`). Die Uhr der Aufnahme steht auf Mo 15.03.2027, der Einsatz ist Di 16.03.; für einen Termin nach dem 16.03. neu aufnehmen.
+- Ton `bash cockpit_ton.sh` (nach `endcard full` und `audio_shop.py`), dann `bash mux.sh cockpit Cockpit` und `python3 splice.py out/Hoverpoint-Reel-Cockpit.mp4 44 <ziel>.mp4 endcardq`.

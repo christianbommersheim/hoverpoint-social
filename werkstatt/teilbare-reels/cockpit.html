@@ -1,0 +1,110 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<!-- Business-Reel 29.12.2026: „Wer fliegt morgen?“ – Excel, Zettel und Chat werden zum Cockpit. Bildschirme: echte Business-Demo (web.hoverpoint.info/de/demo), aufgenommen mit cockpit_aufnahme.py -->
+<style>
+#bg0{inset:0;background:#F2B33D}#bg1{inset:0;background:radial-gradient(900px 900px at 50% 45%,#0B4A55 0%,#04222A 75%)}
+#top{left:56px;top:104px;height:84px;border-radius:24px;background:#04222A;border:2px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:14px;padding:0 24px 0 14px;z-index:9}
+#top img{height:60px}#top b{font:800 40px Arch;color:#fff;letter-spacing:-.01em}#top i{font:700 28px Arch;font-style:normal;color:#1CC3D8}
+.hd{left:70px;top:222px;width:900px;font-weight:900;font-stretch:88%;line-height:1;letter-spacing:-.015em;font-size:88px;color:#fff;white-space:nowrap}
+.hd em{font-style:normal;color:#F2B33D}.hd u{text-decoration:none;color:#1CC3D8}
+#st{left:70px;top:470px;width:900px;height:1040px;transform-origin:450px 480px}
+.cr{position:absolute;overflow:hidden}.cr>div{position:absolute;background-repeat:no-repeat}
+.ob{position:absolute;will-change:transform}
+.ob .o,.ob .n{position:absolute;left:0;top:0;transform-origin:0 0}
+.bub{border-radius:34px;padding:20px 30px;font:600 42px/1.2 Plex;box-shadow:0 14px 34px rgba(60,30,0,.25)}
+.bub small{display:block;font:700 26px Plex;opacity:.65;margin-bottom:2px}
+.xl{background:#fff;border-radius:14px;box-shadow:0 18px 44px rgba(60,30,0,.3);font:600 34px Plex;color:#12262b;overflow:hidden}
+.xl div{display:grid;grid-template-columns:150px 1fr 170px;border-top:2px solid #D5DDDF}.xl span{padding:14px 18px;border-right:2px solid #D5DDDF}
+.note{background:#FF9DB0;color:#3a0b18;font:800 44px/1.15 Arch;padding:26px 28px;box-shadow:0 16px 34px rgba(60,30,0,.28)}
+.ring{position:absolute;z-index:5;border:7px solid #F2B33D;border-radius:22px;box-shadow:0 0 0 9px rgba(242,179,61,.22),0 0 70px rgba(242,179,61,.5)}
+.tapd{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(255,255,255,.35);border:5px solid #fff}
+#ft{left:70px;top:1556px;white-space:nowrap;font:500 24px/1.3 Plex;color:#fff;opacity:.72}
+.ph{position:absolute;overflow:hidden;border-radius:96px;box-shadow:0 40px 100px rgba(0,0,0,.55)}
+.ph img{position:absolute;left:0;top:0;width:100%}
+</style>
+<div id=bg0 class=a></div><div id=bg1 class=a></div>
+<div id=st class=a></div>
+<div id=H></div>
+<div id=s4 class=a style="inset:0"></div><div id=s5 class=a style="inset:0"></div><div id=s7 class=a style="inset:0"></div>
+<div id=ft class=a>Bildschirme aus der Business-Demo. Firma, Personen und Werte sind erfunden.</div>
+<div id=top class=a><img src=img/logo1.png><b>Hoverpoint</b><i>Business</i></div>
+<script>
+window.DUR=44;const Z=900/560;
+// Ausschnitt aus einer 3x-Aufnahme; r = [x,y,w,h] in CSS-Pixeln der Aufnahme
+const crop=(f,r,z,rad=0,W=560)=>`<div class=cr style="width:${r[2]*z}px;height:${r[3]*z}px;border-radius:${rad}px"><img src=img/cockpit/${f}.png style="position:absolute;left:${-r[0]*z}px;top:${-r[1]*z}px;width:${W*z}px"></div>`;
+const T=[ // Überschriften [von,bis,html,größe]
+ [0,5.5,`<span style="color:#04222A">Morgen, 9 Uhr.<br>Wer fliegt?</span>`,136],
+ [5.9,13,`Ein Blick statt<br><u>sechs Baustellen.</u>`,104],
+ [13.1,17.5,`Morgen, 9 Uhr:<br><em>noch kein Pilot.</em>`,104],
+ [17.6,23,`Wer ist da?<br>Und <u>wer darf das?</u>`,104],
+ [23.1,29,`Einsatz geprüft.<br><u>Jana zugeteilt.</u>`,104],
+ [29.1,36,`Jana weiß es schon.<br><u>Und sagt zu.</u>`,94],
+ [36.1,40,`Lücke zu.<br><u>Ganz ohne Telefonat.</u>`,90]];
+H.innerHTML=T.map((x,i)=>`<div id=h${i} class="a hd" style="font-size:${x[3]}px;${i==0?'top:236px;line-height:.95':''}">${x[2]}</div>`).join('');
+// Hook-Gegenstände: Start [x,y,w,h,rot] in Bühnenpixeln, Ziel = Karte im Cockpit
+const O=[
+ {a:[0,120,520,128,-3],b:[17,176,259,74],h:`<div class=bub style="width:520px;background:#fff;color:#12262b"><small>Tom</small>Ich dachte, Jana?</div>`},
+ {a:[400,285,500,128,2],b:[284,176,259,74],h:`<div class=bub style="width:500px;background:#04222A;color:#fff"><small>Jana</small>Ich dachte, Mira?</div>`},
+ {a:[20,450,640,128,-1.5],b:[17,258,259,74],h:`<div class=bub style="width:640px;background:#fff;color:#12262b"><small>Mira</small>Steht doch in der Excel.</div>`},
+ {a:[600,560,290,230,6],b:[284,258,259,74],h:`<div class=note style="width:290px;height:230px">Heizwerk 9:00<br>Tom? Jana??</div>`},
+ {a:[10,640,570,330,-2],b:[17,348,526,179],h:`<div class=xl style="width:570px"><p style="background:#1F7A45;color:#fff;padding:12px 18px;font:700 30px Plex">Einsatzplan_NEU_final3.xlsx</p><div><span>Mo</span><span>Halle B</span><span>Jana</span></div><div style="background:#FFF1C9"><span>Di 9:00</span><span>Heizwerk</span><span style="color:#D3302F;font-weight:800">???</span></div><div><span>Do</span><span>Neubau</span><span>Mira</span></div></div>`},
+ {a:[430,870,470,128,3],b:[17,543,526,91],h:`<div class=bub style="width:470px;background:#04222A;color:#fff"><small>Jana</small>In welcher Excel?</div>`}];
+st.innerHTML=`<div id=pb class=cr style="left:0;top:0;width:900px;height:${645*Z}px;border-radius:26px;background:#0a323b;border:2px solid rgba(140,220,232,.22);box-shadow:0 50px 120px rgba(0,0,0,.55)"></div>
+ <div id=p1 class=a style="left:0;top:0">${crop('p_cockpit',[0,0,560,59],Z)}</div><div id=p2 class=a style="left:0;top:${59*Z}px">${crop('p_cockpit',[0,59,560,58],Z)}</div><div id=p3 class=a style="left:0;top:${118*Z}px">${crop('p_cockpit',[0,118,560,52],Z)}</div>`
+ +O.map((o,i)=>`<div class=ob id=o${i}><div class=n>${crop('p_cockpit',o.b,Z,22)}</div><div class=o>${o.h}</div></div>`).join('')
+ +`<div id=pil class=a style="left:0;top:0"><div class=cr style="width:900px;height:${668*Z}px;border-radius:26px;background:#0a323b;border:2px solid rgba(140,220,232,.22);box-shadow:0 50px 120px rgba(0,0,0,.55)"></div>
+  <div class=a style="left:0;top:0">${crop('p_piloten',[0,0,560,59],Z)}</div>
+  ${[[0,122,560,46],[17,172,526,154],[17,338,526,206],[17,555,526,154]].map((r,i)=>`<div class="a pc" style="left:${r[0]*Z}px;top:${(r[1]-54)*Z}px">${crop('p_piloten',r,Z,22)}</div>`).join('')}</div>`
+ +`<div id=ck2 class=a style="left:0;top:0"><div class=cr style="width:900px;height:${668*Z}px;border-radius:26px;box-shadow:0 50px 120px rgba(0,0,0,.55)"><img src=img/cockpit/p_cockpit2.png style="width:900px;position:absolute"></div></div>`
+ +`<div id=ring class=ring></div>`+`<div id=nah class=a style="left:0;top:330px"><div style="background:#0a323b;border:3px solid rgba(140,220,232,.35);border-radius:36px;overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,.75);width:900px;height:186px"><div class=a style="left:0;top:16px">${crop('p_cockpit',[24,356,374,62],894/374)}</div></div></div>`;
+const z4=900/414;
+s4.innerHTML=`<div class="a q4" style="left:70px;top:540px">${crop('p_d2',[73,291,414,108],z4,30)}</div><div class="a q4" style="left:70px;top:820px">${crop('p_d2',[73,840,414,202],z4,30)}</div><div id=tp4 class=tapd></div>`;
+const PW=500,ph=(f,id)=>`<img id=${id} src=img/cockpit/${f}.png>`,K5=PW/900;
+s5.innerHTML=`<div id=P5 class=ph style="left:270px;top:480px;width:${PW}px;height:${1846*K5}px">${ph('s_cockpit','f0')}${ph('s_phone2','f1')}${ph('s_phone3','f2')}</div>
+ <div id=N5 class=a>${`<div class=cr style="width:900px;height:290px;border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.6)"><img src=img/cockpit/s_sent.png style="position:absolute;width:1025px;left:-61px;top:-161px"></div>`}</div><div id=tp5 class=tapd></div>`;
+s7.innerHTML=`<div class="a big e" data-a=.1 style="left:70px;top:250px;width:900px;font-size:112px;color:#fff">Und wer weiß bei euch, <span style="color:#F2B33D">wer morgen fliegt?</span></div>
+ <div class="a e" data-a=.7 style="left:70px;top:740px;width:900px;font:700 54px/1.25 Plex;color:#fff">Wie viele Piloten seid ihr?<br><span style="color:#1CC3D8">Zahl in die Kommentare. 👇</span></div>
+ <div class="a e" data-a=1.1 style="left:70px;top:930px;width:500px;font:500 44px/1.3 Plex;color:#fff">Demo ohne Anmeldung:<br><b style="font-weight:700">web.hoverpoint.info</b></div>
+ <div class="a e" data-a=1.5 style="left:70px;top:1110px;width:470px;font:500 44px/1.3 Plex;color:#fff">Schick’s dem, der bei euch immer <b style="font-weight:700">herumtelefoniert.</b></div>
+ <img class="a e" data-a=.5 src=img/winkt.png style="left:560px;top:900px;width:430px">`;
+const show=(e,o)=>{e.style.opacity=o;e.style.visibility=o>.003?'visible':'hidden'};
+const tap=(e,t,at,x,y)=>{const m=eio(pr(t,at-.9,.8)),c=pr(t,at,.45);e.style.left=L(x+220,x,m)+'px';e.style.top=L(y+320,y,m)+'px';show(e,cl((t-at+.9)*4)*(1-cl((t-at-.35)*4)));e.style.scale=1-.3*Math.sin(Math.PI*cl(c*1.6))};
+function draw(t){
+ // Hintergrund: Petrol wächst als Kreis aus der Mitte
+ const w=eio(pr(t,5.5,.9));bg1.style.clipPath=`circle(${w*1200}px at 520px 960px)`;
+ T.forEach(([a,b],i)=>{const e=$('h'+i),k=a==0?1:eo(pr(t,a,.35)),o=pr(t,b-.25,.22);show(e,t<b?k*(1-o):0);e.style.translate=`0 ${(1-k)*50-o*30}px`});
+ // Bühne
+ const mv=pr(t,5.5,3.6),tilt=Math.sin(Math.PI*cl(mv))*1;let tx=0,ty=0,s=1;
+ const zin=eio(pr(t,13,1))*(1-eio(pr(t,17.1,.6)));s=L(1,1.0,zin);
+ const zo=t>=12.9&&t<17.6?zin:0;
+ st.style.transform=`perspective(1900px) translate(${tx}px,${ty}px) rotateX(${tilt*24}deg) rotateY(${-tilt*20+Math.sin(t*.7)*(t>5.5?1.6:0)}deg) scale(${1-.14*tilt})`;
+ 
+ const c1=t>=5.5&&t<17.5?1-cl((t-17.15)*3):0,base=eo(pr(t,5.8,.6))*c1;
+ const dim=1-.72*zo;show(pb,base);pb.style.scale=L(.86,1,eo(pr(t,5.8,.7)));
+ [['p1',7.6],['p2',7.9],['p3',8.2]].forEach(([i,a])=>{const k=eo(pr(t,a,.45));show($(i),k*c1*dim);$(i).style.translate=`0 ${(1-k)*-40}px`});
+ O.forEach((o,i)=>{const e=$('o'+i),a=6+.32*i,k=eio(pr(t,a,1.1)),[x,y,ow,oh,r]=o.a,B=o.b.map(v=>v*Z),W=L(ow,B[2],k),Hh=L(oh,B[3],k),j=t<5.5?Math.sin((window.RT??t)*2.1+i*1.7)*5:0;
+  const late=[-1,-1,-1,-1,-1,2.6][i],on=late<0?1:cl((t-late)*5);
+  e.style.left=L(x,B[0],k)+'px';e.style.top=L(y,B[1],k)-Math.sin(Math.PI*k)*120+j+'px';e.style.transform=`rotate(${L(r,0,k)+Math.sin(Math.PI*k)*(i%2?10:-10)}deg)`;
+  show(e,on*(t<6?1:c1*dim));const O1=e.querySelector('.o'),N=e.querySelector('.n'),f=cl((k-.35)*3.2);
+  O1.style.transform=`scale(${W/ow},${Hh/oh})`;O1.style.opacity=1-f;N.style.transform=`scale(${W/B[2]},${Hh/B[3]})`;N.style.opacity=f});
+ // Lücke markieren
+ const rg=pr(t,13.9,.35)*(1-pr(t,17.05,.2));const jr=pr(t,20,.35)*(1-pr(t,22.7,.2)),r=t<17.5?[9,256,542,54]:[14,115,532,160];
+ ring.style.left=r[0]*Z+'px';ring.style.top=r[1]*Z+'px';ring.style.width=r[2]*Z+'px';ring.style.height=r[3]*Z+'px';show(ring,t<17.5?rg:jr);ring.style.scale=L(1.25,1,eo(t<17.5?rg:jr))+Math.sin(t*5)*.006;
+ const nk=pr(t,13.3,.45);show(nah,t<17.5?cl(nk*3)*c1:0);nah.style.scale=L(.6,1,back(nk));
+ // Piloten
+ const p=t>=17.5&&t<23?1-cl((t-22.7)*4):0;show(pil,p*eo(pr(t,17.5,.4)));pil.style.translate=`0 ${(1-eo(pr(t,17.5,.5)))*260}px`;
+ pil.querySelectorAll('.pc').forEach((e,i)=>{const k=pr(t,17.8+.35*i,.4);e.style.opacity=cl(k*2);e.style.scale=L(.7,1,back(k))});
+ // Zuteilung
+ show(s4,t>=23&&t<29?1-cl((t-28.7)*4):0);s4.querySelectorAll('.q4').forEach((e,i)=>{const k=pr(t,[23.1,24.6][i],.45);e.style.opacity=cl(k*2);e.style.translate=`${(1-eo(k))*(i?260:-260)}px 0`});
+ tap($('tp4'),t,27.4,520,1200);
+ // Handy
+ const h=eo(pr(t,29,.6));show(s5,t>=29&&t<36?1-cl((t-35.7)*4):0);P5.style.transform=`perspective(1800px) translateY(${(1-h)*900}px) rotateY(${L(-24,-4,h)+Math.sin(t)*2}deg)`;
+ show(f1,cl((t-32.2)*6));show(f2,cl((t-34.4)*6));
+ const n=pr(t,30,.45),no=pr(t,32.1,.25);show(N5,cl(n*3)*(1-no));N5.style.left='70px';N5.style.top=L(380,640,back(n))+'px';N5.style.scale=L(.8,1,back(n));
+ if(t<33)tap(tp5,t,31.9,560,800);else tap(tp5,t,34.2,270+(1007-700)*900/427*K5,480+443*900/427*K5);
+ // Cockpit danach
+ show(ck2,t>=36&&t<40?eo(pr(t,36,.4))*(1-cl((t-39.7)*4)):0);ck2.style.translate=`0 ${(1-eo(pr(t,36,.5)))*200}px`;
+ // Schluss
+ show(s7,t>=40?1:0);s7.querySelectorAll('.e').forEach(e=>pop(e,t-40,+e.dataset.a));
+ show(ft,t>=7&&t<40?.72*cl((t-7)*2):0);
+}
+</script>
