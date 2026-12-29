@@ -118,4 +118,36 @@ def e15():
     for k,(t,x) in enumerate([(24.7,79),(25.0,84),(25.6,72),(25.85,74),(26.1,76),(26.35,79)]):M.add(marimba(x+12,.08),t,.10,.2,.4)
     for k,x in enumerate((84,88)):M.add(sine(x,.16),27+k*.11,.11,0,.5)
     hits(M,.045);finish(M,'d15')
-e95();e05();e15()
+def e25():
+    # Garage-House 120: gebrochener Beat, weiche Akkorde, zerhackte Stimme
+    M=Mix();q=.5;CH=[[54,57,61,64],[50,54,57,61],[57,61,64,68],[52,56,59,64]];sw=.028
+    mel=[(0,73),(.75,76),(1.25,78),(2.5,76),(3.25,73),(4,69),(4.75,73),(5.5,71),(7,68),(8,73),(8.75,76),(9.25,80),(10.5,78),(11.25,76)]
+    def vox(n,d):
+        t=T(d+.12);f=m(n)*(1+.05*np.exp(-t/.025));x=2*((np.cumsum(f)/S)%1)-1;y=flt(x,[650,1050],'band')+.7*flt(x,[1100,1700],'band')+.25*flt(x,[2600,3300],'band');return y*np.minimum(t/.012,1)*np.where(t<d,1,np.exp(-(t-d)/.03))
+    for i,a,e in seg():
+        n=int(round((e-a)/.125))
+        for s in range(n):
+            t=a+s*.125+(sw if s%2 else 0)
+            if t>43:break
+            c=CH[(s//16)%4];quiet=(i==0 and t<2)or(i==4 and t<27);x=s%16
+            if x in(0,3,6,10,13):
+                for j,k in enumerate(c):
+                    tt=T(.7);y=sum(np.sin(2*np.pi*m(k+12)*h*tt)*.45**(h-1)*np.exp(-tt*h*2) for h in(1,2,3))*env(tt,.006,.17);M.add(y,t,.055,(-.5,-.2,.2,.5)[j],.5)
+            if quiet:continue
+            if x in(0,10)or(x==7 and (s//16)%2):M.add(kick(54,.11,.12),t,.34)
+            if x in(4,12):M.add(clap(),t,.17,0,.25);M.add(snap(),t,.16,.1,.3)
+            if x==15 or x==9:M.add(nz(.08,1200,6000,.018),t,.08,-.2,.2)
+            if s%2==0:M.add(hat(.016),t,.05,.3)
+            if x%4==2:M.add(hat(.05),t,.08,-.2)
+            if x in(0,3,8,11,14):
+                tt=T(.3);b0=c[0]-12;M.add(np.tanh(1.6*np.sin(2*np.pi*np.cumsum(m(b0)*(1+.25*np.exp(-tt/.02)))/S))*env(tt,.004,.12),t,.135);M.add(flt(super_(b0+12,.1,1100),1200),t,.05)
+        if i in(0,2,3,4,5,6):
+            for b,x in mel:
+                t=a+b*q
+                if t<e-.2 and t<43 and not(i==0 and t<2)and not(i==4 and t<27):M.add(vox(x,.16),t,.20 if i!=5 else .25,.1,.6);M.add(sine(x+12,.1),t,.035,-.3,.6)
+    for k in range(9):M.add(sine(88+[0,2,4][k%3],.02),24.8+k*.1,.05,0,.3)
+    for k in range(22):M.add(nz(.02,2500,7000,.004),25.7+k*.05,.06,.1)
+    for k,x in enumerate((81,85,88)):M.add(sine(x,.2),27.2+k*.09,.10,0,.6)
+    hits(M,.05);finish(M,'d25')
+if __name__=='__main__':
+    for k in sys.argv[1:] or['95','05','15','25']:globals()['e'+k]()

@@ -80,3 +80,4 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 - Ton `python3 audio_dek.py` (Eurodance 140, Electro mit Klingelton 120, Tropical House 120), schon auf −20 LUFS.
 - 1995 hat Bandrauschen: vor dem Endkodieren `hqdn3d=2:1.5:3:3`, Zielrate 3650 kbit/s, sonst über 25 MB.
 - Standbilder aus den Videos mit `scale=in_color_matrix=bt709` ziehen, sonst grünstichig.
+- **2025** (`?v=25`, `d25`, Ton `python3 audio_dek.py 25`): Glas-Optik, Chatbot als Flug-Check, am Ende Abstimmung über alle fünf Jahrzehnte (`img/jz/`). Zielrate 3400 kbit/s.
