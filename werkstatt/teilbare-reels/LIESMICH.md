@@ -69,3 +69,8 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 - `dach.html` (shot.py: `dach`, three.js): Schätzfrage A/B/C → Rasterflug mit Fotozähler → Punktwolke wird Modell → Draufsicht 102 m² → echte Dachfläche 125 m² → Hoverpoint Business in vier Schritten → Frage. 42,5 s plus Schlussbild.
 - Das Haus ist ein eigenes Modell, die Zahlen folgen aus seinen Maßen: Traufe 12,00 m, Sparrenlänge 5,20 m, 35°. Draufsicht 12,00 × 8,52 = 102,2 m², Dach 2 × 62,4 = 124,8 m². Maße oben im Skript ändern, dann stimmen Bild und Schilder; die Überschriften und die Tafel von Hand anpassen.
 - Ton neu am 29.12. (Christian: andere Musik; erste Fassung hatte Glockentöne und Flächen, gegen die Vorgabe): `python3 audio_dach.py` baut zwei Fassungen über die ganzen 48,5 s inklusive Schlussbild, `out/dach_A.wav` (House, Melodie) und `out/dach_B.wav` (Tech-House, laufender Bass, ohne Melodie), 120 BPM, −20 LUFS. Bild: `python3 splice.py … 42.5 … endcardq`, auf rund 3,6 Mbit/s verkleinern, dann den Ton ersetzen (`-map 0:v -map 1:a -c:v copy`).
+
+## Retro-Reel „Wenn Hoverpoint 1985 erschienen wäre“ (29.12.2026)
+- `retro.html` (Canvas plus WebGL-Röhrenfilter), `de.js` (Umriss Deutschland aus world-atlas), Ton `python3 audio_retro.py` (80 BPM, eigene Musik, schon auf −20 LUFS).
+- Rendern in zwei Teilen parallel: `python3 shot.py retro full 0 630 _1` und `python3 shot.py retro full 630 1305 _2`, dann mit `out/endcard.mp4` per concat zusammenfügen (Schlussbild-Ton −6 dB), Zielrate ca. 3300 kbit/s.
+- `shot.py <seite> full <von> <bis> <Endung>` rendert jetzt auch Teilstücke.

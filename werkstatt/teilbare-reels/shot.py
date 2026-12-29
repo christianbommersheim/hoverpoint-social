@@ -9,9 +9,9 @@ async def main():
         b=await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
         pg=await b.new_page(viewport=dict(width=1080,height=1920));pg.on('console',lambda m:print('C',m.text) if m.type=='error' else 0);pg.on('pageerror',lambda e:print('E',e))
         await pg.goto(f'http://localhost:8123/{page}.html'+('?v=2' if name=='chat2' else '?v='+name[-1] if name.startswith('shop') or name.startswith('pfc') or name.startswith('bvcp') or name.startswith('neu') or name.startswith('uhr') else ''));await pg.evaluate('document.fonts.ready')
-        if name in('signal','sicht','dach'):await pg.wait_for_function('window.ready',timeout=120000)
+        if name in('signal','sicht'):await pg.wait_for_function('window.ready',timeout=120000)
         await pg.evaluate("Promise.all(['froh','winkt','schreck','traurig','cool','herz','lacht','zwinkert','griff','schlaf','daumen'].map(n=>{const i=new Image;i.src='img/'+n+'.png';(window.K??=[]).push(i);return i.decode()}))")
-        await pg.evaluate("Promise.all([400,600,700,800,900].flatMap(w=>[document.fonts.load(w+' 40px Arch'),document.fonts.load(w+' 40px Plex')]))")
+        await pg.evaluate("Promise.all(['Right','Shrik','Yell','VT','Alfa','Orb'].map(f=>document.fonts.load('40px '+f)).concat([400,600,700,800,900].flatMap(w=>[document.fonts.load(w+' 40px Arch'),document.fonts.load(w+' 40px Plex')])))")
         go=lambda t:pg.evaluate("async([T,t])=>{window.RT=T;draw(t);await Promise.all([...document.images].map(i=>i.src?i.decode().catch(()=>0):0))}",[t,wi(t)])
         if mode!='full':
             fs=[]
@@ -22,10 +22,10 @@ async def main():
             for i,f in enumerate(fs):c.paste(Image.open(f).convert('RGB').resize((396,704)),(i%5*400,i//5*711))
             c.save(f'/tmp/l/{name}.jpg',quality=88)
         else:
-            D=await pg.evaluate('typeof DUR!=="undefined"?DUR:window.DUR');D=W[-1][1] if W else D;N=round(D*30)
-            ff=subprocess.Popen(f'ffmpeg -v error -y -f image2pipe -framerate 30 -c:v mjpeg -i - -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -crf 17 -preset medium -colorspace bt709 -color_primaries bt709 -color_trc bt709 out/{name}.tmp.mp4',shell=True,stdin=subprocess.PIPE)
-            for i in range(N):
+            D=await pg.evaluate('typeof DUR!=="undefined"?DUR:window.DUR');D=W[-1][1] if W else D;N=round(D*30);i0,i1,suf=(int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]) if len(sys.argv)>3 else (0,N,'')
+            ff=subprocess.Popen(f'ffmpeg -v error -y -f image2pipe -framerate 30 -c:v mjpeg -i - -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -crf 17 -preset medium -colorspace bt709 -color_primaries bt709 -color_trc bt709 out/{name}{suf}.tmp.mp4',shell=True,stdin=subprocess.PIPE)
+            for i in range(i0,i1):
                 await go(i/30);ff.stdin.write(await pg.screenshot(type='jpeg',quality=93))
-            ff.stdin.close();assert ff.wait()==0;os.rename(f'out/{name}.tmp.mp4',f'out/{name}.mp4');print(name,N)
+            ff.stdin.close();assert ff.wait()==0;os.rename(f'out/{name}{suf}.tmp.mp4',f'out/{name}{suf}.mp4');print(name,N)
         await b.close()
 asyncio.run(main())
