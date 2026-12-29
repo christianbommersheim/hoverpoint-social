@@ -7,6 +7,7 @@ fr=lambda t:t*FPS+1
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S=bpy.context.scene;C=bpy.context.collection;R=random.Random(4)
 bar=lambda n:T0+n*BAR
+HK=os.environ.get('HK')=='1';VOR=2*1.96721 if HK else 0  # langer Einstieg: Szenenzeit beginnt vor 0
 # ---------- Materialien
 def mat(n,col,rough=.5,metal=0,emit=0,coat=0,trans=0):
   m=bpy.data.materials.new(n);m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];i=b.inputs
@@ -242,18 +243,20 @@ vis(so,bar(4)+.45,bar(4)+1.36)
 CH=[('xl',2.1,(-.15,-12.0,4.35),(-.12,.08,.22)),('b1',1.75,(-.55,-13.0,5.55),(0,-.1,.18)),('b2',1.75,(.75,-12.5,5.05),(.05,.06,-.3)),('note',.95,(1.0,-13.3,3.85),(-.2,-.12,-.35)),('b3',2.05,(-.35,-13.5,3.3),(.12,.05,.2)),('b4',1.7,(.55,-12.7,2.75),(.05,-.08,-.22))]
 for i,(t,w,l,ro) in enumerate(CH):
   o=plane(t,w,l,None,ro);o.visible_shadow=True;l=Vector(l);out=Vector((l.x*7+(-1)**i*4,-6+i,(l.z-4.2)*6+R.random()*2))
-  st=-.6 if i<3 else [0,0,0,.55,1.1,1.75][i]
-  for k in range(0,int((T0-.12)*10)+1):
+  st=(-9 if i<2 else [0,0,-2.7,-1.5,-.2,1.0][i]) if HK else (-.6 if i<3 else [0,0,0,.55,1.1,1.75][i])
+  for k in range(-45 if HK else 0,int((T0-.12)*10)+1):
     t_=k/10;u=min(1,max(0,(t_-st)/.5));e=back(u)
     pull=max(0,(t_-(T0-1.0)))**2*.25  # zieht sich vor dem Einsatz zusammen
     key(o,'location',t_,l*(1-0)+Vector((math.sin(t_*1.1+i)*.05-l.x*pull,(1-e)*-4+0,math.sin(t_*1.4+i*2)*.06-(l.z-4.2)*pull)));key(o,'rotation_euler',t_,(ro[0]+math.sin(t_+i)*.05,ro[1]+math.sin(t_*.8+i)*.05,ro[2]+math.sin(t_*.9+i*2)*.08+(1-e)*1.2))
   p=Vector(o.location);r=Vector(o.rotation_euler)
   for k in range(1,9):key(o,'location',T0-.1+k*.07,p+out*(k/8)**1.3);key(o,'rotation_euler',T0-.1+k*.07,(r.x+k*.5*(-1)**i,r.y+k*.35,r.z+k*.4))
   lin(o);vis(o,st if st>0 else None,T0+.46)
+  if HK and i>=2:
+    o.animation_data_clear if False else None;o.hide_render=True;o.keyframe_insert('hide_render',frame=-400);o.hide_render=False;o.keyframe_insert('hide_render',frame=round(fr(st)));o.hide_render=False;o.keyframe_insert('hide_render',frame=0)
 # Funken/Staub
 for i in range(70):
   o=ball('st',.008+R.random()*.012,(0,0,0),'glowW' if i%3 else 'glowT',None,1);p=Vector((R.uniform(-5,5),R.uniform(-15,3),R.uniform(.2,6)))
-  for t in(0,10,20):key(o,'location',t,p+Vector((math.sin(i+t)*.3,t*.04,t*.05)))
+  for t in((-5,0,10,20) if HK else (0,10,20)):key(o,'location',t,p+Vector((math.sin(i+t)*.3,t*.04,t*.05)))
 # ---------- Licht
 W=bpy.data.worlds.new('W');S.world=W;W.use_nodes=True;W.node_tree.nodes['Background'].inputs[0].default_value=(.0035,.014,.018,1);W.node_tree.nodes['Background'].inputs[1].default_value=1.0
 def area(n,loc,size,power,col,target=(0,0,.5)):
@@ -269,6 +272,7 @@ KF=[[0,(-.55,-20.4,4.7),(.1,-13,4.55),40,2.4],[bar(-.6),(.25,-19.3,4.25),(.1,-13
  [bar(4.8),(.72,-6.2,2.45),(1.22,-2.75,1.85),38,3.2],[bar(5.65),(.5,-6.45,2.2),(1.2,-2.75,1.8),38,3.6],
  [bar(6.15),(-1.5,-4.1,2.75),(-.55,-.2,1.5),36,3.5],[bar(6.6),(-1.95,-4.5,3.0),(-.2,-.15,1.6),36,4],[bar(7.05),(-2.9,-7.6,4.1),(0,-.1,1.85),36,6],
  [bar(7.5),(-2.0,-11.6,4.5),(.3,0,2.1),37,9],[bar(8)+.7,(-.9,-12.1,4.4),(.35,0,2.1),37,9]]
+if HK:KF=[[-4.2,(-1.0,-21.6,5.0),(-.1,-13,4.7),40,2.4],[-1.2,(-.75,-20.9,4.85),(.05,-13,4.6),40,2.4]]+KF
 def cr(i,t):
   P=KF;n=len(P);k=0
   while k<n-2 and t>P[k+1][0]:k+=1
@@ -279,11 +283,11 @@ def cr(i,t):
     o.append(A*(2*u**3-3*u*u+1)+m0*(u**3-2*u*u+u)+B_*(-2*u**3+3*u*u)+m1*(u**3-u*u))
   return o
 END=round(fr(bar(8)))
-for f in range(1,END+20,1):
+for f in range(-125 if HK else 1,END+20,1):
   t=(f-1)/FPS;p=Vector(cr(1,t));g=Vector(cr(2,t));sh=.05*math.exp(-max(0,t-T0)*5) if t>=T0 else 0
   p+=Vector((math.sin(t*1.3)*.02+sh*math.sin(t*70),0,math.sin(t*1.7)*.02+sh*math.cos(t*61)))
   cam.location=p;d=g-p;cam.rotation_mode='QUATERNION';qn=d.to_track_quat('-Z','Y')
-  if f>1:qn.make_compatible(cam.rotation_quaternion)
+  if f>(-125 if HK else 1):qn.make_compatible(cam.rotation_quaternion)
   cam.rotation_quaternion=qn;cam.keyframe_insert('location',frame=f);cam.keyframe_insert('rotation_quaternion',frame=f)
   cd.lens=cr(3,t)[0];cd.keyframe_insert('lens',frame=f);cd.dof.focus_distance=d.length;cd.dof.keyframe_insert('focus_distance',frame=f);cd.dof.aperture_fstop=max(1.4,cr(4,t)[0]*.5);cd.dof.keyframe_insert('aperture_fstop',frame=f)
 lin(cam);cd.shift_y=.075  # Platz oben für die Überschrift
@@ -297,8 +301,26 @@ if MODE=='prev':
   for t in sys.argv[2].split(','):
     S.frame_set(round(fr(float(t))));r.filepath=f'/tmp/l/b_{t}.jpg';a=time.time();bpy.ops.render.render(write_still=True);print('t',t,'s %.1f'%(time.time()-a),flush=True)
 else:
-  cy.samples=int(os.environ.get('N','10'));a,b=int(sys.argv[2]),min(END,int(sys.argv[3]));print('ENDE',END,flush=True)
-  for f in range(a,b+1):
-    p=f'out/f{f:04d}.jpg'
-    if os.path.exists(p):continue
-    S.frame_set(f);r.filepath=os.path.abspath('out/tmp.jpg');bpy.ops.render.render(write_still=True);os.rename('out/tmp.jpg',p)
+  cy.samples=int(os.environ.get('N','10'))
+  B0=1.96721
+  # Lesefenster: Szenenzeit [von, bis], zusätzliche Takte, Kamerafahrt nach vorn, Rampe
+  WI=dict(a=(6.1,7.3,1,.35,.5),b=(8.55,9.75,2,.2,.5),c=(11.3,12.2,1,.12,.5),d=(13.45,14.2,1,.25,.35),e=(14.5,14.95,1,.25,.35),f=(15.9,17.2,1,-.25,.5),g=(17.9,19.5,1,.5,.5))
+  def plan(n):
+    if n=='hook':return [((-VOR+i/30),1,0) for i in range(round((VOR+T0)*30))]
+    ta,tb,ad,amp,ra=WI[n];fa,fb=round(ta*30),round(tb*30);d=(fb-fa)/30;N_=(fb-fa)+round(ad*B0*30);D_=N_/30;lo=1-(D_-d)/(D_-ra);sm=lambda x:x*x*(3-2*x)
+    sl=lambda u:1-(1-lo)*sm(min(1,max(0,u/ra)))*sm(min(1,max(0,(D_-u)/ra)))
+    o=[];t=fa/30;K_=20
+    for i in range(N_):
+      o.append((t,max(.05,sl(i/30)),amp*math.sin(math.pi*i/N_)**2))
+      for k in range(K_):t+=sl((i+(k+.5)/K_)/30)/30/K_
+    print(n,N_,'Bilder, Ende',t,'soll',fb/30,'langsam',round(lo,2),flush=True);return o
+  os.makedirs('out2',exist_ok=True)
+  for n in sys.argv[2].split(','):
+    pl=plan(n);idx=range(len(pl))
+    if os.environ.get('ST'):idx=[int(len(pl)*float(q)) for q in os.environ['ST'].split(',')];r.resolution_percentage=36
+    for i in idx:
+      p=('/tmp/l/w_' if os.environ.get('ST') else 'out2/')+f'{n}_{i:04d}.jpg'
+      if os.path.exists(p) and not os.environ.get('ST'):continue
+      t,sl_,am=pl[i];ff=t*30+1;S.frame_set(math.floor(ff),subframe=ff-math.floor(ff));r.motion_blur_shutter=.45*sl_
+      cam.delta_location=(cam.matrix_world.to_quaternion()@Vector((0,0,-1)))*am
+      r.filepath=os.path.abspath('out2/tmp.jpg');bpy.ops.render.render(write_still=True);os.rename('out2/tmp.jpg',p)
