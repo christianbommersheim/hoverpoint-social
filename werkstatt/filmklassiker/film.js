@@ -1,0 +1,10 @@
+import {R,U,present,wait,q,g} from './kern.js';import * as X from './text.js';
+const v=q.get('v')||'a';
+await Promise.all(['40px Russo','40px Chango','40px Lime','700 40px PF','800 40px PD','40px VT','40px Bebas','900 40px Arch','800 40px Arch','700 40px Arch','600 40px Plex','700 40px Plex'].map(f=>document.fonts.load(f)));
+const {default:mk}=await import(`./reel_${v}.js`);const F=mk();await Promise.all([...wait,...X.need]);
+const SC=SCRIPT[v];window.DUR=84;
+export const who=t=>{for(const [s,id,sp,tx] of SC){const d=t-s;if(d>=-.02&&d<DURS[id])return{sp,a:ENV[id][Math.floor(d*24)]||0,id,d}}return{sp:'',a:0}};
+const cap=t=>{for(let i=SC.length-1;i>=0;i--){const [s,id,sp,tx]=SC[i];if(t>=s-.02){const n=i+1<SC.length?SC[i+1][0]:84;return t<Math.min(n-.05,s+DURS[id]+.55)?[tx,sp,id]:null}}};
+window.draw=t=>{t=Math.min(t,83.999);X.clear();Object.assign(U,U);for(const k of['fl','glitch','pause','rew'])U[k].value=0;U.fade.value=1;U.ex.value=1;U.bl.value=.6;U.look.value={a:0,b:1,c:2,d:0}[v];U.T.value=t;
+ const w=who(t),r=F(t,w);const c=cap(t);if(c&&r.sub!==0&&!(r.nosub||[]).includes(c[2]))X.sub(c[0],c[1],r.st,r.sy);X.logo(r.st);r.nach&&r.nach();present(r.S,r.C);R.getContext().finish()};
+window.draw(0);window.ready=true;
