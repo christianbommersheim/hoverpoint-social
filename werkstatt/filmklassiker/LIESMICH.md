@@ -1,12 +1,14 @@
-# Filmklassiker mit Drohnie (29.12.2026)
-Vier Reels zu je 90 s (84 s Film + 6 s Schlussbild), 1080×1920, 24 Bilder/s, komplett im Fernseher der jeweiligen Zeit.
-- `reel_a.js` Lande langsam (80er) · `reel_b.js` Allein im Hangar (frühe 90er) · `reel_c.js` Der 90. Start (Schwarz-Weiß) · `reel_d.js` Mashup
-- Kulissen: `stadt.js`, `haus.js` (Haus, Wohnzimmer, Akku-Einbrecher, Speicherkarte), `buehne.js` (Tafel, Sir Kopter). Filmlook, Drohnie und Kamera: `kern.js`. Titel, Untertitel, Handy: `text.js`.
+# Filmklassiker mit Drohnie, Fassung 2 ohne Sprache (30.12.2026)
+Vier Reels zu je 90 s (84 s Film + 6 s Schlussbild), 1080×1920, 24 Bilder/s, komplett im Fernseher der jeweiligen Zeit. Erzählt wird mit Handlung, Musik und Geräuschen, **keine Stimmen, keine Untertitel**.
+- `reel_a.js` Lande langsam (80er-Action) · `reel_b.js` Allein im Hangar (90er, fünf Fallen) · `reel_c.js` Der 90. Start (Schwarz-Weiß) · `reel_d.js` Mashup (baut auf den anderen drei auf)
+- Kulissen: `nacht.js` (Stadt), `hochhaus.js` (Büro, Aufzugschacht, Dach, Hubschrauber, Wach-Saugroboter), `haus.js`, `buehne.js`. Filmlook, Drohnie, Kamera: `kern.js`. Texte: `text.js`. `stadt.js` ist die alte Neonstadt aus Fassung 1.
 ## Ablauf
-1. Inhalt dieses Ordners zusammen mit `werkstatt/teilbare-reels` in einen Arbeitsordner `/home/claude/w` kopieren, `npm install`, dazu @fontsource bebas-neue, playfair-display, playfair-display-sc, limelight, chango. `python3 -m http.server 8123` starten.
-2. Dialoge: Texte und Zeiten in `lines_neu.py` → `vo.py` (Piper-Stimmen thorsten high als `th.onnx` und thorsten_emotional medium als `em.onnx`, beide CC0) → `best.py` (nimmt je Satz die verständlichste Fassung, Whisper small in `wh/`) → `check.py` (schreibt `daten.js`).
-3. Bilder: `python3 dreh.py a 1,10,20` = Probebilder, `python3 dreh.py a full 0 1008 _1` und `… 1008 2016 _2` = Film. Rund 9 Minuten je Reel bei zwei Läufen.
-4. Ton: `python3 ton.py` (eigene Musik und Geräusche; Klangbibliothek FluidR3 GM als `fluid.sf2`, MIT), −18 LUFS.
-5. Fernseher: `python3 tv.py 80|90|60 100 56` (Blender über `pip install bpy`), `python3 einbau.py a out/a_tv.mp4`, dann `bash kod.sh a <Titel>` (unter 25 MB). Bei a sind zwei nachgerechnete Abschnitte in `TEILE` eingetragen; nach komplettem Neurechnen die Sonderzeile für a löschen.
+1. Ordner zusammen mit `werkstatt/teilbare-reels` nach `/home/claude/w` kopieren, `npm install`, dazu @fontsource bebas-neue, playfair-display, playfair-display-sc, limelight, chango. `python3 -m http.server 8123` starten.
+2. Bilder: `python3 dreh.py a 1,10,20` = Probebilder, `python3 dreh.py a full 0 1008 _1` und `… 1008 2016 _2` = Film. Schlussbild: `python3 ende.py`.
+3. Ton: `python3 ton2.py a b c d` (nutzt `ton.py`; Klangbibliothek FluidR3 GM als `fluid.sf2`, MIT; Geräusche aus `sfx/`).
+4. Fernseher: `python3 tv.py 80|90|60 100 56` (Blender über `pip install bpy`), `python3 einbau.py a out/a_tv.mp4`, dann `bash kod.sh a <Titel>` (unter 25 MB).
+## Musik und Geräusche: Rechte
+- Melodien gemeinfrei, eigene Bearbeitung: Beethoven „Ode an die Freude“ (1824), Leontowytsch „Schtschedryk“ (1916), Pierpont „Jingle Bells“ (1857), Rossini „Wilhelm Tell“ (1829), Gruber „Stille Nacht“ (1818). Übrige Musik selbst komponiert.
+- Geräusche von freesound.org, alle CC0: 383207, 371562, 376006 (Kinoton) · 187678 (qubodup) · 613670 (unfa) · 587198 (derplayer) · 517637 (SamuelGremaud) · 514385 (SieuAmThanh) · 401706 (tbone1999) · 196632 (FuriousGinger) · 626516 (biphelps).
 ## Regeln
-Nur Anspielungen auf Filmgattungen: keine echten Filmtitel, Figuren, Zitate, Bilder oder Filmmusik verwenden, auch nicht in Captions und Hashtags.
+Nur Anspielungen auf Filmgattungen: keine echten Filmtitel, Figuren, Zitate, Bilder oder Originalmusik verwenden, auch nicht in Captions und Hashtags.

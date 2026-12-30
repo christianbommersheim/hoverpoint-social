@@ -33,12 +33,12 @@ void main(){vec2 p=u;float fr=floor(T*24.);
  if(bw){p+=vec2(n1(fr*1.7)-.5,n1(fr*2.3+9.)-.5)*.0022;}
  vec3 c=sc(p,v?.0016+glitch*.012:.0003);vec3 b1=texture2D(b,p).rgb,b2=texture2D(b3,p).rgb;
  c+=b1*bl*.55+b2*bl*.85;c*=ex;c=aces(c);c=pow(c,vec3(1./2.2));
- float d=distance(u,vec2(.5));
- if(v){c=mix(c,c*vec3(1.06,.94,1.12),.7);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.18);c+=vec3(.03,.0,.045)*(1.-c);}
+ float d=distance(u,vec2(.5));if(v){vec3 st=vec3(0.);for(int i=-9;i<=9;i++){vec3 q=texture2D(b,vec2(p.x+float(i)*.035,p.y)).rgb;st+=max(q-.55,0.)*exp(-float(i*i)/26.);}c+=st*vec3(.10,.16,.30)*.42;}
+ if(v){float L=dot(c,vec3(.3,.59,.11));c=mix(vec3(L),c,1.12);c=mix(c*vec3(.86,1.0,1.16)+vec3(.0,.012,.026),c*vec3(1.13,1.0,.80),smoothstep(.12,.62,L));c=pow(c,vec3(1.08));}
  else if(!bw){c=pow(c,vec3(.94));c*=vec3(1.07,1.0,.88);c=mix(vec3(.05,.03,.035),vec3(1.,.985,.94),c);}
  vec4 a=v?vec4(ot(p+vec2(.0009,0.)).r,ot(p).g,ot(p-vec2(.0009,0.)).b,ot(p).a):ot(p);
  c=c*(1.-a.a)+a.rgb;
- if(v){c*=.93+.07*sin(u.y*1920.*3.14159/2.);c+=(h(floor(u*vec2(270.,480.))+fr)-.5)*.035;c*=1.-.55*smoothstep(.42,.8,d);
+ if(v){c*=.965+.035*sin(u.y*1920.*3.14159/2.);c+=(h(floor(u*vec2(270.,480.))+fr)-.5)*.035;c*=1.-.55*smoothstep(.42,.8,d);
   c+=glitch*.12*h(vec2(floor(p.y*300.),fr));if(pause+rew>.5){float bd=1.-step(.03,abs(p.y-.17))*step(.022,abs(p.y-.83));c+=bd*.35*step(.6,h(vec2(floor(p.x*90.),floor(p.y*400.)+fr)));}}
  else if(!bw){c+=(h(floor(u*vec2(405.,720.))+fr)-.5)*.022;c*=1.-.45*smoothstep(.45,.85,d);}
  else{float l=dot(c,vec3(.34,.5,.16));l=smoothstep(-.04,1.03,l);l*=.955+.045*n1(fr*.9);l+=(h(floor(u*vec2(360.,640.))+fr)-.5)*.055;

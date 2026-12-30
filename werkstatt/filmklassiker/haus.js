@@ -24,7 +24,7 @@ export function haus(){const r=rng(5);
  box(A,11,6,8,bm,0,3,0);const roof=new THREE.Shape;roof.moveTo(-6.4,0);roof.lineTo(6.4,0);roof.lineTo(0,4.6);const rf=new THREE.Mesh(new THREE.ExtrudeGeometry(roof,{depth:9,bevelEnabled:false}),bm);rf.position.set(0,6,-4.5);rf.scale.x=.86;A.add(rf);for(const s of[-1,1]){const e=box(A,8.4,.45,9.8,sn,s*3.2,8.5,0);e.rotation.z=-s*.69}box(A,1.2,3,1.2,bm,3.4,9.6,-1);box(A,1.4,.3,1.4,sn,3.4,11.2,-1);
  const wl=ctex(128,160,x=>{const g=x.createLinearGradient(0,0,0,160);g.addColorStop(0,'#ffdf8f');g.addColorStop(1,'#ff9d3c');x.fillStyle=g;x.fillRect(0,0,128,160);x.fillStyle='#5b2a1c';x.fillRect(60,0,8,160);x.fillRect(0,72,128,8)});const wmt=new THREE.MeshBasicMaterial({map:wl,color:col(0xffffff).multiplyScalar(1.7)});for(const [x,y] of[[-3.3,1.9],[3.3,1.9],[-3.3,4.5],[3.3,4.5],[0,4.5]]){const w=box(A,1.7,1.9,.1,wmt,x,y,4.04,{c:0});box(A,2,.16,.4,sn,x,y-1,4.15);box(A,1.95,.12,.2,mat(0xf5efe2),x,y+1,4.08)}
  const aw=new THREE.Mesh(new THREE.CircleGeometry(.95,32),wmt);aw.position.set(0,8.1,4.56);A.add(aw);
- box(A,1.5,2.7,.15,mat(0x1d5a3a),0,1.35,4.05);const kr=new THREE.Mesh(new THREE.TorusGeometry(.36,.12,10,24),mat(0x2c7a46));kr.position.set(0,1.75,4.2);A.add(kr);sph(A,.1,mat(0xd4262c),0,1.42,4.3);
+ const tuA=new THREE.Group;A.add(tuA);box(tuA,1.5,2.7,.15,mat(0x1d5a3a),0,1.35,4.05);const kr=new THREE.Mesh(new THREE.TorusGeometry(.36,.12,10,24),mat(0x2c7a46));kr.position.set(0,1.75,4.2);tuA.add(kr);sph(tuA,.1,mat(0xd4262c),0,1.42,4.3);
  const LC=[0xff3b30,0x33d168,0xffc02e,0x3aa0ff],xl=[];for(let i=0;i<46;i++){const k=i/45,s=k<.5?-1:1,u=Math.abs(k-.5)*2;xl.push(spr(A,LC[i%4],.55,s*u*6.0,10.5-u*4.75,4.75,2.2))}for(let i=0;i<26;i++)xl.push(spr(A,LC[i%4],.5,-5.6+i*.45,5.95,4.35,2.2));
  const tan=(p,x,z,s,snow=1)=>{const G=new THREE.Group;G.position.set(x,0,z);G.scale.setScalar(s);p.add(G);cyl(G,.18,.24,.8,mat(0x4a2c1a),0,.4,0);for(let i=0;i<5;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(1.5-i*.25,1.35,14),mat(0x1c5033,{roughness:.95}));c.position.y=1.2+i*.72;c.castShadow=true;G.add(c);if(snow){const w=new THREE.Mesh(new THREE.ConeGeometry((1.5-i*.25)*.72,.75,14),sn);w.position.y=1.52+i*.72;G.add(w)}}return G};
  for(const [x,z,s] of[[-10,-2,1.7],[-8,5,1.1],[10,-3,1.8],[9,4.5,1.2],[-16,-9,2.4],[17,-10,2.5],[4,-14,2.6],[-6,-15,2.3],[-13,8,1.3],[14,7,1.5]])tan(A,x,z,s);
@@ -59,7 +59,7 @@ export function haus(){const r=rng(5);
  const D=new Drohnie(I,1.15,{em:.42}),DA=new Drohnie(A,1.6,{em:.5});const Vo=zelle(I,['#e8a21c'],1),Le=zelle(I,['#e8a21c'],0),K=karte(I);const C=cam();
  // Blitze am Ladegerät
  const fun=[];for(let i=0;i<22;i++)fun.push(spr(I,0x8affd0,.2,0,0,0,3));
- return{A,I,C,D,DA,Vo,Le,K,xl,tl,wlk,plug,la,ti,lp,so,ru,lampe,hm,mond,tvl,vor,bk,fun,snA,snI,tr,
+ return{tuA,A,I,C,D,DA,Vo,Le,K,xl,tl,wlk,plug,la,ti,lp,so,ru,lampe,hm,mond,tvl,vor,bk,fun,snA,snI,tr,
   licht(k,p=1,t=0){lampe.intensity=27*k;hm.intensity=mix(.16,.75,k);vor.intensity=mix(2.4,12,k);bk.intensity=mix(1,3.5,k)*p;mond.intensity=mix(90,40,k)},
   kette(t,k,k2=k){xl.forEach((e,i)=>e.material.opacity=(Math.floor(t*2.2+i*.5)%2?1:.35));tl.forEach((e,i)=>{e.material.opacity=(Math.floor(t*2+i*.5)%2?1:.35)*k2});st.material.opacity=k2;wlk.forEach((e,i)=>{e.material.opacity=k*(Math.floor(t*(k>1.2?9:2)+i*.5)%2?1:.4);const s=.4*(k>1?1.9:1);e.scale.set(s,s,1)})},
   funken(t,x,y,z,on){fun.forEach((e,i)=>{e.visible=on;if(!on)return;const p=(t*3+hash(i))%1,a=hash(i*4+Math.floor(t*3+hash(i)))*6.28;e.position.set(x+Math.cos(a)*p*.9,y+.1+p*(1-p)*3,z+Math.sin(a)*p*.6);e.material.opacity=1-p})}}}

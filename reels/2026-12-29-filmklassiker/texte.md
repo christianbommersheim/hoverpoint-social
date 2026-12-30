@@ -8,7 +8,7 @@ YouTube-Titel: Welche Rückkehrhöhe bei der Drohne einstellen?
 #drohne #drohnenpilot #returntohome #80er #hoverpoint
 
 ## Allein im Hangar
-Zwei Einbrecher, ein Hangar: 100 % und 0 % haben es auf deine Akkus abgesehen. 🔋
+Zwei Einbrecher, fünf Fallen: 100 % und 0 % haben es auf deine Akkus abgesehen. 🔋
 Für eine lange Pause lagerst du sie bei etwa 40 bis 60 Prozent, trocken und frostfrei. Im Zweifel gilt die Anleitung deiner Drohne. Der Hangar in Hoverpoint zeigt dir, welcher Akku zu voll herumliegt.
 Bei wie viel Prozent liegt dein Akku gerade? Ehrlich!
 YouTube-Titel: Drohnen-Akku über den Winter lagern: Wie viel Prozent?
@@ -16,7 +16,7 @@ YouTube-Titel: Drohnen-Akku über den Winter lagern: Wie viel Prozent?
 
 ## Der 90. Start
 90 Starts, und jedes Mal dieselbe Checkliste. 🎩
-Akku, Propeller, Luftraum, Wetter. Den Pre-Flight-Check gibt es in Hoverpoint kostenlos.
+Akku, Propeller, Luftraum, Wetter. Und du selbst? Auch der Pilot muss fit sein. Den Pre-Flight-Check gibt es in Hoverpoint kostenlos.
 Und welchen Punkt überspringst du immer?
 YouTube-Titel: Drohne Checkliste vor dem Flug: Was prüfen?
 #drohne #drohnenpilot #checkliste #schwarzweiss #hoverpoint

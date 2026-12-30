@@ -41,7 +41,16 @@ export function buehne(){const S=new THREE.Scene;S.background=col(0x050505);cons
  const D=new Drohnie(S,1.12,{em:.34});
  // herumfliegende Dinge
  const fly=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.16,.11),mat(0xffffff,{side:2}));m.visible=false;m.castShadow=true;S.add(m);fly.push(m)}
- return{S,C,D,G,tab,hb,gang:[ga1,ga2,ga3,ga4],tb,gl,ch,vo,nb,
+ // Hängelampe: das Hindernis des Abends
+ const La=new THREE.Group;La.position.set(-.66,4.9,.55);S.add(La);const mes=mat(0xcdb67a,{metalness:.7,roughness:.25});cyl(La,.018,.018,2.3,mes,0,-1.15,0,8);const Ls=new THREE.Group;Ls.position.y=-2.3;La.add(Ls);cyl(Ls,.06,.12,.12,mes,0,0,0);const sch=new THREE.Mesh(new THREE.CylinderGeometry(.16,.52,.36,36,1,true),mat(0x2a2620,{side:2,metalness:.3,roughness:.4}));sch.position.y=-.2;sch.castShadow=true;Ls.add(sch);const bi=sph(Ls,.11,glow(0xffffff,2.2),0,-.3,0);bi.castShadow=false;const Ll=new THREE.PointLight(0xfff0d0,3.2,6,1.5);Ll.position.y=-.45;Ls.add(Ll);
+ const An=new THREE.Group;An.position.set(-2.75,0,-1.0);S.add(An);box(An,1.3,1.05,.7,wd,0,.52,0);box(An,1.4,.06,.8,mat(0x4a3a2a,{roughness:.3}),0,1.07,0);
+ const Wo=new THREE.Group;S.add(Wo);for(const [x,y,q] of[[-.34,0,.25],[0,.1,.34],[.36,.02,.26],[.05,-.08,.3]])sph(Wo,q,mat(0x8c8c90,{roughness:1}),x,y,0);const tr=[];for(let i=0;i<40;i++)tr.push(box(Wo,.012,.12,.012,glow(0xffffff,.9),0,0,0,{c:0}));
+ const Zz=[0,1,2].map(i=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.4,.4),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,map:ctex(128,128,x=>{x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=12;x.font='900 110px Arch';x.textAlign='center';x.strokeText('Z',64,104);x.fillText('Z',64,104)})}));S.add(m);return m});
+ return{La,Wo,Zz,An,
+  lampe(w,f=0){La.rotation.z=w;La.position.y=4.9-f},
+  regen(t,x,y,z,k){Wo.visible=k>0;Wo.position.set(x,y,z);Wo.scale.setScalar(Math.max(.01,k));tr.forEach((m,i)=>{const p=(t*1.9+hash(i))%1;m.position.set((hash(i*3)-.5)*.9,-.25-p*1.1,(hash(i*5)-.5)*.4);m.visible=k>.9})},
+  zzz(t,x,y,z,on){Zz.forEach((m,i)=>{m.visible=on;const p=(t*.45+i/3)%1;m.position.set(x+p*.5+Math.sin(p*7)*.08,y+p*1.1,z);m.scale.setScalar(.4+p);m.material.opacity=Math.sin(p*3.14)})},
+  S,C,D,G,tab,hb,gang:[ga1,ga2,ga3,ga4],tb,gl,ch,vo,nb,
   gangs(n){[ga1,ga2,ga3,ga4].forEach((x,i)=>x.visible=i==n)},
   vorhang(k){vo.forEach((m,i)=>{const s=i?1:-1;m.position.x=s*mix(1.68,4.4,k);m.scale.x=mix(1,.42,k)});fo.intensity=70*(1-k)},
   // w: Windstärke 0..1, aus: Kerzen aus
