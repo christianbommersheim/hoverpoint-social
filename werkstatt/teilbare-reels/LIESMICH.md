@@ -90,3 +90,7 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 ## Zeitreise-Reels 1910, 1905, 1895 (29.12.2026)
 - `dekaden.html?v=10|05x|1895` (shot.py: `d10`, `d05x`, `d1895`; `05` ist 2005). 1910 statt 1915, damit niemand an den Ersten Weltkrieg denkt.
 - Musik selbst erzeugt: `audio_kaiser.py 10|05|1895` (Ragtime-Klavier, Spieluhr-Walzer, Drehorgel-Polka), schreibt `out/dXX_n.wav`.
+
+## Zeitsprung-Reels: Urzeit und Zukunft (30.12.2026)
+- `dekaden.html?v=1527|2127|2527|1489|1027|0080|v2560|hoehle|dino|erde` (shot.py: `d` davor, z. B. `ddino`).
+- Musik selbst erzeugt: `audio_sprung.py 1527|2127|2527`, `audio_urzeit.py 1489|1027|0080|v2560|hoehle|dino|erde`, schreibt `out/dXX_n.wav`.

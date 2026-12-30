@@ -123,4 +123,5 @@ def e1895():
     M.add(beck(),27,.18,0,.4);wirbel(M,30.85,31.42);M.add(beck(),31.5,.22,0,.5)
     for a in(6,12,18,37.5):M.add(beck(),a,.14,.2,.4)
     knistern(M,.012);finish(M,'d1895',rev=.42)
-for k in sys.argv[1:] or['10','05','1895']:globals()['e'+k]()
+if __name__=='__main__':
+  for k in sys.argv[1:] or['10','05','1895']:globals()['e'+k]()
