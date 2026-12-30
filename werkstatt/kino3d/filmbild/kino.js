@@ -24,7 +24,7 @@ void main(){vec2 d=u-.5;vec3 c=vec3(texture2D(t,u+d*.0012).r,texture2D(t,u).g,te
  c*=ex*tint*(1.-vg*dot(d,d)*1.25);c=agx(c);c=pow(max(c,0.),vec3(1.32));float l=dot(c,vec3(.2126,.7152,.0722));c=l+(c-l)*sat;c=max(agxE(c)*1.15-.018,0.);l=dot(c,vec3(.2126,.7152,.0722));
  c+=tief*(1.-smoothstep(0.,.45,l))+hell*smoothstep(.45,.95,l);c+=(h(gl_FragCoord.xy+fr*17.)-.5)*korn*(1.-l*.7);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`});
  const pass=(m,rt)=>{q.material=m;R.setRenderTarget(rt);R.render(qs,qc)};
- // f: {scene,cam,t, update(t), S=16, blende=0 (Linsenradius in Szenen-Einheiten), fokus=THREE.Vector3, verschluss=.5, lichter:[{l,r}], fps=24, ex}
+ // f: {scene,cam,t, update(t), S=16, blende=0 (Linsenradius in Szenen-Einheiten), fokus=THREE.Vector3, verschluss=.5, lichter:[{l,r}], kuppel:{l:DirectionalLight,ziel,d} = weiche Umgebungsschatten, fps=24, ex}
  function bild(f){const S=f.S||16,v=new THREE.Vector3(),rt=new THREE.Vector3(),up=new THREE.Vector3(),fw=new THREE.Vector3();
   R.toneMapping=THREE.NoToneMapping;R.outputColorSpace=THREE.LinearSRGBColorSpace;R.autoClear=true;R.setRenderTarget(AC);R.setClearColor(0,0);R.clear();const L0=(f.lichter||[]).map(x=>x.l.position.clone());
   for(let i=0;i<S;i++){f.update&&f.update(f.t+(f.verschluss??.5)/(f.fps||24)*((i+hal(i+1,5))/S));
@@ -33,6 +33,6 @@ void main(){vec2 d=u-.5;vec3 c=vec3(texture2D(t,u+d*.0012).r,texture2D(t,u).g,te
    if(f.blende&&f.fokus){c.matrixWorld.extractBasis(rt,up,fw);const D=v.copy(f.fokus).sub(c.position).dot(fw.negate()),a=i*2.39996,r=f.blende*Math.sqrt((i+.5)/S),x=Math.cos(a)*r,y=Math.sin(a)*r;c.position.addScaledVector(rt,x).addScaledVector(up,y);c.updateMatrixWorld();c.updateProjectionMatrix();
     c.setViewOffset(W,H,hal(i+1,2)-.5-x/D*H/(2*Math.tan(c.fov*Math.PI/360)),hal(i+1,3)-.5+y/D*H/(2*Math.tan(c.fov*Math.PI/360)),W,H)}
    else c.setViewOffset(W,H,hal(i+1,2)-.5,hal(i+1,3)-.5,W,H);
-   R.shadowMap.needsUpdate=true;R.autoClear=true;R.setRenderTarget(SUB);R.setClearColor(0,1);R.clear();R.render(f.scene,c);add.uniforms.k.value=1/S;R.autoClear=false;pass(add,AC);R.autoClear=true}
+   if(f.kuppel){const a=i*2.39996,h=.12+.88*((i+.5)/S),r=Math.sqrt(1-h*h);f.kuppel.l.position.set(f.kuppel.ziel.x+Math.cos(a)*r*f.kuppel.d,f.kuppel.ziel.y+h*f.kuppel.d,f.kuppel.ziel.z+Math.sin(a)*r*f.kuppel.d);f.kuppel.l.target.position.copy(f.kuppel.ziel);f.kuppel.l.target.updateMatrixWorld()}R.shadowMap.needsUpdate=true;R.autoClear=true;R.setRenderTarget(SUB);R.setClearColor(0,1);R.clear();R.render(f.scene,c);add.uniforms.k.value=1/S;R.autoClear=false;pass(add,AC);R.autoClear=true}
   (f.lichter||[]).forEach((x,j)=>x.l.position.copy(L0[j]));fin.uniforms.ex.value=f.ex||1;fin.uniforms.fr.value=(f.t*24)%97;pass(fin,null)}
  return{bild,look:fin.uniforms}}

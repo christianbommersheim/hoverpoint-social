@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<style>html,body{background:transparent!important}
+#top{left:56px;top:104px;display:flex;align-items:center;gap:14px}#top i{width:66px;height:66px;border-radius:17px;background:#fff;display:flex;align-items:center;justify-content:center}#top img{height:52px}#top b{font:800 38px Arch;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.v{left:60px;width:960px;text-align:center;color:#fff;font:800 82px/1.1 Arch;font-stretch:92%;letter-spacing:-.012em;text-shadow:0 2px 10px rgba(0,16,20,.6),0 0 50px rgba(0,16,20,.6)}.m{font-weight:900;font-size:112px;line-height:1;letter-spacing:-.025em}
+.ft{left:60px;top:1585px;width:960px;text-align:center;white-space:nowrap;font:600 26px Plex;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.7)}.z{font-size:70px;line-height:1.24}</style>
+<div id=top class=a><i><img src=img/logo1.png></i><b>Hoverpoint</b></div><div id=x></div>
+<script>const F='Vereinfacht, Stand Dezember 2026. Es gelten die Regeln deiner Airline.';
+const D=[['v m',300,'Der darf<br>da nicht rein.'],[],['v z',270,'<span style="color:#5dff9c">Bis 100 Wh: ja.</span><br><span style="color:#ffd04a">Bis 160 Wh: Airline fragen.</span><br><span style="color:#ff7b6b">Darüber: nein.</span>',1],['v',300,'Kontakte abkleben.',1],[],['v m',905,'Der Akku fliegt<br>bei dir mit.',1]];
+window.zeig=i=>{const d=D[i];$('x').innerHTML=(d[0]?`<div class="a ${d[0]}" style="top:${d[1]}px">${d[2]}</div>`:'')+(d[3]?`<div class="a ft">${F}</div>`:'')}</script>
