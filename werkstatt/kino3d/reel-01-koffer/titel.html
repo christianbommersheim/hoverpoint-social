@@ -2,8 +2,19 @@
 <style>html,body{background:transparent!important}
 #top{left:56px;top:104px;display:flex;align-items:center;gap:14px}#top i{width:66px;height:66px;border-radius:17px;background:#fff;display:flex;align-items:center;justify-content:center}#top img{height:52px}#top b{font:800 38px Arch;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .v{left:60px;width:960px;text-align:center;color:#fff;font:800 82px/1.1 Arch;font-stretch:92%;letter-spacing:-.012em;text-shadow:0 2px 10px rgba(0,16,20,.6),0 0 50px rgba(0,16,20,.6)}.m{font-weight:900;font-size:112px;line-height:1;letter-spacing:-.025em}
-.ft{left:60px;top:1585px;width:960px;text-align:center;white-space:nowrap;font:600 26px Plex;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.7)}.z{font-size:70px;line-height:1.24}</style>
+.ft{left:60px;top:1585px;width:960px;text-align:center;white-space:nowrap;font:600 26px Plex;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.7)}.z{font-size:70px;line-height:1.24}.v span{display:inline-block;white-space:pre}</style>
 <div id=top class=a><i><img src=img/logo1.png></i><b>Hoverpoint</b></div><div id=x></div>
-<script>const F='Vereinfacht, Stand Dezember 2026. Es gelten die Regeln deiner Airline.';
-const D=[['v m',300,'Der darf<br>da nicht rein.'],[],['v z',270,'<span style="color:#5dff9c">Bis 100 Wh: ja.</span><br><span style="color:#ffd04a">Bis 160 Wh: Airline fragen.</span><br><span style="color:#ff7b6b">Darüber: nein.</span>',1],['v',300,'Kontakte abkleben.',1],[],['v m',905,'Der Akku fliegt<br>bei dir mit.',1]];
-window.zeig=i=>{const d=D[i];$('x').innerHTML=(d[0]?`<div class="a ${d[0]}" style="top:${d[1]}px">${d[2]}</div>`:'')+(d[3]?`<div class="a ft">${F}</div>`:'')}</script>
+<script>
+// [an, aus, Klasse, oben, Zeilen mit |, Farbe je Zeile (null = weiss), Verzug je Zeile]. Zeiten auf 116 BPM: 0 4,14 9,31 15,52 19,66 24,83 28,97
+const F='Vereinfacht, Stand Dezember 2026. Es gelten die Regeln deiner Airline.';
+const S=[[.35,3.95,'v m',300,'Der darf|da nicht rein.'],
+[9.9,15.35,'v z',270,'Bis 100 Wh: ja.|Bis 160 Wh: Airline fragen.|Darüber: nein.',['#5dff9c','#ffd04a','#ff7b6b'],1.138],
+[15.75,19.5,'v',300,'Kontakte abkleben.'],
+[25.25,99,'v m',905,'Der Akku fliegt|bei dir mit.'],
+[9.6,19.5,'ft',0,F],[25.25,99,'ft',0,F]];
+$('x').innerHTML=S.map((s,i)=>`<div class="a ${s[2]}" id=e${i} style="${s[2]=='ft'?'':`top:${s[3]}px`}">${s[2]=='ft'?s[4]:s[4].split('|').map((l,j)=>`<div${s[5]?` style="color:${s[5][j]}"`:''}>${l.split(' ').map(w=>`<span data-z=${j}>${w}</span>`).join(' ')}</div>`).join('')}</div>`).join('');
+function draw(t){S.forEach((s,i)=>{const e=$('e'+i),out=cl((s[1]-t)/.22);if(t<s[0]||t>s[1]){e.style.opacity=0;return}
+ if(s[2]=='ft'){e.style.opacity=Math.min(cl((t-s[0])/.4),out);return}
+ e.style.opacity=out;let n=0,lz=-1;e.querySelectorAll('span').forEach(q=>{const z=+q.dataset.z;if(s[6]&&z!=lz)n=0;lz=z;const k=eo(cl((t-s[0]-(s[6]||0)*z-n++*.075)/.5));q.style.opacity=k;q.style.filter=k<1?`blur(${((1-k)*14).toFixed(1)}px)`:'none';q.style.transform=k<1?`translateY(${((1-k)*24).toFixed(1)}px)`:'none'});
+ e.style.transform=`scale(${(1+.022*cl((t-s[0])/(Math.min(s[1],29)-s[0]))).toFixed(4)})`})}
+</script>

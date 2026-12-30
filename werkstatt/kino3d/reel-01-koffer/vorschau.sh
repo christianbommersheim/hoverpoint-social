@@ -1,0 +1,2 @@
+# Bewegungsvorschau 540x960 aus vor/ (Bilder), tv/ (Titel), ton.wav und End-Screen
+ffmpeg -y -v error -framerate 24 -i vor/%04d.jpg -framerate 24 -i tv/%04d.png -i "${1:-../end-screen/End-Screen-3D.mp4}" -i ton.wav -filter_complex "[1]scale=540:960[o];[0]scale=540:960:flags=lanczos[b];[b][o]overlay=format=gbrp:shortest=1,setsar=1,format=yuv420p[a];[2:v]fps=24,scale=540:960,setsar=1,format=yuv420p[e];[a][e]concat=n=2:v=1[v]" -map "[v]" -map 3:a -c:v libx264 -crf 20 -c:a aac -b:a 160k -movflags +faststart Der-Koffer_Bewegungsvorschau.mp4
