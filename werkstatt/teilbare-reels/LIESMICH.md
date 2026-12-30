@@ -94,3 +94,7 @@ Karussells 4:5 nach dem Muster des Revell-Warnposts: `karton.html?k=k1…k6` und
 ## Zeitsprung-Reels: Urzeit und Zukunft (30.12.2026)
 - `dekaden.html?v=1527|2127|2527|1489|1027|0080|v2560|hoehle|dino|erde` (shot.py: `d` davor, z. B. `ddino`).
 - Musik selbst erzeugt: `audio_sprung.py 1527|2127|2527`, `audio_urzeit.py 1489|1027|0080|v2560|hoehle|dino|erde`, schreibt `out/dXX_n.wav`.
+
+## Länder-Reels der 70er und 80er (30.12.2026)
+- `dekaden.html?v=us85|gb77|fr85|es85|se75` (shot.py: `d` davor). Umrisse in `laender.js` (Natural Earth, erzeugt mit `laender_umrisse.js`).
+- Nur Länder, deren Geozonen in Hoverpoint live sind. Musik: `audio_laender.py us85|gb77|fr85|es85|se75`; danach Bass abgesenkt (`bass=g=-4|-6|-3:f=130` bei us85, gb77, fr85).
