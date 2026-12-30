@@ -1,7 +1,7 @@
 # Ton: Suno „Hoverpoint 2027 C Spannung“ ab 18,51 s; Stille vor dem Abriss, Schlag bei T0; Sprung um 3 Takte (52,81 -> 60,01)
 import numpy as np,subprocess,sys
 from scipy.signal import butter,sosfilt
-SR=48000;T0=7.0;TC=18.4;TR=19.7;FILM=1218/30;D=FILM+6
+SR=48000;T0=7.0;TC=18.4;TR=19.7;FILM=975/24;D=FILM+6
 src=sys.argv[1]
 x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',src,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float)
 n=int(D*SR);A=18.51;C1,C2=52.80,60.00;h=int(.012*SR);y=np.zeros((n,2));m=int((C1-A)*SR);a0=int(A*SR);y[:m]=x[a0:a0+m];c2=int(C2*SR);z=x[c2-h:].copy();r=np.linspace(0,1,2*h)[:,None];z[:2*h]*=r;y[m-h:m]*=1-r[:h];l=min(len(z),n-m+h);y[m-h:m-h+l]+=z[:l];t=np.arange(n)/SR
@@ -31,5 +31,6 @@ put(fx,ping(1175),26.3,.16);put(fx,ping(1568),26.42,.16)
 put(fx,hum(8.9,1.02),29.0,.10)
 for i in range(3):put(fx,ping(740,.22),30.95+i*.5,.10)
 put(fx,whoosh(1.3),21.6,.2);put(fx,whoosh(1.2),28.6,.25);put(fx,whoosh(2.2,300,1400),33.4,.18)
+for a,g in((FILM+.05,.22),(FILM+.9,.16)):put(fx,whoosh(.8,500,4200),a,g)
 y=y+fx;fo=int(1.4*SR);y[-fo:]*=np.linspace(1,0,fo)[:,None]**1.5;y[:480]*=np.linspace(0,1,480)[:,None]
 y/=max(1,np.abs(y).max()*1.05);subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-20:TP=-1.5:LRA=9','-ar','48000','out/signal3d.wav'],input=y.astype(np.float32).tobytes(),check=True);print('Dauer',n/SR)

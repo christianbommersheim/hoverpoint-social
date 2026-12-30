@@ -100,7 +100,7 @@ def struktur(m,sc=14,am=.35,ro=.12,bump=0):
   return m
 def leafmat(n,c,tr=.45,am=.3):
   m=struktur(mat(n,c,.62),3,am,.1);t=m.node_tree;o=t.nodes['Material Output'];p=t.nodes['Principled BSDF'];q=t.nodes.new('ShaderNodeBsdfTranslucent');oi=t.nodes.new('ShaderNodeObjectInfo');hs=t.nodes.new('ShaderNodeHueSaturation');mr=t.nodes.new('ShaderNodeMapRange');mr.inputs['To Min'].default_value=.475;mr.inputs['To Max'].default_value=.515
-  src=p.inputs['Base Color'].links[0].from_socket;t.links.new(oi.outputs['Random'],mr.inputs[0]);t.links.new(mr.outputs[0],hs.inputs['Hue']);v2=t.nodes.new('ShaderNodeMapRange');v2.inputs['To Min'].default_value=.7;v2.inputs['To Max'].default_value=1.25;t.links.new(oi.outputs['Random'],v2.inputs[0]);t.links.new(v2.outputs[0],hs.inputs['Value']);t.links.new(src,hs.inputs['Color']);t.links.new(hs.outputs[0],p.inputs['Base Color'])
+  src=p.inputs['Base Color'].links[0].from_socket;at=t.nodes.new('ShaderNodeAttribute');at.attribute_name='rnd';ad=t.nodes.new('ShaderNodeMath');ad.operation='ADD';t.links.new(oi.outputs['Random'],ad.inputs[0]);t.links.new(at.outputs['Fac'],ad.inputs[1]);fr_=t.nodes.new('ShaderNodeMath');fr_.operation='FRACT';t.links.new(ad.outputs[0],fr_.inputs[0]);t.links.new(fr_.outputs[0],mr.inputs[0]);t.links.new(mr.outputs[0],hs.inputs['Hue']);v2=t.nodes.new('ShaderNodeMapRange');v2.inputs['To Min'].default_value=.7;v2.inputs['To Max'].default_value=1.25;t.links.new(fr_.outputs[0],v2.inputs[0]);t.links.new(v2.outputs[0],hs.inputs['Value']);t.links.new(src,hs.inputs['Color']);t.links.new(hs.outputs[0],p.inputs['Base Color'])
   ga=t.nodes.new('ShaderNodeGamma');ga.inputs[1].default_value=.72;t.links.new(hs.outputs[0],ga.inputs[0]);t.links.new(ga.outputs[0],q.inputs[0]);k=t.nodes.new('ShaderNodeMixShader');k.inputs[0].default_value=tr
   t.links.new(p.outputs[0],k.inputs[1]);t.links.new(q.outputs[0],k.inputs[2]);t.links.new(k.outputs[0],o.inputs[0]);return m
 M['g1']=leafmat('g1','#5B6E2C',.5);M['g2']=leafmat('g2','#7C7F35',.5);M['g3']=leafmat('g3','#A38F4E',.5)
@@ -208,6 +208,22 @@ def person(col,p):
   for y in(-1,1):a=empty('arm',(0,y*.068,.34),g);box('a',.03,.03,.15,(0,0,-.15),col,a,bev=.012);ball('h',.017,(0,0,-.16),'skin',a,2);k.append(a)
   box('ref',.074,.12,.016,(0,0,.24),'glowW',g,bev=.003);ball('kopf',.045,(0,0,.415),'skin',g,3);o=ball('haar',.049,(-.008,0,.425),'trunk',g,3);o.scale=(1,1,.85);return g,k
 
+# ---------- Gras und fernen Wald zu wenigen Netzen zusammenfassen (sonst 27 s Einlesen je Bild)
+import numpy as np
+def buendeln(pre,groesse):
+  bpy.context.view_layer.update();gr={}
+  for o in [o for o in C.objects if o.name.split('.')[0]==pre]:gr.setdefault((o.data.name,round(o.location.x/groesse),round(o.location.y/groesse)),[]).append(o)
+  cache={};nn=0
+  for (dn,_,_),L in gr.items():
+    if dn not in cache:
+      m=bpy.data.meshes[dn];v=np.empty(len(m.vertices)*3,np.float32);m.vertices.foreach_get('co',v);li=np.empty(len(m.loops),np.int32);m.loops.foreach_get('vertex_index',li);ls=np.empty(len(m.polygons),np.int32);m.polygons.foreach_get('loop_start',ls);cache[dn]=(v.reshape(-1,3),li,ls,m.materials[0])
+    v,li,ls,ma=cache[dn];k=len(L);V=np.empty((k,len(v),3),np.float32);rn=np.random.default_rng(len(gr)+nn).random(k).astype(np.float32)
+    for i,o in enumerate(L):M4=np.array(o.matrix_world,np.float32);V[i]=v@M4[:3,:3].T+M4[:3,3]
+    me=bpy.data.meshes.new('b');me.vertices.add(k*len(v));me.vertices.foreach_set('co',V.ravel());me.loops.add(k*len(li));me.loops.foreach_set('vertex_index',(li[None]+np.arange(k,dtype=np.int32)[:,None]*len(v)).ravel());me.polygons.add(k*len(ls));me.polygons.foreach_set('loop_start',(ls[None]+np.arange(k,dtype=np.int32)[:,None]*len(li)).ravel())
+    a=me.attributes.new('rnd','FLOAT','POINT');a.data.foreach_set('value',np.repeat(rn,len(v)));me.materials.append(ma);me.update(calc_edges=False);vs_=L[0].visible_shadow
+    o=bpy.data.objects.new('bund',me);o.visible_shadow=vs_;link(o,None);nn+=1
+  bpy.data.batch_remove([o for L in gr.values() for o in L]);print(pre,'->',nn,'Netze',flush=True)
+buendeln('t',2.4);buendeln('nf',9)
 # ---------- Pilot mit Fernsteuerung
 pil,pk=person('jacke',PX);pil.rotation_euler=(0,0,.12);pil.scale=(1.25,)*3
 for j,a in enumerate(pk[2:]):a.rotation_euler=(0,-1.05,0)
@@ -361,7 +377,7 @@ for o in PN:
   lin(o)
 lin(cam);cd.shift_y=.075  # Platz oben für die Überschrift
 def dunst(m,k=.024):
-  t=m.node_tree
+  t=m.node_tree;m.cycles.emission_sampling='NONE'
   o=[n for n in t.nodes if n.type=='OUTPUT_MATERIAL']
   if not o or not o[0].inputs[0].links:return
   o=o[0];src=o.inputs[0].links[0].from_socket;cd_=t.nodes.new('ShaderNodeCameraData');ge=t.nodes.new('ShaderNodeNewGeometry');lp=t.nodes.new('ShaderNodeLightPath')
@@ -388,15 +404,13 @@ if MODE=='prev':
   for t in sys.argv[2].split(','):
     S.frame_set(round(fr(float(t))));r.filepath=f'/tmp/l/b_{t}.jpg';a=time.time();r.image_settings.media_type='IMAGE' if hasattr(r.image_settings,'media_type') else None;r.image_settings.file_format='OPEN_EXR';r.image_settings.color_depth='16';r.filepath=f'/tmp/l/k_{t}.exr';bpy.ops.render.render(write_still=True);print('t',t,'s %.1f'%(time.time()-a),flush=True)
 else:
-  cy.samples=int(os.environ.get('N','10'));a,b=int(sys.argv[2]),int(sys.argv[3]);st=int(os.environ.get('SCHR','1'));od=os.environ.get('AUS','outs');os.makedirs(od,exist_ok=True)
+  cy.samples=int(os.environ.get('N','10'));a,b=int(sys.argv[2]),int(sys.argv[3]);st=int(os.environ.get('SCHR','1'));od=os.environ.get('AUS','outsk');os.makedirs(od,exist_ok=True)
   if os.environ.get('P'):r.resolution_percentage=int(os.environ['P'])
-  def plan(f):
-    t=(f-1)/FPS
-    if TQ<t<28.7:return 100,1,4
-    return 85,1,4
+  S_=r.image_settings
+  if hasattr(S_,'media_type'):S_.media_type='IMAGE'
+  S_.file_format='OPEN_EXR';S_.color_depth='16';S_.exr_codec='DWAA';r.resolution_percentage=int(os.environ.get('P','67'));cy.samples=int(os.environ.get('N','6'))
+  import time as tm;t0=tm.time();n=0
   for f in range(a,b+1):
-    pz,st,ns=plan(f)
-    if (f-1)%st and a!=b:continue
-    p=f'{od}/f{f:04d}.jpg'
+    p=f'{od}/f{f:04d}.exr'
     if os.path.exists(p):continue
-    r.resolution_percentage=pz;cy.samples=ns;S.frame_set(f);r.filepath=os.path.abspath(od+'/tmp.jpg');bpy.ops.render.render(write_still=True);os.rename(od+'/tmp.jpg',p)
+    S.frame_set(f);r.filepath=os.path.abspath(od+'/tmp.exr');bpy.ops.render.render(write_still=True);os.rename(od+'/tmp.exr',p);n+=1;print('BILD',f,'%.1f s'%((tm.time()-t0)/n),flush=True)

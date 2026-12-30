@@ -27,5 +27,6 @@ def thud():u=np.arange(int(.35*SR))/SR;return np.sin(2*np.pi*(70*u+18*np.exp(-u*
 for a in(12.0,13.2):put(fx,thud(),T0+a*BAR+.03,.5);put(fx,ping(1568),T0+a*BAR+.15,.14);put(fx,ping(2093),T0+a*BAR+.27,.14)
 # Traktor im Leerlauf, fern
 m=int((T0+.3)*SR);u=np.arange(m)/SR;mo=sosfilt(butter(2,[45,260],'band',fs=SR,output='sos'),rng.standard_normal(m))*(.55+.45*np.sin(2*np.pi*13*u))*np.interp(u,[0,.6,T0-.3,T0+.3],[0,1,1,0]);put(fx,mo,0,.28,.35)
+for a,g in((FILM+.05,.22),(FILM+.9,.16)):put(fx,whoosh(.8,500,4200),a,g)
 y=y+fx;fo=int(1.4*SR);y[-fo:]*=np.linspace(1,0,fo)[:,None]**1.5;y[:480]*=np.linspace(0,1,480)[:,None]
 y/=max(1,np.abs(y).max()*1.05);subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-20:TP=-1.5:LRA=9','-ar','48000','out/kitz3d.wav'],input=y.astype(np.float32).tobytes(),check=True);print('Dauer',n/SR)

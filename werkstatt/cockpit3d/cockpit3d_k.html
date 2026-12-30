@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<!-- Überschriften über dem 3D-Film (cockpit3d/scene.py, Blender). Bilder: b3k/f0001.jpg … -->
+<style>
+#fr{left:0;top:0;width:1080px;height:1920px}
+#vg{inset:0;background:linear-gradient(180deg,rgba(6,20,30,.80) 0,rgba(6,20,30,.62) 330px,rgba(6,20,30,.20) 455px,rgba(6,20,30,0) 545px),linear-gradient(0deg,rgba(0,14,18,.18) 0,rgba(0,14,18,0) 300px)}
+#top{left:56px;top:104px;display:flex;align-items:center;gap:14px}#top img{height:58px}#top b{font:800 38px Arch;color:#fff;letter-spacing:-.01em}#top i{font:700 28px Arch;font-style:normal;color:#1CC3D8}
+.h{left:64px;top:214px;width:960px;font-weight:900;font-stretch:88%;font-size:116px;line-height:.98;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.h .l{display:block;overflow:hidden;padding:.04em 0 .1em;margin-bottom:-.12em}.h .l>span{display:inline-block}.h em{font-style:normal;color:#F5B23E}.h u{text-decoration:none;color:#2BD3E8}
+#ft{left:64px;top:1572px;white-space:nowrap;font:500 23px Plex;color:#fff;background:rgba(0,14,18,.78);border-radius:12px;padding:8px 16px}
+</style>
+<img id=fr class=a><div id=vg class=a></div><div id=H></div>
+<div id=ft class=a>Szene in 3D nachgestellt. Bildschirme aus der Business-Demo, Daten erfunden.</div>
+<div id=top class=a><img src=img/logo1.png><b>Hoverpoint</b><i>Business</i></div><div id=fl class=a style="inset:0;background:#dffaff"></div>
+<script>
+const BAR=1.96721,T0=4*BAR,N=944;window.DUR=N/24;
+const X=[[-1,3.75,['Morgen, 9 Uhr.','<em>Wer fliegt?</em>']],[4.0,T0-.1,['Drei Piloten.','<em>Keiner weiß es.</em>']],[8.5,13.55,['Ein Blick.','<u>Alles da.</u>']],[13.9,20.2,['Dachinspektion:','<em>noch kein Pilot.</em>']],[20.65,24.1,['Jana ist da.','<u>Und darf das.</u>']],[24.55,27.95,['Zugeteilt.','<u>Jana weiß es.</u>']],[28.25,31.0,['Luftraum, Wetter,','<u>NOTAM: geprüft.</u>']],[31.3,35.1,['Und die Drohne','<u>ist in der Luft.</u>']],[35.45,99,['Und wer fliegt','<em>bei euch morgen?</em>']]];
+H.innerHTML=X.map((x,i)=>`<div class="a h" id=h${i}>${x[2].map(l=>`<span class=l><span>${l}</span></span>`).join('')}</div>`).join('');
+let last=0;
+function draw(t){t=window.RT??t;const f=Math.min(N,Math.floor(t*24+1e-6)+1);if(f!=last){fr.src=`b3k/f${String(f).padStart(4,'0')}.jpg`;last=f}
+ X.forEach(([a,z],i)=>{const e=$('h'+i);e.style.display=t>=a&&t<z+.25?'block':'none';[...e.querySelectorAll('.l>span')].forEach((s,j)=>{const k=a<0?1:eo(pr(t,a+.09*j,.42)),o=pr(t,z,.22);s.style.transform=`translateY(${(1-k)*115-o*o*115}%)`})});
+ fl.style.opacity=t>=T0?.5*Math.exp(-(t-T0)*14):0;ft.style.opacity=.95*pr(t,T0+1,.4)*(1-pr(t,35.2,.3))}
+</script>
