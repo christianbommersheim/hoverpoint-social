@@ -1,7 +1,7 @@
 # Ton „Der Koffer“: python3 ton.py [Musik.mp3 Start_s]. Ohne Musik entsteht nur die Geräuschspur. Ziel -20 LUFS mit Musik.
 import numpy as np,soundfile as sf,subprocess,sys
 from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000;rg=np.random.default_rng(5);B=60/116;V=695/24;D=V+6;N=int(D*SR);T=np.arange(N)/SR
+SR=48000;rg=np.random.default_rng(5);B=60/116.2;V=695/24;D=V+6;N=int(D*SR);T=np.arange(N)/SR
 def flt(x,f,k='low',o=4):return sosfilt(butter(o,f,k,fs=SR,output='sos'),x,axis=-1)
 ss=lambda a,b,x:(lambda k:k*k*(3-2*k))(np.clip((x-a)/(b-a),0,1))
 ir=rg.standard_normal((2,int(2.6*SR)))*np.exp(-np.arange(int(2.6*SR))/SR*2.4);ir=flt(flt(ir,5200),180,'high');ir/=np.sqrt((ir**2).sum(1,keepdims=True))
