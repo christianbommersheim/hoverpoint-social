@@ -1,0 +1,4 @@
+# k Name Bildordner Titelordner Filter
+cd /home/claude/w/ov
+ffmpeg -v error -y -framerate 24 -i "$3/$1%04d.jpg" -framerate 24 -i "$4/$1/%04d.png" -framerate 24 -i ../v4/fr/e/e%04d.jpg -framerate 24 -i o/end4/%04d.png -i out/ohne_$1.wav -filter_complex "[0]format=gbrp,scale=1080:1920:flags=lanczos,unsharp=5:5:0.45$5[v];[1]format=gbrap[o];[v][o]overlay=format=gbrp:shortest=1,setsar=1[a1];[2]format=gbrp,scale=1080:1920:flags=lanczos,unsharp=5:5:0.4[q];[3]format=gbrap[p];[q][p]overlay=format=gbrp:shortest=1,setsar=1,fade=in:0:7:color=white[e];[a1][e]concat=n=2:v=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[x]" -map "[x]" -map 4:a -r 24 -c:v libx264 -preset slow -b:v 5000k -maxrate 8500k -bufsize 14M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 192k -shortest -movflags +faststart "/home/claude/w/fertig/$2.mp4"
+ls -la "/home/claude/w/fertig/$2.mp4"

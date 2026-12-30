@@ -1,0 +1,13 @@
+// ======== E: Schlussbild
+films.e=()=>{const SC=300/WORT.w,geo=(s,d,b)=>new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:10});
+ const mat=(c,g)=>mk({fs:`a=vec3(${C(c).toArray().map(v=>v.toFixed(4)).join(',')});ro=.22;float fr=smoothstep(.9,.99,abs(Q.z>${g.toFixed(1)}?n.z:0.));e=a*E*mix(.10,${c=='#ffffff'?'2.5':'2.0'},fr);float gl=smoothstep(.0,1.,1.-abs(P.x-(time-1.6)*330.+165.+P.y*.35)/26.);e+=vec3(1.,.93,.82)*E*gl*fr*.55;`});
+ const grp=new T.Group(),LT=[];for(const g of WORT.g){const sp=new T.ShapePath();for(const[o,a]of g.ops){if(o=='moveTo')sp.moveTo(...a[0]);else if(o=='lineTo')sp.lineTo(...a[0]);else if(o=='curveTo')sp.bezierCurveTo(...a[0],...a[1],...a[2]);else if(o=='qCurveTo'){for(let i=0;i<a.length-1;i++){const q=a[i],n=a[i+1],z=i==a.length-2?n:[(q[0]+n[0])/2,(q[1]+n[1])/2];sp.quadraticCurveTo(...q,...z)}}}
+  const m=new T.Mesh(geo(sp.toShapes(false),120,9),mat('#ffffff',119));m.scale.setScalar(SC);m.position.x=g.x*SC-150;m.frustumCulled=false;m.userData.x=m.position.x;grp.add(m);LT.push(m)}
+ add(grp);const lo=new T.Group(),LS=.092;for(const[k,c,d]of[['teal','#0DB5CB',120],['mid','#0b7f92',95],['dark','#ffffff',190]]){const sh=WORT.l[k].map(([o,h])=>{const s=new T.Shape(o.map(p=>new T.Vector2(p[0]-649.5,p[1]+540)));s.holes=h.map(q=>new T.Path(q.map(p=>new T.Vector2(p[0]-649.5,p[1]+540))));return s});const m=new T.Mesh(geo(sh,d,4),mat(c,d-1));m.position.z=-d/2*LS*0;m.frustumCulled=false;lo.add(m)}lo.scale.setScalar(LS);add(lo);
+ add(skyMesh());const d=add(drone(1)),bd=add(birds(13));bd.scale.setScalar(5);
+ const m={b:bakeSky(rn,{sun:S3(.0,.047,-1),cov:0,mie:1.9,off:[0,0,0]}),sc:'#ffbd8c',sunE:4.4,ex:.235,fog:0,cs:0,wind:.3,E:.62,gr:.30,sat:1.2,tint:[.80,1.0,1.20]};mood(m);U.hmS.value.set(0,0,1000,1);
+ const eb=x=>{const b=x-1;return 1+2.2*b*b*b+1.2*b*b};
+ return{t:t=>{VOL.sea=1;VOL.pf=0;VOL.hz=0;VOL.dust.w=0;const cy=42;LT.forEach((l,i)=>{const k=cl((t-.10-i*.055)/.85);l.position.y=mix(-330,cy+66,k<=0?0:eb(k))+Math.sin(t*1.3+i*.5)*.8;l.rotation.x=(1-ss(0,1,k))*-.9});
+  const kl=cl((t-.55)/.95);lo.position.set(0,mix(520,cy+178,kl<=0?0:eb(kl))+Math.sin(t*1.1)*1.6,10);lo.rotation.y=(1-ss(0,1,kl))*-3.6+Math.sin(t*.8)*.10;grp.rotation.y=Math.sin(t*.55+.3)*.045;
+  const u=cl(t/2.6),e=1-Math.pow(1-u,2.4);d.position.set(mix(150,-205,e),mix(cy-70,cy+88,e),mix(830,-620,e));d.scale.setScalar(150);d.visible=t<6;d.rotation.set(-.26*(1-u),.32,.22*(1-u)+.04*Math.sin(t*1.5),'YXZ');d.userData.spin(1);bd.position.set(mix(200,90,t/6),cy+5,-700);bd.rotation.y=1;
+  statics([d,bd],0,0,300,0);const c=V(Math.sin(t*.3)*10-4,cy+4-t*.6,905-t*7);return{near:4,S:4,dr:d,dsz:120,cam:c,at:V(0,cy-4,0),fov:40,K:0}}}};
