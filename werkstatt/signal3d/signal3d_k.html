@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<!-- Überschriften über dem 3D-Film (signal3d/signal3d.py, Blender). Bilder: sg/f0001.jpg … -->
+<style>
+#fr{left:0;top:0;width:1080px;height:1920px}
+#vg{inset:0;background:linear-gradient(180deg,rgba(6,20,30,.80) 0,rgba(6,20,30,.62) 330px,rgba(6,20,30,.24) 480px,rgba(6,20,30,0) 620px),linear-gradient(0deg,rgba(0,14,18,.18) 0,rgba(0,14,18,0) 300px)}
+#top{left:56px;top:104px;display:flex;align-items:center;gap:14px}#top img{height:58px}#top b{font:800 38px Arch;color:#fff;letter-spacing:-.01em}#top i{font:700 28px Arch;font-style:normal;color:#1CC3D8}
+.h{left:64px;top:214px;width:960px;font-weight:900;font-stretch:88%;font-size:116px;line-height:.98;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.h .l{display:block;overflow:hidden;padding:.04em 0 .1em;margin-bottom:-.12em}.h .l>span{display:inline-block}.h em{font-style:normal;color:#F5B23E}.h u{text-decoration:none;color:#2BD3E8}
+#ft{left:64px;top:1470px;white-space:nowrap;font:500 23px Plex;color:#fff;background:rgba(0,14,18,.78);border-radius:12px;padding:8px 16px}
+</style>
+<img id=fr class=a><div id=vg class=a></div><div id=H></div>
+<div id=ft class=a>Szene in 3D nachgestellt. Frage aus dem Probeflug in Hoverpoint.</div>
+<div id=top class=a><img src=img/logo1.png><b>Hoverpoint</b></div><div id=fl class=a style="inset:0;background:#ff4238"></div><div id=rw class=a style="inset:0;display:none"><div id=rl class=a style="inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 3px,transparent 3px 9px)"></div><div id=rb class=a style="left:0;width:1080px;height:150px;background:rgba(255,255,255,.13)"></div><svg class=a style="left:400px;top:900px" width=280 height=190 fill=#fff><path d="M130 0V190L0 95zM275 0V190L145 95z"/></svg></div>
+<script>
+const T0=7,N=1218,TC=18.4,TR=19.7,TR2=21.75;window.DUR=N/30;
+const X=[[-1,3.3,['Gleich reißt','<em>das Signal ab.</em>']],[3.55,T0-.08,['Und dazwischen','<em>steht der Wald.</em>']],[7.25,10.45,['Deine Sticks','<em>tun nichts mehr.</em>']],[10.7,14.2,['Sie fliegt allein','<u>nach Hause.</u>']],[14.45,TC-.05,['Auf 20 Metern.','<em>Der Wald hat 35.</em>']],[18.65,21.85,['Stopp. Zurück','<u>vor den Start.</u>']],[22.1,26.15,['Jetzt du: 20,','<em>60 oder 130?</em>']],[26.4,29.1,['Über dem Wald,','<u>unter 120.</u>']],[29.4,32.9,['Nochmal. Wieder','<em>kein Signal.</em>']],[33.15,36.7,['Diesmal fliegt sie','<u>einfach drüber.</u>']],[36.95,99,['Und auf wie viel','<em>steht deine?</em>']]];
+H.innerHTML=X.map((x,i)=>`<div class="a h" id=h${i}>${x[2].map(l=>`<span class=l><span>${l}</span></span>`).join('')}</div>`).join('');
+let last=0;
+function draw(t){t=window.RT??t;const f=Math.min(N,Math.floor(t*30+1e-6)+1);if(f!=last){fr.src=`sg/f${String(f).padStart(4,'0')}.jpg`;last=f}
+ X.forEach(([a,z],i)=>{const e=$('h'+i);e.style.display=t>=a&&t<z+.25?'block':'none';[...e.querySelectorAll('.l>span')].forEach((s,j)=>{const k=a<0?1:eo(pr(t,a+.09*j,.42)),o=pr(t,z,.22);s.style.transform=`translateY(${(1-k)*115-o*o*115}%)`})});
+ fl.style.opacity=t>=TC?.55*Math.exp(-(t-TC)*12):t>=T0?.45*Math.exp(-(t-T0)*12):0;
+ const w=t>=TR&&t<TR2;rw.style.display=w?'block':'none';if(w){rb.style.top=(1920-((t-TR)*2300)%2070)+'px';fr.style.transform=`translateX(${Math.sin(t*97)*7}px)`;fr.style.filter='saturate(.55) contrast(1.1)'}else{fr.style.transform='';fr.style.filter=''}
+ ft.style.opacity=.95*pr(t,22.4,.4)*(1-pr(t,29.0,.3))}
+</script>
