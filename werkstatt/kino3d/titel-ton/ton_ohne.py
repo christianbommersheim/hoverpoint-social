@@ -29,7 +29,8 @@ def mk(k):
     live=1-ss(V-.5,V+.05,T)
     if k=='a':
         seg('B',3.0,0,D+.0,.6);birds(0,5,14,.02);fx+=wind(200,1300,(.25+.5*ss(9,16,T))*live)*.10
-        fx+=rotor(ss(2.9,5.2,T)*np.interp(T,[0,5.4,7,9.4,9.47,13.5,13.55,17.6,17.64,21.7,21.72,V],[1,1,.9,.45,.8,.8,.6,.6,.28,.28,.75,.6])*live)*.10
+        fx+=rotor(ss(2.9,5.2,T)*np.interp(T,[0,5.4,7,9.4,9.47,13.5,13.55,17.6,17.64,21.7,21.72,V],[1,1,.9,.45,.8,.8,.6,.6,.28,.28,.75,.6])*live)*.10;w=T-19.80;st=ss(0,.18,w)*np.exp(-np.maximum(0,w-.4)*1.5)
+        fx+=rotor(np.clip(st*(.75+.25*np.sin(2*np.pi*7.5*T)),0,1),250)*.50;fx+=flt(rg.standard_normal((2,N)),[110,1500],'band')*st*(.65+.35*np.sin(2*np.pi*5.3*T))*.75;put(whoosh(.55),19.38,.6)
         p=1.25*np.exp(-((T-19.85)/.95)**2)+.35*ss(19.2,20.0,T)*(1-ss(21.0,24.0,T));q=1+.10*np.tanh(-(T-19.85)*1.8);ph=2*np.pi*np.cumsum(82*q)/SR;pl=sum(np.sin(ph*n+n)/n**.7 for n in range(1,12))/4+.5*flt(rg.standard_normal(N),900);fx+=np.array([pl*(.6+.25*np.tanh(T-19.9)),pl*(.6-.25*np.tanh(T-19.9))])*p*.34
         put(boom(),5.38,.35);put(whoosh(1.1),4.35,.16);put(whoosh(1.4),20.4,.14);put(boom(38,2.6),19.75,.42,0,.3);[put((lambda q,f:np.sin(2*np.pi*f*q)*np.exp(-q*5)*np.minimum(1,q/.01))(np.arange(int(.9*SR))/SR,440*2**(i/12)),14.0+i*.42,.05,rg.uniform(-.4,.4),.6) for i in range(9)];put(boom(33,3.4),21.75,.45,0,.4);put(boom(40),21.72,.4);say('a1',.55);say('a2',9.95);say('a3',18.0);say('a4',24.45,1.1)
     if k=='b':
