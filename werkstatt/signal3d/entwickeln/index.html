@@ -4,4 +4,4 @@ const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),preserveDra
 window.look=async(u,t,W,H,o={})=>{if(w!=W){R.setSize(W,H,false);K=kino(R,W,H);w=W}
  const x=await L.loadAsync(u);x.colorSpace=THREE.LinearSRGBColorSpace;x.minFilter=x.magFilter=THREE.LinearFilter;const s=new THREE.Scene();s.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:x,toneMapped:false})));
  const cam=new THREE.OrthographicCamera(-1,1,1,-1,0,2);cam.position.z=1;for(const[k,v]of Object.entries(o.look||{}))K.look[k].value.set?K.look[k].value.set(...v):K.look[k].value=v;
- K.bild({scene:s,cam,t,S:1,ex:o.ex||1});x.dispose();return R.domElement.toDataURL('image/png')};window.ready=1</script>
+ K.bild({scene:s,cam,t,S:1,ex:o.ex||1});s.children[0].geometry.dispose();s.children[0].material.dispose();x.dispose();return R.domElement.toDataURL('image/png')};window.ready=1</script>
