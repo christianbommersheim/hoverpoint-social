@@ -1,7 +1,7 @@
 # 3D rendern auf der Google-Grafikkarte und mehr Realismus (für alle Chats)
 
 **Auftrag Christian (31.12.):** Die Automatik soll jeder Chat selbst nutzen, ohne dass er Befehle eingibt oder Dateien schiebt. Dazu soll jeder Chat Details und Realismus erhöhen können.
-**Geprüft am 31.12., 16:20 bis 16:35:** Auftrag starten, auf der Karte rechnen, Zwischenstand und Bilder abholen. Mehrere Läufe nebeneinander gehen.
+**Geprüft am 31.12., 16:20 bis 16:35:** Auftrag starten, auf der Karte rechnen, Zwischenstand und Bilder abholen. Um 17:50 auch das Zusammensetzen eines ganzen Films. Mehrere Läufe nebeneinander gehen.
 
 Alles liegt im Repo `christianbommersheim/hoverpoint-social`:
 - `werkstatt/kino3d/gpu-render/`: Automatik (`auftrag.py`, `start.py`, `Dockerfile`)
@@ -78,6 +78,7 @@ Am 31.12. geprüft: Chromium nutzt die Karte. Ein schwerer Shader in 1080×1920 
 - **Vor jedem ganzen Film Christians OK holen**, mit geschätzter Zeit und Kosten. Einzelbilder und kurze Proben sind frei.
 - Eine Karte kostet mit Prozessor und Speicher gut 1 Dollar je Stunde.
 - Zuerst 3 bis 5 typische Bilder rechnen, Zeit je Bild mal Bildzahl nehmen, dann schätzen.
+- Ergebniszweige sind öffentlich. Bei unveröffentlichten Filmen nach dem Abholen noch einmal „holen“ ohne `dateien` schicken, dann liegt dort nur noch der Stand.
 - Das Repo ist öffentlich. Keine Zugangsdaten, keine Kundendaten, nichts Vertrauliches.
 - An `.github/workflows/render-gpu.yml` und `gpu-render/` nur nach Rücksprache ändern, alle Chats hängen daran.
 
@@ -88,7 +89,7 @@ Am 31.12. geprüft: Chromium nutzt die Karte. Ein schwerer Shader in 1080×1920 
 | Uhr mit Haut nah | 5,4 s |
 | Drohne in dichter Wiese | 6,9 s |
 
-Das sind wiederholte Standbilder. Im bewegten Film kommen Laden, Bewegungsunschärfe und Entwicklung dazu: beim Uhr-Reel bisher grob 12 s je Bild und Karte (Zwischenstand, Endwert folgt).
+Das sind wiederholte Standbilder. Im bewegten Film kommen Laden, Bewegungsunschärfe und Entwicklung dazu: Das ganze Uhr-Reel (2.016 Bilder, 224 Strahlen, 13 Einstellungen) lief 90 Minuten mit höchstens 3 Karten, also grob 8 s je Bild und Karte und nach Preisliste rund 5 Dollar. Laufen mehrere Filme gleichzeitig, dauert es länger.
 
 # Teil 2: Mehr Details und Realismus
 
