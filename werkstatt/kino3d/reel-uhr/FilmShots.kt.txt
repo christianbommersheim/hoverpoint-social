@@ -1,0 +1,110 @@
+package de.bommersheim.hoverpoint.wear
+
+import android.content.Context
+import android.graphics.Bitmap
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.activity.ComponentActivity
+import android.graphics.Canvas
+import androidx.compose.ui.test.onRoot
+import androidx.test.core.app.ApplicationProvider
+import androidx.wear.compose.material.MaterialTheme
+import androidx.wear.compose.material.Scaffold
+import androidx.wear.compose.material.TimeText
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.io.FileOutputStream
+
+private object FilmTime : androidx.wear.compose.material.TimeSource {
+    override val currentTime: String
+        @Composable get() = "19:24"
+}
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w227dp-h227dp-round-watch-640dpi")
+class FilmShots {
+    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val now = System.currentTimeMillis()
+    private val lang = System.getProperty("shotLang") ?: "de"
+    private val L = mapOf(
+        "de" to listOf("Frankfurt am Main", "Gute Bedingungen bis 16 Uhr", "Wind 12 km/h · Böen 18", "Flugfenster 10–16 Uhr", "Wind", "Böen", "Regen", "Temp.", "Kp 2 · Regen 10 % · 8 °C"),
+        "en" to listOf("Munich", "Good conditions until 4 pm", "Wind 12 km/h · gusts 18", "Flight window 10 am–4 pm", "Wind", "Gusts", "Rain", "Temp.", "Kp 2 · rain 10 % · 8 °C"),
+        "fr" to listOf("Strasbourg", "Bonnes conditions jusqu’à 16 h", "Vent 12 km/h · rafales 18", "Créneau de vol 10–16 h", "Vent", "Rafales", "Pluie", "Temp.", "Kp 2 · pluie 10 % · 8 °C"),
+        "nl" to listOf("Amsterdam", "Goede omstandigheden tot 16 uur", "Wind 12 km/u · vlagen 18", "Vliegvenster 10–16 uur", "Wind", "Vlagen", "Regen", "Temp.", "Kp 2 · regen 10 % · 8 °C"),
+    ).getValue(lang)
+    private val until: Long = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("Europe/Berlin")).apply {
+        add(java.util.Calendar.DAY_OF_YEAR, 1); set(java.util.Calendar.HOUR_OF_DAY, 12); set(java.util.Calendar.MINUTE, 10)
+    }.timeInMillis
+    init {
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("Europe/Berlin"))
+        org.robolectric.RuntimeEnvironment.setQualifiers("+" + mapOf("de" to "de-rDE", "en" to "en-rGB", "fr" to "fr-rFR", "nl" to "nl-rNL").getValue(lang))
+    }
+    private val raw = mapOf(
+        "hp_status" to "green",
+        "hp_place" to L[0],
+        "hp_message" to L[1],
+        "hp_drone" to "DJI Mini 4 Pro",
+        "hp_wind" to L[2],
+        "hp_window" to L[3],
+        "hp_temp" to "8 °C",
+        "hp_tiles" to """[{"l":"${L[4]}","v":"12","u":"km/h"},{"l":"${L[5]}","v":"18","u":"km/h"},{"l":"${L[6]}","v":"10","u":"%"},{"l":"${L[7]}","v":"8","u":"°C"}]""",
+        "hp_hours" to """[{"h":"10","s":"green"},{"h":"11","s":"green"},{"h":"12","s":"green"},{"h":"13","s":"green"},{"h":"14","s":"orange"},{"h":"15","s":"green"},{"h":"16","s":"orange"},{"h":"17","s":"red"}]""",
+        "hp_updated_ms" to now.toString(),
+        "hp_pro" to "1",
+        "hp_extra" to L[8],
+        "hp_proof_url" to "https://web.hoverpoint.info/nachweis/beispiel",
+        "hp_proof_until" to until.toString(),
+        "hp_wind120" to "18 · 26 km/h",
+        "hp_flight_min" to "27",
+    )
+    private val snap = Snapshot.from(raw, now)
+
+    private fun shot(name: String, content: @Composable () -> Unit) {
+        rule.setContent {
+            MaterialTheme {
+                Scaffold(timeText = { TimeText(timeSource = FilmTime) }, modifier = Modifier.background(Color.Black)) {
+                    Box(Modifier.fillMaxSize().background(Color.Black)) { content() }
+                }
+            }
+        }
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(1500)
+        val v = rule.activity.window.decorView
+        val bmp = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
+        v.draw(Canvas(bmp))
+        val out = File("/tmp/wearshots/$lang", "$name.png")
+        out.parentFile?.mkdirs()
+        FileOutputStream(out).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private val ctx: Context get() = ApplicationProvider.getApplicationContext()
+
+
+    private fun tr(d: Int, b: Int, h: Int, k: Int) = Snapshot.from(raw + mapOf("hp_traffic" to
+        "{\"ok\":true,\"t\":$now,\"r\":3,\"h\":500,\"a\":[{\"b\":$b,\"d\":$d,\"h\":$h,\"k\":$k,\"c\":\"HELI21\",\"w\":1,\"x\":\"3dd\"}]}"), now)
+    private fun fly(sec: Int) = ctx.getSharedPreferences("hp_flight", Context.MODE_PRIVATE).edit().clear()
+        .putLong("start_ms", now - sec * 1000L).putInt("usable_min", 27).commit()
+    @Test fun t1() { fly(552); shot("verkehr_2900") { TrafficPage(tr(2900, 48, 210, 225)) } }
+    @Test fun t2() { fly(560); shot("verkehr_2300") { TrafficPage(tr(2300, 47, 200, 225)) } }
+    @Test fun t3() { fly(570); shot("verkehr_1700") { TrafficPage(tr(1700, 46, 190, 225)) } }
+    @Test fun t4() { fly(580); shot("verkehr_1100") { TrafficPage(tr(1100, 45, 180, 225)) } }
+    @Test fun t5() { fly(590); shot("verkehr_600") { TrafficPage(tr(600, 44, 170, 225)) } }
+    @Test fun f1() { fly(545); shot("flug") { FlightPage(snap) } }
+}
