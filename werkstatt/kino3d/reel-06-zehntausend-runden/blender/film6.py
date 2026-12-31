@@ -69,9 +69,9 @@ def szene(k):
         s=werkstatt({'C':.17,'E':.22,'F':.34}[k]);bank(2.0,1.7,-.42);d=Drohne((0,0,0),0,(0 if k=='F' else 1,1,1,1));h=d.h;werkzeug(('kasten',))
     if k=='C':
         for i,n in enumerate(d.p):d.p[n].rotation_euler=(0,0,.95 if i==0 or n=='vorn_links' else i)
-        zi=v3(h,-.075,.02,.11);l=licht(zi+Vector((-.21,.21,.03)),zi,5.5,(.10,.03),(1,.90,.76),1.2);licht(h+Vector((-.8,.7,.6)),h,5.5,.25,WARM);licht(h+Vector((.4,-.5,.5)),h,.5,.4,KALT)
+        zi=v3(h,-.075,.02,.11);l=licht(zi+Vector((-.21,.21,.03)),zi,5.5,(.07,.30),(1,.92,.80),2.2);licht(h+Vector((-.8,.7,.6)),h,5.5,.25,WARM);licht(h+Vector((.4,-.5,.5)),h,.5,.4,KALT)
         def li(t,fr):
-            a=mix(1.45,2.95,ss(.02,.98,U(t)));p=zi+Vector((math.cos(a)*.30,math.sin(a)*.30,.034));l.location=p;l.rotation_euler=(zi-p).to_track_quat('-Z','Y').to_euler();l.data.energy=mix(.7,2.6,ss(0,.55,U(t)));kf(l,fr,'location','rotation_euler');l.data.keyframe_insert('energy',frame=fr)
+            e=ss(.04,.98,U(t));p=zi+Vector((mix(.62,.02,e),mix(.24,.33,e),.27));l.location=p;l.rotation_euler=(zi-p).to_track_quat('-Z','Y').to_euler();l.data.energy=mix(1.2,2.4,ss(0,.4,U(t)));kf(l,fr,'location','rotation_euler');l.data.keyframe_insert('energy',frame=fr)
         A.append(li)
         def kam(t):e=ss(0,1,U(t));return v3(h,-.185+.03*e,.155-.01*e,.240-.025*e)+hand(t,.0005),v3(h,-.076,.046,.096),51,11,v3(h,-.072+.008*e,.022,.100-.010*e),0
         A.append(Kam(kam));JE.append(Wolke(900,.00004,.00018,(h.x-.3,h.x+.3,h.y-.25,h.y+.3,.005,.25),treib(.005)).setz)
