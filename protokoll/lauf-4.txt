@@ -1,0 +1,188 @@
+Paket /daten/pakete/heizwerk.zip 0.4 s
+abandoned_tank_farm_05 97 MB
+poly_haven_studio 25 MB
+american_walnut_veneer 30 MB
+leather_white 12 MB
+brick_wall_006 35 MB
+concrete_wall_008 7 MB
+asphalt_02 40 MB
+gravel_floor 58 MB
+bitumen 6 MB
+brown_mud_leaves_01 14 MB
+concrete_pavers 9 MB
+desk_lamp_arm_01 16 MB
+modified_thermos 10 MB
+potted_plant_04 9 MB
+binder_notebook 6 MB
+stationery_supplies 9 MB
+exterior_aircon_unit 37 MB
+utility_box_01 13 MB
+security_light 14 MB
+modular_chainlink_fence 47 MB
+Karte 4 von 8 {'P': (554, 587), 'S': (588, 674), 'H': (675, 685)}
+00:00.873  system.path      | WARNING Could not get a list of mounted file-systems
+<string>:103: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+<string>:23: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:81: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:35: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Aufbau P 9 s 34 Bilder
+00:07.574  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+BILD P 554 12.1 s
+BILD P 555 7.8 s
+BILD P 556 7.8 s
+BILD P 557 7.9 s
+BILD P 558 7.9 s
+BILD P 559 7.8 s
+BILD P 560 7.9 s
+BILD P 561 7.9 s
+BILD P 562 7.9 s
+BILD P 563 7.9 s
+BILD P 564 7.9 s
+BILD P 565 7.9 s
+BILD P 566 7.9 s
+BILD P 567 7.9 s
+BILD P 568 7.9 s
+BILD P 569 8.0 s
+BILD P 570 7.9 s
+BILD P 571 7.9 s
+BILD P 572 7.9 s
+BILD P 573 7.9 s
+BILD P 574 7.9 s
+BILD P 575 7.9 s
+BILD P 576 7.9 s
+BILD P 577 7.9 s
+BILD P 578 7.9 s
+BILD P 579 7.9 s
+BILD P 580 7.9 s
+BILD P 581 7.9 s
+BILD P 582 7.9 s
+BILD P 583 7.9 s
+BILD P 584 7.9 s
+BILD P 585 7.9 s
+BILD P 586 7.9 s
+BILD P 587 7.9 s
+00:00.095  system.path      | WARNING Could not get a list of mounted file-systems
+<string>:103: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+<string>:23: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:81: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+21:59:37 | INFO: Data are loaded, start creating Blender stuff
+21:59:37 | INFO: Blender create Mesh node buegel.002
+21:59:37 | INFO: Blender create Mesh node blatt.008
+21:59:37 | INFO: Blender create Mesh node blatt.010
+21:59:37 | INFO: Blender create Mesh node blatt.012
+21:59:37 | INFO: Blender create Mesh node blatt.014
+21:59:37 | INFO: Blender create Mesh node arm.004
+21:59:38 | INFO: glTF import finished in 0.32s
+Aufbau S 1 s 87 Bilder
+00:01.507  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+BILD S 588 9.8 s
+BILD S 589 7.9 s
+BILD S 590 7.9 s
+BILD S 591 7.9 s
+BILD S 592 7.9 s
+BILD S 593 7.9 s
+BILD S 594 8.0 s
+BILD S 595 7.9 s
+BILD S 596 8.0 s
+BILD S 597 8.0 s
+BILD S 598 8.0 s
+BILD S 599 8.1 s
+BILD S 600 8.1 s
+BILD S 601 8.0 s
+BILD S 602 8.1 s
+BILD S 603 8.0 s
+BILD S 604 8.0 s
+BILD S 605 8.0 s
+BILD S 606 8.0 s
+BILD S 607 8.0 s
+BILD S 608 8.0 s
+BILD S 609 8.0 s
+BILD S 610 8.0 s
+BILD S 611 8.0 s
+BILD S 612 8.0 s
+BILD S 613 8.0 s
+BILD S 614 8.0 s
+BILD S 615 8.0 s
+BILD S 616 8.0 s
+BILD S 617 8.0 s
+BILD S 618 8.0 s
+BILD S 619 8.0 s
+BILD S 620 8.0 s
+BILD S 621 8.2 s
+BILD S 622 8.0 s
+BILD S 623 8.0 s
+BILD S 624 8.0 s
+BILD S 625 8.0 s
+BILD S 626 8.0 s
+BILD S 627 8.0 s
+BILD S 628 8.0 s
+BILD S 629 8.1 s
+BILD S 630 8.1 s
+BILD S 631 8.0 s
+BILD S 632 8.0 s
+BILD S 633 8.0 s
+BILD S 634 8.0 s
+BILD S 635 8.0 s
+BILD S 636 8.0 s
+BILD S 637 8.0 s
+BILD S 638 8.1 s
+BILD S 639 8.1 s
+BILD S 640 8.0 s
+BILD S 641 8.1 s
+BILD S 642 8.0 s
+BILD S 643 8.0 s
+BILD S 644 8.0 s
+BILD S 645 8.1 s
+BILD S 646 8.1 s
+BILD S 647 8.1 s
+BILD S 648 8.1 s
+BILD S 649 8.1 s
+BILD S 650 8.1 s
+BILD S 651 8.1 s
+BILD S 652 8.1 s
+BILD S 653 8.1 s
+BILD S 654 8.1 s
+BILD S 655 8.2 s
+BILD S 656 8.2 s
+BILD S 657 8.2 s
+BILD S 658 8.2 s
+BILD S 659 8.1 s
+BILD S 660 8.1 s
+BILD S 661 8.1 s
+BILD S 662 8.1 s
+BILD S 663 8.1 s
+BILD S 664 8.1 s
+BILD S 665 8.1 s
+BILD S 666 8.1 s
+BILD S 667 8.1 s
+BILD S 668 8.1 s
+BILD S 669 8.1 s
+BILD S 670 8.2 s
+BILD S 671 8.1 s
+BILD S 672 8.2 s
+BILD S 673 8.2 s
+BILD S 674 8.1 s
+00:00.092  system.path      | WARNING Could not get a list of mounted file-systems
+<string>:103: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+<string>:23: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:81: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Aufbau H 5 s 11 Bilder
+00:06.296  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+BILD H 675 15.6 s
+BILD H 676 11.6 s
+BILD H 677 11.5 s
+BILD H 678 11.5 s
+BILD H 679 11.5 s
+BILD H 680 11.5 s
+BILD H 681 11.6 s
+BILD H 682 11.6 s
+BILD H 683 11.6 s
+BILD H 684 11.6 s
+BILD H 685 11.6 s
+ENDE 0 nach 19.0 Minuten

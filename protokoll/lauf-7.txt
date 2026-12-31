@@ -1,0 +1,115 @@
+Paket /daten/pakete/heizwerk.zip 0.4 s
+abandoned_tank_farm_05 97 MB
+poly_haven_studio 25 MB
+american_walnut_veneer 30 MB
+leather_white 12 MB
+brick_wall_006 35 MB
+concrete_wall_008 7 MB
+asphalt_02 40 MB
+gravel_floor 58 MB
+bitumen 6 MB
+brown_mud_leaves_01 14 MB
+concrete_pavers 9 MB
+desk_lamp_arm_01 16 MB
+modified_thermos 10 MB
+potted_plant_04 9 MB
+binder_notebook 6 MB
+stationery_supplies 9 MB
+exterior_aircon_unit 37 MB
+utility_box_01 13 MB
+security_light 14 MB
+modular_chainlink_fence 47 MB
+Karte 7 von 8 {'W': (869, 944)}
+00:00.187  system.path      | WARNING Could not get a list of mounted file-systems
+<string>:103: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+<string>:23: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:81: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+22:23:00 | INFO: Data are loaded, start creating Blender stuff
+22:23:00 | INFO: Blender create Mesh node buegel.002
+22:23:00 | INFO: Blender create Mesh node blatt.008
+22:23:00 | INFO: Blender create Mesh node blatt.010
+22:23:00 | INFO: Blender create Mesh node blatt.012
+22:23:00 | INFO: Blender create Mesh node blatt.014
+22:23:00 | INFO: Blender create Mesh node arm.004
+22:23:01 | INFO: glTF import finished in 0.47s
+Aufbau W 6 s 76 Bilder
+00:06.151  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+BILD W 869 17.0 s
+BILD W 870 10.7 s
+BILD W 871 10.6 s
+BILD W 872 10.6 s
+BILD W 873 10.6 s
+BILD W 874 10.7 s
+BILD W 875 10.6 s
+BILD W 876 10.7 s
+BILD W 877 10.7 s
+BILD W 878 10.7 s
+BILD W 879 10.7 s
+BILD W 880 10.7 s
+BILD W 881 10.7 s
+BILD W 882 10.7 s
+BILD W 883 10.7 s
+BILD W 884 10.8 s
+BILD W 885 10.8 s
+BILD W 886 10.9 s
+BILD W 887 10.9 s
+BILD W 888 10.8 s
+BILD W 889 10.9 s
+BILD W 890 10.9 s
+BILD W 891 10.9 s
+BILD W 892 10.8 s
+BILD W 893 10.9 s
+BILD W 894 10.9 s
+BILD W 895 10.9 s
+BILD W 896 10.8 s
+BILD W 897 10.9 s
+BILD W 898 10.9 s
+BILD W 899 10.8 s
+BILD W 900 10.8 s
+BILD W 901 10.8 s
+BILD W 902 10.8 s
+BILD W 903 10.8 s
+BILD W 904 10.9 s
+BILD W 905 10.9 s
+BILD W 906 10.9 s
+BILD W 907 11.0 s
+BILD W 908 10.8 s
+BILD W 909 10.8 s
+BILD W 910 11.0 s
+BILD W 911 11.1 s
+BILD W 912 11.0 s
+BILD W 913 10.9 s
+BILD W 914 11.0 s
+BILD W 915 10.9 s
+BILD W 916 11.0 s
+BILD W 917 11.0 s
+BILD W 918 10.9 s
+BILD W 919 10.9 s
+BILD W 920 11.0 s
+BILD W 921 11.1 s
+BILD W 922 11.0 s
+BILD W 923 10.9 s
+BILD W 924 10.8 s
+BILD W 925 10.9 s
+BILD W 926 10.8 s
+BILD W 927 10.8 s
+BILD W 928 10.8 s
+BILD W 929 10.8 s
+BILD W 930 10.8 s
+BILD W 931 10.9 s
+BILD W 932 10.8 s
+BILD W 933 10.8 s
+BILD W 934 10.8 s
+BILD W 935 10.8 s
+BILD W 936 10.9 s
+BILD W 937 11.0 s
+BILD W 938 11.0 s
+BILD W 939 10.9 s
+BILD W 940 10.9 s
+BILD W 941 10.9 s
+BILD W 942 10.9 s
+BILD W 943 10.9 s
+BILD W 944 11.0 s
+ENDE 0 nach 14.2 Minuten

@@ -1,0 +1,282 @@
+{
+ "laeufe": [
+  {
+   "name": "render-gpu-2hhtp",
+   "start": "2026-12-31T22:58:40.595524Z",
+   "ende": null,
+   "fertig": 0,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-4td6t",
+   "start": "2026-12-31T22:37:47.063728Z",
+   "ende": "2026-12-31T22:57:33.435984Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-td9jd",
+   "start": "2026-12-31T22:07:51.718211Z",
+   "ende": "2026-12-31T22:18:51.117158Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-4jwjn",
+   "start": "2026-12-31T22:00:57.580263Z",
+   "ende": null,
+   "fertig": 3,
+   "laeuft": 2,
+   "fehler": 0,
+   "aufgaben": 5
+  },
+  {
+   "name": "render-gpu-gggm2",
+   "start": "2026-12-31T21:59:38.582489Z",
+   "ende": null,
+   "fertig": 1,
+   "laeuft": 3,
+   "fehler": 0,
+   "aufgaben": 6
+  },
+  {
+   "name": "render-gpu-9rjqq",
+   "start": "2026-12-31T21:57:47.492460Z",
+   "ende": "2026-12-31T22:56:05.305134Z",
+   "fertig": 9,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 9
+  },
+  {
+   "name": "render-gpu-km4np",
+   "start": "2026-12-31T21:38:46.740699Z",
+   "ende": "2026-12-31T21:46:01.940409Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-glz2b",
+   "start": "2026-12-31T21:33:58.013617Z",
+   "ende": "2026-12-31T22:37:01.125688Z",
+   "fertig": 8,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 8
+  },
+  {
+   "name": "render-gpu-lztv4",
+   "start": "2026-12-31T21:28:30.290856Z",
+   "ende": "2026-12-31T21:35:37.417031Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-w9vv8",
+   "start": "2026-12-31T21:19:53.087400Z",
+   "ende": "2026-12-31T21:24:32.756180Z",
+   "fertig": 2,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 2
+  },
+  {
+   "name": "render-gpu-tdr28",
+   "start": "2026-12-31T21:03:49.729713Z",
+   "ende": "2026-12-31T21:09:04.088991Z",
+   "fertig": 3,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 3
+  },
+  {
+   "name": "render-gpu-mxdxl",
+   "start": "2026-12-31T21:02:14.834852Z",
+   "ende": "2026-12-31T21:12:16.196352Z",
+   "fertig": 3,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 3
+  },
+  {
+   "name": "render-gpu-w7mks",
+   "start": "2026-12-31T20:53:16.822739Z",
+   "ende": "2026-12-31T20:58:58.042883Z",
+   "fertig": 2,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 2
+  },
+  {
+   "name": "render-gpu-5clmp",
+   "start": "2026-12-31T20:34:28.907727Z",
+   "ende": "2026-12-31T21:27:54.910583Z",
+   "fertig": 9,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 9
+  },
+  {
+   "name": "render-gpu-nsmfh",
+   "start": "2026-12-31T20:12:33.607580Z",
+   "ende": "2026-12-31T20:14:40.269494Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-wjmjd",
+   "start": "2026-12-31T20:10:07.170809Z",
+   "ende": "2026-12-31T21:55:19.604953Z",
+   "fertig": 9,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 9
+  },
+  {
+   "name": "render-gpu-tvx72",
+   "start": "2026-12-31T18:42:15.090967Z",
+   "ende": "2026-12-31T18:48:12.146995Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-5k5pb",
+   "start": "2026-12-31T18:24:52.426303Z",
+   "ende": "2026-12-31T18:29:55.898605Z",
+   "fertig": 3,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 3
+  },
+  {
+   "name": "render-gpu-nl7p5",
+   "start": "2026-12-31T18:19:42.025447Z",
+   "ende": "2026-12-31T18:31:27.905274Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-64s6d",
+   "start": "2026-12-31T18:14:23.962014Z",
+   "ende": "2026-12-31T20:12:05.716142Z",
+   "fertig": 8,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 8
+  },
+  {
+   "name": "render-gpu-n25bs",
+   "start": "2026-12-31T18:11:26.127879Z",
+   "ende": "2026-12-31T18:18:34.622773Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-gsvn8",
+   "start": "2026-12-31T18:08:16.922044Z",
+   "ende": "2026-12-31T18:09:04.577725Z",
+   "fertig": 0,
+   "laeuft": 0,
+   "fehler": 1,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-nqm6p",
+   "start": "2026-12-31T18:06:12.474220Z",
+   "ende": "2026-12-31T18:40:42.176937Z",
+   "fertig": 6,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 6
+  },
+  {
+   "name": "render-gpu-vkpxc",
+   "start": "2026-12-31T17:58:22.329110Z",
+   "ende": "2026-12-31T18:00:31.281838Z",
+   "fertig": 3,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 3
+  },
+  {
+   "name": "render-gpu-vrlz2",
+   "start": "2026-12-31T17:50:23.438304Z",
+   "ende": "2026-12-31T17:52:21.707915Z",
+   "fertig": 3,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 3
+  }
+ ],
+ "dateien": [
+  "f0001.jpg",
+  "f0002.jpg",
+  "f0003.jpg",
+  "f0004.jpg",
+  "f0005.jpg",
+  "f0006.jpg",
+  "f0007.jpg",
+  "f0008.jpg",
+  "f0009.jpg",
+  "f0010.jpg",
+  "f0011.jpg",
+  "f0012.jpg",
+  "f0013.jpg",
+  "f0014.jpg",
+  "f0015.jpg",
+  "f0016.jpg",
+  "f0017.jpg",
+  "f0018.jpg",
+  "f0019.jpg",
+  "f0020.jpg",
+  "f0021.jpg",
+  "f0022.jpg",
+  "f0023.jpg",
+  "f0024.jpg",
+  "f0025.jpg",
+  "f0026.jpg",
+  "f0027.jpg",
+  "f0028.jpg",
+  "f0029.jpg",
+  "f0030.jpg",
+  "f0031.jpg",
+  "f0032.jpg",
+  "f0033.jpg",
+  "f0034.jpg",
+  "f0035.jpg",
+  "f0036.jpg",
+  "f0037.jpg",
+  "f0038.jpg",
+  "f0039.jpg",
+  "f0040.jpg",
+  "f0041.jpg",
+  "f0042.jpg",
+  "f0043.jpg",
+  "f0044.jpg",
+  "f0045.jpg",
+  "f0046.jpg",
+  "f0047.jpg",
+  "f0048.jpg",
+  "f0049.jpg",
+  "f0050.jpg"
+ ],
+ "bilder": 944
+}

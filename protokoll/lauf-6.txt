@@ -1,0 +1,147 @@
+Paket /daten/pakete/heizwerk.zip 0.4 s
+abandoned_tank_farm_05 97 MB
+poly_haven_studio 25 MB
+american_walnut_veneer 30 MB
+leather_white 12 MB
+brick_wall_006 35 MB
+concrete_wall_008 7 MB
+asphalt_02 40 MB
+gravel_floor 58 MB
+bitumen 6 MB
+brown_mud_leaves_01 14 MB
+concrete_pavers 9 MB
+desk_lamp_arm_01 16 MB
+modified_thermos 10 MB
+potted_plant_04 9 MB
+binder_notebook 6 MB
+stationery_supplies 9 MB
+exterior_aircon_unit 37 MB
+utility_box_01 13 MB
+security_light 14 MB
+modular_chainlink_fence 47 MB
+Karte 6 von 8 {'D': (776, 848), 'W': (849, 868)}
+00:00.852  system.path      | WARNING Could not get a list of mounted file-systems
+<string>:103: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+<string>:23: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+22:15:36 | INFO: Data are loaded, start creating Blender stuff
+22:15:36 | INFO: Blender create Mesh node buegel.002
+22:15:36 | INFO: Blender create Mesh node blatt.008
+22:15:36 | INFO: Blender create Mesh node blatt.010
+22:15:36 | INFO: Blender create Mesh node blatt.012
+22:15:36 | INFO: Blender create Mesh node blatt.014
+22:15:36 | INFO: Blender create Mesh node arm.004
+22:15:37 | INFO: glTF import finished in 0.38s
+Aufbau D 7 s 73 Bilder
+00:04.494  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+BILD D 776 14.5 s
+BILD D 777 9.4 s
+BILD D 778 9.6 s
+BILD D 779 9.5 s
+BILD D 780 9.5 s
+BILD D 781 9.5 s
+BILD D 782 9.4 s
+BILD D 783 9.5 s
+BILD D 784 9.5 s
+BILD D 785 9.5 s
+BILD D 786 9.5 s
+BILD D 787 9.4 s
+BILD D 788 9.4 s
+BILD D 789 9.5 s
+BILD D 790 9.5 s
+BILD D 791 9.5 s
+BILD D 792 9.5 s
+BILD D 793 9.6 s
+BILD D 794 9.5 s
+BILD D 795 9.5 s
+BILD D 796 9.5 s
+BILD D 797 9.5 s
+BILD D 798 9.5 s
+BILD D 799 9.5 s
+BILD D 800 9.5 s
+BILD D 801 9.5 s
+BILD D 802 9.5 s
+BILD D 803 9.5 s
+BILD D 804 9.5 s
+BILD D 805 9.5 s
+BILD D 806 9.5 s
+BILD D 807 9.5 s
+BILD D 808 9.5 s
+BILD D 809 9.5 s
+BILD D 810 9.6 s
+BILD D 811 9.5 s
+BILD D 812 9.5 s
+BILD D 813 9.5 s
+BILD D 814 9.5 s
+BILD D 815 9.5 s
+BILD D 816 9.5 s
+BILD D 817 9.5 s
+BILD D 818 9.5 s
+BILD D 819 9.6 s
+BILD D 820 9.6 s
+BILD D 821 9.5 s
+BILD D 822 9.7 s
+BILD D 823 9.6 s
+BILD D 824 9.5 s
+BILD D 825 9.6 s
+BILD D 826 9.5 s
+BILD D 827 9.6 s
+BILD D 828 9.5 s
+BILD D 829 9.6 s
+BILD D 830 9.6 s
+BILD D 831 9.6 s
+BILD D 832 9.5 s
+BILD D 833 9.5 s
+BILD D 834 9.6 s
+BILD D 835 9.6 s
+BILD D 836 9.6 s
+BILD D 837 9.8 s
+BILD D 838 9.6 s
+BILD D 839 9.6 s
+BILD D 840 9.6 s
+BILD D 841 9.6 s
+BILD D 842 9.6 s
+BILD D 843 9.7 s
+BILD D 844 9.6 s
+BILD D 845 9.6 s
+BILD D 846 9.7 s
+BILD D 847 9.6 s
+BILD D 848 9.6 s
+00:00.086  system.path      | WARNING Could not get a list of mounted file-systems
+<string>:103: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+<string>:23: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:81: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+22:27:25 | INFO: Data are loaded, start creating Blender stuff
+22:27:25 | INFO: Blender create Mesh node buegel.002
+22:27:25 | INFO: Blender create Mesh node blatt.008
+22:27:25 | INFO: Blender create Mesh node blatt.010
+22:27:25 | INFO: Blender create Mesh node blatt.012
+22:27:25 | INFO: Blender create Mesh node blatt.014
+22:27:25 | INFO: Blender create Mesh node arm.004
+22:27:25 | INFO: glTF import finished in 0.47s
+Aufbau W 5 s 20 Bilder
+00:06.659  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+BILD W 849 17.1 s
+BILD W 850 10.8 s
+BILD W 851 10.9 s
+BILD W 852 10.8 s
+BILD W 853 10.8 s
+BILD W 854 10.8 s
+BILD W 855 10.8 s
+BILD W 856 10.8 s
+BILD W 857 10.8 s
+BILD W 858 10.8 s
+BILD W 859 10.8 s
+BILD W 860 10.8 s
+BILD W 861 10.8 s
+BILD W 862 10.7 s
+BILD W 863 10.8 s
+BILD W 864 10.7 s
+BILD W 865 10.9 s
+BILD W 866 10.8 s
+BILD W 867 10.8 s
+BILD W 868 10.8 s
+ENDE 0 nach 15.9 Minuten
