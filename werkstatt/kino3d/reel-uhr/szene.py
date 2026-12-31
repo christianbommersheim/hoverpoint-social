@@ -51,7 +51,7 @@ def bild(k,aus):
     if k=='D':
         s(aus,z+n*.25-y*.13-x*.01,z+x*.014-y*.002,62,4,oben=y+x*.10,fok=z)
     if k=='E':
-        s(aus,z+n*.125-y*.050+x*.006,z-y*.001,52,5.6,oben=y,fok=z)
+        s(aus,z+n*.140-y*.052+x*.010,z+x*.003-y*.001,52,5.6,oben=y,fok=z)
     if k=='F':
         H,rt,tr=heli(.4);drehen(rt,tr);H.location=(-1.5,-95,15.5);H.rotation_euler=(-.12,.10,.28);s(aus,(0,0,1.7),(0,-95,14),72,5.6,mb=True)
     if k=='G':

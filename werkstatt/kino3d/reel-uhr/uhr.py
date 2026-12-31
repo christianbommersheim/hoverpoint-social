@@ -45,7 +45,9 @@ def quader(n,sx,sy,sz,p,m,par,w=.0004,rot=None):
     if rot:o.rotation_euler=rot
     return fase(o,w)
 mm=.001
+GR=.84   # Groesse der Uhr: 1 = 43 mm, .84 = 36 mm (Christian, 31.12.: 'Uhr ist zu gross')
 def uhr(bild,rw=.0245,hell=2.2):
+    rw=rw/GR
     U=bpy.data.objects.new('UHR',None);bpy.context.collection.objects.link(U)
     ti=mat('u_titan',(.42,.41,.39),.30,1);n=rauh(ti,900,.24,.40,3,(1,1,.03));bump(ti,n.outputs[0],.000006,.5)
     tp=mat('u_poliert',(.55,.54,.52),.09,1);ke=mat('u_keramik',(.006,.007,.008),.16,0,Coat_Weight=.5,Coat_Roughness=.05);rauh(ke,400,.12,.22)
@@ -147,7 +149,7 @@ def pilot(schirm=None):
 def anlegen(U,G,dreh_=48,t=-.012,vor=.0245):
     # Uhr auf den Handruecken, zum Traeger gedreht
     w=math.radians(dreh_);n=(-U1 if (-U1).x>0 else U1)*math.cos(w)+(U2 if U2.z>0 else -U2)*math.sin(w);n.normalize();x=A.copy();y=n.cross(x);c=C0+A*t+U2*(.0035 if U2.z>0 else -.0035)+U1*(-.001)
-    U.matrix_world=Matrix.Translation(c+n*(vor+.0009))@Matrix((x,y,n)).transposed().to_4x4();return x,y,n,c
+    U.matrix_world=Matrix.Translation(c+n*(vor+.0006))@Matrix((x,y,n)).transposed().to_4x4()@Matrix.Diagonal((GR,GR,GR*.92,1));return x,y,n,c
 def himmel(rot=-60,st=1,sonne=0):
     S=bpy.context.scene;w=bpy.data.worlds.new('w');S.world=w
     if not w.node_tree:w.use_nodes=True
