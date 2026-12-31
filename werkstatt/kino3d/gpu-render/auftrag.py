@@ -22,7 +22,7 @@ def ergebnis(name,ordner):
     if r.returncode:raise SystemExit('Hochladen fehlgeschlagen: '+r.stderr.replace(T or '-','***')[-500:])
 def lage():
     if PROBE:return []
-    L=json.loads(sh('gcloud','run','jobs','executions','list','--job',JOB,'--region',REG,'--project',PROJ,'--limit','5','--format','json') or '[]')
+    L=json.loads(sh('gcloud','run','jobs','executions','list','--job',JOB,'--region',REG,'--project',PROJ,'--limit','25','--format','json') or '[]')
     return [dict(name=e['metadata']['name'],start=e['metadata'].get('creationTimestamp'),ende=e['status'].get('completionTime'),fertig=e['status'].get('succeededCount',0),laeuft=e['status'].get('runningCount',0),fehler=e['status'].get('failedCount',0),aufgaben=e['spec'].get('taskCount')) for e in L]
 def start(a,n):
     wdh=a.get('aufgaben',1);pruefe(isinstance(wdh,int) and 1<=wdh<=9,'aufgaben 1 bis 9');mi=a.get('minuten',60);pruefe(isinstance(mi,int) and 1<=mi<=60,'minuten 1 bis 60')
