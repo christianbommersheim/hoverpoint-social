@@ -16,7 +16,7 @@ def mat(n,c,ro=.6,me=0,coat=0,sc=0,am=.2,bump=0,bs=200,sss=0,em=0):
   if sss:p.inputs['Subsurface Weight'].default_value=sss;p.inputs['Subsurface Radius'].default_value=(.012,.004,.002);p.inputs['Subsurface Scale'].default_value=1
   if em:p.inputs['Emission Color'].default_value=(*c,1);p.inputs['Emission Strength'].default_value=em
   return m
-Mt=dict(haut=mat('p_haut','#C08B6C',.48,sc=38,am=.10,bump=.25,bs=900,sss=.22),jacke=mat('p_jacke','#1B6E80',.72,sc=4,am=.14,bump=.35,bs=1500),jd=mat('p_jd','#10404B',.75,sc=6,am=.12,bump=.35,bs=1500),hose=mat('p_hose','#3A3B38',.85,sc=9,am=.18,bump=.5,bs=1100),schuh=mat('p_schuh','#3B2F27',.6,sc=22,am=.25,bump=.4,bs=300),sohle=mat('p_sohle','#1A1817',.8,sc=30,am=.2,bump=.4,bs=120),kappe=mat('p_kappe','#23282B',.85,sc=9,am=.12,bump=.4,bs=1300),haar=mat('p_haar','#33231A',.5,sc=300,am=.4),ruck=mat('p_ruck','#2B3136',.8,sc=7,am=.15,bump=.45,bs=1000),gurt=mat('p_gurt','#16191B',.75,bump=.4,bs=900),zip=mat('p_zip','#8E9698',.35,me=.9),fb=mat('p_fb','#23272A',.42,sc=40,am=.12,bump=.12,bs=2200),fbd=mat('p_fbd','#0B0C0D',.3,sc=30,am=.2),metall=mat('p_metall','#A8ADB0',.28,me=1))
+Mt=dict(haut=mat('p_haut','#C08B6C',.48,sc=38,am=.10,bump=.25,bs=900,sss=.22),jacke=mat('p_jacke','#1B6E80',.72,sc=4,am=.14,bump=.35,bs=1500),jd=mat('p_jd','#10404B',.75,sc=6,am=.12,bump=.35,bs=1500),hose=mat('p_hose','#3A3B38',.85,sc=9,am=.18,bump=.5,bs=1100),schuh=mat('p_schuh','#3B2F27',.6,sc=22,am=.25,bump=.4,bs=300),sohle=mat('p_sohle','#1A1817',.8,sc=30,am=.2,bump=.4,bs=120),kappe=mat('p_kappe','#23282B',.85,sc=9,am=.12,bump=.4,bs=1300),haar=mat('p_haar','#33231A',.5,sc=300,am=.4),ruck=mat('p_ruck','#2B3136',.8,sc=7,am=.15,bump=.45,bs=1000),gurt=mat('p_gurt','#16191B',.75,bump=.4,bs=900),zip2=mat('p_zip2','#4A5257',.8),zip=mat('p_zip','#8E9698',.35,me=.9),fb=mat('p_fb','#23272A',.42,sc=40,am=.12,bump=.12,bs=2200),fbd=mat('p_fbd','#0B0C0D',.3,sc=30,am=.2),metall=mat('p_metall','#A8ADB0',.28,me=1))
 def smooth(o):
   for p in o.data.polygons:p.use_smooth=True
 def setm(o,m):o.data.materials.clear();o.data.materials.append(Mt[m]);[setattr(p,'material_index',0) for p in o.data.polygons];smooth(o);return o
@@ -84,6 +84,37 @@ def streifen(n,xs,z0,z1,m,ab=.002,N=60):
     for k in range(mm-1):fs.append((j*mm+k,j*mm+k+1,(j+1)*mm+k+1,(j+1)*mm+k))
   return neu(n,vs,fs,m)
 streifen('Leiste',(-.014,-.011,0,.011,.014),.875,1.475,'jd',.0025);streifen('Zip',(-.0035,-.002,.002,.0035),.875,1.475,'zip',.0045,240)
+KR=D.objects['Kragen'];C.view_layer.update();bkr=BVHTree.FromObject(KR,C.evaluated_depsgraph_get())
+t=Mt['jacke'].node_tree;p=t.nodes['Principled BSDF'];tc_=[n for n in t.nodes if n.type=='TEX_COORD'][0];sx=t.nodes.new('ShaderNodeSeparateXYZ');t.links.new(tc_.outputs['Object'],sx.inputs[0])
+def ma(op,a,b=None,c=None):
+  n=t.nodes.new('ShaderNodeMath');n.operation=op
+  for i_,v in enumerate((a,b,c)):
+    if v is None:continue
+    if isinstance(v,(int,float)):n.inputs[i_].default_value=v
+    else:t.links.new(v,n.inputs[i_])
+  return n.outputs[0]
+ho_=ma('ADD',sx.outputs[2],ma('MULTIPLY',ma('ABSOLUTE',sx.outputs[0]),-.30));gr=1.335
+pas=ma('GREATER_THAN',ho_,gr);li_=ma('MAXIMUM',ma('LESS_THAN',ma('ABSOLUTE',ma('SUBTRACT',ho_,gr)),.0011),ma('MULTIPLY',ma('LESS_THAN',ma('ABSOLUTE',ma('SUBTRACT',ho_,gr+.007)),.0006),.6))
+vo=p.inputs['Base Color'].links[0].from_socket
+for f_,c_ in((pas,(.0075,.055,.075,1)),(li_,(.003,.015,.02,1))):
+  mi=t.nodes.new('ShaderNodeMix');mi.data_type='RGBA';t.links.new(f_,mi.inputs['Factor']);t.links.new(vo,mi.inputs[6]);mi.inputs[7].default_value=c_;vo=mi.outputs[2]
+t.links.new(vo,p.inputs['Base Color'])
+ob=[v.co.copy() for v in list(KR.data.vertices)[-96:]]
+cu=D.curves.new('kk','CURVE');cu.dimensions='3D';cu.bevel_depth=.0034;sp=cu.splines.new('POLY');sp.points.add(95);sp.use_cyclic_u=True;[setattr(sp.points[i],'co',(*q,1)) for i,q in enumerate(ob)];o=D.objects.new('KragenKante',cu);S.collection.objects.link(o);cu.materials.append(Mt['jd'])
+def leiste(n,P0,P1,br,m,ab,bv_=None,N=50):
+  # Streifen entlang einer Linie auf der Jacke (Strahl von vorn)
+  vs=[];fs=[];d=(P1-P0).normalized();q=Vector((d.z,0,-d.x))
+  for j in range(N+1):
+    for w in(-br,-br*.5,br*.5,br):
+      c=P0+(P1-P0)*j/N+q*w;h=(bv_ or bv).ray_cast(Vector((c.x,-1,c.z)),Vector((0,1,0)))[0];vs.append((h if h else Vector((c.x,-.15,c.z)))+Vector((0,-ab*(1 if abs(w)<br else .15),0)))
+  for j in range(N):
+    for k in range(3):fs.append((4*j+k,4*j+k+1,4*j+k+5,4*j+k+4))
+  return neu(n,vs,fs,m)
+for x in(1,-1):
+  a_,b_=Vector((x*.145,0,1.075)),Vector((x*.095,0,.935));leiste('TaL',a_,b_,.0085,'jd',.0035);leiste('TaZ',a_,b_,.0022,'zip',.0055);leiste('TaG',b_,b_+Vector((x*-.002,0,-.020)),.0022,'gurt',.0065,N=6)
+leiste('BrL',Vector((.052,0,1.300)),Vector((.088,0,1.300)),.0075,'jd',.0035,N=20);leiste('BrZ',Vector((.050,0,1.300)),Vector((.090,0,1.300)),.0020,'zip',.0052,N=20)
+zt=max(q.z for q in ob if q.y<-.05 and abs(q.x)<.012) if any(q.y<-.05 and abs(q.x)<.012 for q in ob) else 1.50
+leiste('KrL',Vector((0,0,1.455)),Vector((0,0,zt-.003)),.013,'jd',.003,bkr,20);leiste('KrZ',Vector((0,0,1.450)),Vector((0,0,zt-.004)),.0032,'zip',.0055,bkr,20)
 # ---------- Schuhe
 for x in(1,-1):
   bm=bmesh.new();bm.from_mesh(K.data);bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z>.115 or v.co.x*x<0],context='VERTS');bm.normal_update()
@@ -116,6 +147,9 @@ bm=bmesh.new();bm.from_mesh(K.data);bmesh.ops.delete(bm,geom=[v for v in bm.vert
 for v in bm.verts:v.co+=v.normal*.009
 bmesh.ops.subdivide_edges(bm,edges=bm.edges,cuts=1,use_grid_fill=True);bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),plane_co=pk,plane_no=nk,clear_outer=True)
 for _ in range(10):bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if not v.is_boundary],factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+for v in bm.verts:
+  h_=-(v.co-pk).dot(nk)
+  if h_>0:v.co+=nk*(h_*.045*min(1,h_/.05));v.co.y-=.006*max(0,1-abs(h_-.05)/.05)*(1 if v.co.y<pk.y else 0)
 me=D.meshes.new('Kappe');bm.to_mesh(me);bm.free();ka=D.objects.new('Kappe',me);S.collection.objects.link(ka);setm(ka,'kappe');mod(ka,'SOLIDIFY',thickness=.003,offset=1);mod(ka,'SUBSURF',levels=1,render_levels=1)
 rnd=[v.co.copy() for v in me.vertices if abs((v.co-pk).dot(nk))<.002];vs=[];fs=[];N=28;fro=sorted([c for c in rnd if c.y<cz.y-.02],key=lambda c:c.x)
 def rand_bei(x):
@@ -129,11 +163,26 @@ yv=B[N//2].y-.066
 for j in range(9):
   f=j/8
   for k in range(N+1):
-    q=k/N*2-1;x=q*xm;b=B[k];ye=min(b.y,yv+(B[0].y-yv)*(1-max(0,1-q*q)**.62));vs.append(Vector((x*(1+.03*f),b.y+.005+(ye-b.y-.005)*f,b.z+.004-.016*f*max(0,1-q*q)**.62)))
+    q=k/N*2-1;x=q*xm;b=B[k];ye=min(b.y,yv+(B[0].y-yv)*(1-max(0,1-q*q)**.62));vs.append(Vector((x*(1+.03*f),b.y+.005+(ye-b.y-.005)*f,b.z+.004-.010*f*max(0,1-q*q)**.62-.034*f*q*q*max(0,1-q*q)**.35)))
 for j in range(8):
   for k in range(N):fs.append((j*(N+1)+k,j*(N+1)+k+1,(j+1)*(N+1)+k+1,(j+1)*(N+1)+k))
 o=neu('Schirm',vs,fs,'kappe');mod(o,'SOLIDIFY',thickness=.004,offset=0);mod(o,'SUBSURF',levels=1,render_levels=1)
-bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.007,location=top+Vector((0,.012,.010)));setm(C.object,'kappe').scale=(1,1,.5)
+bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.007,location=top+Vector((0,.012,.004)));setm(C.object,'kappe').scale=(1,1,.5)
+C.view_layer.update();bk_=BVHTree.FromObject(ka,C.evaluated_depsgraph_get());kn=C.object;mi_=Vector((0,cz.y,pk.z+.02))
+sp_=max((v.co for v in ka.data.vertices),key=lambda c:c.z).copy();kn.location=sp_+Vector((0,0,.0035))
+def naht(P,r=.0009,m='gurt'):
+  cu=D.curves.new('naht','CURVE');cu.dimensions='3D';cu.bevel_depth=r;cu.bevel_resolution=1;sp=cu.splines.new('POLY');sp.points.add(len(P)-1)
+  for i,p in enumerate(P):sp.points[i].co=(*p,1)
+  o=D.objects.new('KN',cu);S.collection.objects.link(o);cu.materials.append(Mt[m]);return o
+for g_ in(0,60,120,180,240,300):
+  for ab_ in(-2.2,0,2.2):
+    P=[]
+    for k in range(26):
+      e_=math.radians(88-88*k/25);a_=math.radians(g_-90+ (ab_ if e_<1.3 else 0));d_=Vector((math.cos(a_)*math.cos(e_),math.sin(a_)*math.cos(e_),math.sin(e_)));h=bk_.ray_cast(mi_+d_*.3,-d_)
+      if h[0] and (h[0]-pk).dot(nk)<-.002:P.append(h[0]+d_*(.0002 if ab_ else .0006))
+    if len(P)>3:naht(P,.0011 if ab_==0 else .0005,'gurt' if ab_==0 else 'zip2')
+  a_=math.radians(g_-60);e_=math.radians(48);d_=Vector((math.cos(a_)*math.cos(e_),math.sin(a_)*math.cos(e_),math.sin(e_)));h=bk_.ray_cast(mi_+d_*.3,-d_)
+  if h[0]:bpy.ops.mesh.primitive_torus_add(major_radius=.0036,minor_radius=.0010,major_segments=20,minor_segments=8,location=h[0]+d_*.0004,rotation=d_.to_track_quat('Z','Y').to_euler());setm(C.object,'gurt').name='KN'
 vs=[];fs=[];ohr=max(c.x for c in hv);fl=[p for p in K.data.polygons if p.center.z>1.575];ge=[]
 for p in fl:
   c=p.center;unter=(c-pk).dot(nk)
@@ -246,6 +295,48 @@ for x in(1,-1):
 for k in range(4):bpy.ops.mesh.primitive_uv_sphere_add(radius=.0011,segments=10,ring_count=6);o=C.object;setm(o,'zip');an(o,(-.012+k*.008,-.045,.0132))
 m=D.materials.new('p_screen');m.use_nodes=True;t=m.node_tree;p=t.nodes['Principled BSDF'];p.inputs['Base Color'].default_value=(.004,.004,.005,1);p.inputs['Roughness'].default_value=.08;p.inputs['Emission Strength'].default_value=1.6;im=t.nodes.new('ShaderNodeTexImage');im.name='BILD';t.links.new(im.outputs[0],p.inputs['Emission Color']);sc.data.materials.append(m)
 # alles unter ein Leerobjekt, Hilfen entfernen
+KP=Vector((0,-.045,1.60));WI=math.radians(-27);RK=Matrix.Rotation(WI,3,'X');stufe=lambda z:(lambda u:u*u*(3-2*u))(max(0,min(1,(z-1.525)/.095)))
+def dreh_k(c,w):return c+((KP+RK@(c-KP))-c)*w
+fbm=lambda:Matrix.Translation(RC)@(Matrix.Rotation(math.pi,4,'Z')@Matrix.Rotation(.50,4,'X'))
+nv=(fbm().to_3x3()@Vector((0,0,1))).normalized();DA={}
+for v in K.data.vertices:
+  h_=-(v.co-pk).dot(nk)
+  if h_>.004 and v.co.z>1.62:v.co+=(mi_-v.co)*min(.10,h_*1.6)
+for o in [K]+[o for o in D.objects if o.name.split('.')[0] in('Kappe','Schirm','Augel','Auger')]:
+  at_=o.data.attributes.new('ruhe','FLOAT_VECTOR','POINT')
+  for i,v in enumerate(o.data.vertices):at_.data[i].vector=v.co
+for m_ in D.materials:
+  if m_.node_tree and m_.name.split('.')[0] in('p_haut','p_kappe','p_auge'):
+    t_=m_.node_tree;an=t_.nodes.new('ShaderNodeAttribute');an.attribute_name='ruhe'
+    for l_ in list(t_.links):
+      if l_.from_node.type=='TEX_COORD':z_=l_.to_socket;t_.links.remove(l_);t_.links.new(an.outputs['Vector'],z_)
+K.shape_key_add(name='Basis',from_mix=False);sk=K.shape_key_add(name='kopf',from_mix=False)
+for i,v in enumerate(K.data.vertices):
+  w=stufe(v.co.z+.9*max(0,-v.co.y-.07)) if abs(v.co.x)<.13 else 0
+  if w:sk.data[i].co=dreh_k(v.co,w)
+for s_,x in(('L',1),('R',-1)):
+  bk=[A.matrix_world@A.pose.bones[f'finger1-{j}.{s_}'].head for j in(2,3)]+[A.matrix_world@A.pose.bones[f'finger1-3.{s_}'].tail];p0=A.matrix_world@A.pose.bones[f'finger1-2.{s_}'].head;RD=Matrix.Rotation(math.radians(9),3,nv);sd=K.shape_key_add(name='daumen'+s_,from_mix=False);sd.slider_min=-1
+  for i,v in enumerate(K.data.vertices):
+    w=0
+    if (v.co-p0).length<.09:
+      for j,(a_,b_) in enumerate(zip(bk,bk[1:])):
+        d_=b_-a_;u_=(v.co-a_).dot(d_)/d_.length_squared;q=a_+d_*max(0,min(1.35 if j else 1,u_));dd=(v.co-q).length
+        if dd<.0165:w=max(w,1 if j else max(0,min(1,.35+(v.co-a_).dot(d_)/d_.length/.018)))
+    if w>0:sd.data[i].co=v.co+(RD@(v.co-p0)-(v.co-p0))*min(1,w)
+  kn_=fbm()@Vector((-x*.0765,.012,.032));DA[s_]=fbm().to_3x3().inverted()@(RD@(kn_-p0)-(kn_-p0))
+print('DAUMENWEG',{k:tuple(round(q*1000,1) for q in v) for k,v in DA.items()})
+for o in list(D.objects):
+  n=o.name.split('.')[0]
+  if n in('Kappe','Schirm','Haar','Brauen','Augel','Auger') or (n in('Sphere','KN') and o.parent is None and o.type=='MESH'):
+    M_=o.matrix_basis.copy();Mi=M_.inverted();o.shape_key_add(name='Basis',from_mix=False);k_=o.shape_key_add(name='kopf',from_mix=False)
+    for i,v in enumerate(o.data.vertices):c=M_@v.co;k_.data[i].co=Mi@dreh_k(c,1)
+  elif n in('KN','naht') and o.type=='CURVE':
+    o.shape_key_add(name='Basis',from_mix=False);k_=o.shape_key_add(name='kopf',from_mix=False)
+    for i,q in enumerate(o.data.splines[0].points):k_.data[i].co=dreh_k(Vector(q.co[:3]),1)
+for s_,x in(('L',1),('R',-1)):
+  e_=D.objects.new('KNUEPPEL_'+s_,None);S.collection.objects.link(e_);e_.parent=fb;e_.location=(-x*.0765,.012,.0145);ax=Vector((0,0,1)).cross(DA[s_]).normalized();e_['ax']=tuple(ax);e_['wi']=min(.35,DA[s_].length/.018)
+  for o in D.objects:
+    if o.name.split('.')[0] in('ks','kk') and o.parent==fb and o.location.x*(-x)>0:l=o.location-e_.location;o.parent=e_;o.location=l
 for n in('Human','HaareH'):
   if n in D.objects:D.objects.remove(D.objects[n])
 for o in list(D.objects):

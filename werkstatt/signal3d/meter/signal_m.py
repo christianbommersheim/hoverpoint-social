@@ -200,11 +200,30 @@ for i in range(26):box('st',2.0,.24,.05,(62,8+i*.27,.42),'wood',bev=.01) if imse
 def hole(p,wurzel):
   with bpy.data.libraries.load(p) as (a,b):b.objects=a.objects
   L=[o for o in b.objects if o];[C.objects.link(o) for o in L];return next(o for o in L if o.name.split('.')[0]==wurzel),L
+def rampe(P,t):
+  for (a,x),(b,y) in zip(P,P[1:]):
+    if t<=b:u=min(1,max(0,(t-a)/(b-a)));u=u*u*(3-2*u);return x+(y-x)*u
+  return P[-1][1]
+KOPF=[(0,.55),(5,.6),(7,.0),(10.8,.0),(21.6,.05),(26.2,.0),(27.4,.12),(28.3,.0),(28.9,.10),(29.6,.18),(30.9,.80),(36.7,.80),(39.2,.22),(40.0,.18),(41,.24)]
+def daumen(t,k):
+  if 7.15<t<10.7:g=.95*rampe([(7.15,0),(7.5,1),(9.6,1),(10.4,.25),(10.7,.2)],t);return g*(math.sin(t*(7.3 if k else 6.1)+k)*.75+.35*math.sin(t*12.7+k*2))
+  if 21<t<29:return .12*math.sin(t*1.3+k)
+  if t<7:return .22*math.sin(t*1.9+k*2)
+  return .32*math.sin(t*2.1+k*1.7)*(1 if t<39.4 else .15)
+def bewege(L,t,f):
+  kv=rampe(KOPF,t)+.015*math.sin(t*1.7)+.01*math.sin(t*2.9+1)
+  for o in L:
+    sk=getattr(o.data,'shape_keys',None) if o.data else None
+    if sk:
+      for b in sk.key_blocks:
+        if b.name=='kopf':b.value=max(0,kv);b.keyframe_insert('value',frame=f)
+        elif b.name.startswith('daumen'):b.value=max(-1,min(1,daumen(t,b.name[-1]=='R')));b.keyframe_insert('value',frame=f)
+    if o.name.startswith('KNUEPPEL'):o.rotation_euler=Matrix.Rotation(o['wi']*max(-1,min(1,daumen(t,o.name[9]=='R'))),3,Vector(o['ax'])).to_euler();o.keyframe_insert('rotation_euler',frame=f)
 def szenen_pilot():
   w,L=hole('/home/claude/mh/pilot.blend','PILOT');w.location=PIL;w.rotation_euler=(0,0,math.pi/2)
   im=bpy.data.materials['p_screen'].node_tree.nodes['BILD'];im.image=bpy.data.images.load('/home/claude/b3/tex/scr_%s.png'%('kein' if EI=='C' else 'live'))
   for f in range(F0-1,F1+3):
-    t=(f-1)/FPS;w.rotation_euler=(.004*math.sin(t*1.1),.005*math.sin(t*.8+1),math.pi/2+.012*math.sin(t*.55));w.keyframe_insert('rotation_euler',frame=f)
+    t=(f-1)/FPS;bewege(L,t,f);w.rotation_euler=(.004*math.sin(t*1.1),.005*math.sin(t*.8+1),math.pi/2+.012*math.sin(t*.55));w.keyframe_insert('rotation_euler',frame=f)
   return w
 if EI in'BCGHJK':szenen_pilot()
 if EI in'BGHJK':cyl('pad',.42,.012,(PAD.x,PAD.y,.03),'pad',seg=64);cyl('pad2',.32,.0135,(PAD.x,PAD.y,.03),'weiss',seg=64);cyl('pad3',.27,.015,(PAD.x,PAD.y,.03),'pad',seg=64)
@@ -258,7 +277,7 @@ KAM=dict(
  E=[[14.2,fe(48,-37,6.6),fe(39,-3,21.0),21,8],[16.7,fe(45,-35,7.4),fe(36.5,-3,20.6),21,8]],
  F=[[16.6,d1(1.75,-.55,.42),d1(-1.2,.05,.12),30,4],[17.9,d1(1.55,-.5,.34),d1(-1.2,.05,.12),30,4],[18.45,fe(36.2,-3.7,20.40),fe(33.6,-3.0,19.95),30,4],[19.8,fe(36.7,-3.9,20.7),fe(34.4,-3.2,17.4),30,4]],
  G=[[21.6,fe(-72.35,-.75,1.50),fe(-75,.10,2.03),44,4],[29.2,fe(-72.5,-.45,1.50),fe(-75,.10,2.03),44,4]],
- H=[[29.1,fe(-70.9,-2.45,.42),fe(-73.0,-.9,.85),32,2.8],[30.0,fe(-70.8,-2.5,.40),fe(-72.6,-1.2,1.35),32,2.8],[31.0,fe(-70.7,-2.6,.40),fe(-71.9,-1.5,5.0),32,2.8]],
+ H=[[29.1,fe(-70.9,-2.45,.42),fe(-73.0,-.9,.85),30,2.8],[30.0,fe(-70.75,-2.55,.38),fe(-72.8,-1.0,1.55),26,2.8],[31.0,fe(-70.6,-2.7,.36),fe(-72.7,-1.1,2.75),23,2.8]],
  I=[[30.9,d1(.75,-1.75,-.36),d1(-.05,0,.20),42,2.8],[31.9,d1(1.0,-2.0,-.55),d1(-.05,0,.16),38,2.8],[33.1,d1(1.9,-2.6,-1.5),d1(-.05,0,.05),30,4]],
  J=[[33.0,d1(1.75,-.95,.88),d1(-1.0,.38,-.58),30,5.6],[36.8,d1(1.45,.75,.80),d1(-1.0,-.36,-.60),30,5.6]],
  K=[[36.7,fe(-69.6,-3.0,.55),fe(-73.4,-.8,1.75),30,2.8],[38.4,fe(-69.9,-2.95,.50),fe(-73.3,-.9,1.10),32,2.8],[40.8,fe(-70.4,-2.7,.42),fe(-73.2,-.95,.80),34,2.8]])[EI]
