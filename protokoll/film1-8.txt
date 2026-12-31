@@ -1,0 +1,400 @@
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_frame
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_dial')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_dial
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_clamp')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_clamp
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_bar')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_bar
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_root')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_frame
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_dial')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_dial
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_clamp')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_clamp
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_bar')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_bar
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_root')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_frame
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_dial')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_dial
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_clamp')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_clamp
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_bar')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_bar
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_root')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_frame
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_dial')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_dial
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_clamp')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_clamp
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_bar')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_bar
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_root')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_frame
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_dial')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_dial
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_clamp')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_clamp
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_bar')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_bar
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_root')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_frame
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_dial')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_dial
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_clamp')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_clamp
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_bar')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_bar
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_root')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_frame
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_dial')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_dial
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_clamp')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_clamp
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_bar')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_bar
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_root')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_frame
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_dial')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_dial
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_clamp')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_clamp
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_bar')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_bar
+
+F Aufbau 1.0 s
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_root')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_frame
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_dial')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_dial
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_clamp')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_clamp
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_bar')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_bar
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_root')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_frame
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_dial')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_dial
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'def_clamp')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_clamp
+
+--------------------------------------------------------------------
+Failed to add relation "Bone Parent"
+Could not find op_from: ComponentKey(OBbench_vice_01, BONE, 'ctrl_bar')
+
+Trace:
+
+Depth    Type                     Name
+-----    ----                     ----
+1        Object                   bench_vice_bar
+
+BILD F 708 20.0 s
+ENDE 0 nach 21.1 Minuten
