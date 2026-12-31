@@ -92,6 +92,44 @@ def dreh(t):
         u=(t-(s-.12))/.62
         if u>0:u=min(u,1);a+=2*math.pi*(1.6*u*u if u<.4 else 1-(1-.256)*(1-(u-.4)/.6)**2.6)
     return a
+# ---------- Zusatzszenen: SZENE=jagd (Bergwald) oder SZENE=sturm (Kueste), Zeit laeuft ab 0
+SZENE=os.environ.get('SZENE')
+if SZENE:
+    LEN={'jagd':7.5,'sturm':7.0}[SZENE];SN={'jagd':2,'sturm':1}[SZENE];ENDE=LEN;MID=[.4]*3;FL=[0,99,99] if SN==0 else [0,-1,99] if SN==1 else [0,-2,-1];D0=[-9]*3;D1=[-8]*3;U0=[99]*3;U1=[100]*3
+    PK={'jagd':[(-.98,-1.02,.055),(-.62,-.86,.034),(-.47,-.62,.028),(-.56,-.42,.026),(-.44,-.24,.026),(-.53,-.06,.028),(-.36,.06,.030),(-.20,.13,.036),(-.12,.30,.040),(-.02,.52,.045),(.03,.80,.060),(.05,1.15,.16),(.05,1.6,.30)],
+        'sturm':[(-1.35,-1.05,.075),(-1.05,-.92,.060),(-.78,-.80,.050),(-.52,-.72,.048),(-.30,-.62,.052),(-.10,-.56,.060),(.10,-.50,.075),(.28,-.40,.095),(.46,-.26,.13)]}[SZENE]
+    def _bahn():
+        n=400;K=[Vector(PK[0])*2-Vector(PK[1])]+[Vector(p) for p in PK]+[Vector(PK[-1])*2-Vector(PK[-2])];o=[]
+        for i in range(n+1):
+            u=i/n*(len(PK)-1);k=min(int(u),len(PK)-2);f=u-k;a,b_,c,d=K[k:k+4];o.append(.5*((2*b_)+(c-a)*f+(2*a-5*b_+4*c-d)*f*f+(3*b_-a-3*c+d)*f*f*f))
+        xy=np.array([[p.x,p.y] for p in o]);g=HF[SN](xy[:,0],xy[:,1]);g=np.maximum(g,-.004 if SN==2 else .004);k=9;g=np.array([g[max(0,i-k):i+k+1].max() for i in range(n+1)]);w=np.hanning(31);w/=w.sum();g=np.convolve(np.pad(g,15,'edge'),w,'valid')
+        for p,h in zip(o,g):p.z+=float(h)
+        L_=np.cumsum([0]+[(o[i+1]-o[i]).length for i in range(n)]);return o,L_
+    BAHN,BL=_bahn()
+    def weg(n,t):
+        u=(t+.35)/(LEN+.75);u=(1.12*u-.12*u*u*u) if SZENE=='jagd' else u*(1.25-.25*u);u=min(max(u,0),1)*BL[-1];i=min(int(np.searchsorted(BL,u)),len(BAHN)-1);i=max(i,1);f=(u-BL[i-1])/max(1e-9,BL[i]-BL[i-1]);p=BAHN[i-1].lerp(BAHN[i],float(f))
+        if SZENE=='sturm':
+            for t0,a in((2.15,1.),(4.6,.55)):
+                if t>t0:q=t-t0;p=p+Vector((.030*a*(1-math.exp(-7*q))*math.exp(-1.3*q)*1.9,-.012*a*math.sin(5*q)*math.exp(-1.8*q),-.036*a*math.sin(min(math.pi,4.2*q))*math.exp(-.8*q)))
+            p=p+Vector((.0011*math.sin(t*17),0,.0016*math.sin(t*13+1)))
+        return p
+    def _dir(t,e=.09):v=weg(SN,t+e)-weg(SN,t-e);return v
+    def lage(t):
+        P=weg(SN,t);v=_dir(t,.10).normalized();b4=weg(SN,t-(.17 if SZENE=='jagd' else .0));s_=Vector((v.y,-v.x,0)).normalized()
+        if SZENE=='jagd':
+            C=P-v*.026+Vector((0,0,.0065))+s_*(.011*math.sin(t*.9+.6));h=hh(2,C.x,C.y)+.008;C.z=max(C.z,h);Z=P+_dir(t+.18,.10).normalized()*.022+Vector((0,0,.001));f=62+5*math.sin(t*1.1)
+            C+=Vector((math.sin(t*31)*.00022,0,math.sin(t*37)*.00026))
+        else:
+            C=P-v*.026-s_*(-.020)+Vector((0,0,.004+.004*math.sin(t*.8)));C.z=max(C.z,.022);Z=P+v*.022-s_*.012+Vector((0,0,.004));f=60;C+=Vector((math.sin(t*23)*.0006,0,math.sin(t*27)*.0006))
+        return SN,C,Z,f,P,GR_INNEN[SN],1.,.03
+    def anteil(t):return 1.
+    def welt(t):return SN
+    def rot(n,t):
+        v=_dir(t);a=(weg(n,t+.11)-2*weg(n,t)+weg(n,t-.11))/.0121;g=-math.atan2(v.x,v.y);q=Vector((math.cos(g),math.sin(g),0));l=a.dot(q);nick=-.34+max(-.35,min(.35,math.atan2(v.z,Vector((v.x,v.y)).length)));roll=max(-1.05,min(1.05,l*(1.9 if SZENE=='jagd' else 1.0)))
+        if SZENE=='sturm':
+            for t0,w in((2.15,1.),(4.6,.6)):
+                if t>t0:u=t-t0;roll+=w*1.9*math.sin(6.2*u)*math.exp(-1.9*u);nick+=w*.8*math.sin(5*u+.4)*math.exp(-2.1*u);g+=w*.7*math.sin(4*u)*math.exp(-1.6*u)
+        return Vector((nick,roll,g))
 if __name__=='__main__':
     MODE,BR,SPP,OUT,WAS=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),os.path.abspath(sys.argv[4]),sys.argv[5]
     bilder=list(range(*map(int,WAS.split(':')))) if ':' in WAS else[int(x) for x in WAS.split(',')]
@@ -150,17 +188,17 @@ if __name__=='__main__':
             if ok(x,y,z):o.append((x,y,z,s))
         return o
     F3=lambda x,y,f,a=0.,b_=0.,o=3:float(fbm(np.array(x*f+a),np.array(y*f+b_),o))
-    WEG=[[weg(n,MID[n]+.1*i-.4) for i in range(64)] for n in range(3)]
+    WEG=[[weg(n,MID[n]+.1*i-.4) for i in range(64)] if not SZENE else [weg(n,LEN*i/160) for i in range(161)] for n in range(3)]
     def fern(n,x,y,d):return all((p.x-x)**2+(p.y-y)**2>d*d for p in WEG[n])
     ALU=mat('g1','#aebabd',.35)
     WELT=[None]*3;FLIEG=None;ZE=None
     TE=empty('teller')
     def boden(n,par):
         if not INN:return scheibe('g',HF[n],CF[n],GM,par,n=400 if n==2 else 260)
-        m=WEG[n][18];nr,na=(1000,1200) if n==2 else (640,1000);r=np.concatenate([[0],np.geomspace(.0012,.02,60),np.geomspace(.0204,9.,nr-61)]);a=np.linspace(0,2*np.pi,na,endpoint=False);X=np.outer(r,np.cos(a))+m.x;Y=np.outer(r,np.sin(a))+m.y;h=HF[n];Z=h(X,Y);g=np.maximum(1e-3,.004*r[:,None]);sl=1/np.sqrt(1+((h(X+g,Y)-Z)/g)**2+((h(X,Y+g)-Z)/g)**2);i=np.arange(nr-1)[:,None]*na+np.arange(na);j=np.arange(nr-1)[:,None]*na+(np.arange(na)+1)%na
+        m=WEG[n][60 if SZENE else 18];nr,na=(1000,1200) if n==2 else (640,1000);r=np.concatenate([[0],np.geomspace(.0012,.02,60),np.geomspace(.0204,9.,nr-61)]);a=np.linspace(0,2*np.pi,na,endpoint=False);X=np.outer(r,np.cos(a))+m.x;Y=np.outer(r,np.sin(a))+m.y;h=HF[n];Z=h(X,Y);g=np.maximum(1e-3,.004*r[:,None]);sl=1/np.sqrt(1+((h(X+g,Y)-Z)/g)**2+((h(X,Y+g)-Z)/g)**2);i=np.arange(nr-1)[:,None]*na+np.arange(na);j=np.arange(nr-1)[:,None]*na+(np.arange(na)+1)%na
         return mesh('g',np.stack([X,Y,Z],-1).reshape(-1,3),np.stack([i,i+na,j+na,j],-1).reshape(-1,4),GM,True,CF[n](X,Y,Z,sl).reshape(-1,3),par)
     def wasser(n,par,z,R,tief,flach,bump):
-        nr,na=(420,700) if INN else (120,300);m=WEG[n][18] if INN else Vector((0,0,0));R=7. if INN and n==1 else R;c0_=(0,-.30) if n==2 and INN else (m.x,m.y);r=np.linspace(0,1,nr)**(2.6 if INN and n==1 else 1)*R;a=np.linspace(0,2*np.pi,na,endpoint=False);X=(np.outer(r,np.cos(a))+c0_[0]).ravel();Y=(np.outer(r,np.sin(a))+c0_[1]).ravel();h=HF[n](X,Y);k=np.exp(np.clip(h-z,-1,0)*30)[:,None];C=np.array(lin(tief))*(1-k)+np.array(lin(flach))*k
+        nr,na=(420,700) if INN else (120,300);m=WEG[n][60 if SZENE else 18] if INN else Vector((0,0,0));R=7. if INN and n==1 else R;c0_=(0,-.30) if n==2 and INN else (m.x,m.y);r=np.linspace(0,1,nr)**(2.6 if INN and n==1 else 1)*R;a=np.linspace(0,2*np.pi,na,endpoint=False);X=(np.outer(r,np.cos(a))+c0_[0]).ravel();Y=(np.outer(r,np.sin(a))+c0_[1]).ravel();h=HF[n](X,Y);k=np.exp(np.clip(h-z,-1,0)*30)[:,None];C=np.array(lin(tief))*(1-k)+np.array(lin(flach))*k
         if n==1:
             w=np.exp(-((h-z+.0045)/.0035)**2)*(.35+.65*ss(.35,.6,fbm(X*46,Y*46,4)))+.55*np.exp(-((h-z+.017)/.0022)**2)*ss(.42,.6,fbm(X*22,Y*22,4));w=np.clip(w,0,1)[:,None];C=C*(1-w)+w*.85
         f=[(i*na+j,(i+1)*na+j,(i+1)*na+(j+1)%na,i*na+(j+1)%na) for i in range(nr-1) for j in range(na)]
@@ -226,10 +264,11 @@ if __name__=='__main__':
             streu('d',du,punkte(5,9000,lambda x,y,z:.036<z<.16 and F3(x,y,16.,3)>.42,.007,.015,h1,0,1.),W,BM)
         zone('nsg',form(-.30,.42,.42,.27,2.2,un=.2),.03,.40,'#ffae1f',W,1.5,INN)
     def bau2(W):
-        boden(2,W);wasser(2,W,-.004,.62,'#053c4c','#2aa39c',.12 if not INN else .30);ok=lambda x,y,z:.008<z<.23 and F3(x,y,5.,0,3)>.36 and fern(2,x,y,.035)
+        boden(2,W);wasser(2,W,-.004,.62,'#053c4c','#2aa39c',.12 if not INN else .30);ok=lambda x,y,z:.008<z<.23 and F3(x,y,5.,0,3)>.36 and fern(2,x,y,.017 if SZENE else .035)
         streu('b',FI,punkte(1,950,ok,.045,.085,h2),W,BM)
         if INN:
-            streu('b',FI,punkte(2,4600,lambda x,y,z:.012<z<.30 and F3(x,y,2.4,0,3)>.36,.05,.09,h2,.95,4.5),W,BM);gr=[buschel(i,'#7f9340') for i in range(6)];streu('g',gr,punkte(3,9000,lambda x,y,z:.004<z<.05,.003,.0075,h2,0,.75),W,BM)
+            if SZENE:streu('b',FI,punkte(7,2600,lambda x,y,z:.006<z<.26 and .017<min(math.hypot(p.x-x,p.y-y) for p in WEG[2])<.20,.055,.10,h2,0,1.2),W,BM)
+            streu('b',FI,punkte(2,4600,lambda x,y,z:.012<z<.30 and F3(x,y,2.4,0,3)>.36 and fern(2,x,y,.017),.05,.09,h2,.95,4.5),W,BM);gr=[buschel(i,'#7f9340') for i in range(6)];streu('g',gr,punkte(3,9000,lambda x,y,z:.004<z<.05,.003,.0075,h2,0,.75),W,BM)
         else:zone('frei',form(-.02,-.30,.40,.32,.6,un=.12),.012,.05,'#28f08c',W,1.4)
     def korn_(M):
         t=M.node_tree;q=t.nodes['Principled BSDF'];n=t.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=260;n.inputs['Detail'].default_value=5;u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.3;u.inputs['Distance'].default_value=.0006;co=t.nodes.new('ShaderNodeTexCoord');t.links.new(co.outputs['Object'],n.inputs['Vector']);t.links.new(n.outputs[0],u.inputs['Height']);t.links.new(u.outputs[0],q.inputs['Normal']);return M
@@ -270,7 +309,9 @@ if __name__=='__main__':
         K(nz.outputs[0],mr.inputs[0]);hr=Nn('ShaderNodeMapRange');[setattr(hr.inputs[i+1],'default_value',v) for i,v in enumerate((.0,.10,.15,1))];K(sp.outputs[2],hr.inputs[0]);mu=Nn('ShaderNodeMath');mu.operation='MULTIPLY';K(mr.outputs[0],mu.inputs[0]);K(hr.outputs[0],mu.inputs[1])
         sd=Vector((math.sin(az)*math.cos(el),math.cos(az)*math.cos(el),math.sin(el)));dp=Nn('ShaderNodeVectorMath');dp.operation='DOT_PRODUCT';dp.inputs[1].default_value=sd;K(co.outputs['Generated'],dp.inputs[0]);gl=Nn('ShaderNodeMapRange');[setattr(gl.inputs[i+1],'default_value',v) for i,v in enumerate((.35,1.,0,1))];K(dp.outputs['Value'],gl.inputs[0])
         wc=Nn('ShaderNodeMix');wc.data_type='RGBA';wc.inputs[6].default_value=(*[v*7 for v in lin(['#c98a86','#dfe3ea','#cfd9e8'][N])],1);wc.inputs[7].default_value=(*[v*17 for v in lin(['#ffb070','#ffe2b8','#ffe0b4'][N])],1);K(gl.outputs[0],wc.inputs[0]);mi=Nn('ShaderNodeMix');mi.data_type='RGBA';K(mu.outputs[0],mi.inputs[0]);K(sk.outputs[0],mi.inputs[6]);K(wc.outputs[2],mi.inputs[7]);K(mi.outputs[2],BG.inputs[0]);BG.inputs[1].default_value=[.13,.115,.17][N]
-        l=D.lights.new('s','SUN');l.energy=[8.5,8.,9.][N];l.angle=math.radians(.8);l.color=lin(['#ffb679','#ffd6a4','#ffd29c'][N]);o=D.objects.new('s',l);bpy.context.collection.objects.link(o);o.rotation_euler=sd.to_track_quat('Z','Y').to_euler()
+        if SZENE=='sturm':
+            [setattr(mr.inputs[i+1],'default_value',v) for i,v in enumerate((.34,.70,0,1.))];wc.inputs[6].default_value=(.55,.72,.90,1);wc.inputs[7].default_value=(1.5,1.55,1.5,1);nz.inputs['Distortion'].default_value=.25;nz.inputs['Scale'].default_value=1.3;[WT.links.remove(k_) for k_ in list(mi.inputs[6].links)];mi.inputs[6].default_value=(2.6,3.0,3.4,1);BG.inputs[1].default_value=.16
+        l=D.lights.new('s','SUN');SO=l;l.energy=[8.5,8.,9.][N];l.angle=math.radians(.8);l.color=lin(['#ffb679','#ffd6a4','#ffd29c'][N]);o=D.objects.new('s',l);bpy.context.collection.objects.link(o);o.rotation_euler=sd.to_track_quat('Z','Y').to_euler()
     DR,PR,GI=drohne();FW=fl('fuell',(0,0,0),(0,1,0),1,1,1,'#fff0dc') if INN else None
     if INN:
         # Aufheller fuer die Drohne, winzig wie sie selbst
@@ -280,12 +321,14 @@ if __name__=='__main__':
         n,C,Z,f,P,g,e,d=lage(t);TE.rotation_euler[2]=dreh(t) if not INN else dreh(min(t,U0[n]))
         if e>0:TE.rotation_euler[2]=dreh(D0[n])
         TE.rotation_euler[2]=round(TE.rotation_euler[2]/(2*math.pi))*2*math.pi*(0 if INN else 1)+(TE.rotation_euler[2]-round(TE.rotation_euler[2]/(2*math.pi))*2*math.pi)*(0 if e>0 else 1) if e>0 or INN else TE.rotation_euler[2]
-        DR.location=P;DR.scale=(g,)*3;tk=Vector((-.06*math.sin(t*1.7)-.10*(1-S(b(3.4),b(5),t)),kipp(t),[.45,-.65,.25][n] if t<b(41) else -.45));sturz=Vector((-.9*math.sin(math.pi*min(1,max(0,e))),0,0));DR.rotation_euler=tuple(tk.lerp(rot(n,t),e)+sturz*(1 if t<U0[n] else -.3))
+        DR.location=P;DR.scale=(g,)*3;tk=Vector((-.06*math.sin(t*1.7)-.10*(1-S(b(3.4),b(5),t)),kipp(t),[.45,-.65,.25][n] if t<b(41) else -.45));sturz=Vector((-.9*math.sin(math.pi*min(1,max(0,e))),0,0)) if not SZENE else Vector((0,0,0));DR.rotation_euler=tuple(tk.lerp(rot(n,t),e)+sturz*(1 if t<U0[n] else -.3))
         if n==2 and e<=0 and t<b(31):
             v=feder(t-b(27.75)) if t<b(28.6) else 1+(feder(t-b(27.75))-1)*(1-S(b(28.6),b(29.2),t));w=1-S(b(28.5),b(29.1),t);DR.rotation_euler=(tk[0]*w+.30*w*math.exp(-6*max(0,t-b(28)))*(t>b(28)),tk[1]*w,.25+(math.pi-.25)*v)
         for k,(q,s_) in enumerate(PR):q.rotation_euler[2]=s_*(t*(61+k*3.1)+k)
         GI.rotation_euler[0]=(.10*math.sin(t*.9)-DR.rotation_euler[0]*.6) if not(n==2 and b(28)<t<b(31)) else -DR.rotation_euler[0]
-        CO.location=C;CO.rotation_euler=(Z-C).to_track_quat('-Z','Y').to_euler();cam.lens=12/math.tan(math.radians(f)/2);cam.dof.focus_distance=max(.004,(linse_ort(t)-C).length if n==2 and LI0<t<LI1 else (P-C).length*.98 if t<b(41.5) or e>0 else (Vector((1.42,-.6,.5))-C).length)
+        CO.location=C;CO.rotation_euler=(Z-C).to_track_quat('-Z','Y').to_euler()
+        if SZENE:R_=rot(n,t);e_=CO.rotation_euler.copy();e_.rotate_axis('Z',-R_[1]*(.42 if SZENE=='jagd' else .22));CO.rotation_euler=e_
+        cam.lens=12/math.tan(math.radians(f)/2);cam.dof.focus_distance=max(.004,(linse_ort(t)-C).length if n==2 and LI0<t<LI1 else (P-C).length*.98 if t<b(41.5) or e>0 else (Vector((1.42,-.6,.5))-C).length)
         blende=.012*(1-e)*(1 if e<=0 else (d/4.6))*(min(1,(linse_ort(t)-C).length/3.2) if n==2 and LI0<t<LI1 else 1)+(.00022 if e>.0 else 0);cam.dof.aperture_fstop=max(.15,cam.lens/1000/(2*max(blende,1e-5)))
         if FLIEG and n==0:
             s_=t-MID[0];u=max(0,s_-.05)/2.0;y=.60-1.75*u*(.55+.45*u);hoch=S(.34,1.25,u)**1.6;FLIEG.location=(-.10,y,.040+.46*hoch);FLIEG.rotation_euler=(.20*S(.22,.5,u),0,math.pi)
@@ -296,6 +339,16 @@ if __name__=='__main__':
     def rec(w):
         for c in w.children:yield c;yield from rec(c)
     GRU=[[*rec(WELT[i]),*(rec(TAF[i]) if TAF else [])] for i in range(3)] if not INN else []
+    if SZENE=='sturm':
+        SO.energy=.9;SO.angle=.3;SO.color=(.62,.78,1.);see=[o for o in D.objects if o.name=='w' and o.type=='MESH'][0];SV=np.empty(len(see.data.vertices)*3,'f');see.data.vertices.foreach_get('co',SV);SV=SV.reshape(-1,3);SD=np.exp(np.clip(h1(SV[:,0],SV[:,1])-.004,-1,0)*-1)*0+np.clip((.004-h1(SV[:,0],SV[:,1]))/.05,0,1);BLZ=D.lights.new('blz','SUN');BLZ.energy=0;BLZ.color=(.75,.85,1);o=D.objects.new('blz',BLZ);bpy.context.collection.objects.link(o);o.rotation_euler=(.9,-.5,0);ca=see.data.color_attributes['Col'];CV=np.empty(len(SV)*4,'f');ca.data.foreach_get('color',CV);CV=CV.reshape(-1,4)
+        CV[:,:3]*=np.array([.30,.24,.20])
+        LK=D.materials.new('kegel');LK.use_nodes=True;t=LK.node_tree;t.nodes.clear();a=t.nodes.new('ShaderNodeOutputMaterial');m=t.nodes.new('ShaderNodeMixShader');m.inputs[0].default_value=.10;e_=t.nodes.new('ShaderNodeEmission');e_.inputs[0].default_value=(1,.86,.6,1);e_.inputs[1].default_value=2.2;t.links.new(t.nodes.new('ShaderNodeBsdfTransparent').outputs[0],m.inputs[1]);t.links.new(e_.outputs[0],m.inputs[2]);t.links.new(m.outputs[0],a.inputs[0]);LF=empty('feuer');LF.location=(.42,.44,hh(1,.42,.44)+.369)
+        for s_ in(0,1):k=lathe('kegel',[(.006,.02),(.62,6.2)],LK,40,LF);k.rotation_euler=(math.pi/2,0,s_*math.pi)
+        def seegang(t):
+            x,y=SV[:,0],SV[:,1];z=np.zeros(len(x));dx=np.zeros(len(x));dy=np.zeros(len(x))
+            for a,wl,ri,sp in((.0105,.34,.5,.17),(.0062,.19,.95,.14),(.0040,.11,.15,.11),(.0021,.055,.8,.08),(.0011,.027,.35,.06)):
+                k=2*np.pi/wl;p=k*(x*math.cos(ri)+y*math.sin(ri)-sp*t)+1.5*vn(x*3+a*900,y*3);z+=a*np.sin(p);dx-=.75*a*math.cos(ri)*np.cos(p);dy-=.75*a*math.sin(ri)*np.cos(p)
+            q=SD;V_=SV.copy();V_[:,0]+=dx*q;V_[:,1]+=dy*q;V_[:,2]+=z*q;see.data.vertices.foreach_set('co',V_.ravel().astype('f'));see.data.update();g=np.clip((z-.0105)/.007,0,1)*q*(.35+.65*(vn(x*70-t*.5,y*70)>.5));C_=CV.copy();C_[:,:3]=CV[:,:3]*(1-g[:,None])+.78*g[:,None];ca.data.foreach_set('color',C_.ravel().astype('f'))
     be_=set()
     for w in beweg:be_|={w.name,*[q.name for q in rec(w)]}
     if not INN:be_|={q.name for q in rec(TE)}
@@ -304,7 +357,7 @@ if __name__=='__main__':
     for o in D.objects:
         if o.type=='MESH' and o.name not in be_ and INN:o.cycles.use_motion_blur=False
         elif o.type=='MESH':o.cycles.use_deform_motion=False;c=sc.cycles;c.samples=SPP;c.use_adaptive_sampling=True;c.adaptive_threshold=.09;c.use_denoising=True;c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=1;c.transparent_max_bounces=8;c.sample_clamp_indirect=4;c.caustics_reflective=False;c.caustics_refractive=False
-    r.resolution_x=BR;r.resolution_y=round(BR/2.39/2)*2;r.use_motion_blur=True;r.motion_blur_shutter=.5;r.use_persistent_data=True;r.image_settings.file_format='PNG';r.image_settings.color_depth='16';r.image_settings.compression=30;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.45 if not INN else [.60,.30,.45][N]
+    r.resolution_x=BR;r.resolution_y=round(BR/2.39/2)*2;r.use_motion_blur=True;r.motion_blur_shutter=.26 if SZENE else .5;r.use_persistent_data=True;r.image_settings.file_format='PNG';r.image_settings.color_depth='16';r.image_settings.compression=30;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.45 if not INN else [.60,.30,.45][N]
     print('gebaut',round(time.time()-t00),'s,',len(bilder),'Bilder',flush=True);letzte=None
     for f in bilder:
         t0=time.time();t=f/FPS
@@ -332,4 +385,6 @@ if __name__=='__main__':
             for o in rec(TEL):o.hide_render=t<b(40.5)
             for i in range(3):
                 for o in rec(TAF[i]):o.hide_render=i!=n or t<b(3.2) or t>b(40.5)
+        if SZENE=='sturm':
+            seegang(t);LF.rotation_euler[2]=t*1.5+2.2;bl_=sum(max(0,1-(t-q)/.16)*(1 if int(t*24)%3!=1 else .35) for q in(.55,2.05,2.22,4.5,6.1) if 0<=t-q<.16);BLZ.energy=14*bl_;BG.inputs[1].default_value=.16+.55*bl_
         sc.frame_set(10);fn=f'{OUT}/{MODE}_{f:04d}.png';r.filepath=OUT+f'/_{MODE}.png';bpy.ops.render.render(write_still=True);os.rename(r.filepath,fn);print('BILD',f,round(time.time()-t0,1),flush=True)
