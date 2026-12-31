@@ -115,7 +115,28 @@ def karte():
       for x in p.devices:x.use=x.type==art
       S.cycles.device='GPU';return art
   raise SystemExit('keine Grafikkarte')
-def rechnen(name,ex):
+def weich(u):u=max(0,min(1,u));return u*u*(3-2*u)
+bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR'
+FPS=24;TICK=[]      # TICK: Funktionen (t) vor jedem Bild, z. B. Bildschirme wechseln
+def schluessel(o,f,**k):
+  for a,v in k.items():setattr(o,a,v);o.keyframe_insert(a,frame=f)
+def fahrt(t0,t1,A,B,hand=1.,nah=.02,ruhe=.35):
+  "Kamerafahrt von A nach B, je (Ort, Ziel, Brennweite, Schaerfepunkt oder Funktion(t), Blende); hand = Handzittern"
+  o=kamera(A[0],A[1],A[2],(0,0,0),A[4],nah=nah);c=o.data;o.rotation_mode='QUATERNION';letzt=None;f0,f1=round(t0*FPS)-1,round(t1*FPS)+3
+  for f in range(f0,f1):
+    t=(f-1)/FPS;u=(t-t0)/(t1-t0);u=(1-ruhe)*weich(u)+ruhe*max(-.05,min(1.05,u));mi=lambda a,b:Vector(a).lerp(Vector(b),u) if u<=1 else Vector(b)+(Vector(b)-Vector(a))*(u-1);P,Z_=mi(A[0],B[0]),mi(A[1],B[1]);d=(Z_-P).length
+    Z_=Z_+Vector((math.sin(t*1.7+.4)+.6*math.sin(t*3.1+1),math.sin(t*1.3+2)*.5,math.sin(t*2.1)+.5*math.sin(t*3.9+.7)))*d*.0011*hand;q=(Z_-P).to_track_quat('-Z','Y')
+    if letzt and letzt.dot(q)<0:q.negate()
+    letzt=q;F=A[3](t) if callable(A[3]) else mi(A[3],B[3]);schluessel(o,f,location=P,rotation_quaternion=q);schluessel(c,f,lens=A[2]+(B[2]-A[2])*u);schluessel(c.dof,f,focus_distance=abs((Vector(F)-P).dot((Z_-P).normalized())),aperture_fstop=A[4]+(B[4]-A[4])*u)
+  return o
+def handy(par,loc,rot,datei,em=.9,b_=.0700,v=2714/1234,rauh=.10):
+  "Handy mit runden Ecken, Mitte im Ursprung, Bildschirm nach +z; gibt (Gruppe, Texturknoten, Material) zurueck"
+  g=leer('handy',par,loc,rot);h=b_*v;TI=mat('titan','#33383c',.28,1.,korn=.04,ks=1800);GL=mat('handyglas','#020203',.06);r_=b_*.17
+  platte('hr',b_+.0042,h+.0042,.0080,r_+.0021,TI,(0,0,-.0043),g,.0014,seg=5);platte('hg',b_+.0028,h+.0028,.0004,r_+.0014,GL,(0,0,.0037),g,.0001)
+  s=bild('hs',b_,h,TX+datei,g,(0,0,.00425),em=em,rauh=rauh);t=s.data.materials[0].node_tree;q=next(n for n in t.nodes if n.type=='TEX_IMAGE');t.links.new(q.outputs[1],t.nodes['Principled BSDF'].inputs['Alpha']);return g,q,t.nodes['Principled BSDF']
+def rechnen(EI,F,ex):
   import look
-  r=S.render;r.engine='CYCLES';print('Karte',karte(),flush=True);W=int(os.environ.get('W','1080'));r.resolution_x=W;r.resolution_y=W*16//9;r.resolution_percentage=100;c=S.cycles;c.samples=int(os.environ.get('SP','224'));c.use_adaptive_sampling=True;c.adaptive_threshold=float(os.environ.get('RAUSCH','.012'));c.use_denoising=True;c.max_bounces=8;c.diffuse_bounces=3;c.transparent_max_bounces=24;c.caustics_reflective=c.caustics_refractive=False;c.sample_clamp_indirect=6
-  v=S.view_settings;v.view_transform='AgX';v.look='AgX - Medium High Contrast';v.exposure=ex+float(os.environ.get('EX','0'));r.image_settings.file_format='PNG';r.use_persistent_data=True;Z=os.environ.get('ZIEL','/tmp/film');os.makedirs(Z,exist_ok=True);a=time.time();r.filepath=f'/tmp/r_{name}.png';bpy.ops.render.render(write_still=True);look.ent(r.filepath,f'/tmp/r_{name}.jpg',1);shutil.copyfile(f'/tmp/r_{name}.jpg',f'{Z}/{name}.jpg');print('BILD',name,'%.1f s'%(time.time()-a),flush=True)
+  r=S.render;r.engine='CYCLES';print('Karte',karte(),flush=True);W=int(os.environ.get('W','1080'));r.resolution_x=W;r.resolution_y=W*16//9;r.resolution_percentage=100;r.fps=FPS;c=S.cycles;c.samples=int(os.environ.get('SP','160'));c.use_adaptive_sampling=True;c.adaptive_threshold=float(os.environ.get('RAUSCH','.02'));c.use_denoising=True;c.max_bounces=8;c.diffuse_bounces=3;c.transparent_max_bounces=24;c.caustics_reflective=c.caustics_refractive=False;c.sample_clamp_indirect=6
+  v=S.view_settings;v.view_transform='AgX';v.look='AgX - Medium High Contrast';v.exposure=ex+float(os.environ.get('EX','0'));r.image_settings.file_format='PNG';r.use_persistent_data=True;r.use_motion_blur=True;r.motion_blur_shutter=.5;Z=os.environ.get('ZIEL','/tmp/film');os.makedirs(Z,exist_ok=True)
+  for f in F:
+    a=time.time();S.frame_set(f);[k((f-1)/FPS) for k in TICK];c.seed=f;r.filepath=f'/tmp/r_{EI}.png';bpy.ops.render.render(write_still=True);look.ent(r.filepath,f'/tmp/r_{EI}.jpg',f);shutil.copyfile(f'/tmp/r_{EI}.jpg',f'{Z}/f{f:04d}.jpg');print('BILD',EI,f,'%.1f s'%(time.time()-a),flush=True)

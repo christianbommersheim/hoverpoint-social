@@ -1,0 +1,20 @@
+{
+ "art": "start",
+ "name": "heizwerk",
+ "aufgaben": 8,
+ "minuten": 60,
+ "ordner": "/home/claude/heizwerkfilm",
+ "befehl": "python3 film.py alle",
+ "umgebung": {
+  "W": 1080,
+  "SP": 160,
+  "RAUSCH": 0.02,
+  "HIMMEL": "8k"
+ },
+ "inhalt": {
+  "heizwerkfilm": "werkstatt/kino3d/reel-heizwerk",
+  "hoverpoint-social/werkstatt/kitz3d/meter/anna_neu.blend": "werkstatt/kitz3d/meter/anna_neu.blend",
+  "hoverpoint-social/werkstatt/kino3d/drohne-modell/hoverpoint-drohne.glb": "werkstatt/kino3d/drohne-modell/hoverpoint-drohne.glb"
+ },
+ "leeren": true
+}

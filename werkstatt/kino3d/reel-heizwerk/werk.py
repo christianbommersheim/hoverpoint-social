@@ -149,10 +149,12 @@ def jana(loc,rz,schirm):
     if k=='Naht':
       z=sum((Vector(c).z for c in o.bound_box))/8
       if z>1.60:o.hide_render=True
-  im=D.materials['p_screen'].node_tree.nodes;q=next(n for n in im if n.type=='TEX_IMAGE');q.image=D.images.load(TX+schirm);D.materials['p_screen'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=2.2
+  for o in L_:
+    if o.name.split('.')[0] in('hr','hd','kam','kam2','Bildschirm'):o.hide_render=True
+  fe=next(o for o in L_ if o.name.startswith('Fernsteuerung'));handy(fe,(0,0,0),(0,0,0),schirm,2.0,b_=.0692)
   # dunkle Handschuhe mit feinem Gewebe
   m=next(x for x in D.materials if x.name.startswith('s_handschuh'))
-  b=m.node_tree.nodes['Principled BSDF'];[m.node_tree.links.remove(l) for l in list(b.inputs['Base Color'].links)];b.inputs['Base Color'].default_value=(.020,.023,.026,1);b.inputs['Sheen Weight'].default_value=.12
+  b=m.node_tree.nodes['Principled BSDF'];[m.node_tree.links.remove(l) for l in list(b.inputs['Base Color'].links)];b.inputs['Base Color'].default_value=(.020,.023,.026,1);b.inputs['Sheen Weight'].default_value=0
   for n in m.node_tree.nodes:
     if n.type=='TEX_WAVE':n.inputs['Scale'].default_value*=2.1
     if n.type=='VALTORGB':
@@ -189,14 +191,23 @@ def drohne(loc,rot,br=.38):
     o.rotation_mode='XYZ'
     for f,a in((0,-1.2),(1,0),(2,1.2)):o.rotation_euler=(0,0,(1 if i%2 else -1)*a+i);o.keyframe_insert('rotation_euler',frame=f)
   S.render.use_motion_blur=True;S.render.motion_blur_shutter=.9;S.frame_set(1);return w
+def fliegen(w,ort,gier,nick=lambda t:-.07,roll=lambda t:.03):
+  PR=[o for o in D.objects if o.name.startswith('propeller') and o.type=='EMPTY']
+  for o in PR:o.animation_data_clear();o.rotation_mode='XYZ'
+  for f in range(round(T0*FPS)-1,round(T1*FPS)+3):
+    t=(f-1)/FPS;schluessel(w,f,location=Vector(ort(t))+Vector((.018*math.sin(t*1.9),.015*math.sin(t*1.5+1),.014*math.sin(t*2.3))),rotation_euler=(nick(t)+.012*math.sin(t*2.7),roll(t)+.012*math.sin(t*2.1),gier(t)))
+    for i,o in enumerate(PR):schluessel(o,f,rotation_euler=(0,0,(1 if i%2 else -1)*(f*2.35+i)))
 if EI=='W':
-  jana((-3.0,-22.2,0),math.pi-.20,'h_phone3.png');drohne((-2.25,-19.6,5.35),(.05,.03,math.radians(150)))
-  kamera((-3.9,-26.9,1.55),(-3.5,0,8.0),27,(-3.0,-22.2,1.4),5.0);EXP=-.15
+  jana((-3.0,-22.2,0),math.pi-.20,'h_phone3.png');w=drohne((0,0,0),(0,0,0));u=lambda t:(t-T0)/(T1-T0)
+  fliegen(w,lambda t:(-2.45+1.0*u(t),-19.9+3.4*u(t),5.0+1.9*u(t)),lambda t:math.radians(-22),lambda t:-.10)
+  fahrt(T0,T1,((-4.0,-27.4,1.50),(-3.5,0,11.6),27,(-3.0,-22.2,1.4),5.0),((-3.75,-26.4,1.62),(-3.45,0,11.6),27,(-3.0,-22.2,1.4),5.0),.6);EXP=-.15
 elif EI=='H':
   w=jana((-3.0,-22.2,0),math.pi+.10,'h_phone3.png');bpy.context.view_layer.update();p=lambda x,y,z:w.matrix_world@Vector((x,y,z))
   for o in S.objects:   # nur Haende, Aermel und Handy bleiben, die Kamera sitzt dort, wo der Kopf waere
-    if o.parent==w and o.name.split('.')[0] not in('Koerper','BundL','BundR','Fernsteuerung'):o.hide_render=True
-  a=math.radians(29);K_=p(.02,-.335+.37*math.cos(a),1.215+.37*math.sin(a));kamera(K_,p(.004,-.335-.05,1.215+.050),41,p(0,-.335,1.215),2.8,rolle=-2,nah=.19)
-  licht('hell',p(.7,-.1,1.9),p(0,-.33,1.2),.5,.5,24,'#ffcf9a');EXP=.2
+    if o.parent==w and o.name.split('.')[0] not in('Koerper','BundL','BundR','Fernsteuerung','handy'):o.hide_render=True
+  a=math.radians(29);k_=lambda d,s,a:p(s,-.335+d*math.cos(a),1.215+d*math.sin(a));licht('hell',p(.7,-.1,1.9),p(0,-.33,1.2),.5,.5,9,'#ffcf9a')
+  fahrt(T0,T1,(k_(.375,.016,a),p(.006,-.395,1.258),40,p(0,-.330,1.225),2.8),(k_(.350,.010,a+.05),p(.003,-.390,1.250),41,p(0,-.330,1.225),2.8),1.3,nah=.215);EXP=.2
 else:
-  P_=Vector((22.75,9.75,DZ+4.35));drohne(P_,(-.07,.09,math.radians(-14)));kamera((24.6,11.2,DZ+4.05),(17.5,4.6,DZ+2.75),31,P_,5.6);EXP=-.35
+  w=drohne((0,0,0),(0,0,0));u=lambda t:(t-T0)/(T1-T0);DP=lambda t:Vector((22.45+.42*u(t),8.55+1.55*u(t),DZ+4.24+.07*u(t)))
+  fliegen(w,DP,lambda t:math.radians(-14+6*u(t)),lambda t:-.09,lambda t:.05);K_=Vector((24.6,11.2,DZ+4.05));zi=lambda g_,h:K_+Vector((math.cos(math.radians(g_))*9.7,math.sin(math.radians(g_))*9.7,h))
+  fahrt(T0,T1,(K_,zi(228,-1.35),31,DP,5.6),(K_+Vector((-.25,-.1,.12)),zi(217,-1.25),31,DP,5.6),.7);EXP=-.35
