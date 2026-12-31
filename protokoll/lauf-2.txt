@@ -1,0 +1,6 @@
+Paket /daten/pakete/uhr-ende.zip 0.4 s
+00:00.210  system.path      | WARNING Could not get a list of mounted file-systems
+00:03.273  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX ['NVIDIA L4']
+S12 80 Bilder 7.8 s je Bild
+ENDE 0 nach 10.5 Minuten
