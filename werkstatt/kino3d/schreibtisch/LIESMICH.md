@@ -1,0 +1,9 @@
+# Teaser „Schreibtisch und 3D-Projektor“ (Look-Entwicklung, 31.12.2026)
+Umbau nach Christians Regieidee vom 31.12., 13:13. Drei Standbilder liegen hier (`Neuer-Look_*.jpg`), noch kein Film.
+**Quellen:** Landschaft = swisstopo (swissALTI3D, swissSURFACE3D Raster, SWISSIMAGE; Nennung „© swisstopo“ im Film nötig). Möbel, Bäume, Himmel, Holz = Poly Haven (CC0). Monitor, Tastatur, Maus, Handy, Projektor selbst gebaut, ohne Marken.
+1. `hol_landschaft.py NAME E0 E1 N0 N1 NAH…` (Kilometerkacheln LV95): `oeschinen 2619 2628 1144 1153 2620 2624 1148 1151`, `zuerich 2678 2689 1252 1263 2682 2685 1256 1259`. Braucht rasterio, pyproj, scipy in /home/claude/bv.
+2. `hol_polyhaven.py model|hdri|tex NAME AUFLOESUNG` nach /home/claude/ph (Liste der Namen steht in den Skripten). `schlank.py` macht aus den Fichten kleine Dateien.
+3. `tisch.py BREITE SAMPLES AUS KAMERA ZIEL BRENNWEITE FOKUS`, Handybild über `APP=…/app/wetter.png`. `berge.py ORDNER BREITE SAMPLES AUS KAMERA ZIEL BRENNWEITE [DROHNE]`, Umgebungsvariablen AZ, EL (Sonne), EX (Belichtung).
+Bilder: Schreibtisch 1600 px rund 145 s, Berge 1600 px rund 250 s, 1280 px rund 140 s (2 Kerne ohne Grafikkarte). Bäume stehen dort, wo der Laserscan echte zeigt. Speicher 8 GB ist knapp.
+Offen: senkrechte Felswände sind verzogen (Felsmaterial seitlich auftragen), Bewegung, Sprung vom Projektor in die Welt, Hand beim Schlag, Küste.
+`app/`: Bildschirme im Morgenlicht-Design (8.19), aus AppScreens „Morgenlicht 2026-12 Handy“ Revision 5.

@@ -58,7 +58,7 @@ def bild(n):
         im=cv2.imread(f'{FE}/{e:04d}.jpg');im=im if n-M['e']>8 else None
         if im is not None:return im
     a=quelle(q)
-    for m_,st in((M['s'],1.),(M['s2'],1.),(M['j'],.7)):       # Schnitt im Blitz
+    for m_,st in((M['s'],.8),(M['s2'],.8),(M['j'],.5)):       # heller Uebergang
         k_=n-m_
         if -2<=k_<6:g_=st*(.45 if k_==-2 else .85 if k_==-1 else (1-k_/6)**1.6);a=a*(1-g_)+np.array([255,250,240],'f4')*g_
     if n<M['t']:a=a*min(1,(M['t']-n)/3)
@@ -99,19 +99,18 @@ rz=np.random.default_rng(5);T0=np.arange(fx.shape[1])/SR
 def zone_(a,b,f=.08):return np.clip((T0-a)/f,0,1)*np.clip((b-T0)/f,0,1)
 def lauf(a,b,pegel,wende):                    # Motoren mit Kurvendrehzahl
     h=zone_(a,b);o_=np.zeros_like(fx)
-    for i,f in enumerate((186,193,201,208)):ph=2*np.pi*np.cumsum(f*(1.18+.13*np.sin((T0-a)*wende+i*.3)+.05*np.sin((T0-a)*7.3+i)))/SR;x_=sum(np.sin(ph*m)/m**.85 for m in range(1,9));o_[i%2]+=x_;o_[1-i%2]+=x_*.45
+    for i,f in enumerate((186,193,201,208)):ph=2*np.pi*np.cumsum(f*(1.04+.035*np.sin((T0-a)*wende+i*.3)+.012*np.sin((T0-a)*5.3+i)))/SR;x_=sum(np.sin(ph*m)/m**.85 for m in range(1,9));o_[i%2]+=x_;o_[1-i%2]+=x_*.45
     return (flt(flt(o_,3000),150,'high')*.012+flt(rz.standard_normal(fx.shape),[900,4800],'band')*.022)*h*pegel
 tj=M['j']/FPS;ts=M['s']/FPS;te=M['s2']/FPS
-fx+=lauf(0,M['t']/FPS,1.25,2.6)+lauf(tj,M['h4']/FPS+.4,1.25,2.2)+lauf(ts,te,.8,3.1)
+fx+=lauf(0,M['t']/FPS,.95,1.2)+lauf(tj,M['h4']/FPS+.4,.85,1.1)+lauf(ts,te,.75,3.1)
 fx+=flt(rz.standard_normal(fx.shape),[160,1400],'band')*zone_(0,M['t']/FPS)*.05+flt(rz.standard_normal(fx.shape),[160,1400],'band')*zone_(tj,M['h4']/FPS+.5,.2)*.05
-for a_,b_ in((0,M['t']/FPS),(tj,tj+2.3)):       # Baeume rauschen vorbei
+for a_,b_ in((0,M['t']/FPS),):       # Baeume rauschen vorbei
     x_=a_+.16;i=0
-    while x_<b_-.15:put(whoosh(.26,350,3400),x_-.13,.20+.10*rz.random(),(-1)**i*.75);x_+=rz.uniform(.16,.34);i+=1
-put(boom(40,2.4),M['t']/FPS-.02,.7,0,.5);put(whoosh(1.1,200,3800),tj+3.3,.34);put(boom(44,2.2),tj+.02,.6,0,.4)
-fx+=flt(rz.standard_normal(fx.shape),[120,900],'band')*zone_(ts,te,.1)*(.6+.4*np.sin(T0*2.3))*.13+flt(rz.standard_normal(fx.shape),[2200,9000],'band')*zone_(ts,te,.1)*.028
-for q_,g_ in((-.04,.8),(.55,.55),(2.05,1.),(4.5,.75),(6.15,.8)):
-    n_=int(2.6*SR);u_=np.arange(n_)/SR;d_=flt(rz.standard_normal((2,n_)),[28,420],'band')*np.exp(-u_*1.7)*(1+.7*np.sin(u_*13+np.sin(u_*5)))*np.minimum(1,u_/.006)+flt(rz.standard_normal((2,n_)),[500,5000],'band')*np.exp(-u_*16)*.35;z_=int((ts+q_)*SR);z_=max(z_,0);m_=min(n_,fx.shape[1]-z_);fx[:,z_:z_+m_]+=d_[:,:m_]*.55*g_
-for q_ in(2.15,4.6):put(whoosh(.8,180,2200),ts+q_-.15,.5,.4)
+    while x_<b_-.15:put(whoosh(.26,350,3400),x_-.13,.10+.05*rz.random(),(-1)**i*.7);x_+=rz.uniform(.32,.55);i+=1
+put(boom(40,2.4),M['t']/FPS-.02,.7,0,.5);put(whoosh(1.4,200,2400),tj-.2,.24);put(boom(44,2.2),tj+.02,.4,0,.5)
+fx+=flt(rz.standard_normal(fx.shape),[120,900],'band')*zone_(ts,te,.1)*(.6+.4*np.sin(T0*2.3))*.13
+fx+=flt(rz.standard_normal(fx.shape),[420,1100],'band')*zone_(ts,te,.2)*(.35+.65*np.clip(np.sin((T0-ts)*2.55-3.9),0,1)**2)*.075      # Wind heult in den Boeen
+for q_ in(2.15,4.6):put(whoosh(1.0,180,1800),ts+q_-.2,.42,.4)
 x=librosa.load(MU,sr=SR,mono=False,offset=8.359-8*B-M['t']/FPS,duration=V)[0];N2=min(x.shape[1],fx.shape[1]);mu=np.zeros_like(fx);mu[:,:N2]=x[:,:N2];mu*=.125/np.sqrt((mu**2).mean());T=np.arange(fx.shape[1])/SR
 for m in(M['h1'],M['h2'],M['h3']):mu*=1-.28*ss(m/FPS,m/FPS+.4,T)*(1-ss(m/FPS+5.6,m/FPS+6.1,T))
 y=np.tanh((mu*np.minimum(1,T/.05)*(1-.5*ss(V-2.6,V-.3,T))+fx*.95)*1.05)*(1-ss(V-1.1,V-.03,T));sf.write('/tmp/af.wav',y.T*.8,SR)

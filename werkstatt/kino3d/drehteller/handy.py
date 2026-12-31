@@ -6,7 +6,7 @@ from PIL import Image,ImageDraw,ImageFilter
 FPS=24;B=60/116.2;DAUER=12*B;W0,H0=1280,2856;S=lambda a,c,x:float(ss(a,c,x))
 def feder(t,f=9.,d=6.):return 0 if t<=0 else 1-math.exp(-d*t)*(math.cos(f*t)+d/f*math.sin(f*t))
 def schuss(n):
-    i=Image.open(f'{HIER}/app/{n}').convert('RGB');d=ImageDraw.Draw(i);px=i.getpixel((1180,72));d.rectangle((1225,40,1279,110),fill=i.getpixel((1200,90)));return i
+    i=Image.open(f'{HIER}/app/{n}').convert('RGB');d=ImageDraw.Draw(i);d.ellipse((1216,64,1243,92),fill=i.getpixel((1206,92)));return i
 KA={'p1':[('de-02-briefing.png',(30,905,1250,1414),(-.02,.12),1.12,2.55)],
     'p2':[('de-04-wetter.png',(59,1095,1221,1473),(-.03,.24),1.12,1.25),('de-04-wetter.png',(59,1992,1221,2654),(-.03,-.26),.92,3.0)],
     'p3':[('de-05-regeln.png',(50,389,1226,558),(-.03,.32),1.10,1.0),('de-05-regeln.png',(40,1700,1240,1905),(-.03,.07),1.10,2.3),('de-05-regeln.png',(56,2318,1256,2494),(-.03,-.18),1.10,3.4)],'p4':[]}
@@ -26,18 +26,18 @@ if __name__=='__main__':
         o=mesh(n,[(-w/2,-h/2,z),(w/2,-h/2,z),(w/2,h/2,z),(-w/2,h/2,z)],[(0,1,2,3)],mt,False,par=par);u=o.data.uv_layers.new();[setattr(u.data[i],'uv',q) for i,q in enumerate([(0,0),(1,0),(1,1),(0,1)])];return o
     TI=mat('titan','#6b757a',.24,1.);DU=mat('dunkel','#040506',.12);PW,PH=.72,.72*H0/W0
     def handy(file):
-        g=empty('handy');box('rahmen',PW+.046,PH+.046,.060,(0,0,-.032),TI,g,.055);k=box('glas',PW+.030,PH+.030,.060,(0,0,-.0305),DU,g,.050)
+        g=empty('handy');ra=box('rahmen',PW+.046,PH+.046,.060,(0,0,-.032),TI,g,.055);k=box('glas',PW+.030,PH+.030,.060,(0,0,-.0305),DU,g,.050)
         for o in g.children:
             m=o.modifiers['b'];m.segments=8;m.width=.029 if o.name.startswith('rahmen') else .028
         # Ecken des Umrisses runden
-        for o,r in((g.children[0],.105),(k,.098)):
+        for o,r in((ra,.129),(k,.121)):
             w_=(PW+(.046 if o.name.startswith('rahmen') else .030))/2;h_=(PH+(.046 if o.name.startswith('rahmen') else .030))/2;v=[];n=14
             for z in(-.030,.030):
                 for cx,cy,a0 in((w_-r,h_-r,0),(-w_+r,h_-r,90),(-w_+r,-h_+r,180),(w_-r,-h_+r,270)):
                     for q in range(n+1):a=math.radians(a0+90*q/n);v.append((cx+r*math.cos(a),cy+r*math.sin(a),z))
             c=len(v)//2;f=[tuple(range(c))[::-1],tuple(range(c,2*c))]+[(i,(i+1)%c,c+(i+1)%c,c+i) for i in range(c)];me=D.meshes.new('u');me.from_pydata(v,[],f);me.materials.append(o.data.materials[0]);o.data=me;m=o.modifiers['b'];m.width=.010;m.segments=4;m.limit_method='ANGLE';m.angle_limit=math.radians(40);[setattr(p,'use_smooth',False) for p in me.polygons]
-        M,i,e=bildmat('schirm',file,True,True);flaeche('schirm',PW,PH,M,g,.0012);box('taste',.010,.16,.022,(PW/2+.025,.26,-.032),TI,g,.004);return g,i
-    def speichern(im,p):rund(im,118).save(p,compress_level=1)
+        M,i,e=bildmat('schirm',file,True,True);flaeche('schirm',PW,PH,M,g,.0022);box('taste',.010,.16,.022,(PW/2+.025,.26,-.032),TI,g,.004);return g,i
+    def speichern(im,p):rund(im,190).save(p,compress_level=1)
     def fl(loc,w,h,e,c):l=D.lights.new('l','AREA');l.shape='RECTANGLE';l.size=w;l.size_y=h;l.energy=e;l.color=lin(c);o=D.objects.new('l',l);bpy.context.collection.objects.link(o);o.location=loc;o.rotation_euler=(-Vector(loc)).to_track_quat('-Z','Y').to_euler()
     fl((-2.6,1.8,2.2),.6,2.4,70,'#ffe2c0');fl((2.8,.6,1.2),.5,2.6,60,'#9fe4ff');fl((0,3,1.5),3,.6,40,'#ffffff')
     karten=[]
