@@ -1,0 +1,19 @@
+{
+ "art": "start",
+ "name": "teaser-voll",
+ "lauf": "voll-b",
+ "aufgaben": 5,
+ "minuten": 60,
+ "ordner": "/home/claude/geo",
+ "befehl": "bash vorbereiten.sh && python3 gpu.py rechnen",
+ "umgebung": {
+  "FPS": 24,
+  "BREITE": 1920,
+  "STRAHLEN": 160,
+  "HOEHE": 1080,
+  "TISCH": "tisch6",
+  "WELT": "welt6",
+  "SZENEN": "see"
+ },
+ "paket_datei": "werkstatt/kino3d/schreibtisch/gpu/teaser-7.zip"
+}
