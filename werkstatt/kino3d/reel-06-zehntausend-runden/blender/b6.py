@@ -67,8 +67,8 @@ def blattmat(alt=1):
     korn=N(m,'ShaderNodeTexNoise');korn.inputs['Scale'].default_value=1100;korn.inputs['Detail'].default_value=2;L(m,co.outputs['Object'],korn.inputs['Vector']);b=N(m,'ShaderNodeBump');b.inputs['Distance'].default_value=.00004;b.inputs['Strength'].default_value=.35;L(m,korn.outputs[0],b.inputs['Height'])
     if not alt:L(m,b.outputs[0],p.inputs['Normal']);L(m,rng(m,korn.outputs[0],.3,.7,.34,.44),p.inputs['Roughness']);return m
     s=N(m,'ShaderNodeSeparateColor');L(m,bild(m,HI+'spur.png',mp.outputs[0]),s.inputs[0]);kr,st,wo=s.outputs
-    f=mixf(m,math_(m,'MULTIPLY',kr,.55),(.022,.024,.027),(.55,.55,.53));f=mixf(m,math_(m,'MULTIPLY',st,.30),f,(.40,.35,.27));f=mixf(m,rng(m,wo,.45,.85,0,.22),f,(.16,.14,.115));L(m,f,p.inputs['Base Color'])
-    L(m,math_(m,'ADD',rng(m,wo,.3,.8,.36,.60),math_(m,'MULTIPLY',kr,.18)),p.inputs['Roughness']);b2=N(m,'ShaderNodeBump');b2.invert=True;b2.inputs['Distance'].default_value=.00009;b2.inputs['Strength'].default_value=.7;L(m,kr,b2.inputs['Height']);L(m,b.outputs[0],b2.inputs['Normal']);L(m,b2.outputs[0],p.inputs['Normal']);return m
+    f=mixf(m,math_(m,'MULTIPLY',kr,.34),(.022,.024,.027),(.55,.55,.53));f=mixf(m,math_(m,'MULTIPLY',st,.30),f,(.40,.35,.27));f=mixf(m,rng(m,wo,.45,.85,0,.22),f,(.16,.14,.115));L(m,f,p.inputs['Base Color'])
+    L(m,math_(m,'ADD',rng(m,wo,.3,.8,.36,.60),math_(m,'MULTIPLY',kr,.18)),p.inputs['Roughness']);b2=N(m,'ShaderNodeBump');b2.invert=True;b2.inputs['Distance'].default_value=.00009;b2.inputs['Strength'].default_value=.5;L(m,kr,b2.inputs['Height']);L(m,b.outputs[0],b2.inputs['Normal']);L(m,b2.outputs[0],p.inputs['Normal']);return m
 def rauschen(m,sc,a,b,d=.00003):
     p=pr(m);co=N(m,'ShaderNodeTexCoord');n=N(m,'ShaderNodeTexNoise');n.inputs['Scale'].default_value=sc;n.inputs['Detail'].default_value=5;L(m,co.outputs['Object'],n.inputs['Vector']);L(m,rng(m,n.outputs[0],.3,.7,a,b),p.inputs['Roughness']);q=N(m,'ShaderNodeTexNoise');q.inputs['Scale'].default_value=1700;L(m,co.outputs['Object'],q.inputs['Vector']);bu=N(m,'ShaderNodeBump');bu.inputs['Distance'].default_value=d;bu.inputs['Strength'].default_value=.3;L(m,q.outputs[0],bu.inputs['Height']);L(m,bu.outputs[0],p.inputs['Normal'])
 class Drohne:
@@ -196,7 +196,7 @@ def baue(k):
                 r=np.hypot(p[:,0],p[:,1])+.02;q=p.copy();e=g.uniform(.10,.55,len(p));q[:,0]=p[:,0]/r*(.05+e);q[:,1]=p[:,1]/r*(.05+e)*.9;q[:,2]=.004+(e**1.6)*g.random(len(p))**1.6*.42;return q
             staub((-.4,.4,-.4,.4,0,.1),16000,.00008,.00050,4,fall=raus);dunst((0,0,.5),(2.4,1.8,1.2),.012)
     if k=='D':
-        s=werkstatt(.34);bank();Drohne((.23,.27,0),2.6);vorlage('metal_toolbox',(-.03,.16),.06);telefon(HI+'schirm/47.png',(-.018,.028),.26,-.10)
+        s=werkstatt(.34);bank();Drohne((.23,.27,0),2.6);vorlage('metal_toolbox',(-.03,.16),.06);telefon(HI+'schirm/47.jpg',(-.018,.028),.26,-.10)
         a=Drohne((0,0,0));p=a.p['vorn_links'];q=p.children[0];mw=q.matrix_world.copy()
         for o in a.neu:
             if o!=q and o.type=='MESH':o.hide_render=True;o.hide_viewport=True

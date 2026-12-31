@@ -1,0 +1,7 @@
+{
+ "art": "start", "name": "runden", "lauf": "probe2", "aufgaben": 1, "minuten": 40, "leeren": true,
+ "ordner": "/home/claude/runden",
+ "befehl": "bash holen.sh && python3 film6.py alle",
+ "umgebung": {"W": 1080, "SP": 256, "NUR": "31;32;33;150;178;179;215;330;331;410;470;545;600;601;640;690;691"},
+ "inhalt": {"runden": "werkstatt/kino3d/reel-06-zehntausend-runden/blender"}
+}
