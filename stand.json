@@ -1,0 +1,51 @@
+{
+ "laeufe": [
+  {
+   "name": "render-gpu-s82cw",
+   "start": "2026-12-31T15:38:19.815646Z",
+   "ende": "2026-12-31T15:39:23.273997Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-hq57j",
+   "start": "2026-12-31T15:32:26.222710Z",
+   "ende": "2026-12-31T15:36:13.021511Z",
+   "fertig": 0,
+   "laeuft": 0,
+   "fehler": 1,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-gjvk9",
+   "start": "2026-12-31T15:29:40.984991Z",
+   "ende": null,
+   "fertig": 3,
+   "laeuft": 3,
+   "fehler": 0,
+   "aufgaben": 9
+  },
+  {
+   "name": "render-gpu-rdz5h",
+   "start": "2026-12-31T15:25:37.261131Z",
+   "ende": "2026-12-31T15:27:47.216165Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-k65mq",
+   "start": "2026-12-31T15:11:52.055147Z",
+   "ende": null,
+   "fertig": 3,
+   "laeuft": 2,
+   "fehler": 0,
+   "aufgaben": 9
+  }
+ ],
+ "dateien": [],
+ "bilder": 0
+}
