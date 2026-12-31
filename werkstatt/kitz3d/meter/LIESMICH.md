@@ -5,4 +5,7 @@
 - `scr_anna.png`: Karte, Pfeil und Fundzeile sind echte Aufnahmen der Kitz-Demo, für das Handyformat zusammengesetzt.
 
 ## Kitz, Fassung 2 (31.12.2026)
-`kitz2.py` ersetzt `kitz.py` nach Christians Urteil "noch zu unrealistisch": eingerollt, Kopf am Boden, Farben und Flecken nach Fotos echter Rehkitze. `kitz_m.py` nutzt es (Einstellung A). Freigabe offen.
+`kitz2.py` ersetzt `kitz.py` nach Christians Urteil "noch zu unrealistisch": eingerollt, Kopf am Boden, Farben und Flecken nach Fotos echter Rehkitze. `kitz_m.py` nutzt es (Einstellung A). Von Christian freigegeben (31.12., 09:43).
+
+## Anna, Fassung 2 (31.12.2026)
+Reihenfolge: `frau1.py` (Gesicht) → `anna_p.py` (Haltung) → `anna2_k.py` (Jacke, Hose) → `anna2_w.py` (lose Warnweste) → `anna2_f.py` (Kopf aus `kopf.py`, Kappe, Haare, Streifen) → `anna_neu.blend`. Kontrolle: `anna2_s.py`. Haut, Augen, Wimpern und Brauen: MakeHuman-Vorlagen, CC0, Nachweis in `cc0/LICENSE.ASSETS.md`. `kopf.py` ist auch für weitere Figuren (Pilot, Helfer) gedacht. Freigabe offen.
