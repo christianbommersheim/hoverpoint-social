@@ -37,6 +37,8 @@ def start(a,n):
                 if os.path.isdir(q):[f.write(os.path.join(d,x),os.path.join(ziel,os.path.relpath(os.path.join(d,x),q))) for d,_,X in os.walk(q) for x in X]
                 else:f.write(q,ziel)
         print('Paket',os.path.getsize(p)//1000,'kB');sh('gcloud','storage','cp',p,f'{BU}/pakete/{n}.zip','--project',PROJ)
+    if a.get('paket_datei'):
+        q=a['paket_datei'];pruefe(q.endswith('.zip') and not q.startswith('/') and '..' not in q,'paket_datei');pfade_holen([q]);pruefe(os.path.exists(q),'Datei fehlt: '+q);sh('gcloud','storage','cp',q,f'{BU}/pakete/{n}.zip','--project',PROJ)
     if a.get('leeren'):sh('gcloud','storage','rm','-r',f'{BU}/film-{n}','--project',PROJ,ok=True)
     sh('gcloud','run','jobs','execute',JOB,'--region',REG,'--project',PROJ,'--async','--tasks',str(wdh),'--task-timeout',f'{mi}m','--update-env-vars','^~^'+'~'.join(f'{k}={v}' for k,v in env.items()))
 def holen(a,n):
