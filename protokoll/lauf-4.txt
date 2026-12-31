@@ -1,0 +1,140 @@
+Paket /daten/pakete/kitz.zip 0.9 s
+spruit_sunrise 341 MB
+grass_medium_01 21 MB
+grass_medium_02 5 MB
+dandelion_01 8 MB
+weed_plant_02 10 MB
+celandine_01 7 MB
+weathered_planks 7 MB
+Sonne bei 0.59930419921875 0.455322265625 Licht vorher/nachher 30.57342 30.626936
+Himmel geputzt (8192, 16384, 3)
+Karte 4 von 8 ('F', 503) ('G', 612) 110
+00:00.633  system.path      | WARNING Could not get a list of mounted file-systems
+# ---------- Materialien:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Szene 6 s
+Wiese 14222 nah 1090 Kacheln
+<string>:92: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:2: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:40.331  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+F 86 Bilder, Aufbau 45 s
+BILD F 503 38.9 s, davon Szene 1.4
+BILD F 504 25.0 s, davon Szene 0.1
+BILD F 505 24.7 s, davon Szene 0.1
+BILD F 506 24.6 s, davon Szene 0.1
+BILD F 507 24.7 s, davon Szene 0.1
+BILD F 508 24.8 s, davon Szene 0.1
+BILD F 509 24.6 s, davon Szene 0.1
+BILD F 510 24.7 s, davon Szene 0.1
+BILD F 511 24.6 s, davon Szene 0.1
+BILD F 512 24.6 s, davon Szene 0.1
+BILD F 513 24.5 s, davon Szene 0.1
+BILD F 514 24.8 s, davon Szene 0.1
+BILD F 515 24.5 s, davon Szene 0.1
+BILD F 516 24.3 s, davon Szene 0.1
+BILD F 517 24.0 s, davon Szene 0.1
+BILD F 518 24.0 s, davon Szene 0.1
+BILD F 519 23.9 s, davon Szene 0.1
+BILD F 520 23.8 s, davon Szene 0.1
+BILD F 521 23.7 s, davon Szene 0.1
+BILD F 522 23.8 s, davon Szene 0.1
+BILD F 523 23.8 s, davon Szene 0.1
+BILD F 524 23.7 s, davon Szene 0.1
+BILD F 525 23.6 s, davon Szene 0.1
+BILD F 526 23.6 s, davon Szene 0.1
+BILD F 527 23.5 s, davon Szene 0.1
+BILD F 528 23.5 s, davon Szene 0.1
+BILD F 529 23.3 s, davon Szene 0.1
+BILD F 530 23.3 s, davon Szene 0.1
+BILD F 531 23.2 s, davon Szene 0.1
+BILD F 532 23.2 s, davon Szene 0.1
+BILD F 533 23.1 s, davon Szene 0.1
+BILD F 534 23.1 s, davon Szene 0.1
+BILD F 535 22.9 s, davon Szene 0.1
+BILD F 536 22.9 s, davon Szene 0.1
+BILD F 537 22.8 s, davon Szene 0.1
+BILD F 538 22.7 s, davon Szene 0.1
+BILD F 539 22.7 s, davon Szene 0.1
+BILD F 540 22.6 s, davon Szene 0.1
+BILD F 541 22.6 s, davon Szene 0.1
+BILD F 542 22.4 s, davon Szene 0.1
+BILD F 543 22.4 s, davon Szene 0.1
+BILD F 544 22.5 s, davon Szene 0.1
+BILD F 545 22.4 s, davon Szene 0.1
+BILD F 546 22.3 s, davon Szene 0.1
+BILD F 547 22.2 s, davon Szene 0.1
+BILD F 548 22.2 s, davon Szene 0.1
+BILD F 549 22.1 s, davon Szene 0.1
+BILD F 550 22.1 s, davon Szene 0.1
+BILD F 551 28.6 s, davon Szene 1.2
+BILD F 552 22.3 s, davon Szene 0.1
+BILD F 553 22.3 s, davon Szene 0.1
+BILD F 554 22.2 s, davon Szene 0.1
+BILD F 555 22.2 s, davon Szene 0.1
+BILD F 556 22.1 s, davon Szene 0.1
+BILD F 557 22.0 s, davon Szene 0.1
+BILD F 558 22.2 s, davon Szene 0.1
+BILD F 559 22.2 s, davon Szene 0.1
+BILD F 560 21.9 s, davon Szene 0.1
+BILD F 561 21.8 s, davon Szene 0.1
+BILD F 562 22.2 s, davon Szene 0.1
+BILD F 563 22.0 s, davon Szene 0.1
+BILD F 564 21.9 s, davon Szene 0.1
+BILD F 565 21.8 s, davon Szene 0.1
+BILD F 566 21.5 s, davon Szene 0.1
+BILD F 567 21.7 s, davon Szene 0.1
+BILD F 568 21.4 s, davon Szene 0.1
+BILD F 569 21.2 s, davon Szene 0.1
+BILD F 570 21.2 s, davon Szene 0.1
+BILD F 571 21.0 s, davon Szene 0.1
+BILD F 572 21.0 s, davon Szene 0.1
+BILD F 573 21.0 s, davon Szene 0.1
+BILD F 574 20.9 s, davon Szene 0.1
+BILD F 575 20.9 s, davon Szene 0.1
+BILD F 576 20.9 s, davon Szene 0.1
+BILD F 577 20.8 s, davon Szene 0.1
+BILD F 578 20.8 s, davon Szene 0.1
+BILD F 579 20.8 s, davon Szene 0.1
+BILD F 580 20.8 s, davon Szene 0.1
+BILD F 581 20.8 s, davon Szene 0.1
+BILD F 582 20.7 s, davon Szene 0.1
+BILD F 583 20.8 s, davon Szene 0.1
+BILD F 584 20.6 s, davon Szene 0.1
+BILD F 585 20.7 s, davon Szene 0.1
+BILD F 586 20.6 s, davon Szene 0.1
+BILD F 587 20.6 s, davon Szene 0.1
+BILD F 588 20.6 s, davon Szene 0.1
+00:00.089  system.path      | WARNING Could not get a list of mounted file-systems
+# ---------- Materialien:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Szene 2 s
+Wiese 14255 nah 1130 Kacheln
+<string>:92: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:2: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:34.400  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+G 24 Bilder, Aufbau 35 s
+BILD G 589 34.2 s, davon Szene 1.0
+BILD G 590 23.3 s, davon Szene 0.1
+BILD G 591 23.2 s, davon Szene 0.1
+BILD G 592 23.1 s, davon Szene 0.1
+BILD G 593 23.0 s, davon Szene 0.1
+BILD G 594 23.1 s, davon Szene 0.1
+BILD G 595 23.1 s, davon Szene 0.1
+BILD G 596 23.0 s, davon Szene 0.1
+BILD G 597 23.0 s, davon Szene 0.1
+BILD G 598 23.0 s, davon Szene 0.1
+BILD G 599 22.7 s, davon Szene 0.1
+BILD G 600 22.6 s, davon Szene 0.1
+BILD G 601 22.3 s, davon Szene 0.1
+BILD G 602 22.1 s, davon Szene 0.1
+BILD G 603 21.9 s, davon Szene 0.1
+BILD G 604 21.9 s, davon Szene 0.1
+BILD G 605 21.6 s, davon Szene 0.1
+BILD G 606 21.4 s, davon Szene 0.1
+BILD G 607 21.3 s, davon Szene 0.1
+BILD G 608 21.1 s, davon Szene 0.1
+BILD G 609 21.1 s, davon Szene 0.1
+BILD G 610 21.1 s, davon Szene 0.1
+BILD G 611 21.0 s, davon Szene 0.1
+BILD G 612 20.9 s, davon Szene 0.1
+ENDE 0 nach 43.6 Minuten

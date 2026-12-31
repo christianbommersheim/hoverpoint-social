@@ -1,0 +1,149 @@
+Paket /daten/pakete/kitz.zip 1.0 s
+spruit_sunrise 341 MB
+grass_medium_01 21 MB
+grass_medium_02 5 MB
+dandelion_01 8 MB
+weed_plant_02 10 MB
+celandine_01 7 MB
+weathered_planks 7 MB
+Sonne bei 0.59930419921875 0.455322265625 Licht vorher/nachher 30.57342 30.626936
+Himmel geputzt (8192, 16384, 3)
+Karte 1 von 8 ('A', 111) ('D', 221) 111
+00:00.506  system.path      | WARNING Could not get a list of mounted file-systems
+# ---------- Materialien:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Szene 4 s
+Wiese 14159 nah 1090 Kacheln
+<string>:92: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:2: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:32.503  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+A 79 Bilder, Aufbau 36 s
+BILD A 111 32.3 s, davon Szene 1.2
+BILD A 112 21.0 s, davon Szene 0.1
+BILD A 113 21.1 s, davon Szene 0.1
+BILD A 114 21.2 s, davon Szene 0.1
+BILD A 115 21.3 s, davon Szene 0.1
+BILD A 116 21.3 s, davon Szene 0.1
+BILD A 117 21.3 s, davon Szene 0.1
+BILD A 118 21.3 s, davon Szene 0.1
+BILD A 119 21.1 s, davon Szene 0.1
+BILD A 120 21.0 s, davon Szene 0.1
+BILD A 121 20.9 s, davon Szene 0.1
+BILD A 122 20.8 s, davon Szene 0.0
+BILD A 123 20.8 s, davon Szene 0.1
+BILD A 124 20.7 s, davon Szene 0.1
+BILD A 125 20.6 s, davon Szene 0.1
+BILD A 126 20.6 s, davon Szene 0.1
+BILD A 127 20.6 s, davon Szene 0.1
+BILD A 128 20.5 s, davon Szene 0.1
+BILD A 129 20.5 s, davon Szene 0.1
+BILD A 130 20.5 s, davon Szene 0.1
+BILD A 131 20.4 s, davon Szene 0.1
+BILD A 132 20.4 s, davon Szene 0.1
+BILD A 133 20.4 s, davon Szene 0.1
+BILD A 134 20.4 s, davon Szene 0.1
+BILD A 135 20.3 s, davon Szene 0.1
+BILD A 136 20.3 s, davon Szene 0.1
+BILD A 137 20.3 s, davon Szene 0.1
+BILD A 138 20.3 s, davon Szene 0.1
+BILD A 139 20.4 s, davon Szene 0.1
+BILD A 140 20.3 s, davon Szene 0.0
+BILD A 141 20.3 s, davon Szene 0.0
+BILD A 142 20.2 s, davon Szene 0.0
+BILD A 143 20.2 s, davon Szene 0.0
+BILD A 144 20.1 s, davon Szene 0.0
+BILD A 145 20.1 s, davon Szene 0.0
+BILD A 146 20.2 s, davon Szene 0.0
+BILD A 147 20.2 s, davon Szene 0.1
+BILD A 148 20.2 s, davon Szene 0.1
+BILD A 149 20.3 s, davon Szene 0.1
+BILD A 150 20.2 s, davon Szene 0.0
+BILD A 151 20.0 s, davon Szene 0.1
+BILD A 152 20.2 s, davon Szene 0.1
+BILD A 153 20.3 s, davon Szene 0.1
+BILD A 154 20.4 s, davon Szene 0.1
+BILD A 155 20.3 s, davon Szene 0.1
+BILD A 156 20.3 s, davon Szene 0.1
+BILD A 157 20.4 s, davon Szene 0.1
+BILD A 158 20.4 s, davon Szene 0.1
+BILD A 159 20.4 s, davon Szene 0.1
+BILD A 160 20.5 s, davon Szene 0.1
+BILD A 161 20.4 s, davon Szene 0.1
+BILD A 162 20.4 s, davon Szene 0.1
+BILD A 163 20.5 s, davon Szene 0.1
+BILD A 164 20.6 s, davon Szene 0.1
+BILD A 165 20.5 s, davon Szene 0.1
+BILD A 166 20.5 s, davon Szene 0.1
+BILD A 167 20.7 s, davon Szene 0.1
+BILD A 168 20.7 s, davon Szene 0.1
+BILD A 169 20.8 s, davon Szene 0.1
+BILD A 170 20.8 s, davon Szene 0.1
+BILD A 171 20.8 s, davon Szene 0.1
+BILD A 172 20.9 s, davon Szene 0.1
+BILD A 173 20.8 s, davon Szene 0.1
+BILD A 174 20.8 s, davon Szene 0.0
+BILD A 175 20.9 s, davon Szene 0.0
+BILD A 176 20.9 s, davon Szene 0.0
+BILD A 177 21.0 s, davon Szene 0.1
+BILD A 178 21.0 s, davon Szene 0.1
+BILD A 179 21.1 s, davon Szene 0.1
+BILD A 180 21.1 s, davon Szene 0.1
+BILD A 181 21.0 s, davon Szene 0.1
+BILD A 182 21.1 s, davon Szene 0.1
+BILD A 183 21.0 s, davon Szene 0.1
+BILD A 184 21.0 s, davon Szene 0.1
+BILD A 185 21.1 s, davon Szene 0.1
+BILD A 186 21.1 s, davon Szene 0.1
+BILD A 187 21.1 s, davon Szene 0.1
+BILD A 188 21.1 s, davon Szene 0.1
+BILD A 189 21.1 s, davon Szene 0.1
+00:00.093  system.path      | WARNING Could not get a list of mounted file-systems
+# ---------- Materialien:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+18:46:03 | INFO: Data are loaded, start creating Blender stuff
+18:46:03 | INFO: Blender create Mesh node buegel.002
+18:46:03 | INFO: Blender create Mesh node blatt.008
+18:46:03 | INFO: Blender create Mesh node blatt.010
+18:46:03 | INFO: Blender create Mesh node blatt.012
+18:46:03 | INFO: Blender create Mesh node blatt.014
+18:46:03 | INFO: Blender create Mesh node arm.004
+18:46:03 | INFO: glTF import finished in 0.31s
+Szene 2 s
+Wiese 19909 nah 1082 Kacheln
+<string>:92: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:2: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:44.937  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+D 32 Bilder, Aufbau 46 s
+BILD D 190 29.2 s, davon Szene 1.6
+BILD D 191 17.4 s, davon Szene 0.1
+BILD D 192 17.4 s, davon Szene 0.1
+BILD D 193 17.3 s, davon Szene 0.1
+BILD D 194 17.2 s, davon Szene 0.1
+BILD D 195 17.1 s, davon Szene 0.1
+BILD D 196 17.0 s, davon Szene 0.1
+BILD D 197 16.8 s, davon Szene 0.1
+BILD D 198 16.7 s, davon Szene 0.1
+BILD D 199 16.5 s, davon Szene 0.1
+BILD D 200 16.4 s, davon Szene 0.1
+BILD D 201 16.3 s, davon Szene 0.1
+BILD D 202 16.1 s, davon Szene 0.1
+BILD D 203 15.9 s, davon Szene 0.1
+BILD D 204 15.8 s, davon Szene 0.1
+BILD D 205 15.7 s, davon Szene 0.1
+BILD D 206 15.5 s, davon Szene 0.1
+BILD D 207 15.3 s, davon Szene 0.1
+BILD D 208 15.2 s, davon Szene 0.1
+BILD D 209 15.1 s, davon Szene 0.1
+BILD D 210 15.0 s, davon Szene 0.1
+BILD D 211 14.8 s, davon Szene 0.1
+BILD D 212 14.7 s, davon Szene 0.1
+BILD D 213 14.6 s, davon Szene 0.1
+BILD D 214 14.2 s, davon Szene 0.1
+BILD D 215 14.0 s, davon Szene 0.1
+BILD D 216 13.8 s, davon Szene 0.1
+BILD D 217 13.6 s, davon Szene 0.1
+BILD D 218 13.4 s, davon Szene 0.1
+BILD D 219 13.3 s, davon Szene 0.1
+BILD D 220 13.0 s, davon Szene 0.1
+BILD D 221 12.8 s, davon Szene 0.1
+ENDE 0 nach 37.7 Minuten

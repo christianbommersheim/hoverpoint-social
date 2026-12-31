@@ -1,0 +1,150 @@
+Paket /daten/pakete/kitz.zip 0.9 s
+spruit_sunrise 341 MB
+grass_medium_01 21 MB
+grass_medium_02 5 MB
+dandelion_01 8 MB
+weed_plant_02 10 MB
+celandine_01 7 MB
+weathered_planks 7 MB
+Sonne bei 0.59930419921875 0.455322265625 Licht vorher/nachher 30.57342 30.626936
+Himmel geputzt (8192, 16384, 3)
+Karte 6 von 8 ('H', 724) ('P', 833) 110
+00:00.912  system.path      | WARNING Could not get a list of mounted file-systems
+# ---------- Materialien:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Szene 8 s
+Wiese 14101 nah 1090 Kacheln
+<string>:92: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:2: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:34.309  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+H 28 Bilder, Aufbau 39 s
+BILD H 724 32.1 s, davon Szene 1.0
+BILD H 725 19.7 s, davon Szene 0.1
+BILD H 726 19.9 s, davon Szene 0.1
+BILD H 727 20.0 s, davon Szene 0.1
+BILD H 728 20.0 s, davon Szene 0.1
+BILD H 729 20.1 s, davon Szene 0.1
+BILD H 730 20.1 s, davon Szene 0.1
+BILD H 731 20.1 s, davon Szene 0.1
+BILD H 732 20.2 s, davon Szene 0.1
+BILD H 733 20.2 s, davon Szene 0.1
+BILD H 734 20.4 s, davon Szene 0.1
+BILD H 735 20.3 s, davon Szene 0.1
+BILD H 736 20.4 s, davon Szene 0.1
+BILD H 737 20.4 s, davon Szene 0.1
+BILD H 738 20.5 s, davon Szene 0.1
+BILD H 739 20.6 s, davon Szene 0.1
+BILD H 740 20.6 s, davon Szene 0.1
+BILD H 741 20.6 s, davon Szene 0.1
+BILD H 742 20.7 s, davon Szene 0.1
+BILD H 743 20.7 s, davon Szene 0.1
+BILD H 744 20.8 s, davon Szene 0.1
+BILD H 745 20.8 s, davon Szene 0.1
+BILD H 746 20.9 s, davon Szene 0.1
+BILD H 747 20.9 s, davon Szene 0.1
+BILD H 748 21.0 s, davon Szene 0.1
+BILD H 749 21.0 s, davon Szene 0.1
+BILD H 750 21.1 s, davon Szene 0.1
+BILD H 751 21.2 s, davon Szene 0.1
+00:00.087  system.path      | WARNING Could not get a list of mounted file-systems
+# ---------- Materialien:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+kitz_film:63: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Szene 2 s
+Wiese 14076 nah 1090 Kacheln
+<string>:92: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:2: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:29.096  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+K 55 Bilder, Aufbau 30 s
+BILD K 752 31.8 s, davon Szene 0.9
+BILD K 753 23.2 s, davon Szene 0.0
+BILD K 754 22.8 s, davon Szene 0.0
+BILD K 755 22.7 s, davon Szene 0.0
+BILD K 756 22.6 s, davon Szene 0.0
+BILD K 757 22.6 s, davon Szene 0.0
+BILD K 758 23.1 s, davon Szene 0.0
+BILD K 759 23.2 s, davon Szene 0.0
+BILD K 760 23.3 s, davon Szene 0.0
+BILD K 761 23.5 s, davon Szene 0.0
+BILD K 762 23.3 s, davon Szene 0.0
+BILD K 763 23.0 s, davon Szene 0.0
+BILD K 764 22.9 s, davon Szene 0.0
+BILD K 765 22.3 s, davon Szene 0.0
+BILD K 766 22.1 s, davon Szene 0.0
+BILD K 767 21.8 s, davon Szene 0.0
+BILD K 768 21.5 s, davon Szene 0.0
+BILD K 769 21.1 s, davon Szene 0.0
+BILD K 770 20.7 s, davon Szene 0.0
+BILD K 771 20.5 s, davon Szene 0.0
+BILD K 772 20.6 s, davon Szene 0.0
+BILD K 773 20.5 s, davon Szene 0.0
+BILD K 774 20.7 s, davon Szene 0.0
+BILD K 775 20.6 s, davon Szene 0.0
+BILD K 776 20.6 s, davon Szene 0.0
+BILD K 777 20.5 s, davon Szene 0.0
+BILD K 778 20.4 s, davon Szene 0.0
+BILD K 779 20.6 s, davon Szene 0.0
+BILD K 780 20.5 s, davon Szene 0.0
+BILD K 781 20.4 s, davon Szene 0.0
+BILD K 782 20.5 s, davon Szene 0.0
+BILD K 783 20.9 s, davon Szene 0.1
+BILD K 784 20.5 s, davon Szene 0.1
+BILD K 785 20.6 s, davon Szene 0.0
+BILD K 786 20.5 s, davon Szene 0.0
+BILD K 787 20.5 s, davon Szene 0.0
+BILD K 788 20.5 s, davon Szene 0.0
+BILD K 789 20.5 s, davon Szene 0.0
+BILD K 790 20.5 s, davon Szene 0.0
+BILD K 791 20.6 s, davon Szene 0.0
+BILD K 792 20.6 s, davon Szene 0.0
+BILD K 793 20.6 s, davon Szene 0.0
+BILD K 794 20.6 s, davon Szene 0.0
+BILD K 795 20.6 s, davon Szene 0.0
+BILD K 796 20.6 s, davon Szene 0.0
+BILD K 797 20.6 s, davon Szene 0.0
+BILD K 798 20.6 s, davon Szene 0.0
+BILD K 799 20.7 s, davon Szene 0.0
+BILD K 800 20.7 s, davon Szene 0.0
+BILD K 801 20.7 s, davon Szene 0.0
+BILD K 802 20.7 s, davon Szene 0.0
+BILD K 803 20.7 s, davon Szene 0.0
+BILD K 804 20.7 s, davon Szene 0.0
+BILD K 805 20.7 s, davon Szene 0.0
+BILD K 806 20.7 s, davon Szene 0.0
+00:00.088  system.path      | WARNING Could not get a list of mounted file-systems
+# ---------- Materialien:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Szene 2 s
+Wiese 14222 nah 1090 Kacheln
+<string>:92: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:2: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:30.951  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+P 27 Bilder, Aufbau 32 s
+BILD P 807 32.9 s, davon Szene 1.0
+BILD P 808 22.4 s, davon Szene 0.1
+BILD P 809 22.3 s, davon Szene 0.1
+BILD P 810 22.2 s, davon Szene 0.1
+BILD P 811 22.1 s, davon Szene 0.1
+BILD P 812 22.3 s, davon Szene 0.1
+BILD P 813 22.5 s, davon Szene 0.1
+BILD P 814 22.6 s, davon Szene 0.1
+BILD P 815 22.7 s, davon Szene 0.1
+BILD P 816 23.0 s, davon Szene 0.1
+BILD P 817 23.2 s, davon Szene 0.1
+BILD P 818 29.7 s, davon Szene 1.1
+BILD P 819 23.7 s, davon Szene 0.1
+BILD P 820 24.1 s, davon Szene 0.1
+BILD P 821 24.4 s, davon Szene 0.1
+BILD P 822 24.7 s, davon Szene 0.1
+BILD P 823 24.9 s, davon Szene 0.1
+BILD P 824 25.4 s, davon Szene 0.1
+BILD P 825 25.8 s, davon Szene 0.1
+BILD P 826 26.1 s, davon Szene 0.1
+BILD P 827 26.5 s, davon Szene 0.1
+BILD P 828 26.9 s, davon Szene 0.1
+BILD P 829 27.4 s, davon Szene 0.1
+BILD P 830 28.0 s, davon Szene 0.1
+BILD P 831 28.4 s, davon Szene 0.1
+BILD P 832 28.8 s, davon Szene 0.1
+BILD P 833 29.4 s, davon Szene 0.1
+ENDE 0 nach 42.9 Minuten

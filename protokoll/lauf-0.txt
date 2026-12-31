@@ -1,0 +1,14 @@
+Paket /daten/pakete/kitz.zip 0.8 s
+spruit_sunrise 341 MB
+grass_medium_01 21 MB
+grass_medium_02 5 MB
+dandelion_01 8 MB
+weed_plant_02 10 MB
+celandine_01 7 MB
+weathered_planks 7 MB
+Sonne bei 0.59930419921875 0.455322265625 Licht vorher/nachher 30.57342 30.626936
+Himmel geputzt (8192, 16384, 3)
+fehlende Bilder 0 []
+roh1 54 MB
+roh2 137 MB
+ENDE 0 nach 1.8 Minuten

@@ -1,0 +1,149 @@
+Paket /daten/pakete/kitz.zip 0.7 s
+spruit_sunrise 341 MB
+grass_medium_01 21 MB
+grass_medium_02 5 MB
+dandelion_01 8 MB
+weed_plant_02 10 MB
+celandine_01 7 MB
+weathered_planks 7 MB
+Sonne bei 0.59930419921875 0.455322265625 Licht vorher/nachher 30.57342 30.626936
+Himmel geputzt (8192, 16384, 3)
+Karte 2 von 8 ('D', 222) ('M', 391) 110
+00:00.189  system.path      | WARNING Could not get a list of mounted file-systems
+# ---------- Materialien:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+18:14:56 | INFO: Data are loaded, start creating Blender stuff
+18:14:56 | INFO: Blender create Mesh node buegel.002
+18:14:56 | INFO: Blender create Mesh node blatt.008
+18:14:56 | INFO: Blender create Mesh node blatt.010
+18:14:56 | INFO: Blender create Mesh node blatt.012
+18:14:56 | INFO: Blender create Mesh node blatt.014
+18:14:56 | INFO: Blender create Mesh node arm.004
+18:14:57 | INFO: glTF import finished in 0.32s
+Szene 2 s
+Wiese 19909 nah 1082 Kacheln
+<string>:92: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:2: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:40.872  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+D 26 Bilder, Aufbau 42 s
+BILD D 222 23.0 s, davon Szene 1.2
+BILD D 223 12.1 s, davon Szene 0.1
+BILD D 224 11.8 s, davon Szene 0.1
+BILD D 225 11.6 s, davon Szene 0.1
+BILD D 226 11.4 s, davon Szene 0.1
+BILD D 227 11.1 s, davon Szene 0.1
+BILD D 228 10.9 s, davon Szene 0.1
+BILD D 229 10.8 s, davon Szene 0.1
+BILD D 230 10.6 s, davon Szene 0.1
+BILD D 231 10.4 s, davon Szene 0.1
+BILD D 232 10.1 s, davon Szene 0.1
+BILD D 233 9.9 s, davon Szene 0.1
+BILD D 234 9.7 s, davon Szene 0.1
+BILD D 235 9.6 s, davon Szene 0.1
+BILD D 236 9.4 s, davon Szene 0.1
+BILD D 237 9.2 s, davon Szene 0.1
+BILD D 238 9.0 s, davon Szene 0.1
+BILD D 239 8.8 s, davon Szene 0.1
+BILD D 240 8.9 s, davon Szene 0.1
+BILD D 241 9.0 s, davon Szene 0.1
+BILD D 242 9.0 s, davon Szene 0.1
+BILD D 243 9.1 s, davon Szene 0.1
+BILD D 244 9.1 s, davon Szene 0.1
+BILD D 245 9.2 s, davon Szene 0.1
+BILD D 246 9.2 s, davon Szene 0.1
+BILD D 247 9.3 s, davon Szene 0.1
+00:00.087  system.path      | WARNING Could not get a list of mounted file-systems
+# ---------- Materialien:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+kitz_film:91: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Szene 1 s
+Wiese 14138 nah 1090 Kacheln
+<string>:92: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:2: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:29.203  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX
+M 84 Bilder, Aufbau 31 s
+BILD M 308 25.4 s, davon Szene 1.3
+BILD M 309 15.4 s, davon Szene 0.1
+BILD M 310 15.3 s, davon Szene 0.0
+BILD M 311 15.1 s, davon Szene 0.0
+BILD M 312 15.1 s, davon Szene 0.0
+BILD M 313 15.1 s, davon Szene 0.0
+BILD M 314 15.1 s, davon Szene 0.0
+BILD M 315 15.1 s, davon Szene 0.0
+BILD M 316 15.1 s, davon Szene 0.0
+BILD M 317 15.0 s, davon Szene 0.0
+BILD M 318 15.1 s, davon Szene 0.0
+BILD M 319 15.1 s, davon Szene 0.0
+BILD M 320 15.1 s, davon Szene 0.0
+BILD M 321 15.0 s, davon Szene 0.0
+BILD M 322 15.0 s, davon Szene 0.0
+BILD M 323 15.0 s, davon Szene 0.0
+BILD M 324 20.9 s, davon Szene 1.0
+BILD M 325 15.2 s, davon Szene 0.1
+BILD M 326 15.2 s, davon Szene 0.1
+BILD M 327 15.2 s, davon Szene 0.1
+BILD M 328 15.1 s, davon Szene 0.1
+BILD M 329 15.1 s, davon Szene 0.1
+BILD M 330 15.1 s, davon Szene 0.1
+BILD M 331 15.1 s, davon Szene 0.1
+BILD M 332 15.1 s, davon Szene 0.1
+BILD M 333 15.1 s, davon Szene 0.1
+BILD M 334 15.0 s, davon Szene 0.1
+BILD M 335 15.0 s, davon Szene 0.1
+BILD M 336 15.1 s, davon Szene 0.1
+BILD M 337 15.0 s, davon Szene 0.1
+BILD M 338 15.1 s, davon Szene 0.1
+BILD M 339 15.1 s, davon Szene 0.1
+BILD M 340 15.0 s, davon Szene 0.1
+BILD M 341 15.0 s, davon Szene 0.1
+BILD M 342 15.0 s, davon Szene 0.1
+BILD M 343 15.0 s, davon Szene 0.1
+BILD M 344 15.0 s, davon Szene 0.1
+BILD M 345 15.0 s, davon Szene 0.1
+BILD M 346 15.0 s, davon Szene 0.1
+BILD M 347 14.9 s, davon Szene 0.1
+BILD M 348 14.9 s, davon Szene 0.1
+BILD M 349 15.0 s, davon Szene 0.1
+BILD M 350 14.9 s, davon Szene 0.1
+BILD M 351 14.9 s, davon Szene 0.1
+BILD M 352 14.8 s, davon Szene 0.1
+BILD M 353 14.9 s, davon Szene 0.1
+BILD M 354 14.8 s, davon Szene 0.1
+BILD M 355 14.8 s, davon Szene 0.1
+BILD M 356 14.9 s, davon Szene 0.1
+BILD M 357 14.8 s, davon Szene 0.1
+BILD M 358 14.8 s, davon Szene 0.1
+BILD M 359 14.8 s, davon Szene 0.1
+BILD M 360 14.7 s, davon Szene 0.1
+BILD M 361 14.8 s, davon Szene 0.1
+BILD M 362 14.7 s, davon Szene 0.1
+BILD M 363 21.0 s, davon Szene 1.2
+BILD M 364 14.8 s, davon Szene 0.1
+BILD M 365 14.8 s, davon Szene 0.1
+BILD M 366 14.8 s, davon Szene 0.1
+BILD M 367 14.7 s, davon Szene 0.1
+BILD M 368 14.7 s, davon Szene 0.1
+BILD M 369 14.7 s, davon Szene 0.1
+BILD M 370 14.7 s, davon Szene 0.1
+BILD M 371 14.7 s, davon Szene 0.1
+BILD M 372 14.6 s, davon Szene 0.1
+BILD M 373 14.6 s, davon Szene 0.1
+BILD M 374 14.6 s, davon Szene 0.1
+BILD M 375 14.6 s, davon Szene 0.1
+BILD M 376 14.5 s, davon Szene 0.1
+BILD M 377 14.6 s, davon Szene 0.1
+BILD M 378 14.5 s, davon Szene 0.1
+BILD M 379 14.5 s, davon Szene 0.1
+BILD M 380 14.6 s, davon Szene 0.1
+BILD M 381 14.7 s, davon Szene 0.1
+BILD M 382 14.6 s, davon Szene 0.1
+BILD M 383 14.6 s, davon Szene 0.1
+BILD M 384 14.5 s, davon Szene 0.1
+BILD M 385 14.5 s, davon Szene 0.1
+BILD M 386 14.4 s, davon Szene 0.1
+BILD M 387 14.4 s, davon Szene 0.1
+BILD M 388 14.3 s, davon Szene 0.1
+BILD M 389 14.4 s, davon Szene 0.1
+BILD M 390 14.3 s, davon Szene 0.1
+BILD M 391 14.2 s, davon Szene 0.1
+ENDE 0 nach 27.4 Minuten
