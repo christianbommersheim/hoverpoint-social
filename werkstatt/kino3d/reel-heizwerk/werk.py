@@ -2,7 +2,7 @@
 EI=os.environ['EINST'];HI=os.environ.get('HIMMEL','4k')
 AZ=math.radians(212);UA=math.pi-2*math.pi*.59985;welt(PH+'abandoned_tank_farm_05/abandoned_tank_farm_05.hdr',-(AZ-UA),1.0,(1.03,1,.96));SO=sonne(AZ,math.radians(18.5),4.3,(1,.80,.56))
 Z=foto('ziegel','brick_wall_006',2.4,hell=.80,satt=.92,schmutz=.42,fuss=.9);ZD=foto('ziegel_d','brick_wall_006',2.4,farbe='#5b3b30',misch=.55,hell=.7,schmutz=.5,fuss=1.2)
-BE=foto('beton','concrete_wall_008',3.,hell=.85,schmutz=.45,fuss=.35);ASP=foto('asphalt','asphalt_02',3.2,hell=.62,schmutz=.42,rauh=.86,nor=1.,nass=.35);KIES=foto('kies','gravel_floor',2.2,hell=.85,satt=.5,schmutz=.3);BIT=foto('bitumen','bitumen',3.,hell=.95,schmutz=.4,rauh=.9,nor=1.,nass=.75);ERD=foto('erde','brown_mud_leaves_01',3.4,hell=.8,schmutz=.3)
+BE=foto('beton','concrete_wall_008',3.,hell=.85,schmutz=.45,fuss=.35);ASP=foto('asphalt','asphalt_02',3.2,hell=.62,schmutz=.42,rauh=.86,nor=1.,nass=.35);KIES=foto('kies','gravel_floor',1.7,hell=.60,satt=.45,schmutz=.45,nor=1.,nass=.45);BIT=foto('bitumen','bitumen',3.,hell=.95,schmutz=.4,rauh=.9,nor=1.,nass=.75);ERD=foto('erde','brown_mud_leaves_01',3.4,hell=.8,schmutz=.3)
 PFL=foto('pflaster','concrete_pavers',2.,hell=.8,schmutz=.35)
 def trapez(n,c,r=.42,m=.25,teil=.25,tief=.035,hoch=True):
   "Trapezblech: Sicken als Hoehe, dazu Wasserlaeufer und leichte Dellen"
@@ -31,7 +31,7 @@ for x in range(-20,44,3):kasten('linie',x-.05,x+.05,-13,-8,.002,.004,WS,b=0)
 kasten('bord',-1.2,32,-1.5,-1.35,0,.12,BE);kasten('gehweg',-1.2,32,-1.35,0,-.02,.10,PFL,b=0)
 # ---- Halle A: 30 x 16 x 9 m, Ziegelpfeiler, hohe Stahlfenster
 HX,HY,HZ=30.,16.,9.;PF=1.35;n_=5;w_=HX/n_
-kasten('kern',.45,HX-.02,.45,HY,0,HZ-.02,DICH,b=0)
+kasten('kern',.45,HX-.02,.45,HY,0,HZ-.45,DICH,b=0)
 kasten('seite_w',0,.5,0,HY,0,HZ,Z);kasten('seite_o',HX-.5,HX,0,HY,0,HZ,Z);kasten('hinten',0,HX,HY-.5,HY,0,HZ,Z)
 kasten('sockel',-.06,HX+.06,-.06,.3,0,.75,BE,b=.03)
 def fenster(x0,x1,z0,z1,y=.30,nx=4,nz=5,par=None):
@@ -50,9 +50,9 @@ for i in range(n_):
 kasten('pfeiler',HX-PF/2,HX,-.10,.5,.70,HZ-.9,Z);kasten('fries',-.02,HX+.02,-.14,.5,HZ-.9,HZ+.32,Z,b=.02)
 for q in range(0,100):kasten('zahn',q*.3+.04,q*.3+.18,-.20,-.13,HZ-1.02,HZ-.86,Z,b=0)
 # ---- Dach: Attika mit Blechabdeckung, Bitumenbahn, Kies
-kasten('dach',.4,HX-.4,.4,HY-.4,HZ-.35,HZ-.28,BIT,b=0);DZ=HZ-.28
+kasten('dach',.4,HX-.4,.4,HY-.4,HZ-.35,HZ-.28,KIES,b=0);DZ=HZ-.28
 for a in((0,HX,-.02,.42),(0,HX,HY-.42,HY),(0,.42,0,HY),(HX-.42,HX,0,HY)):kasten('attika',*a,HZ-.3,HZ+.32,Z,b=0);kasten('blech',a[0]-.05,a[1]+.05,a[2]-.05,a[3]+.05,HZ+.32,HZ+.37,VZ,b=.012)
-for i in range(1,15):kasten('naht',i*2+.0,i*2+.10,.42,HY-.42,DZ,DZ+.008,BIT,b=.003)
+for i in range(0):kasten('naht',i*2+.0,i*2+.10,.42,HY-.42,DZ,DZ+.008,BIT,b=.003)
 def kuppel(x,y,w=1.5,l=2.2):
   kasten('kranz',x-w/2,x+w/2,y-l/2,y+l/2,DZ,DZ+.38,VZ,b=.02);n=18;v=[];f=[]
   for j in range(n+1):
@@ -65,7 +65,7 @@ for x in(4.2,9.2):
   for y in(3.4,):kuppel(x,y)
 # Solarmodule, 10 Grad aufgestaendert
 def modul_mat():
-  x=mat('modul','#070c16',.13,.0,spec=.7,coat=.7);t=x.node_tree;b=t.nodes['Principled BSDF'];N=t.nodes.new;L=t.links.new;uv=N('ShaderNodeUVMap');br=N('ShaderNodeTexBrick');br.offset=0;br.inputs['Scale'].default_value=1;br.inputs['Color1'].default_value=(.0035,.006,.016,1);br.inputs['Color2'].default_value=(.0050,.008,.021,1);br.inputs['Mortar'].default_value=(.10,.11,.12,1);br.inputs['Mortar Size'].default_value=.010;br.inputs['Brick Width'].default_value=1;br.inputs['Row Height'].default_value=1;m=N('ShaderNodeMapping');m.inputs['Scale'].default_value=(6,18,1);L(uv.outputs[0],m.inputs[0]);L(m.outputs[0],br.inputs[0]);n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=3;n.inputs['Detail'].default_value=8;g_=N('ShaderNodeNewGeometry');L(g_.outputs['Position'],n.inputs['Vector']);r_=N('ShaderNodeMapRange');r_.inputs[1].default_value=.45;r_.inputs[2].default_value=.75;r_.inputs[4].default_value=.09;L(n.outputs[0],r_.inputs[0]);q=N('ShaderNodeMix');q.data_type='RGBA';L(r_.outputs[0],q.inputs[0]);L(br.outputs[0],q.inputs[6]);q.inputs[7].default_value=(.16,.14,.115,1);L(q.outputs[2],b.inputs['Base Color']);r2=N('ShaderNodeMapRange');r2.inputs[1].default_value=.35;r2.inputs[2].default_value=.75;r2.inputs[3].default_value=.08;r2.inputs[4].default_value=.19;L(n.outputs[0],r2.inputs[0]);L(r2.outputs[0],b.inputs['Roughness']);return x
+  x=mat('modul','#070c16',.13,.0,spec=.5);t=x.node_tree;b=t.nodes['Principled BSDF'];b.inputs['IOR'].default_value=1.20;N=t.nodes.new;L=t.links.new;uv=N('ShaderNodeUVMap');br=N('ShaderNodeTexBrick');br.offset=0;br.inputs['Scale'].default_value=1;br.inputs['Color1'].default_value=(.006,.011,.032,1);br.inputs['Color2'].default_value=(.009,.015,.042,1);br.inputs['Mortar'].default_value=(.20,.22,.24,1);br.inputs['Mortar Size'].default_value=.010;br.inputs['Brick Width'].default_value=1;br.inputs['Row Height'].default_value=1;m=N('ShaderNodeMapping');m.inputs['Scale'].default_value=(6,18,1);L(uv.outputs[0],m.inputs[0]);L(m.outputs[0],br.inputs[0]);n=N('ShaderNodeTexNoise');n.inputs['Scale'].default_value=3;n.inputs['Detail'].default_value=8;g_=N('ShaderNodeNewGeometry');L(g_.outputs['Position'],n.inputs['Vector']);r_=N('ShaderNodeMapRange');r_.inputs[1].default_value=.45;r_.inputs[2].default_value=.75;r_.inputs[4].default_value=.09;L(n.outputs[0],r_.inputs[0]);q=N('ShaderNodeMix');q.data_type='RGBA';L(r_.outputs[0],q.inputs[0]);L(br.outputs[0],q.inputs[6]);q.inputs[7].default_value=(.16,.14,.115,1);L(q.outputs[2],b.inputs['Base Color']);r2=N('ShaderNodeMapRange');r2.inputs[1].default_value=.35;r2.inputs[2].default_value=.75;r2.inputs[3].default_value=.08;r2.inputs[4].default_value=.19;L(n.outputs[0],r2.inputs[0]);L(r2.outputs[0],b.inputs['Roughness']);return x
 MO=modul_mat();_m=None
 def modul(x,y):
   global _m
@@ -152,14 +152,13 @@ def jana(loc,rz,schirm):
   im=D.materials['p_screen'].node_tree.nodes;q=next(n for n in im if n.type=='TEX_IMAGE');q.image=D.images.load(TX+schirm);D.materials['p_screen'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=2.2
   # dunkle Handschuhe mit feinem Gewebe
   m=next(x for x in D.materials if x.name.startswith('s_handschuh'))
+  b=m.node_tree.nodes['Principled BSDF'];[m.node_tree.links.remove(l) for l in list(b.inputs['Base Color'].links)];b.inputs['Base Color'].default_value=(.020,.023,.026,1);b.inputs['Sheen Weight'].default_value=.12
   for n in m.node_tree.nodes:
     if n.type=='TEX_WAVE':n.inputs['Scale'].default_value*=2.1
     if n.type=='VALTORGB':
-      for q in n.color_ramp.elements:c=q.color;l=(c[0]+c[1]+c[2])/3;q.color=(l*.10+.006,l*.115+.007,l*.125+.008,1)
+      for q in n.color_ramp.elements:c=q.color;l=(c[0]+c[1]+c[2])/3;q.color=(l*.045+.004,l*.052+.0045,l*.058+.005,1)
     if n.type=='BUMP':n.inputs['Distance'].default_value*=.6
-  k=next(o for o in L_ if o.name.startswith('Koerper'))
-  for i,x in enumerate(k.data.materials):
-    if x.name.startswith('s_handschuh'):k.data.materials[i]=m
+
   # Schutzhelm
   hw=mat('helm','#d9dcda',.30,spec=.55,coat=.35,korn=.05,ks=300);hc=Vector((0,-.052,1.655));n,mm=64,22;v=[];f=[]
   for j in range(mm+1):
@@ -194,10 +193,10 @@ if EI=='W':
   jana((-3.0,-22.2,0),math.pi-.20,'h_phone3.png');drohne((-2.25,-19.6,5.35),(.05,.03,math.radians(150)))
   kamera((-3.9,-26.9,1.55),(-3.5,0,8.0),27,(-3.0,-22.2,1.4),5.0);EXP=-.15
 elif EI=='H':
-  w=jana((-3.0,-22.2,0),math.pi+.10,'h_phone2.png');bpy.context.view_layer.update();p=lambda x,y,z:w.matrix_world@Vector((x,y,z))
+  w=jana((-3.0,-22.2,0),math.pi+.10,'h_phone3.png');bpy.context.view_layer.update();p=lambda x,y,z:w.matrix_world@Vector((x,y,z))
   for o in S.objects:   # nur Haende, Aermel und Handy bleiben, die Kamera sitzt dort, wo der Kopf waere
     if o.parent==w and o.name.split('.')[0] not in('Koerper','BundL','BundR','Fernsteuerung'):o.hide_render=True
-  a=math.radians(29);K_=p(.02,-.335+.37*math.cos(a),1.215+.37*math.sin(a));kamera(K_,p(.004,-.335-.05,1.215+.062),36,p(0,-.335,1.215),2.8,rolle=-2,nah=.19)
-  licht('hell',p(.7,-.1,1.9),p(0,-.33,1.2),.5,.5,26,'#ffcf9a');EXP=.2
+  a=math.radians(29);K_=p(.02,-.335+.37*math.cos(a),1.215+.37*math.sin(a));kamera(K_,p(.004,-.335-.05,1.215+.050),41,p(0,-.335,1.215),2.8,rolle=-2,nah=.19)
+  licht('hell',p(.7,-.1,1.9),p(0,-.33,1.2),.5,.5,24,'#ffcf9a');EXP=.2
 else:
-  P_=Vector((22.75,9.75,DZ+3.42));drohne(P_,(-.07,.09,math.radians(-14)));kamera((24.6,11.2,DZ+3.05),(17.5,4.6,DZ+2.35),31,P_,5.6);EXP=-.35
+  P_=Vector((22.75,9.75,DZ+4.35));drohne(P_,(-.07,.09,math.radians(-14)));kamera((24.6,11.2,DZ+4.05),(17.5,4.6,DZ+2.75),31,P_,5.6);EXP=-.35
