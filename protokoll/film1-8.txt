@@ -1,0 +1,99 @@
+Paket /daten/pakete/landebahn.zip 0.6 s
+grass_medium_01 21 MB
+grass_medium_02 5 MB
+concrete_floor_worn_001 12 MB
+rural_winter_roadside 105 MB
+damp_beach_sand 44 MB
+small_harbour_sunset 98 MB
+asphalt_02 40 MB
+brown_mud_leaves_01 48 MB
+00:00.183  system.path      | WARNING Could not get a list of mounted file-systems
+00:05.173  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+KARTE OPTIX ['NVIDIA L4']
+Sonne im Foto -36.4 10.1
+22:39:48 | INFO: Data are loaded, start creating Blender stuff
+22:39:48 | INFO: Blender create Mesh node buegel.002
+22:39:49 | INFO: Blender create Mesh node blatt.008
+22:39:49 | INFO: Blender create Mesh node blatt.010
+22:39:49 | INFO: Blender create Mesh node blatt.012
+22:39:49 | INFO: Blender create Mesh node blatt.014
+22:39:49 | INFO: Blender create Mesh node arm.004
+22:39:49 | INFO: glTF import finished in 0.53s
+F Aufbau 58.3 s
+BILD F 643 17.0 s
+BILD F 644 12.1 s
+BILD F 645 12.1 s
+BILD F 646 12.1 s
+BILD F 647 12.2 s
+BILD F 648 12.2 s
+BILD F 649 12.2 s
+BILD F 650 12.3 s
+BILD F 651 12.3 s
+BILD F 652 12.3 s
+BILD F 653 12.3 s
+BILD F 654 12.3 s
+BILD F 655 12.3 s
+BILD F 656 12.3 s
+BILD F 657 12.3 s
+BILD F 658 12.3 s
+BILD F 659 12.3 s
+BILD F 660 12.3 s
+BILD F 661 12.4 s
+BILD F 662 12.4 s
+BILD F 663 12.3 s
+BILD F 664 12.3 s
+BILD F 665 12.3 s
+BILD F 666 12.3 s
+BILD F 667 12.3 s
+BILD F 668 12.3 s
+BILD F 669 12.4 s
+BILD F 670 12.3 s
+BILD F 671 12.4 s
+BILD F 672 12.4 s
+BILD F 673 12.3 s
+BILD F 674 12.4 s
+BILD F 675 12.3 s
+BILD F 676 12.4 s
+BILD F 677 12.4 s
+BILD F 678 12.4 s
+BILD F 679 12.4 s
+BILD F 680 12.4 s
+BILD F 681 12.4 s
+BILD F 682 12.4 s
+BILD F 683 12.4 s
+BILD F 684 12.5 s
+BILD F 685 12.5 s
+BILD F 686 12.5 s
+BILD F 687 12.5 s
+BILD F 688 12.4 s
+BILD F 689 12.5 s
+BILD F 690 12.4 s
+BILD F 691 12.4 s
+BILD F 692 12.4 s
+BILD F 693 12.5 s
+BILD F 694 12.4 s
+BILD F 695 12.4 s
+BILD F 696 12.4 s
+BILD F 697 12.4 s
+BILD F 698 12.4 s
+BILD F 699 12.4 s
+BILD F 700 12.4 s
+BILD F 701 12.4 s
+BILD F 702 12.4 s
+BILD F 703 12.4 s
+BILD F 704 12.4 s
+BILD F 705 12.4 s
+BILD F 706 12.4 s
+BILD F 707 12.5 s
+BILD F 708 12.4 s
+BILD F 709 12.4 s
+BILD F 710 12.4 s
+BILD F 711 12.4 s
+BILD F 712 12.5 s
+BILD F 713 12.4 s
+BILD F 714 12.4 s
+BILD F 715 12.4 s
+BILD F 716 12.4 s
+BILD F 717 12.5 s
+BILD F 718 12.4 s
+ENDE 0 nach 16.9 Minuten

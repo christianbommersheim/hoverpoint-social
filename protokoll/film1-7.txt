@@ -1,0 +1,110 @@
+Paket /daten/pakete/landebahn.zip 0.7 s
+grass_medium_02 5 MB
+grass_medium_01 21 MB
+concrete_floor_worn_001 12 MB
+asphalt_02 40 MB
+rural_winter_roadside 105 MB
+small_harbour_sunset 98 MB
+damp_beach_sand 44 MB
+brown_mud_leaves_01 48 MB
+00:00.556  system.path      | WARNING Could not get a list of mounted file-systems
+00:07.589  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+KARTE OPTIX ['NVIDIA L4']
+Sonne im Foto -36.4 10.1
+22:38:37 | INFO: Data are loaded, start creating Blender stuff
+22:38:37 | INFO: Blender create Mesh node buegel.002
+22:38:37 | INFO: Blender create Mesh node blatt.008
+22:38:37 | INFO: Blender create Mesh node blatt.010
+22:38:37 | INFO: Blender create Mesh node blatt.012
+22:38:37 | INFO: Blender create Mesh node blatt.014
+22:38:37 | INFO: Blender create Mesh node arm.004
+22:38:38 | INFO: glTF import finished in 0.57s
+E Aufbau 64.5 s
+BILD E 567 16.9 s
+BILD E 568 12.4 s
+BILD E 569 12.5 s
+BILD E 570 12.6 s
+BILD E 571 12.5 s
+BILD E 572 12.5 s
+BILD E 573 12.4 s
+BILD E 574 12.5 s
+BILD E 575 12.5 s
+BILD E 576 12.6 s
+BILD E 577 12.6 s
+BILD E 578 12.6 s
+BILD E 579 12.6 s
+BILD E 580 12.5 s
+BILD E 581 12.6 s
+BILD E 582 12.6 s
+BILD E 583 12.7 s
+BILD E 584 12.7 s
+BILD E 585 12.7 s
+BILD E 586 12.7 s
+BILD E 587 12.7 s
+BILD E 588 12.6 s
+BILD E 589 12.6 s
+BILD E 590 12.6 s
+BILD E 591 12.5 s
+BILD E 592 12.4 s
+BILD E 593 12.7 s
+BILD E 594 12.6 s
+BILD E 595 12.6 s
+BILD E 596 12.6 s
+BILD E 597 12.6 s
+BILD E 598 12.7 s
+BILD E 599 12.7 s
+BILD E 600 12.7 s
+BILD E 601 12.8 s
+BILD E 602 12.6 s
+BILD E 603 12.8 s
+BILD E 604 12.7 s
+BILD E 605 12.7 s
+BILD E 606 12.8 s
+BILD E 607 12.7 s
+BILD E 608 12.9 s
+BILD E 609 12.8 s
+BILD E 610 12.6 s
+BILD E 611 12.6 s
+BILD E 612 12.7 s
+BILD E 613 12.6 s
+BILD E 614 12.5 s
+BILD E 615 12.7 s
+BILD E 616 12.7 s
+BILD E 617 12.8 s
+BILD E 618 12.7 s
+BILD E 619 12.6 s
+KARTE OPTIX ['NVIDIA L4']
+Sonne im Foto -36.4 10.1
+22:51:01 | INFO: Data are loaded, start creating Blender stuff
+22:51:01 | INFO: Blender create Mesh node buegel.002
+22:51:01 | INFO: Blender create Mesh node blatt.008
+22:51:01 | INFO: Blender create Mesh node blatt.010
+22:51:01 | INFO: Blender create Mesh node blatt.012
+22:51:02 | INFO: Blender create Mesh node blatt.014
+22:51:02 | INFO: Blender create Mesh node arm.004
+22:51:02 | INFO: glTF import finished in 0.61s
+F Aufbau 71.6 s
+BILD F 620 16.0 s
+BILD F 621 12.6 s
+BILD F 622 12.7 s
+BILD F 623 12.7 s
+BILD F 624 12.8 s
+BILD F 625 12.8 s
+BILD F 626 12.8 s
+BILD F 627 12.8 s
+BILD F 628 12.7 s
+BILD F 629 12.7 s
+BILD F 630 12.7 s
+BILD F 631 12.7 s
+BILD F 632 12.6 s
+BILD F 633 12.7 s
+BILD F 634 12.7 s
+BILD F 635 12.6 s
+BILD F 636 12.8 s
+BILD F 637 12.7 s
+BILD F 638 12.7 s
+BILD F 639 12.7 s
+BILD F 640 12.8 s
+BILD F 641 12.7 s
+BILD F 642 12.7 s
+ENDE 0 nach 18.6 Minuten

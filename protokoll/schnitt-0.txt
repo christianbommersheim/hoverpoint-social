@@ -1,0 +1,13 @@
+Paket /daten/pakete/landebahn.zip 1.0 s
+grass_medium_02 5 MB
+grass_medium_01 21 MB
+concrete_floor_worn_001 12 MB
+damp_beach_sand 44 MB
+brown_mud_leaves_01 48 MB
+asphalt_02 40 MB
+small_harbour_sunset 98 MB
+rural_winter_roadside 105 MB
+00:00.214  system.path      | WARNING Could not get a list of mounted file-systems
+fehlende Bilder 0 []
+Rohfilm 144 MB
+ENDE 0 nach 1.6 Minuten
