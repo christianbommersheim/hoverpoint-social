@@ -1,0 +1,52 @@
+Paket /daten/pakete/klartext.zip 0.9 s
+grass_medium_01 21 MB
+dandelion_01 8 MB
+hilly_terrain_01 103 MB
+grass_medium_02 5 MB
+tree_stump_01 54 MB
+00:00.195  system.path      | WARNING Could not get a list of mounted file-systems
+00:02.219  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+KARTE OPTIX ['NVIDIA L4']
+Buchstaben 1337 Hoehe 41.0
+21:18:26 | INFO: Data are loaded, start creating Blender stuff
+21:18:26 | INFO: Blender create Mesh node buegel.002
+21:18:27 | INFO: Blender create Mesh node blatt.008
+21:18:27 | INFO: Blender create Mesh node blatt.010
+21:18:27 | INFO: Blender create Mesh node blatt.012
+21:18:27 | INFO: Blender create Mesh node blatt.014
+21:18:27 | INFO: Blender create Mesh node arm.004
+21:18:27 | INFO: glTF import finished in 0.48s
+A Aufbau 3.6 s
+BILD A 77 41.5 s
+KARTE OPTIX ['NVIDIA L4']
+Buchstaben 1337 Hoehe 41.0
+B Aufbau 5.2 s
+BILD B 214 38.6 s
+BILD B 226 34.0 s
+KARTE OPTIX ['NVIDIA L4']
+Buchstaben 1337 Hoehe 41.0
+C Aufbau 8.3 s
+BILD C 344 27.7 s
+BILD C 356 23.1 s
+KARTE OPTIX ['NVIDIA L4']
+Stumpf oben 0.453
+D Aufbau 5.0 s
+BILD D 468 13.9 s
+BILD D 480 11.5 s
+KARTE OPTIX ['NVIDIA L4']
+Buchstaben 1337 Hoehe 41.0
+E Aufbau 6.2 s
+BILD E 592 33.7 s
+BILD E 604 29.9 s
+KARTE OPTIX ['NVIDIA L4']
+21:50:49 | INFO: Data are loaded, start creating Blender stuff
+21:50:49 | INFO: Blender create Mesh node buegel.002
+21:50:49 | INFO: Blender create Mesh node blatt.008
+21:50:49 | INFO: Blender create Mesh node blatt.010
+21:50:49 | INFO: Blender create Mesh node blatt.012
+21:50:49 | INFO: Blender create Mesh node blatt.014
+21:50:49 | INFO: Blender create Mesh node arm.004
+21:50:49 | INFO: glTF import finished in 0.31s
+F Aufbau 4.2 s
+BILD F 697 17.6 s
+ENDE 0 nach 35.3 Minuten
