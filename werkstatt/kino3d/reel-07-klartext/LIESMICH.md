@@ -8,3 +8,5 @@ Schnitte auf 116,2 BPM wie Reel 03 bis 06: 0 / 4,13 / 10,33 / 15,49 / 20,65 / 25
 - Kürzel auf der Wand sind erfunden (EDXX, B0000/27, NfL 2-000-27).
 - Handybild `schirm07.html` nach der Web-App (`GeozoneCheck.tsx`, `GeozoneCheck` in `de.json`, 31.12.2026), Beispielstadt. 45 m in Zone 3 nach NfL 2026-1-3960: vor dem Einplanen prüfen.
 - Gemessen bei 1080x1920, 128 Strahlen, Rauschgrenze 0,02: A 36, B 32, C 24, D 12, E 29, F 16 s je Bild, zusammen rund 5 Kartenstunden.
+- Film gerechnet am 31.12.2026: 719 Bilder, 5,2 Kartenstunden, 1:45 Stunden Wartezeit. Schnitt über `python3 k7.py schnitt`, Titel `titel.py ORDNER full`, Zusammenbau mit `../reel-06-zehntausend-runden/film.sh`.
+- Zwei Schnittfassungen: `ton.py` (Reihenfolge ABCDEF wie im Skript) und `ton_handy_zuerst.py` (ABDCEF, Bilder und Titel 248 bis 371 mit 372 bis 495 getauscht).
