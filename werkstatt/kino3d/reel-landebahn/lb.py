@@ -9,9 +9,9 @@ ZE=dict(A=(0,2.0),G=(2.0,T[1]),B=(T[1],T[2]),C=(T[2],T[3]),D=(T[3],T[4]),E=(T[4]
 PLAN=dict(A=(0,48),G=(48,99),B=(99,248),C=(248,372),D=(372,496),E=(496,620),F=(620,719))
 import inspect;exec(inspect.getsource(b6.telefon).replace('=.0716,.1465,','=.0730,.1580,').replace('sb=w-.0052','sb=w-.0042').replace('992/485','2576/1159'),globals())     # Handy im Seitenverhaeltnis der echten Screenshots
 HD='small_harbour_sunset';SAZ,SEL=-97.,4.2      # gewuenschte Sonnenrichtung in der Szene
-def welt(ex=-1.2,sonne=3.2,hell=1.,az=SAZ,el=None,saett=1.05):
+def welt(ex=-1.2,sonne=3.2,hell=1.,az=SAZ,el=None,saett=1.05,HD=HD,tint=(.93,.99,1.12)):
     bi=bpy.data.images.load(f'{PH}{HD}/{HD}.hdr');w,h=bi.size;p=np.empty(w*h*4,'f4');bi.pixels.foreach_get(p);l=p.reshape(h,w,4)[...,:3].sum(-1);j,i=np.unravel_index(l.argmax(),l.shape);a0=2*math.pi*((i+.5)/w-.5);x0,y0=math.cos(a0),-math.sin(a0);ist=math.degrees(math.atan2(y0,x0));hoch=180*((j+.5)/h-.5)
-    s=start(HD,ist-az,hell,saett,(.93,.99,1.12));s.view_settings.exposure=ex;s.world.cycles.sampling_method='MANUAL';s.world.cycles.sample_map_resolution=2048;s.camera.data.clip_end=20000;s.camera.data.clip_start=.02;s.cycles.transparent_max_bounces=24;s.cycles.adaptive_threshold=float(os.environ.get('RAU',.02));s.cycles.sample_clamp_direct=40
+    s=start(HD,ist-az,hell,saett,tint);s.view_settings.exposure=ex;s.world.cycles.sampling_method='MANUAL';s.world.cycles.sample_map_resolution=2048;s.camera.data.clip_end=20000;s.camera.data.clip_start=.02;s.cycles.transparent_max_bounces=24;s.cycles.adaptive_threshold=float(os.environ.get('RAU',.02));s.cycles.sample_clamp_direct=40
     print('Sonne im Foto',round(ist,1),round(hoch,1),flush=True);el=hoch if el is None else el;d=Vector((math.cos(math.radians(az))*math.cos(math.radians(el)),math.sin(math.radians(az))*math.cos(math.radians(el)),math.sin(math.radians(el))))
     q=bpy.data.lights.new('so','SUN');q.energy=sonne;q.color=(1,.66,.36);q.angle=math.radians(.9);o=ob('so',q);o.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler();return s
 # ---------- Rauschen und Netze
@@ -110,7 +110,7 @@ def see(k,hin=True):
     for x,y,q in((1.05,-2.3,.72),(1.7,-1.7,.8),(-1.55,-3.6,.8),(2.3,-3.2,1),(-2.3,-4.4,1),(-2.0,-2.6,.85))if k!='E' else():o=ob('schilf',S[g.integers(4)]);o.location=(x,y,-.25);o.scale=(q*.6,q*.6,q);o.rotation_euler=(0,0,g.random()*6)
     P=[(x,y) for x in np.arange(-13,13,.95) for y in np.arange(4.2,13,.95)];P=[(x+g.normal(0,.25),y+g.normal(0,.25)) for x,y in P if ra(np.array([x]),np.array([y]),.5,31,3)[0]+(y-6.5)*.22+abs(x)*.05>.15];graeser(P)
     kies(g);
-    if hin:ferne()
+    if hin:ferne(k in 'DEF')          # A und B ohne Flughafen, sonst verraten die Lichter die Aufloesung
     return A
 def kies(g,n=900):
     m=mat('kies',(.22,.20,.18),.55);oi=N(m,'ShaderNodeObjectInfo');L(m,mixf(m,oi.outputs['Random'],(.10,.095,.09),(.42,.36,.30)),pr(m).inputs['Base Color']);bs=[]
@@ -172,10 +172,10 @@ def bahn(k,nass=.55):
     fu=lambda a,w,b:math_(m,'LESS_THAN',math_(m,'ABSOLUTE',math_(m,'SUBTRACT',math_(m,'FRACT',math_(m,'DIVIDE',a,w)),.5)),b/w/2);fug=math_(m,'MAXIMUM',fu(math_(m,'ADD',x,3.75),7.5,.035),fu(y,7.5,.035));f=mixf(m,math_(m,'MULTIPLY',fug,.8),f,(.012,.012,.013))
     # Gummiabrieb: lange dunkle Spuren links und rechts der Mitte
     mp=N(m,'ShaderNodeMapping');mp.inputs['Scale'].default_value=(2.2,.012,1);L(m,wp,mp.inputs[0]);gu=rng(m,rau_(m,mp.outputs[0],1.,6,.7),.44,.62,0,1);ab=math_(m,'ABSOLUTE',x);gu=math_(m,'MULTIPLY',gu,rng(m,math_(m,'ABSOLUTE',math_(m,'SUBTRACT',ab,4.2)),1.0,5.0,1,0));f=mixf(m,math_(m,'MULTIPLY',gu,.72),f,(.012,.012,.013));L(m,f,p.inputs['Base Color'])
-    pf=rng(m,rau_(m,wp,.16,6,.58),.50,.60,0,nass);L(m,math_(m,'SUBTRACT',.78,math_(m,'MULTIPLY',pf,1.12)),p.inputs['Roughness']);bu=N(m,'ShaderNodeBump');bu.inputs['Distance'].default_value=.004;L(m,math_(m,'SUBTRACT',1.,pf),bu.inputs['Strength']);L(m,rau_(m,wp,55,4),bu.inputs['Height']);L(m,bu.outputs[0],p.inputs['Normal'])
+    pf=rng(m,rau_(m,wp,.035,5,.5),.44,.66,.05,nass);L(m,math_(m,'SUBTRACT',.78,math_(m,'MULTIPLY',pf,1.12)),p.inputs['Roughness']);bu=N(m,'ShaderNodeBump');bu.inputs['Distance'].default_value=.004;L(m,math_(m,'SUBTRACT',1.,pf),bu.inputs['Strength']);L(m,rau_(m,wp,55,4),bu.inputs['Height']);L(m,bu.outputs[0],p.inputs['Normal'])
     kasten('bahn',0,-LN/2+60,-.2,BR+15,LN,.2,m)
     # Markierungen: abgenutzte Farbe
-    q=mat('farbe',(.62,.61,.57),.55);vq,gq=ort_(q,1);o=next(z for z in nodes(q).nodes if z.type=='OUTPUT_MATERIAL');mx=N(q,'ShaderNodeMixShader');L(q,rng(q,rau_(q,vq,5.5,8,.72),.36,.50,0,1),mx.inputs[0]);tr=N(q,'ShaderNodeBsdfTransparent');L(q,tr.outputs[0],mx.inputs[1]);L(q,pr(q).outputs[0],mx.inputs[2]);L(q,mx.outputs[0],o.inputs[0]);L(q,mixf(q,rau_(q,vq,.8,5),(.40,.39,.36),(.74,.73,.69)),pr(q).inputs['Base Color'])
+    q=mat('farbe',(.62,.61,.57),.55);vq,gq=ort_(q,1);o=next(z for z in nodes(q).nodes if z.type=='OUTPUT_MATERIAL');mx=N(q,'ShaderNodeMixShader');L(q,rng(q,rau_(q,vq,7,8,.75),.30,.40,.25,1),mx.inputs[0]);tr=N(q,'ShaderNodeBsdfTransparent');L(q,tr.outputs[0],mx.inputs[1]);L(q,pr(q).outputs[0],mx.inputs[2]);L(q,mx.outputs[0],o.inputs[0]);L(q,mixf(q,rau_(q,vq,.8,5),(.50,.49,.46),(.70,.69,.65)),pr(q).inputs['Base Color'])
     def fl(x0,x1,y0,y1):me=bpy.data.meshes.new('f');me.from_pydata([(x0,y0,.004),(x1,y0,.004),(x1,y1,.004),(x0,y1,.004)],[],[(0,1,2,3)]);me.materials.append(q);ob('f',me)
     for i in range(46):fl(-.45,.45,-70-i*50-30,-70-i*50)
     for i in range(6):
@@ -223,7 +223,7 @@ def fluglage(d,f,A):
 def szene(k):
     t0,t1=ZE[k];U=lambda t:(t-t0)/(t1-t0);A=[];JE=[]
     if k in'GC':
-        s=welt(-2.0 if k=='G' else -1.7,1.6,.8,float(os.environ.get('BAZ',-20)));sw=bahn(k)
+        s=welt(float(os.environ.get('BEX',-1.5 if k=='G' else -1.3)),0,1.,float(os.environ.get('BAZ',180)),HD=os.environ.get('BHD','rural_winter_roadside'),tint=(.90,.98,1.16));sw=bahn(k)
         if k=='G':
             def aus(t,fr):q=ss(.35,1.75,t-t0);sw.outputs[0].default_value=mix(-2400,40,q**.35);sw.outputs[0].keyframe_insert('default_value',frame=fr)
             A.append(aus);A.append(Kam(lambda t:(Vector((0,20-3*U(t),4.6))+hand(t,.010),(0,-300,9.5),62,8,(0,-160,0),0)))
