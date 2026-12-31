@@ -82,8 +82,8 @@ for f in bl:
             if x>22:
                 for i,z in enumerate(('Sieh es,','bevor du','startest.')):txt(d,im,z,ft('fett',92),388+i*100+int(26*(1-u)),WEI,S(x+i*.16,x+.3+i*.16,t)*(1-S(y-.25,y,t)),1462)
             else:
-                yy_=782+int(26*(1-u));txt(d,im,s,ft('fett',88),yy_,WEI,q)
-                if c!=WEI:w=ft('fett',88).getlength(s)*S(x+.10,x+.55,t);w0=ft('fett',88).getlength(s);la=Image.new('L',im.size);ImageDraw.Draw(la).rounded_rectangle(((W-w0)/2,yy_+108,(W-w0)/2+max(9,w),yy_+117),4,fill=int(255*q));im.paste(c,(0,0),la)
+                yy_=770+int(26*(1-u));fo=ft('fett',96);w0=fo.getlength(s);x0=W-110-w0 if 'erst' in s else 110;txt(d,im,s,fo,yy_,WEI,q,x0)
+                if c!=WEI:w=w0*S(x+.10,x+.55,t);la=Image.new('L',im.size);ImageDraw.Draw(la).rounded_rectangle((x0,yy_+118,x0+max(9,w),yy_+128),4,fill=int(255*q));im.paste(c,(0,0),la)
     q=S(3.0,3.4,t)*(1-S(20.9,21.3,t));txt(d,im,'Beispielzonen, vereinfacht',ft('mittel',23),1004,(120,136,142),q*.95)
     q=S(21.9,22.3,t)*(1-S(24.7,25.,t));txt(d,im,'Hoverpoint im Browser, 31.12.2026 · Karte © OpenStreetMap · Geozonen BAZL/swisstopo, dipul (DFS/BMV)',ft('mittel',21),1005,(120,136,142),q*.95)
     if t>25.1:

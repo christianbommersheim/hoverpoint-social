@@ -2,7 +2,7 @@
 # python film.py tisch|innen0|innen1|innen2 BREITE SAMPLES ORDNER bilder       (Bilder: "12,40" oder "0:607", ohne passende Szene werden sie uebersprungen)
 import sys,os,time;HIER=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HIER)
 from welt import *
-from drohne import drohne
+from drohne import drohne,OBJEKTIV
 FPS=24;B=60/116.2;b=lambda x:x*B
 D0,D1=[b(6.),b(17.),b(29.)],[b(8.8),b(19.6),b(31.8)]      # Sturz hinein
 U0,U1=[b(13.),b(25.),b(41.)],[b(14.5),b(26.5),b(42.8)]    # wieder heraus
@@ -59,7 +59,7 @@ def tischkam(t):
     k=S(0,b(6),t);c=Vector((-1.05+.85*k,-2.45-1.20*k,.80+.92*k)) if t<b(9) else Vector((-.10+.05*(t-FL[max(1,welt(t))]),-3.62+.10*(t-FL[max(1,welt(t))]),1.72))
     z=Vector((-.20+.45*k,-.10,.26+.02*k)) if t<b(9) else Vector((.25,0,.28));return c+zitter(t),z,29
 LI0,LI1=b(28.0),b(30.0)      # Flug ins Objektiv, ab LI1 ist die Innenwelt durch das Objektiv zu sehen (linse.py bis b(33))
-def linse_ort(t):return tischdrohne(t)+.60*Vector((.004,-.2335,-.050))
+def linse_ort(t):return tischdrohne(t)+.60*Vector((-OBJEKTIV[0],-OBJEKTIV[1],OBJEKTIV[2]))
 def lage(t):
     "liefert Kamera, Ziel, Winkel, Drohnenort, Groesse, Tiefe e (0 Tisch, 1 innen), Abstand"
     n=welt(t);e=0.
@@ -274,7 +274,7 @@ if __name__=='__main__':
     DR,PR,GI=drohne();FW=fl('fuell',(0,0,0),(0,1,0),1,1,1,'#fff0dc') if INN else None
     if INN:
         # Aufheller fuer die Drohne, winzig wie sie selbst
-        FW.data.size=FW.data.size_y=.03;FW.data.energy=.0040
+        FW.data.size=FW.data.size_y=.03;FW.data.energy=.0026
     cam=D.cameras.new('c');CO=D.objects.new('c',cam);bpy.context.collection.objects.link(CO);sc.camera=CO;cam.sensor_fit='VERTICAL';cam.sensor_height=24;cam.dof.use_dof=True;cam.clip_start=.0008 if INN else .003;cam.clip_end=60
     def pose(t):
         n,C,Z,f,P,g,e,d=lage(t);TE.rotation_euler[2]=dreh(t) if not INN else dreh(min(t,U0[n]))
@@ -303,7 +303,7 @@ if __name__=='__main__':
     r=sc.render;r.engine='CYCLES'
     for o in D.objects:
         if o.type=='MESH' and o.name not in be_ and INN:o.cycles.use_motion_blur=False
-        elif o.type=='MESH':o.cycles.use_deform_motion=False;c=sc.cycles;c.samples=SPP;c.use_adaptive_sampling=True;c.adaptive_threshold=.06;c.use_denoising=True;c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=1;c.transparent_max_bounces=8;c.sample_clamp_indirect=4;c.caustics_reflective=False;c.caustics_refractive=False
+        elif o.type=='MESH':o.cycles.use_deform_motion=False;c=sc.cycles;c.samples=SPP;c.use_adaptive_sampling=True;c.adaptive_threshold=.09;c.use_denoising=True;c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=1;c.transparent_max_bounces=8;c.sample_clamp_indirect=4;c.caustics_reflective=False;c.caustics_refractive=False
     r.resolution_x=BR;r.resolution_y=round(BR/2.39/2)*2;r.use_motion_blur=True;r.motion_blur_shutter=.5;r.use_persistent_data=True;r.image_settings.file_format='PNG';r.image_settings.color_depth='16';r.image_settings.compression=30;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.45 if not INN else [.60,.30,.45][N]
     print('gebaut',round(time.time()-t00),'s,',len(bilder),'Bilder',flush=True);letzte=None
     for f in bilder:

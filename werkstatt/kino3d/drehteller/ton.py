@@ -41,6 +41,7 @@ put(whoosh(1.0),24.95-.95,.30);put(boom(40,3.2),25.15,.85,0,.5);put(glocke(392,2
 import librosa
 off=8.359-b(8)
 x=librosa.load(sys.argv[1],sr=SR,mono=False,offset=off,duration=D)[0];n=min(N,x.shape[1]);mu=np.zeros((2,N));mu[:,:n]=x[:,:n];mu*=.125/np.sqrt((mu**2).mean());du=1-.34*sum(np.exp(-((T-b((D0[n]+D1[n])/2)+.12)/.16)**2) for n in range(2));mu*=np.minimum(1,T/.05)*du*(1-.45*np.exp(-((T-b(28)+.10)/.12)**2))*(1-.55*ss(27.4,29.8,T))
+np.save('/tmp/fx.npy',fx.astype('f4'))
 x=np.tanh((mu+fx*.95)*1.05)*(1-ss(28.9,29.97,T));sf.write('/tmp/k.wav',x.T*.8,SR)
 L=lambda f:float([l for l in subprocess.run(f'ffmpeg -hide_banner -i {f} -af ebur128 -f null -',shell=True,capture_output=True,text=True).stderr.split('Summary')[1].splitlines() if 'I:' in l][0].split()[1])
 subprocess.run(f'ffmpeg -v error -y -i /tmp/k.wav -af "volume={-16-L("/tmp/k.wav")}dB,alimiter=limit=0.84:level=false" -ar 48000 /home/claude/teaser.wav',shell=True,check=True);print(D,'s',L('/home/claude/teaser.wav'),'LUFS','Effekte/Musik RMS',np.sqrt((fx**2).mean())/np.sqrt((mu**2).mean()))
