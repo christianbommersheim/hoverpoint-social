@@ -39,7 +39,7 @@ def mulde(cx,cy,rx,ry,tief=0):
       if len(o.data.polygons)/(len(o.data.vertices)/l)==l/2-1:vb=l
     if not vb:continue
     me=o.data.copy();n8=len(me.vertices);v=np.empty(n8*3,np.float32);me.vertices.foreach_get('co',v);v=v.reshape(-1,vb,3);M4=np.array(o.matrix_world,np.float32);w=v[:,0]@M4[:3,:3].T+M4[:3,3];k=((w[:,0]-cx)/rx)**2+((w[:,1]-cy)/ry)**2<1;v[k]=(0,0,-3) if not tief else v[k]*np.array((1,1,tief),np.float32);me.vertices.foreach_set('co',v.ravel());o.data=me
-mulde(-.02,-.01,.27,.20,.10);mulde(-.02,-.01,.30,.24,.35);mulde(.20,-.42,.26,.42,.22);mulde(.42,-.95,.26,.40,.45)
+mulde(-.015,.015,.215,.165,.03);mulde(-.015,.0,.25,.20,.16);mulde(-.01,-.02,.31,.28,.42);mulde(.00,-.36,.30,.36,.12);mulde(-.30,-.34,.36,.40,.15);mulde(.10,-.80,.40,.50,.18);mulde(.16,-.90,.24,.42,.30)
 # Blumen
 M['gelb']=leafmat('gelb','#E8BE22',.3);M['bl_w']=mat('bl_w','#EDEDE4',.7);M['bl_v']=leafmat('bl_v','#8E6AA8',.3)
 for i in range(520):
@@ -51,11 +51,25 @@ for i in range(520):
   if k==1:ball('bm',.0055,(x,y,h+.002),'gelb',None,1)
 exec(compile(teil('def hole(p,wurzel):','def szenen_pilot') if s_.index('def hole(')<s_.index('def szenen_pilot') and 'def rampe' not in teil('def hole(p,wurzel):','def szenen_pilot') else teil('def hole(p,wurzel):','def rampe('),'hole','exec'))
 if EI in'A':
-  kz,KL=hole('/home/claude/mh/kitz.blend','KITZ');kz.location=(0,0,.012)
+  kz,KL=hole('/home/claude/mh/kitz2.blend','KITZ');kz.location=(0,0,.010)
+  # Lager aus niedergedrücktem Gras, dazu wenige Halme über dem Rand
+  for mi,(mn,anz) in enumerate((('g1',1500),('g2',1100),('g3',520))):
+    vs=[];fs=[]
+    for _ in range(anz):
+      a=R.random()*6.283;q=R.uniform(.02,.62)**.8;x0,y0=math.cos(a)*q*.62,math.sin(a)*q*.62-.10;ri=a+1.57+R.gauss(0,.55);l=R.uniform(.10,.30);b=R.uniform(.0011,.0030);h0=R.uniform(.002,.022);bo=R.uniform(.004,.028) if R.random()<.86 else R.uniform(.03,.075);kr_=R.gauss(0,.7);x,y=x0,y0;k0=len(vs);TE=11
+      for j in range(TE):
+        u=j/(TE-1);w=b*(1-u*.9);nx,ny=-math.sin(ri),math.cos(ri);z=h0+bo*math.sin(math.pi*u);tw=R.gauss(0,.2)
+        vs+=[(x-nx*w,y-ny*w,z-w*tw),(x+nx*w,y+ny*w,z+w*tw)];x+=math.cos(ri)*l/(TE-1);y+=math.sin(ri)*l/(TE-1);ri+=kr_/(TE-1)
+        if j:fs.append((k0+2*j-2,k0+2*j-1,k0+2*j+1,k0+2*j))
+      if any(-.075<p[0]<.17 and -.23<p[1]<-.03 and p[2]>.020 for p in vs[k0:]) or any((p[0]/.20)**2+((p[1]-.03)/.12)**2<1 and p[2]>.03 for p in vs[k0:]):del vs[k0:];del fs[-(TE-1):]
+    me=bpy.data.meshes.new('lager');me.from_pydata(vs,[],fs);me.materials.append(M[mn]);o=bpy.data.objects.new('lager',me);bpy.context.scene.collection.objects.link(o)
+  # Sonnenfleck durch die Halme und Himmelsaufhellung von der Kameraseite
+  for n_,pos_,gr,en,fa in(('kz_sonne',(-.75,-.75,.95),.16,30,(1,.80,.55)),('kz_himmel',(.35,-1.0,1.35),1.1,10,(.86,.93,1))):
+    l_=bpy.data.lights.new(n_,'AREA');l_.size=gr;l_.energy=en;l_.color=fa;o=bpy.data.objects.new(n_,l_);bpy.context.scene.collection.objects.link(o);o.location=pos_;o.rotation_euler=(Vector((.0,-.05,.05))-Vector(pos_)).to_track_quat('-Z','Y').to_euler();o.visible_camera=False
 if EI in'EF':
   an_,AL=hole('/home/claude/mh/anna.blend','PILOT');an_.scale=(.95,)*3;an_.location=(0,0,0);an_.rotation_euler=(0,0,-.30);bpy.data.materials['p_screen'].node_tree.nodes['BILD'].image=bpy.data.images.load('/home/claude/b3/tex/scr_anna.png')
   mulde(0,-.02,.22,.20,.4)
-tr,TL=hole('/home/claude/mh/traktor.blend','TRAKTOR');tr.location=(-15.5,33,0) if EI in'AE' else (5.2,44,0);tr.rotation_euler=(0,0,-.42 if EI=='A' else .12)
+tr,TL=hole('/home/claude/mh/traktor.blend','TRAKTOR');tr.location=(-10.2,33,0) if EI=='A' else (-15.5,33,0) if EI=='E' else (5.2,44,0);tr.rotation_euler=(0,0,-.42 if EI=='A' else .12)
 exec(compile(teil('def weich(x)','HOV=Vector'),'w','exec'))
 def pos(t):return Vector((.25+.10*math.sin(t*.8),1.9+.08*math.sin(t*.6),1.95+.05*math.sin(t*1.2)))
 if EI=='D':
@@ -67,13 +81,13 @@ if EI=='D':
     for i,o in enumerate(PR):o.rotation_mode='XYZ';o.rotation_euler=(0,0,(1 if i%2 else -1)*(f*2.35+i));o.keyframe_insert('rotation_euler',frame=f)
   [lin(o) for o in[dr]+PR]
 d1=lambda *a:(lambda t:pos(t)+Vector(a));fe=lambda *a:(lambda t:Vector(a))
-KAM=dict(A=[[0,fe(.70,-1.42,.80),fe(.04,.0,.375),50,2.8],[4,fe(.52,-1.16,.70),fe(.04,.0,.345),50,2.8]],
+KAM=dict(A=[[0,fe(-.09,-.80,.50),fe(-.012,-.02,.095),42,5.6],[4,fe(.14,-1.12,.86),fe(-.06,.0,.40),42,4]],
  E=[[17.6,fe(.62,-2.15,1.42),fe(.02,-.10,1.36),44,2.8],[21,fe(.45,-1.95,1.42),fe(.02,-.10,1.36),44,2.8]],
  F=[[21,fe(.27,.02,1.72),fe(-.09,-.300,1.150),38,2.8],[24.4,fe(.045,-.143,1.585),fe(-.094,-.303,1.150),40,2.8]],
  D=[[8.3,fe(-.55,-.45,1.42),d1(.02,0,-.12),38,4],[12.8,fe(.10,-.50,1.50),d1(.02,0,-.10),38,4]])[EI]
-FOK={'A':lambda t:Vector((.15,-.075,.215)),'D':lambda t:pos(t),'E':lambda t:Vector((.02,-.16,1.52)),'F':lambda t:Vector((-.095,-.31,1.15))}
+FOK={'A':lambda t:Vector((.030,-.105,.055)),'D':lambda t:pos(t),'E':lambda t:Vector((.02,-.16,1.52)),'F':lambda t:Vector((-.095,-.31,1.15))}
 kt=teil('def kam(t):','lin(cam)').replace(').get(EI,lambda t:pos(t))',')');kt=kt[:kt.index('FOK=dict(')]+'FOK=FOK[EI]\n'+kt[kt.index('CAMS={}'):];exec(compile(kt,'kam','exec'));lin(cam)
-li=teil('# ---------- Licht','# ---------- Render').replace(".get(EI,.9)",".get('x',dict(A=2.3,D=1.2,E=2.0,F=2.0).get(EI,1.3))").replace("'d_led')","'d_led','t_licht')");exec(compile(li,'li','exec'))
+li=teil('# ---------- Licht','# ---------- Render').replace(".get(EI,.9)",".get('x',dict(A=3.3,D=1.2,E=2.0,F=2.0).get(EI,1.3))").replace("'d_led')","'d_led','t_licht')");exec(compile(li,'li','exec'))
 for o in TL:
   if o.name.startswith(('sw','dach_l')):
     pass
