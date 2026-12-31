@@ -1,0 +1,10 @@
+{
+ "art": "start",
+ "name": "teaser-vorschau",
+ "lauf": "schnitt1",
+ "aufgaben": 1,
+ "minuten": 40,
+ "ordner": "/home/claude/geo",
+ "befehl": "bash vorbereiten.sh && python3 gpu.py schnitt",
+ "umgebung": {"FPS": 12, "BREITE": 1280, "STRAHLEN": 64, "HOEHE": 720, "VORSCHAU": 1, "TISCH": "tisch2"}
+}
