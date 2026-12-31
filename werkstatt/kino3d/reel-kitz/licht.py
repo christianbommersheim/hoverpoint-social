@@ -6,7 +6,7 @@ so=Vector((math.cos(ZA)*math.cos(.14),math.sin(ZA)*math.cos(.14),math.sin(.14)))
 sl=bpy.data.lights.new('sonne','SUN');sl.energy=2.4;sl.color=(1,.70,.40);sl.angle=math.radians(1.2);o=bpy.data.objects.new('sonne',sl);C.objects.link(o);o.rotation_euler=(-so).to_track_quat('-Z','Y').to_euler()
 for n in('kz_sonne','kz_himmel','an_gegen','an_himmel'):
   o=bpy.data.objects.get(n)
-  if o:o.data.energy*=dict(kz_sonne=.10,kz_himmel=.22,an_gegen=.25,an_himmel=.30)[n]
+  if o:o.data.energy*=dict(kz_sonne=.75,kz_himmel=1.3,an_gegen=.8,an_himmel=.9)[n]
 # Traktor steht im Dunst
 for m in {m for o in TL if o.type=='MESH' for m in o.data.materials if m and m.node_tree}:
   t=m.node_tree;ou=next((n for n in t.nodes if n.type=='OUTPUT_MATERIAL'),None)

@@ -33,11 +33,11 @@ def r(a,b,n=1):
 r("/home/claude/b3/signal_m.py",HIER+"/signal_m.py");s=s.replace('/home/claude/b3/tex/',HIER+'/tex/')
 s=s.replace("s_[:s_.index('PLAN=dict(')]","s_[:s_.index('PLAN=dict(')].replace('/home/claude/b3/signal_kino.py','"+HIER+"/signal_kino.py')")
 # alte Landschaft weg: Gelände, Bäume, Büsche, Grasfliesen, Mulden, Blumen
-i=s.index("ge=teil('# ---------- Gelände'");j=s.index("exec(compile(teil('def hole(p,wurzel):'",i);s=s[:i]+"KZ=Vector((0,0,0));exec(open('wiese.py').read())\n"+s[j:]
+i=s.index("ge=teil('# ---------- Gelände'");j=s.index("exec(compile(teil('def hole(p,wurzel):'",i);s=s[:i]+"KZ=Vector((0,0,0))\n"+s[j:]
 s=s.replace("  if EI in'EFP':mulde(0,-.02,.22,.20,.4)\n","")
 # Kameras so drehen, dass nur der schöne Teil des Panoramas zu sehen ist
 r("D=[[TD,fe(-.62,-.45,1.10)","D=[[TD,fe(1.30,-.35,1.12)");r("[10.3,fe(-.30,-.55,1.38)","[10.3,fe(1.12,-.45,1.36)")
 r("H=[[28.2,fe(-.30,-.95,.44),fe(.10,.05,.27),38,3.2],[31.3,fe(-.14,-.62,.34),fe(.03,-.02,.135),40,4]]","H=[[28.2,fe(.24,-.98,.44),fe(.0,.05,.27),38,3.2],[31.3,fe(.12,-.66,.33),fe(.01,-.02,.135),42,4]]");r("'H':(.36,1.05,0)","'H':(-.22,1.10,0)")
-i=s.index("li=teil('# ---------- Licht'");j=s.index("if 'SCHIRM' in globals()",i);s=s[:i]+"exec(open('licht.py').read())\n"+s[j:]
+i=s.index("li=teil('# ---------- Licht'");j=s.index("if 'SCHIRM' in globals()",i);s=s[:i]+"print('Szene %.0f s'%(__import__('time').time()-t_start),flush=True);exec(open('wiese.py').read());exec(open('licht.py').read())\n"+s[j:]
 i=s.index("END=F1;i=q_.index('# ---------- Render')");s=s[:i]+"exec(open('rechnen.py').read())\n"
 exec(compile(s,'kitz_film','exec'))
