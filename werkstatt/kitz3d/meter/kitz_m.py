@@ -67,9 +67,9 @@ if EI in'A':
   for n_,pos_,gr,en,fa in(('kz_sonne',(-.75,-.75,.95),.16,30,(1,.80,.55)),('kz_himmel',(.35,-1.0,1.35),1.1,10,(.86,.93,1))):
     l_=bpy.data.lights.new(n_,'AREA');l_.size=gr;l_.energy=en;l_.color=fa;o=bpy.data.objects.new(n_,l_);bpy.context.scene.collection.objects.link(o);o.location=pos_;o.rotation_euler=(Vector((.0,-.05,.05))-Vector(pos_)).to_track_quat('-Z','Y').to_euler();o.visible_camera=False
 if EI in'EF':
-  an_,AL=hole('/home/claude/mh/anna_neu.blend','PILOT');an_.scale=(.95,)*3;an_.location=(0,0,0);an_.rotation_euler=(0,0,-.30);bpy.data.materials['p_screen'].node_tree.nodes['BILD'].image=bpy.data.images.load('/home/claude/b3/tex/scr_anna.png')
+  an_,AL=hole('/home/claude/mh/anna_neu.blend','PILOT');an_.scale=(.95,)*3;an_.location=(0,0,0);an_.rotation_euler=(0,0,(math.pi-.62) if EI=='E' else -.30);bpy.data.materials['p_screen'].node_tree.nodes['BILD'].image=bpy.data.images.load('/home/claude/b3/tex/scr_anna.png')
   mulde(0,-.02,.22,.20,.4)
-  for n_,pos_,gr,en,fa in(('an_gegen',(-1.35,-1.55,1.35),.9,(16 if EI=='E' else 5),(1,.80,.60)),('an_himmel',(.9,-1.5,2.3),1.4,(9 if EI=='E' else 6),(.84,.92,1))):
+  for n_,pos_,gr,en,fa in(('an_gegen',(-1.35,-1.55,1.35),.9,(2 if EI=='E' else 5),(1,.80,.60)),('an_himmel',(.9,-1.5,2.3),1.4,(5 if EI=='E' else 6),(.84,.92,1))):
     l_=bpy.data.lights.new(n_,'AREA');l_.size=gr;l_.energy=en;l_.color=fa;o=bpy.data.objects.new(n_,l_);bpy.context.scene.collection.objects.link(o);o.location=pos_;o.rotation_euler=(Vector((0,-.1,1.42))-Vector(pos_)).to_track_quat('-Z','Y').to_euler();o.visible_camera=False
 tr,TL=hole('/home/claude/mh/traktor.blend','TRAKTOR');tr.location=(-10.2,33,0) if EI=='A' else (-15.5,33,0) if EI=='E' else (5.2,44,0);tr.rotation_euler=(0,0,-.42 if EI=='A' else .12)
 exec(compile(teil('def weich(x)','HOV=Vector'),'w','exec'))
@@ -84,10 +84,10 @@ if EI=='D':
   [lin(o) for o in[dr]+PR]
 d1=lambda *a:(lambda t:pos(t)+Vector(a));fe=lambda *a:(lambda t:Vector(a))
 KAM=dict(A=[[0,fe(-.09,-.80,.50),fe(-.012,-.02,.095),42,5.6],[4,fe(.14,-1.12,.86),fe(-.06,.0,.40),42,4]],
- E=[[17.6,fe(.62,-1.95,1.42),fe(.02,-.10,1.34),44,2.8],[21,fe(.34,-1.22,1.45),fe(.0,-.12,1.405),50,4]],
+ E=[[17.6,fe(.70,-2.15,1.12),fe(.05,.0,1.34),48,2.2],[21,fe(.52,-1.42,1.46),fe(.085,.02,1.36),48,2.8]],
  F=[[21,fe(.27,.02,1.72),fe(-.09,-.300,1.150),38,2.8],[24.4,fe(.045,-.143,1.585),fe(-.094,-.303,1.150),40,2.8]],
  D=[[8.3,fe(-.55,-.45,1.42),d1(.02,0,-.12),38,4],[12.8,fe(.10,-.50,1.50),d1(.02,0,-.10),38,4]])[EI]
-FOK={'A':lambda t:Vector((.030,-.105,.055)),'D':lambda t:pos(t),'E':lambda t:Vector((.02,-.16,1.52)),'F':lambda t:Vector((-.095,-.31,1.15))}
+FOK={'A':lambda t:Vector((.030,-.105,.055)),'D':lambda t:pos(t),'E':lambda t:Vector((.03,-.12,1.35)),'F':lambda t:Vector((-.095,-.31,1.15))}
 kt=teil('def kam(t):','lin(cam)').replace(').get(EI,lambda t:pos(t))',')');kt=kt[:kt.index('FOK=dict(')]+'FOK=FOK[EI]\n'+kt[kt.index('CAMS={}'):];exec(compile(kt,'kam','exec'));lin(cam)
 li=teil('# ---------- Licht','# ---------- Render').replace(".get(EI,.9)",".get('x',dict(A=3.3,D=1.2,E=2.0,F=2.0).get(EI,1.3))").replace("'d_led')","'d_led','t_licht')");exec(compile(li,'li','exec'))
 for o in TL:

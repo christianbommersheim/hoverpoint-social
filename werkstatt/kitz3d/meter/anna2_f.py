@@ -27,7 +27,7 @@ for _ in range(14):
   for v,c in n_.items():v.co=c
 bm.to_mesh(WE.data);bm.free()
 # ---------- Jacke
-bm=bmesh.new();bm.from_mesh(J.data);bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<1.13 and not any((lambda a,b,c:(c-(a+(b-a)*max(0,min(1,(c-a).dot(b-a)/(b-a).length_squared)))).length)(ell[s],hz[s],v.co)<.085 for s in 'LR')],context='VERTS');bm.to_mesh(J.data);bm.free()
+bm=bmesh.new();bm.from_mesh(J.data);bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<1.13 and abs(v.co.x)<.215 and not any((lambda a,b,c:(c-(a+(b-a)*max(0,min(1,(c-a).dot(b-a)/(b-a).length_squared)))).length)(ell[s],hz[s],v.co)<.085 for s in 'LR')],context='VERTS');bm.to_mesh(J.data);bm.free()
 schnitt(J,Vector((0,-.02,1.496)),Vector((0,-.35,1)),lambda x:abs(mitte(x).x)<.105)
 for s in 'LR':
   d=(hz[s]-ell[s]).normalized();schnitt(J,hz[s]-d*.012,d,lambda x,s=s:(mitte(x)-hz[s]).length<.14 and (mitte(x)-hz[s]-d*(mitte(x)-hz[s]).dot(d)).length<.062)
@@ -64,11 +64,11 @@ def tausch(alt,neu_):
     if o.type in('MESH','CURVE'):
       for i,m in enumerate(o.data.materials):
         if m is alt:o.data.materials[i]=neu_
-for k,m in dict(jacke=stoffmat('s_jacke',(.062,.074,.036),(.085,.098,.052),.82,700),jd=stoffmat('s_jd',(.036,.044,.022),(.046,.055,.030),.85,500),hose=stoffmat('s_hose',(.036,.048,.070),(.060,.076,.102),.88,900,1.2),weste=stoffmat('s_weste',(.90,.135,.010),(.93,.175,.018),.62,1000,.8,.16,.1),kappe=stoffmat('s_kappe',(.030,.046,.070),(.050,.070,.100),.9,1100,.25),kante=stoffmat('s_kante',(.62,.085,.008),(.68,.10,.01),.75,500,.1)).items():
+for k,m in dict(jacke=stoffmat('s_jacke',(.062,.074,.036),(.085,.098,.052),.82,700),jd=stoffmat('s_jd',(.036,.044,.022),(.046,.055,.030),.85,500),hose=stoffmat('s_hose',(.040,.037,.029),(.075,.069,.054),.92,900,2.4),weste=stoffmat('s_weste',(.70,.095,.010),(.92,.165,.018),.66,1000,1.1,.16,.1),kappe=stoffmat('s_kappe',(.026,.028,.027),(.060,.062,.058),.95,1100,.7),kante=stoffmat('s_kante',(.62,.085,.008),(.68,.10,.01),.75,500,.1)).items():
   if k in Mt:tausch(Mt[k],m)
   Mt[k]=m
-m,t,p=nt('s_reflex');Mt['reflex']=m;p.inputs['Base Color'].default_value=(.52,.54,.55,1);p.inputs['Metallic'].default_value=.08;p.inputs['Roughness'].default_value=.50
-tc=t.nodes.new('ShaderNodeTexCoord');vo=t.nodes.new('ShaderNodeTexVoronoi');vo.inputs['Scale'].default_value=420;vo.feature='DISTANCE_TO_EDGE';t.links.new(tc.outputs['Object'],vo.inputs['Vector']);b=t.nodes.new('ShaderNodeBump');b.inputs['Distance'].default_value=.0003;b.inputs['Strength'].default_value=.5;t.links.new(vo.outputs[0],b.inputs['Height']);n_=t.nodes.new('ShaderNodeTexNoise');n_.inputs['Scale'].default_value=45;n_.inputs['Distortion'].default_value=1.5;t.links.new(tc.outputs['Object'],n_.inputs['Vector']);b2=t.nodes.new('ShaderNodeBump');b2.inputs['Distance'].default_value=.004;b2.inputs['Strength'].default_value=.14;t.links.new(n_.outputs[0],b2.inputs['Height']);t.links.new(b2.outputs[0],b.inputs['Normal']);t.links.new(b.outputs[0],p.inputs['Normal'])
+m,t,p=nt('s_reflex');Mt['reflex']=m;p.inputs['Base Color'].default_value=(.40,.415,.41,1);p.inputs['Metallic'].default_value=.08;p.inputs['Roughness'].default_value=.50
+tc=t.nodes.new('ShaderNodeTexCoord');vo=t.nodes.new('ShaderNodeTexVoronoi');vo.inputs['Scale'].default_value=420;vo.feature='DISTANCE_TO_EDGE';t.links.new(tc.outputs['Object'],vo.inputs['Vector']);b=t.nodes.new('ShaderNodeBump');b.inputs['Distance'].default_value=.0003;b.inputs['Strength'].default_value=.5;t.links.new(vo.outputs[0],b.inputs['Height']);n_=t.nodes.new('ShaderNodeTexNoise');n_.inputs['Scale'].default_value=45;n_.inputs['Distortion'].default_value=1.5;t.links.new(tc.outputs['Object'],n_.inputs['Vector']);b2=t.nodes.new('ShaderNodeBump');b2.inputs['Distance'].default_value=.004;b2.inputs['Strength'].default_value=.34;t.links.new(n_.outputs[0],b2.inputs['Height']);t.links.new(b2.outputs[0],b.inputs['Normal']);t.links.new(b.outputs[0],p.inputs['Normal'])
 # ---------- Weste: Streifen als eigener, aufgenähter Stoff
 setm(WE,'weste');at=[WE.data.attributes['r'+k] for k in 'xyz'];RU_=[Vector((at[0].data[i].value,at[1].data[i].value,at[2].data[i].value)) for i in range(len(WE.data.vertices))]
 def ausschnitt(n,fns,hoch,m):
@@ -132,7 +132,7 @@ fs=[(j*NA_+i,j*NA_+(i+1)%NA_,(j+1)*NA_+(i+1)%NA_,(j+1)*NA_+i) for j in range(NE)
 ka=neu('Kappe',vs,fs,'kappe');mod(ka,'SOLIDIFY',thickness=.0018,offset=1);mod(ka,'SUBSURF',levels=1,render_levels=1)
 def naht(P,r=.0005,m='jd',n='Naht'):
   cu=D.curves.new(n,'CURVE');cu.dimensions='3D';cu.bevel_depth=r;sp=cu.splines.new('POLY');sp.points.add(len(P)-1);[setattr(sp.points[i],'co',(*q,1)) for i,q in enumerate(P)];o=D.objects.new(n,cu);S.collection.objects.link(o);cu.materials.append(Mt[m]);return o
-Mt['faden']=mat('s_faden','#4A5D74',.8)
+Mt['faden']=mat('s_faden','#5A5C58',.8)
 def aussen(a,e,h):p=hut(a,e);q=(p-mi_).normalized();return wk(p+q*h)
 for g in range(6):
   a0=math.radians(-90+60*g)
@@ -178,11 +178,12 @@ for _ in range(30000):
     if lq.z>zr(math.atan2(lq.y-mi_.y,lq.x))-.002:w=an_haut(w,.0009)
     P.append(w)
   P[-1]=wk(zi);STR.append(P)
-for _ in range(15000):  # Zopf
-  a=R.random()*6.283;q=math.sqrt(R.random());L=R.uniform(.19,.30);sx,sz=math.cos(a)*q,math.sin(a)*q;kr=R.gauss(0,.005);P=[];gr=R.gauss(0,1);z0=wk(ZO)
-  for j in range(14):
-    u=j/13;di=.0085+.016*math.sin(min(1,u*1.6)*math.pi/2)*(1-.60*u*u);we=.006*math.sin(u*5+gr*.3)*u
-    P.append(z0+Vector((sx*di+kr*math.sin(u*6+a)*u+we,.006+.045*math.sin(min(1,u*2.2)*math.pi/2)-.028*u*u+sz*di*.8,.010*math.sin(min(1,u*3.2)*math.pi)-L*max(0,u-.05)**1.1+sz*di*.3)))
+BU=[(R.gauss(0,1),R.gauss(0,1),R.uniform(.72,1.12),R.random()*6.28,R.uniform(.5,1.4)) for _ in range(46)]
+for _ in range(17000):  # Zopf aus Büscheln, die nach unten auseinanderlaufen
+  b=BU[int(R.random()*46)];a=R.random()*6.283;q=math.sqrt(R.random());L=.27*b[2]*R.uniform(.80,1.03);sx,sz=math.cos(a)*q,math.sin(a)*q;wild=R.gauss(0,1)*(3.2 if R.random()<.06 else 1);P=[];z0=wk(ZO)
+  for j in range(16):
+    u=j/15;au_=u**1.5;ei=.0070*(1-.55*u);bx=b[0]*(.0045+.0135*au_);by=b[1]*(.0035+.0100*au_);we=.0055*math.sin(u*7*b[4]+b[3])*u
+    P.append(z0+Vector((bx+sx*ei+we+wild*.0035*au_+.010*u*u,.006+.040*math.sin(min(1,u*2.4)*math.pi/2)-.022*u*u+by+sz*ei+.6*we,.008*math.sin(min(1,u*3.2)*math.pi)-L*max(0,u-.05)**1.08+wild*.002*u)))
   STR.append(P)
 haare('Haar',STR,.000048,.000022,HM)
 LS=[]
@@ -200,6 +201,26 @@ for x in(1,-1):  # Schläfensträhnen vor dem Ohr
       LS.append(P)
 haare('LoseHaare',LS,.000042,.000016,HM)
 bpy.ops.mesh.primitive_torus_add(major_radius=.0105,minor_radius=.0042,location=wk(ZO+Vector((0,.008,0))),rotation=(math.radians(80),0,0));setm(C.object,'gurt').name='Haargummi'
+# Arbeitshandschuhe: Strick mit beschichteter Handfläche (Kitze fasst man nie mit bloßen Händen an)
+gm,gt,gp_=nt('s_handschuh');tc=gt.nodes.new('ShaderNodeTexCoord');wv=gt.nodes.new('ShaderNodeTexWave');wv.inputs['Scale'].default_value=210;wv.inputs['Distortion'].default_value=1.2;gt.links.new(tc.outputs['Object'],wv.inputs['Vector']);gb=gt.nodes.new('ShaderNodeBump');gb.inputs['Distance'].default_value=.0006;gb.inputs['Strength'].default_value=.8;gt.links.new(wv.outputs['Fac'],gb.inputs['Height']);gt.links.new(gb.outputs[0],gp_.inputs['Normal']);gf=gt.nodes.new('ShaderNodeTexNoise');gf.inputs['Scale'].default_value=34;gf.inputs['Detail'].default_value=8;gt.links.new(tc.outputs['Object'],gf.inputs['Vector']);gr_=gt.nodes.new('ShaderNodeValToRGB');gr_.color_ramp.elements[0].position=.38;gr_.color_ramp.elements[0].color=(.12,.095,.055,1);gr_.color_ramp.elements[1].position=.60;gr_.color_ramp.elements[1].color=(.36,.33,.26,1);gt.links.new(gf.outputs[0],gr_.inputs[0]);gt.links.new(gr_.outputs[0],gp_.inputs['Base Color']);gp_.inputs['Roughness'].default_value=.95;gp_.inputs['Sheen Weight'].default_value=.4
+K.data.materials.append(gm);gi=len(K.data.materials)-1;gv=set()
+for p_ in K.data.polygons:
+  for s in 'LR':
+    d=(hz[s]-ell[s]).normalized();q=p_.center-hz[s]
+    if q.length<.24 and q.dot(d)>-.045 and p_.center.y<-.12:p_.material_index=gi;gv|=set(p_.vertices)
+bm=bmesh.new();bm.from_mesh(K.data);bm.verts.ensure_lookup_table();bm.normal_update()
+G__=[bm.verts[i] for i in gv]
+for v in G__:v.co+=v.normal*(.0021+.0011*noise.noise(v.co*85))
+bm.to_mesh(K.data);bm.free()
+# Aufdruck auf dem Rücken
+C.view_layer.update();bw2=BVHTree.FromObject(WE,C.evaluated_depsgraph_get())
+for tx,z0,gr__ in(('KITZ',1.330,.046),('RETTUNG',1.293,.0295)):
+  cu=D.curves.new('Druck','FONT');cu.body=tx;cu.size=gr__;cu.align_x='CENTER';cu.offset=.0007;ob_=D.objects.new('Druck',cu);S.collection.objects.link(ob_);C.view_layer.update();me=D.meshes.new_from_object(ob_.evaluated_get(C.evaluated_depsgraph_get()));D.objects.remove(ob_)
+  bm=bmesh.new();bm.from_mesh(me);bmesh.ops.triangulate(bm,faces=bm.faces)
+  for _ in range(5):bmesh.ops.subdivide_edges(bm,edges=[e for e in bm.edges if e.calc_length()>.006],cuts=1);bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>3])
+  for v in bm.verts:
+    h=bw2.ray_cast(Vector((-v.co.x,1,z0+v.co.y)),Vector((0,-1,0)))[0];v.co=(h+Vector((0,.0016,0))) if h else Vector((-v.co.x,.12,z0+v.co.y))
+  bm.to_mesh(me);bm.free();o=D.objects.new('Druck',me);S.collection.objects.link(o);setm(o,'gurt')
 # Haut unter der Kleidung verstecken
 K.data.materials.append(Mt['jacke']);nk_=len(K.data.materials)-1
 for p_ in K.data.polygons:
