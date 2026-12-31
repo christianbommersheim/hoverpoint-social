@@ -1,0 +1,13 @@
+# Teaser „Drehteller“ (31.12.2026)
+30 s, 1920×1080 mit Kinobalken (2,39:1), 24 Bilder/s, Musik „Hoverpoint 2027 B Weitblick“, keine Stimme. Gedacht als Einstieg für Präsentationen. Vorbild für Tempo und Übergänge: Rückblick-Reel von keanu.visuals (eigene Idee, eigene Bilder).
+
+**Der Trick:** Die Miniatur auf dem Tisch und die Welt im Inneren benutzen dieselben Höhenfunktionen, Bäume und Bauten (`film.py`: h0/h1/h2, bau0/1/2). `lage(t)` liefert einen einzigen Kameraweg, dessen Abstand logarithmisch schrumpft. Im Umschaltbereich (`anteil(t)`) werden beide Fassungen gerechnet und überblendet, darüber liegt die Wolkenschicht aus `schnitt.py`.
+
+1. Einmalig: `python3 -m venv --system-site-packages /home/claude/bv` und dort `pip install bpy opencv-python-headless` (Blender 5.3, läuft ohne Grafikkarte).
+2. `python3 tafeln.py` (Matte und Leuchttafeln). `karte.png` ist ein echter Bildschirm von web.hoverpoint.info/geozonen (31.12.2026).
+3. Probe: `./kontakt.sh 640 12 ORDNER 55,130,300,430,590`. Film: `./alles.sh ORDNER` (rund 4 Stunden auf 2 Kernen, vorhandene Bilder werden übersprungen).
+4. `schnitt.py ORDNER AUSGABE 0:720` (Titel, Wolken, Korn, End-Bild; Schriften `fett.ttf`/`mittel.ttf` aus @fontsource-variable/archivo erzeugen), dann `ton.py MUSIK.mp3` und ffmpeg.
+
+Zeitachse in Schlägen (116,2 BPM): Sturz bei 6/17/29, heraus bei 13/25/41, Handy ab 42,8, End-Bild ab 48,5. Die Drohne bleibt an Flughafen und Küste nachweislich außerhalb der Zone.
+
+**Flug durch das Objektiv** (Wunsch Christian, 31.12., 01:12): Bei Schlag 28 schnellt die Drohne herum, die Kamera fliegt in ihre Linse. `linse.py` rechnet das Innere mit durchsichtigem Hintergrund, `objektiv()` in `schnitt.py` setzt die Innenwelt ins Sensorfenster, das mitwächst, bis es das Bild füllt (Schlag 30 bis 33). Lässt sich mit jeder Szene als Ziel wiederverwenden.
