@@ -1,0 +1,39 @@
+{
+ "laeufe": [
+  {
+   "name": "render-gpu-rdz5h",
+   "start": "2026-12-31T15:25:37.261131Z",
+   "ende": null,
+   "fertig": 0,
+   "laeuft": 1,
+   "fehler": 0,
+   "aufgaben": 1
+  },
+  {
+   "name": "render-gpu-k65mq",
+   "start": "2026-12-31T15:11:52.055147Z",
+   "ende": null,
+   "fertig": 0,
+   "laeuft": 3,
+   "fehler": 0,
+   "aufgaben": 9
+  },
+  {
+   "name": "render-gpu-c429h",
+   "start": "2026-12-31T14:45:39.886071Z",
+   "ende": "2026-12-31T14:47:43.870194Z",
+   "fertig": 1,
+   "laeuft": 0,
+   "fehler": 0,
+   "aufgaben": 1
+  }
+ ],
+ "dateien": [
+  "f0072.jpg",
+  "f0078.jpg",
+  "f0084.jpg",
+  "f0090.jpg",
+  "f0096.jpg"
+ ],
+ "bilder": 5
+}
