@@ -10,12 +10,24 @@ def vorlagen():
     if not os.path.exists(m):subprocess.run([sys.executable,HIER+'/hol.py',a,n,r],cwd='/home/claude/ph',check=True);open(m,'w').write('1')
 def himmel_putzen():
   # Stromleitungen aus dem Himmel nehmen: oberhalb der Bäume weichzeichnen, Sonne und Horizont bleiben
-  z='/home/claude/ph/spruit_sunrise/sauber.hdr'
+  z='/home/claude/ph/spruit_sunrise/sauber2.hdr'
   if os.path.exists(z):return
   import cv2,numpy as np
   i=cv2.imread('/home/claude/ph/spruit_sunrise/spruit_sunrise.hdr',-1).astype(np.float32);H,W=i.shape[:2];k=W/16384;u0,u1=int(.44*W),int(.84*W);t=int(.462*H);g=np.log1p(i[:t,u0:u1]);kl=cv2.resize(g,None,fx=1/16/k,fy=1/16/k,interpolation=cv2.INTER_AREA);kl=cv2.medianBlur(kl,5);kl=cv2.GaussianBlur(kl,(0,0),4);b=np.expm1(cv2.resize(kl,(g.shape[1],g.shape[0]),interpolation=cv2.INTER_CUBIC))
   u=np.linspace(.44,.84,u1-u0);gr=np.interp(u,[.44,.50,.555,.575,.620,.638,.665,.685,.70,.79,.84],[.36,.36,.375,.405,.405,.450,.451,.451,.453,.453,.42])*H   # Grenze je Richtung, knapp über den Baumkronen
-  y=np.arange(t)[:,None];m=np.clip((gr[None]-y)/(.004*H),0,1)[...,None].astype(np.float32);m*=np.clip(np.minimum((u-.44)/.01,(.84-u)/.01),0,1)[None,:,None].astype(np.float32);i[:t,u0:u1]=i[:t,u0:u1]*(1-m)+b*m;cv2.imwrite(z,i);print('Himmel geputzt',i.shape,flush=True)
+  y=np.arange(t)[:,None];m=np.clip((gr[None]-y)/(.004*H),0,1)[...,None].astype(np.float32);m*=np.clip(np.minimum((u-.44)/.01,(.84-u)/.01),0,1)[None,:,None].astype(np.float32);i[:t,u0:u1]=i[:t,u0:u1]*(1-m)+b*m;
+  # Rest: dünne dunkle Linien (Leitungen) und ferne Masten durch Schließen entfernen, dicke Baumkronen bleiben
+  def zu(u_a,u_b,y_a,y_b,kw,kh,fu,fy,bl):
+    X0,X1,Y0,Y1=int(u_a*W),int(u_b*W),int(y_a*H),int(y_b*H);q=np.log1p(i[Y0:Y1,X0:X1]);e=lambda v:max(1,int(v*k*4)|1)
+    c=cv2.morphologyEx(q,cv2.MORPH_CLOSE,np.ones((e(kh),e(kw)),np.uint8));c=cv2.GaussianBlur(c,(0,0),bl*k*4)
+    if c.ndim==2:c=c[...,None]
+    h,w=q.shape[:2];mx=np.clip(np.minimum(np.arange(w),w-1-np.arange(w))/(fu*k*4),0,1);my=np.clip(np.minimum(np.arange(h),h-1-np.arange(h))/(fy*k*4),0,1);m=(my[:,None]*mx[None])[...,None].astype(np.float32);i[Y0:Y1,X0:X1]=np.expm1(q*(1-m)+c*m)
+  for u_,ya,yb,br in((.5793,.458,.4775,.0065),(.594,.460,.503,.0065),(.6092,.464,.503,.0065),(.4545,.425,.4535,.002)):zu(u_-br,u_+br,ya,yb,27 if br>.003 else 9,1,7 if br>.003 else 2,3,2)
+  # Leitungen im ganzen Himmelsstück bis knapp über die Baumkronen
+  X0,X1,Y0,Y1=int(.565*W),int(.79*W),int(.375*H),int(.487*H);q=np.log1p(i[Y0:Y1,X0:X1]);e=lambda v:int(v*k*4)|1;c=cv2.morphologyEx(q,cv2.MORPH_CLOSE,np.ones((e(13),1),np.uint8));c=cv2.GaussianBlur(c,(0,0),3*k*4);u=np.linspace(.565,.79,X1-X0)
+  g2=np.interp(u,[.565,.568,.574,.576,.580,.583,.602,.612,.616,.627,.631,.634,.637,.643,.650,.6615,.6632,.669,.676,.6785,.686,.690,.697,.701,.705,.712,.730,.741,.748,.757,.764,.7685,.776,.783,.790],[.457,.459,.463,.469,.474,.482,.482,.478,.4735,.4725,.470,.4655,.470,.474,.474,.473,.459,.4545,.4545,.472,.466,.465,.464,.458,.463,.464,.467,.463,.4595,.462,.470,.466,.469,.464,.464])*H-Y0+.0007*H
+  y=np.arange(Y1-Y0)[:,None];m=np.clip((g2[None]-y)/(.002*H),0,1)*np.clip(y/(.01*H),0,1)*np.clip(np.minimum((u-.565)/.004,(.79-u)/.006),0,1)[None];m=m[...,None].astype(np.float32);i[Y0:Y1,X0:X1]=np.expm1(q*(1-m)+c*m)
+  cv2.imwrite(z,i);print('Himmel geputzt',i.shape,flush=True)
 if __name__=='__main__' and 'EINST' not in os.environ:
   vorlagen();himmel_putzen();A=sys.argv[1];Zi=os.environ.get('ZIEL','/tmp/film');os.makedirs(Zi,exist_ok=True)
   if A=='schnitt':

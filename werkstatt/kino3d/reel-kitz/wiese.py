@@ -39,6 +39,11 @@ for i in range(int(3.1416*NR*NR*150)):
   elif u<.955:setze(RW.choice(MITT),x,y,RW.uniform(.16,.34)*(.75+.5*fl)*max(.35,s_k),wi)
   else:setze(RW.choice(KRAUT),x,y,RW.uniform(.10,.26)*max(.4,s_k),wi,.06)
   n+=1
+if EI=='Z':   # niedriges Gras im Vordergrund, damit kein nackter Boden zu sehen ist
+  for i in range(5200):
+    x,y=RW.uniform(-1.2,2.9),RW.uniform(-3.4,.75);s_k=senke(x,y)
+    if s_k<=.02 or s_k>=.9:continue
+    setze(RW.choice(MITT if RW.random()<.93 else KRAUT),x,y,RW.uniform(.07,.19),wi,.2);n+=1
 # Kacheln 2 x 2 m
 KA=[]
 for k in range(5):
