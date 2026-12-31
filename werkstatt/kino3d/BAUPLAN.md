@@ -1,4 +1,6 @@
 # Bauplan: 3D-Reels in Kinoqualität (30.12.2026)
+> **31.12.2026: Rendern auf der Grafikkarte und mehr Realismus:** zuerst `gpu-render/LIESMICH.md` lesen.
+
 Für jeden Chat, der für Hoverpoint 3D-Reels oder Drohnie-Filme rendert. Christian findet die Reels aus dem Chat „3D aus Code“ deutlich besser als die übrigen 3D-Reels und möchte, dass andere Chats dieses Niveau erreichen. Vergleich mit gleicher Figur und gleicher Kamera: `filmbild/vergleich.jpg` (links bisher, rechts neu).
 
 ## Zuerst: Was bleibt, wie es ist
