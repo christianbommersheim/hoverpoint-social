@@ -1,0 +1,13 @@
+{
+ "art": "start",
+ "name": "landebahn",
+ "lauf": "schnitt",
+ "aufgaben": 1,
+ "minuten": 15,
+ "ordner": "/home/claude/landebahn",
+ "befehl": "bash holen.sh; python3 lb.py schnitt",
+ "umgebung": {
+  "W": 1080,
+  "SP": 192
+ }
+}
