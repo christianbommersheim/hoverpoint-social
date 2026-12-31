@@ -22,9 +22,9 @@ Christian zu den ersten Fassungen: „noch so nichtssagend, da muss auch die App
 ## Action-Fassung, 61 s (31.12.)
 Christian: „Mehr Landschaft, mehr Action, mehr 3D“. Zwei neue Szenen auf vorhandenen Welten, eigene Zeitachse ab 0, eingeschaltet über `SZENE`:
 - `SZENE=jagd` (Welt 2): Verfolgungsflug durch den Bergwald, über den Grat, Sturzflug, Steigflug. Bilder 0 bis 48 sind der Auftakt, 48 bis 179 der Höhepunkt.
-- `SZENE=sturm` (Welt 1): bewegter Seegang, Böen bei 2,15 und 4,6 s, Blitze, drehendes Leuchtfeuer. Regen kommt erst in `szenen_schnitt.py` dazu.
+- `SZENE=sturm` (Welt 1): bewegter Seegang, Böen bei 2,15 und 4,6 s, Blitze, drehendes Leuchtfeuer. Regen und Wolkenfetzen kommen erst in `szenen_schnitt.py` dazu. Die Drohne steigt aus der Gischt bis weit über Leuchtturm und Zone, bevor „Und der Wind da oben?“ erscheint (Christian, 31.12.: Text und Flughöhe müssen zusammenpassen).
 - Weg je Szene: Punktliste `PK` in `film.py` (x, y, Höhe über Grund). Neue Actionszene = neue Punktliste.
 1. `./szenen.sh BILD2` (330 Bilder, 960 px, 10 Samples, rund 20 bis 25 s je Bild, gut 2 Stunden).
-2. `szenen_schnitt.py BILD2 REIN2 sturm 0:151` und `… jagd 0:180`. `REIN2` muss `rein2` heißen und neben `REIN` liegen.
+2. `szenen_schnitt.py BILD2 REIN2 sturm 0:150` und `… jagd 0:180`. `REIN2` muss `rein2` heißen und neben `REIN` liegen.
 3. `appfilm.py` wie oben, baut jetzt diese Fassung. Die 49-s-Fassung steht im Stand b8f9d72. `/tmp/af` vorher leeren.
 Blitze: höchstens zwei Aufhellungen je Sekunde, so lassen (Lichtempfindlichkeit, Präsentationen).

@@ -97,7 +97,7 @@ SZENE=os.environ.get('SZENE')
 if SZENE:
     LEN={'jagd':7.5,'sturm':7.0}[SZENE];SN={'jagd':2,'sturm':1}[SZENE];ENDE=LEN;MID=[.4]*3;FL=[0,99,99] if SN==0 else [0,-1,99] if SN==1 else [0,-2,-1];D0=[-9]*3;D1=[-8]*3;U0=[99]*3;U1=[100]*3
     PK={'jagd':[(-.98,-1.02,.055),(-.62,-.86,.034),(-.47,-.62,.028),(-.56,-.42,.026),(-.44,-.24,.026),(-.53,-.06,.028),(-.36,.06,.030),(-.20,.13,.036),(-.12,.30,.040),(-.02,.52,.045),(.03,.80,.060),(.05,1.15,.16),(.05,1.6,.30)],
-        'sturm':[(-1.35,-1.05,.075),(-1.05,-.92,.060),(-.78,-.80,.050),(-.52,-.72,.048),(-.30,-.62,.052),(-.10,-.56,.060),(.10,-.50,.075),(.28,-.40,.095),(.46,-.26,.13)]}[SZENE]
+        'sturm':[(-1.35,-1.05,.060),(-1.08,-.94,.050),(-.90,-.87,.17),(-.78,-.82,.46),(-.62,-.78,.74),(-.42,-.755,.87),(-.20,-.75,.92),(.03,-.765,.94),(.26,-.79,.95)]}[SZENE]
     def _bahn():
         n=400;K=[Vector(PK[0])*2-Vector(PK[1])]+[Vector(p) for p in PK]+[Vector(PK[-1])*2-Vector(PK[-2])];o=[]
         for i in range(n+1):
@@ -120,7 +120,7 @@ if SZENE:
             C=P-v*.026+Vector((0,0,.0065))+s_*(.011*math.sin(t*.9+.6));h=hh(2,C.x,C.y)+.008;C.z=max(C.z,h);Z=P+_dir(t+.18,.10).normalized()*.022+Vector((0,0,.001));f=62+5*math.sin(t*1.1)
             C+=Vector((math.sin(t*31)*.00022,0,math.sin(t*37)*.00026))
         else:
-            C=P-v*.026-s_*(-.020)+Vector((0,0,.004+.004*math.sin(t*.8)));C.z=max(C.z,.022);Z=P+v*.022-s_*.012+Vector((0,0,.004));f=60;C+=Vector((math.sin(t*23)*.0006,0,math.sin(t*27)*.0006))
+            ho=float(ss(.25,.75,P.z));v=Vector((v.x,v.y,v.z*.55)).normalized();C=P-v*.026-s_*(-.020)+Vector((0,0,.004+.010*ho+.004*math.sin(t*.8)));C.z=max(C.z,.022);Z=P+v*.022-s_*.012+Vector((0,0,.004-.017*ho));f=60;C+=Vector((math.sin(t*23)*.0006,0,math.sin(t*27)*.0006))
         return SN,C,Z,f,P,GR_INNEN[SN],1.,.03
     def anteil(t):return 1.
     def welt(t):return SN
@@ -342,7 +342,7 @@ if __name__=='__main__':
     if SZENE=='sturm':
         SO.energy=.9;SO.angle=.3;SO.color=(.62,.78,1.);see=[o for o in D.objects if o.name=='w' and o.type=='MESH'][0];SV=np.empty(len(see.data.vertices)*3,'f');see.data.vertices.foreach_get('co',SV);SV=SV.reshape(-1,3);SD=np.exp(np.clip(h1(SV[:,0],SV[:,1])-.004,-1,0)*-1)*0+np.clip((.004-h1(SV[:,0],SV[:,1]))/.05,0,1);BLZ=D.lights.new('blz','SUN');BLZ.energy=0;BLZ.color=(.75,.85,1);o=D.objects.new('blz',BLZ);bpy.context.collection.objects.link(o);o.rotation_euler=(.9,-.5,0);ca=see.data.color_attributes['Col'];CV=np.empty(len(SV)*4,'f');ca.data.foreach_get('color',CV);CV=CV.reshape(-1,4)
         CV[:,:3]*=np.array([.30,.24,.20])
-        LK=D.materials.new('kegel');LK.use_nodes=True;t=LK.node_tree;t.nodes.clear();a=t.nodes.new('ShaderNodeOutputMaterial');m=t.nodes.new('ShaderNodeMixShader');m.inputs[0].default_value=.10;e_=t.nodes.new('ShaderNodeEmission');e_.inputs[0].default_value=(1,.86,.6,1);e_.inputs[1].default_value=2.2;t.links.new(t.nodes.new('ShaderNodeBsdfTransparent').outputs[0],m.inputs[1]);t.links.new(e_.outputs[0],m.inputs[2]);t.links.new(m.outputs[0],a.inputs[0]);LF=empty('feuer');LF.location=(.42,.44,hh(1,.42,.44)+.369)
+        LK=D.materials.new('kegel');LK.use_nodes=True;t=LK.node_tree;t.nodes.clear();a=t.nodes.new('ShaderNodeOutputMaterial');m=t.nodes.new('ShaderNodeMixShader');m.inputs[0].default_value=.10;e_=t.nodes.new('ShaderNodeEmission');e_.inputs[0].default_value=(1,.86,.6,1);e_.inputs[1].default_value=2.2;t.links.new(t.nodes.new('ShaderNodeBsdfTransparent').outputs[0],m.inputs[1]);t.links.new(e_.outputs[0],m.inputs[2]);t.links.new(m.outputs[0],a.inputs[0]);tc_=t.nodes.new('ShaderNodeTexCoord');sx_=t.nodes.new('ShaderNodeSeparateXYZ');mp_=t.nodes.new('ShaderNodeMapRange');mp_.interpolation_type='SMOOTHSTEP';[setattr(mp_.inputs[i_+1],'default_value',v_) for i_,v_ in enumerate((0,3.2,.15,0.))];t.links.new(tc_.outputs['Object'],sx_.inputs[0]);t.links.new(sx_.outputs[2],mp_.inputs[0]);t.links.new(mp_.outputs[0],m.inputs[0]);LF=empty('feuer');LF.location=(.42,.44,hh(1,.42,.44)+.369)
         for s_ in(0,1):k=lathe('kegel',[(.006,.02),(.62,6.2)],LK,40,LF);k.rotation_euler=(math.pi/2,0,s_*math.pi)
         def seegang(t):
             x,y=SV[:,0],SV[:,1];z=np.zeros(len(x));dx=np.zeros(len(x));dy=np.zeros(len(x))
