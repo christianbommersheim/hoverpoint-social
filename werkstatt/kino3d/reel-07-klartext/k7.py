@@ -6,7 +6,7 @@ KL='/home/claude/klartext/';R=np.random.default_rng;DR=60;VOL=float(os.environ.g
 SONNE=Vector((math.cos(math.radians(-96))*math.cos(.2),math.sin(math.radians(-96))*math.cos(.2),math.sin(.2)))
 YW=-58.                                    # Abstand der Wand
 def welt(dreh=DR,hell=1.,sonne=6.,ex=-.45):
-    s=start('hilly_terrain_01',dreh,hell);s.view_settings.exposure=ex;s.world.cycles.sampling_method='MANUAL';s.world.cycles.sample_map_resolution=2048;s.camera.data.clip_end=5000;s.cycles.transparent_max_bounces=24
+    s=start('hilly_terrain_01',dreh,hell);s.view_settings.exposure=ex;s.world.cycles.sampling_method='MANUAL';s.world.cycles.sample_map_resolution=2048;s.camera.data.clip_end=5000;s.cycles.transparent_max_bounces=16;s.cycles.adaptive_threshold=float(os.environ.get('RAU',.02))
     so=Matrix.Rotation(math.radians(DR-dreh),3,'Z')@SONNE;l=bpy.data.lights.new('so','SUN');l.energy=sonne;l.color=(1,.72,.42);l.angle=math.radians(1.2);o=bpy.data.objects.new('so',l);bpy.context.collection.objects.link(o);o.rotation_euler=(-so).to_track_quat('-Z','Y').to_euler();return s
 def ob(n,me,par=None):
     o=bpy.data.objects.new(n,me);bpy.context.collection.objects.link(o)
@@ -207,8 +207,9 @@ def szene(k):
         for x in np.linspace(-.05,.03,5):
             h=[bpy.context.scene.ray_cast(dg,Vector((x,.02,3)),Vector((0,0,-1)))[1].z];z0=max(z0,*h)
         print('Stumpf oben',round(z0,3),flush=True);wiese(-9,9,-3.0,26,n=420,nah=(-3,5,4),hoch=.9,mitte=z0);m=stein();GL.clear();M=[]
-        for c,x,y,h,r in(('C',-.105,.105,.150,math.pi+.22),('T',.012,.120,.150,math.pi-.05),('R',.125,.10,.150,math.pi-.25)):o=ob('L',glyph(c,m)[0]);o.scale=(h,)*3;o.location=(x,y,z0+h/2-.003);o.rotation_euler=(0,0,r)
+        for c,x,y,h,r in(('C',-.105,.105,.150,math.pi+.22),('T',.008,.120,.150,math.pi-.05),('R',.158,.112,.150,math.pi-.25)):o=ob('L',glyph(c,m)[0]);o.scale=(h,)*3;o.location=(x,y,z0+h/2-.003);o.rotation_euler=(0,0,r)
         ph=telefon(KL+'schirm/47.jpg',(-.012,.038),.24,-.07);ph.location.z+=z0
+        pr(bpy.data.materials['schirm']).inputs['Emission Strength'].default_value=2.1
         no=next(x for x in bpy.data.materials['schirm'].node_tree.nodes if x.type=='TEX_IMAGE')
         if os.path.exists(KL+'schirm/47.jpg'):
             bi=[bpy.data.images.load(f'{KL}schirm/{i:02d}.jpg') for i in range(48)];JE.append(lambda t:setattr(no,'image',bi[min(47,max(0,round(47*ss(.9,2.9,t-t0))))]))
