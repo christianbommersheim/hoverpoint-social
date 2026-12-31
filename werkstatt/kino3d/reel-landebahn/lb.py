@@ -3,10 +3,10 @@
 # Bausteine: ../reel-06-zehntausend-runden/blender (b6, film6, look) und ../reel-07-klartext/k7.py (Pilot, Gras)
 import sys,os,random;sys.path[:0]=['/home/claude/klartext','/home/claude/runden','/home/claude/tisch3d']
 import k7,film6,look,shutil,time;from k7 import *
-LB='/home/claude/landebahn/';BT=60/116.2;T=[b*BT for b in(0,8,20,30,40,50,58)]
+LB='/home/claude/landebahn/';BT=60/116.2;T=[b*BT for b in(0,8,20,26,36,50,58)]      # Handy bekommt 7,2 s: gleicher See, diesmal mit Hoverpoint
 # Schluessel: Beginn, Ende (s) und Bildbereich. A See, G Bahn (Lichter aus), B Pilot, C leere Bahn, D Kamera steigt, E Handy, F Ende
 ZE=dict(A=(0,2.0),G=(2.0,T[1]),B=(T[1],T[2]),C=(T[2],T[3]),D=(T[3],T[4]),E=(T[4],T[5]),F=(T[5],T[6]))
-PLAN=dict(A=(0,48),G=(48,99),B=(99,248),C=(248,372),D=(372,496),E=(496,620),F=(620,719))
+PLAN=dict(A=(0,48),G=(48,99),B=(99,248),C=(248,322),D=(322,446),E=(446,620),F=(620,719))
 import inspect;exec(inspect.getsource(b6.telefon).replace('=.0716,.1465,','=.0730,.1580,').replace('sb=w-.0052','sb=w-.0042').replace('992/485','2576/1159'),globals())     # Handy im Seitenverhaeltnis der echten Screenshots
 HD='small_harbour_sunset';SAZ,SEL=-97.,4.2      # gewuenschte Sonnenrichtung in der Szene
 def welt(ex=-1.2,sonne=3.2,hell=1.,az=SAZ,el=None,saett=1.05,HD=HD,tint=(.93,.99,1.12)):
@@ -248,9 +248,9 @@ def szene(k):
     if k=='E':
         s=welt(-1.0,2.6);A+=see(k);z=hz(0,1.9);d=Drohne((-.02,1.80,z-.004),2.95);still(d);ph=telefon(LB+'schirm/47.jpg',(-.012,2.075),.30,math.pi-.10);ph.location.z+=hz(-.012,2.075)-.004
         # Schaerfe auf dem Handy; Blick nach -y, das Handy zeigt nach +y
-        no=next(x for x in bpy.data.materials['schirm'].node_tree.nodes if x.type=='TEX_IMAGE');pr(bpy.data.materials['schirm']).inputs['Emission Strength'].default_value=2.2;bi=[bpy.data.images.load(f'{LB}schirm/{i:02d}.jpg') for i in range(48)];JE.append(lambda t:setattr(no,'image',bi[min(47,max(0,round(47*cl((t-t0-1.35)/1.1))))]))
+        no=next(x for x in bpy.data.materials['schirm'].node_tree.nodes if x.type=='TEX_IMAGE');pr(bpy.data.materials['schirm']).inputs['Emission Strength'].default_value=2.2;bi=[bpy.data.images.load(f'{LB}schirm/{i:02d}.jpg') for i in range(48)];JE.append(lambda t:setattr(no,'image',bi[min(47,max(0,round(47*cl((t-t0-2.7)/1.1))))]))
         licht((.7,2.9,z+.7),(0,2,z+.05),2.2,.5,(.85,.92,1))
-        def kam(t):e=ss(0,.40,U(t));n=ss(.50,.82,U(t));return Vector((mix(-.13,-.018,e),mix(2.68,2.49,e)-.115*n,z+mix(.20,.130,e)-.030*n))+hand(t,.0008),(mix(-.03,-.010,e),2.06,z+mix(.090,.080,e)-.022*n),52,7,(-.012,2.08,z+.075-.03*n),0
+        def kam(t):e=.42*ss(0,.30,U(t))+.58*ss(.44,.66,U(t));n=ss(.46,.70,U(t));return Vector((mix(-.13,-.018,e),mix(2.68,2.49,e)-.115*n,z+mix(.20,.130,e)-.030*n))+hand(t,.0008),(mix(-.03,-.010,e),2.06,z+mix(.090,.080,e)-.022*n),52,7,(-.012,2.08,z+.075-.03*n),0
         A.append(Kam(kam))
     if k=='F':
         s=welt();A+=see(k);z=hz(-.12,1.5);d=Drohne((-.12,1.5,z-.004),math.pi+.5);still(d);led(d,0)
