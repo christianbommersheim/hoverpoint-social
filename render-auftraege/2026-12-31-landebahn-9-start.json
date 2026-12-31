@@ -1,0 +1,26 @@
+{
+ "art": "start",
+ "name": "landebahn",
+ "lauf": "film1",
+ "aufgaben": 9,
+ "minuten": 60,
+ "ordner": "/home/claude/landebahn",
+ "befehl": "bash holen.sh && python3 lb.py alle",
+ "umgebung": {
+  "W": 1080,
+  "SP": 192
+ },
+ "inhalt": {
+  "landebahn": "werkstatt/kino3d/reel-landebahn",
+  "klartext/k7.py": "werkstatt/kino3d/reel-07-klartext/k7.py",
+  "klartext/ArchivoBlack-Regular.ttf": "werkstatt/kino3d/reel-07-klartext/ArchivoBlack-Regular.ttf",
+  "tisch3d/flugzeug.py": "werkstatt/kino3d/schreibtisch/flugzeug.py",
+  "hoverpoint-social/werkstatt/signal3d/meter/pilot.blend": "werkstatt/signal3d/meter/pilot.blend",
+  "runden/b6.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/b6.py",
+  "runden/film6.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/film6.py",
+  "runden/look.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/look.py",
+  "runden/hoverpoint-drohne.glb": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/hoverpoint-drohne.glb",
+  "runden/spur.png": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/spur.png"
+ },
+ "leeren": true
+}
