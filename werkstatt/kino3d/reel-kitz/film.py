@@ -16,6 +16,7 @@ def himmel_putzen():
   i=cv2.imread('/home/claude/ph/spruit_sunrise/spruit_sunrise.hdr',-1).astype(np.float32);H,W=i.shape[:2];k=W/16384;u0,u1=int(.44*W),int(.84*W);t=int(.462*H);g=np.log1p(i[:t,u0:u1]);kl=cv2.resize(g,None,fx=1/16/k,fy=1/16/k,interpolation=cv2.INTER_AREA);kl=cv2.medianBlur(kl,5);kl=cv2.GaussianBlur(kl,(0,0),4);b=np.expm1(cv2.resize(kl,(g.shape[1],g.shape[0]),interpolation=cv2.INTER_CUBIC))
   u=np.linspace(.44,.84,u1-u0);gr=np.interp(u,[.44,.50,.555,.575,.620,.638,.665,.685,.70,.79,.84],[.36,.36,.375,.405,.405,.450,.451,.451,.453,.453,.42])*H   # Grenze je Richtung, knapp über den Baumkronen
   y=np.arange(t)[:,None];m=np.clip((gr[None]-y)/(.004*H),0,1)[...,None].astype(np.float32);m*=np.clip(np.minimum((u-.44)/.01,(.84-u)/.01),0,1)[None,:,None].astype(np.float32);i[:t,u0:u1]=i[:t,u0:u1]*(1-m)+b*m;
+  alt=i.copy()
   # Rest: dünne dunkle Linien (Leitungen) und ferne Masten durch Schließen entfernen, dicke Baumkronen bleiben
   def zu(u_a,u_b,y_a,y_b,kw,kh,fu,fy,bl):
     X0,X1,Y0,Y1=int(u_a*W),int(u_b*W),int(y_a*H),int(y_b*H);q=np.log1p(i[Y0:Y1,X0:X1]);e=lambda v:max(1,int(v*k*4)|1)
@@ -27,6 +28,9 @@ def himmel_putzen():
   X0,X1,Y0,Y1=int(.565*W),int(.79*W),int(.375*H),int(.487*H);q=np.log1p(i[Y0:Y1,X0:X1]);e=lambda v:int(v*k*4)|1;c=cv2.morphologyEx(q,cv2.MORPH_CLOSE,np.ones((e(13),1),np.uint8));c=cv2.GaussianBlur(c,(0,0),3*k*4);u=np.linspace(.565,.79,X1-X0)
   g2=np.interp(u,[.565,.568,.574,.576,.580,.583,.602,.612,.616,.627,.631,.634,.637,.643,.650,.6615,.6632,.669,.676,.6785,.686,.690,.697,.701,.705,.712,.730,.741,.748,.757,.764,.7685,.776,.783,.790],[.457,.459,.463,.469,.474,.482,.482,.478,.4735,.4725,.470,.4655,.470,.474,.474,.473,.459,.4545,.4545,.472,.466,.465,.464,.458,.463,.464,.467,.463,.4595,.462,.470,.466,.469,.464,.464])*H-Y0+.0007*H
   y=np.arange(Y1-Y0)[:,None];m=np.clip((g2[None]-y)/(.002*H),0,1)*np.clip(y/(.01*H),0,1)*np.clip(np.minimum((u-.565)/.004,(.79-u)/.006),0,1)[None];m=m[...,None].astype(np.float32);i[Y0:Y1,X0:X1]=np.expm1(q*(1-m)+c*m)
+  # Sonnenscheibe unverändert lassen, sonst verliert die Szene ihr Licht
+  sy,sx=np.unravel_index(np.argmax(cv2.GaussianBlur(alt[int(.40*H):int(.485*H),int(.58*W):int(.62*W)].mean(2),(0,0),2*k*4)),(int(.485*H)-int(.40*H),int(.62*W)-int(.58*W)));sy+=int(.40*H);sx+=int(.58*W);R_=int(.0065*W);yy,xx=np.mgrid[sy-R_:sy+R_,sx-R_:sx+R_];m=np.clip((R_-np.hypot(yy-sy,xx-sx))/(.0025*W),0,1)[...,None].astype(np.float32);f_=np.s_[sy-R_:sy+R_,sx-R_:sx+R_];i[f_]=i[f_]*(1-m)+alt[f_]*m
+  b_=np.s_[int(.3*H):H//2,int(.55*W):int(.65*W)];print('Sonne bei',sx/W,sy/H,'Licht vorher/nachher',alt[b_].mean(),i[b_].mean(),flush=True)
   cv2.imwrite(z,i);print('Himmel geputzt',i.shape,flush=True)
 if __name__=='__main__' and 'EINST' not in os.environ:
   vorlagen();himmel_putzen();A=sys.argv[1];Zi=os.environ.get('ZIEL','/tmp/film');os.makedirs(Zi,exist_ok=True)

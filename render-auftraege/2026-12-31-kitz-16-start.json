@@ -1,0 +1,21 @@
+{
+ "art": "start",
+ "name": "kitz",
+ "aufgaben": 3,
+ "minuten": 20,
+ "ordner": "/home/claude/reelkitz",
+ "befehl": "python3 film.py probe 37.5,19,0.5",
+ "umgebung": {
+  "W": 1080,
+  "SP": 112,
+  "RAUSCH": 0.03
+ },
+ "inhalt": {
+  "reelkitz": "werkstatt/kino3d/reel-kitz",
+  "mh/kitz2.blend": "werkstatt/kitz3d/meter/kitz2.blend",
+  "mh/anna_neu.blend": "werkstatt/kitz3d/meter/anna_neu.blend",
+  "mh/traktor.blend": "werkstatt/kitz3d/meter/traktor.blend",
+  "hoverpoint-social/werkstatt/kino3d/drohne-modell/hoverpoint-drohne.glb": "werkstatt/kino3d/drohne-modell/hoverpoint-drohne.glb"
+ },
+ "leeren": true
+}
