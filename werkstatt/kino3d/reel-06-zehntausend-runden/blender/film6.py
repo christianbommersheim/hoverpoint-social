@@ -38,7 +38,7 @@ def szene(k):
     if k=='A':
         s=werkstatt(.05,200);d=Drohne((0,0,.3));d.nur(d.p['vorn_links']);h=d.h;wi=lambda t:1.80+(t-1.30)*1.30;A.append(lambda t,fr:dreh(d,'vorn_links',wi(t),fr))
         def kam(t):e=ss(0,1,U(t));return v3(h,.255-.02*e,.062-.006*e,.185-.02*e)+hand(t,.0004),v3(h,.02,.024,.128),55,16,v3(h,.055,.024,.135),-.30
-        A.append(Kam(kam));licht(h+Vector((-.75,.80,.62)),h,9,.07,WARM,.55);licht(h+Vector((.1,-.6,.5)),h,.05,.4,KALT);dunst(h,(1.2,1.2,.9),.012);T_=treib()
+        A.append(Kam(kam));licht(h+Vector((-.75,.80,.62)),h,6.5,.07,WARM,.55);licht(h+Vector((.1,-.6,.5)),h,.05,.4,KALT);dunst(h,(1.2,1.2,.9),.012);T_=treib()
         def f(p,z,t):
             q=T_(p,z,t);x,y=q[:,0]-h.x,q[:,1]-h.y;r=np.hypot(x,y);wo=np.arctan2(y,x);ph=np.mod(wi(t)-wo,np.pi);e=np.exp(-np.abs(q[:,2]-h.z-.012)*36)*np.clip((.115-r)/.02,0,1);g=.75*(1-np.exp(-(ph/.25)**2))*np.exp(-ph*1.1)*e*(.4+.6*z[:,0]);q[:,0]=h.x+r*np.cos(wo+g);q[:,1]=h.y+r*np.sin(wo+g);q[:,2]+=.012*g*np.sin(z[:,1]*9);return q
         JE.append(Wolke(16000,.00005,.00034,(h.x-.42,h.x+.18,h.y-.26,h.y+.16,h.z-.16,h.z+.18),f).setz)
