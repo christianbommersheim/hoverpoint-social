@@ -1,0 +1,43 @@
+# Kitzrettung auf der Grafikkarte: python3 film.py EINSTELLUNG|alle|probe T,T,…|schnitt
+# Umgebung: W Breite, SP Strahlen, RAUSCH, ZIEL Ausgabeordner. Szenenbausteine aus kitz_film.py, Welt = Foto-Sonnenaufgang (Poly Haven, CC0), Gras = gescannte Vorlagen
+import sys,os,subprocess
+HIER=os.path.dirname(os.path.abspath(__file__));os.chdir(HIER);sys.path.insert(0,HIER)
+REIHE='ADMEFGHKPZ'
+def vorlagen():
+  os.makedirs('/home/claude/ph',exist_ok=True)
+  for a,n,r in(('hdri','spruit_sunrise',os.environ.get('HIMMEL','16k')),('model','grass_medium_01','2k'),('model','grass_medium_02','2k'),('model','dandelion_01','2k'),('model','weed_plant_02','2k'),('model','celandine_01','2k'),('tex','weathered_planks','2k')):
+    m=f'/home/claude/ph/{n}/.fertig_{r}'
+    if not os.path.exists(m):subprocess.run([sys.executable,HIER+'/hol.py',a,n,r],cwd='/home/claude/ph',check=True);open(m,'w').write('1')
+if __name__=='__main__' and 'EINST' not in os.environ:
+  vorlagen();A=sys.argv[1];Zi=os.environ.get('ZIEL','/tmp/film');os.makedirs(Zi,exist_ok=True)
+  if A=='schnitt':
+    fe=[i for i in range(1,945) if not os.path.exists(f'{Zi}/f{i:04d}.jpg')];print('fehlende Bilder',len(fe),fe[:20],flush=True)
+    if fe:sys.exit(1)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','24','-start_number','1','-i',f'{Zi}/f%04d.jpg','-c:v','libx264','-preset','medium','-crf','15','-pix_fmt','yuv420p','/tmp/roh.mp4'],check=True);import shutil;shutil.copyfile('/tmp/roh.mp4',Zi+'/rohfilm.mp4');sys.exit()
+  if A=='probe':
+    PL=dict(A=(0,7.869),D=(7.869,10.3),M=(12.8,17.2),E=(17.2,20.8),F=(20.8,24.5),G=(24.5,28.2),H=(28.2,31.3),K=(31.3,33.6),P=(33.6,35.3),Z=(35.3,39.34));J={}
+    for t in map(float,sys.argv[2].split(',')):J.setdefault(next(k for k,(a,b) in PL.items() if a<=t<b),[]).append(round(t*24)+1)
+    # jede Karte nimmt sich eigene Einstellungen
+    ks=sorted(J);n=int(os.environ.get('CLOUD_RUN_TASK_COUNT',1));i=int(os.environ.get('CLOUD_RUN_TASK_INDEX',0));r=0
+    for k in ks[i::n]:r|=subprocess.run([sys.executable,HIER+'/film.py','x'],env=dict(os.environ,EINST=k,BILDER=','.join(map(str,J[k])))).returncode
+    sys.exit(r)
+  r=0
+  for k in(REIHE if A=='alle' else A.split(',')):r|=subprocess.run([sys.executable,HIER+'/film.py','x'],env=dict(os.environ,EINST=k)).returncode
+  sys.exit(r)
+import time,shutil;t_start=time.time()
+sys.argv=['film.py','film'];s=open('kitz_film.py').read()
+def r(a,b,n=1):
+  global s
+  assert a in s,a[:80]
+  s=s.replace(a,b,n)
+r("/home/claude/b3/signal_m.py",HIER+"/signal_m.py");s=s.replace('/home/claude/b3/tex/',HIER+'/tex/')
+s=s.replace("s_[:s_.index('PLAN=dict(')]","s_[:s_.index('PLAN=dict(')].replace('/home/claude/b3/signal_kino.py','"+HIER+"/signal_kino.py')")
+# alte Landschaft weg: Gelände, Bäume, Büsche, Grasfliesen, Mulden, Blumen
+i=s.index("ge=teil('# ---------- Gelände'");j=s.index("exec(compile(teil('def hole(p,wurzel):'",i);s=s[:i]+"KZ=Vector((0,0,0));exec(open('wiese.py').read())\n"+s[j:]
+s=s.replace("  if EI in'EFP':mulde(0,-.02,.22,.20,.4)\n","")
+# Kameras so drehen, dass nur der schöne Teil des Panoramas zu sehen ist
+r("D=[[TD,fe(-.62,-.45,1.10)","D=[[TD,fe(1.30,-.35,1.12)");r("[10.3,fe(-.30,-.55,1.38)","[10.3,fe(1.12,-.45,1.36)")
+r("H=[[28.2,fe(-.30,-.95,.44),fe(.10,.05,.27),38,3.2],[31.3,fe(-.14,-.62,.34),fe(.03,-.02,.135),40,4]]","H=[[28.2,fe(.24,-.98,.44),fe(.0,.05,.27),38,3.2],[31.3,fe(.12,-.66,.33),fe(.01,-.02,.135),42,4]]");r("'H':(.36,1.05,0)","'H':(-.22,1.10,0)")
+i=s.index("li=teil('# ---------- Licht'");j=s.index("if 'SCHIRM' in globals()",i);s=s[:i]+"exec(open('licht.py').read())\n"+s[j:]
+i=s.index("END=F1;i=q_.index('# ---------- Render')");s=s[:i]+"exec(open('rechnen.py').read())\n"
+exec(compile(s,'kitz_film','exec'))

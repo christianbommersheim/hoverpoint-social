@@ -160,7 +160,7 @@ DI=float(__import__('os').environ.get('DI','1'))
 fell_auf('fell_rumpf',RU,int(210000*DI),.0085,.0145,.000085,'rumpf',.50,lambda p,n:(p-kw((-.012,0,-.004))).length<.026)
 fell_auf('fell_kopf',KO,int(125000*DI),.0036,.0062,.000066,'kopf',.46,aus_kopf)
 # Ohren: außen braun kurz, innen helle lange Haare, dunkler Rand
-pts=[];col=[];rad=[];k=0
+pts=[];col=[];rad=[];k=0;GR=[0]
 for o,ax,auf,o0,L in OHR:
   me=o.data;F=list(me.polygons);wt=[f.area for f in F]
   for f in R.choices(F,wt,k=int(34000*DI)):
@@ -169,13 +169,19 @@ for o,ax,auf,o0,L in OHR:
     else:l=R.uniform(.0035,.006);d=(ax+Vector([R.gauss(0,.15) for _ in range(3)])).normalized()-n*.22;g=max(0,(u-.72)/.28);c=((GRAU*.75+HEL*.35)*(1-g)+NOI*g)*(.55 if R.random()<.7 else 1.7)*R.uniform(.7,1.2);b0=p-n*.0024
     for j in range(4):s=j/3;pts.append(b0+d*l*s+(n if inn else -n)*l*.10*s*s);col.append((*np.clip(c*(.7+.3*s),0,1),1));rad.append((.00010 if inn else .00009)*(1-.85*s))
     k+=1
+  GR.append(k)
 # Wimpern
 for y,a in zip((-1,1),AUG):
   for i in range(46):
     w=math.radians(R.uniform(18,162));p=a+KM@Vector((math.cos(w)*.0088,y*.0016,math.sin(w)*.0058));d=(KM@Vector((math.cos(w)*.45,y*.85,.42))).normalized();l=R.uniform(.005,.0085)
     for j in range(4):s=j/3;pts.append(p+d*l*s+Vector((0,0,.0016*s*s)));col.append((.006,.004,.003,1));rad.append(.00011*(1-.8*s))
     k+=1
-hc=D.hair_curves.new('fell_ohr');hc.add_curves([4]*k);hc.points.foreach_set('position',np.array([tuple(p) for p in pts],np.float32).ravel());hc.points.foreach_set('radius',np.array(rad,np.float32));a=hc.attributes.new('farbe','FLOAT_COLOR','POINT');a.data.foreach_set('color',np.array(col,np.float32).ravel());hc.materials.append(fell);o=D.objects.new('fell_ohr',hc);S.collection.objects.link(o);o.parent=W
+GR.append(k)
+for g,(k0,k1) in enumerate(zip(GR,GR[1:])):
+  hc=D.hair_curves.new(f'fell_ohr{g}');hc.add_curves([4]*(k1-k0));sl=slice(k0*4,k1*4);hc.points.foreach_set('position',np.array([tuple(p) for p in pts[sl]],np.float32).ravel());hc.points.foreach_set('radius',np.array(rad[sl],np.float32));a=hc.attributes.new('farbe','FLOAT_COLOR','POINT');a.data.foreach_set('color',np.array(col[sl],np.float32).ravel());hc.materials.append(fell);o=D.objects.new(f'fell_ohr{g}',hc);S.collection.objects.link(o);o.parent=W
+  if g<2:
+    oo,ax,auf,o0,L=OHR[g];e=D.objects.new(f'OHRD{g}',None);S.collection.objects.link(e);e.parent=W;e.location=o0;e['ax']=tuple(ax.cross(auf))
+    for x in(oo,o):x.parent=e;x.location=x.location-o0
 bpy.ops.wm.save_as_mainfile(filepath='/home/claude/mh/kitz2.blend');print('FERTIG')
 if '-v' in sys.argv:
   r=S.render;r.engine='CYCLES';S.cycles.samples=32;S.cycles.use_denoising=True;r.resolution_x=800;r.resolution_y=600
