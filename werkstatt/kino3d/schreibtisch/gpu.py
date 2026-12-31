@@ -2,8 +2,8 @@
 # Umgebung: ZIEL, FPS, BREITE, STRAHLEN, HOEHE (Film), SZENEN; Aufteilung ueber CLOUD_RUN_TASK_INDEX/COUNT oder TEIL=i/n
 import os,sys,subprocess,time
 E=os.environ;PY=sys.executable;HIER='/home/claude/geo';ZIEL=E.get('ZIEL','/home/claude/film');FPS=int(E.get('FPS','12'));B=E.get('BREITE','1280');SP=E.get('STRAHLEN','64');SZ=E.get('SZENEN','zuerich,wind,see').split(',')
-LICHT=dict(zuerich=dict(AZ='215',EL='34',EX='0',BW='1'),wind=dict(AZ='215',EL='34',EX='0',BW='1'),see=dict(AZ='238',EL='33',EX='.5',HR='170',BW=E.get('WALD','420')));LAND=dict(zuerich='zuerich',wind='windpark',see='oeschinen')
-WE=E.get('WELTZ','welt')      # wie TISCH, fuer die Weltbilder von Zuerich
+LICHT=dict(zuerich=dict(AZ='215',EL='34',EX='0',BW='1000'),wind=dict(AZ='215',EL='34',EX='0',BW='1300'),see=dict(AZ='238',EL='33',EX='.5',HR='170',BW=E.get('WALD','1300')));LAND=dict(zuerich='zuerich',wind='windpark',see='oeschinen')
+WE=E.get('WELT','welt')      # wie TISCH, fuer die Weltbilder
 TI=E.get('TISCH','tisch')      # Unterordner der Tischbilder, neuer Name = nur den Tisch neu rechnen
 def liste():
     q='import sys;sys.path.insert(0,%r);import bpy,weg1 as W;n=int(sys.argv[1]);F=int(sys.argv[2])\nfor f in range(n):\n    k=W.anteil(f/F)\n    if k<1:print("tisch",f)\n    if k>0:print("welt",f)'%HIER;L=[]
@@ -20,7 +20,7 @@ def rechnen():
     fehl=0
     for z in SZ:
         for a in('tisch','welt'):
-            O=f'{ZIEL}/{z}/{TI if a=="tisch" else WE if z=="zuerich" else a}';os.makedirs(O,exist_ok=True);F=[f for q,b,f in M if q==z and b==a and not os.path.exists(f'{O}/{f:04d}.png')]
+            O=f'{ZIEL}/{z}/{TI if a=="tisch" else WE}';os.makedirs(O,exist_ok=True);F=[f for q,b,f in M if q==z and b==a and not os.path.exists(f'{O}/{f:04d}.png')]
             if not F:continue
             t=time.time();e=dict(E,SZ=z,SZ1=','.join(map(str,F)),FPS=str(FPS),**LICHT[z]);k=[PY,'tisch.py',B,SP,O,'(0,0,1)','(0,1,0)','25','(0,1,0)'] if a=='tisch' else [PY,'flughafen.py',LAND[z],B,SP,O]
             p=subprocess.Popen(k,cwd=HIER,env=e,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
@@ -29,7 +29,7 @@ def rechnen():
             r=p.wait();da=sum(os.path.exists(f'{O}/{f:04d}.png') for f in F);print(f'## {z} {a}: {da}/{len(F)} Bilder in {(time.time()-t)/60:.1f} Minuten, {(time.time()-t)/max(1,da):.1f} s je Bild, Ende {r}',flush=True);fehl+=len(F)-da
     sys.exit(1 if fehl else 0)
 def schnitt():
-    f=[x for x in liste() if not os.path.exists(f'{ZIEL}/{x[0]}/{TI if x[1]=="tisch" else WE if x[0]=="zuerich" else x[1]}/{x[2]:04d}.png')];print('fehlende Bilder',len(f),f[:10],flush=True)
+    f=[x for x in liste() if not os.path.exists(f'{ZIEL}/{x[0]}/{TI if x[1]=="tisch" else WE}/{x[2]:04d}.png')];print('fehlende Bilder',len(f),f[:10],flush=True)
     if f:sys.exit(1)
     subprocess.run([PY,'schnitt.py','/tmp/film.mp4','/home/claude/geo/musik.mp3'],cwd=HIER,env=dict(E,BILDER=ZIEL),check=True);import shutil;shutil.copyfile('/tmp/film.mp4',f'{ZIEL}/teaser.mp4');print('FERTIG',f'{ZIEL}/teaser.mp4',os.path.getsize('/tmp/film.mp4')//1000000,'MB',flush=True)
 {'rechnen':rechnen,'schnitt':schnitt}[sys.argv[1]]()

@@ -29,7 +29,7 @@ def tu(k):
     if not(E0<=e<E1 and N0<=n<N1):return
     nah=a<=e<b and c<=n<d
     if not os.path.exists(f'{N}/ortho_{k}.jpg') and k in OR:
-        o=lade(pick(OR[k],'_0.1_' if nah else '_2_'),4096 if nah else 500,Resampling.average)
+        g_=(8192 if k in os.environ.get('GROSS','').split(',') else 4096) if nah else 500;o=lade(pick(OR[k],'_0.1_' if nah else '_2_'),g_,Resampling.average)
         if o is not None:Image.fromarray(o[:3].transpose(1,2,0)).save(f'{N}/ortho_{k}.jpg',quality=93)
     if not os.path.exists(f'{N}/dem_{k}.npy') and k in AL:
         h=lade(pick(AL[k],'_2_'),500,Resampling.average)

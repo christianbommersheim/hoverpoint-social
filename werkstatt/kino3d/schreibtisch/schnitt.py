@@ -14,7 +14,7 @@ SQ=os.environ.get('BILDER','/home/claude/film');SZ=[(z,f'{SQ}/{z}',20*FPS) for z
 def lade(p):
     i=cv2.imread(p);return None if i is None else cv2.resize(i,(BB,HB),interpolation=cv2.INTER_LANCZOS4).astype('f4')/255
 def roh(z,O,f):
-    t=f/FPS;k=W[z].anteil(t);a=lade(f'{O}/{os.environ.get("WELTZ","welt") if z=="zuerich" else "welt"}/{f:04d}.png') if k>0 else None;b=lade(f'{O}/{os.environ.get("TISCH","tisch")}/{f:04d}.png') if k<1 else None
+    t=f/FPS;k=W[z].anteil(t);a=lade(f'{O}/{os.environ.get("WELT","welt")}/{f:04d}.png') if k>0 else None;b=lade(f'{O}/{os.environ.get("TISCH","tisch")}/{f:04d}.png') if k<1 else None
     if a is not None:
         l=a.mean(-1,keepdims=True);a=(l+(a-l)*1.16-.5)*1.12+.5
         if z=='wind':a=a*np.array([.94,1.,1.05])

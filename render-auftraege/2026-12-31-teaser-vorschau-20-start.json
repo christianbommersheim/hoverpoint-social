@@ -1,0 +1,11 @@
+{
+ "art": "start",
+ "name": "teaser-vorschau",
+ "lauf": "welt4",
+ "aufgaben": 6,
+ "minuten": 60,
+ "ordner": "/home/claude/geo",
+ "befehl": "bash vorbereiten.sh && python3 gpu.py rechnen",
+ "umgebung": {"FPS": 12, "BREITE": 1280, "STRAHLEN": 64, "HOEHE": 720, "VORSCHAU": 1, "TISCH": "tisch3", "WELT": "welt4"},
+ "paket_datei": "werkstatt/kino3d/schreibtisch/gpu/teaser-4.zip"
+}
