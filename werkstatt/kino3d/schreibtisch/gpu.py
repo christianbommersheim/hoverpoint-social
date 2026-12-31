@@ -8,7 +8,7 @@ TI=E.get('TISCH','tisch')      # Unterordner der Tischbilder, neuer Name = nur d
 def liste():
     q='import sys;sys.path.insert(0,%r);import bpy,weg1 as W;n=int(sys.argv[1]);F=int(sys.argv[2])\nfor f in range(n):\n    k=W.anteil(f/F)\n    if k<1:print("tisch",f)\n    if k>0:print("welt",f)'%HIER;L=[]
     for z in SZ:
-        o=subprocess.run([PY,'-c',q,str(20*FPS),str(FPS)],env=dict(E,SZ=z),capture_output=True,text=True,check=True).stdout;p=[(z,a,int(b)) for a,b in (l.split() for l in o.splitlines() if l[:4] in('tisc','welt'))];L+=sorted(p,key=lambda x:(x[1],x[2]))
+        o=subprocess.run([PY,'-c',q,str(27*FPS),str(FPS)],env=dict(E,SZ=z),capture_output=True,text=True,check=True).stdout;p=[(z,a,int(b)) for a,b in (l.split() for l in o.splitlines() if l[:4] in('tisc','welt'))];L+=sorted(p,key=lambda x:(x[1],x[2]))
     return L
 def rechnen():
     ti,tn=(int(E['CLOUD_RUN_TASK_INDEX']),int(E['CLOUD_RUN_TASK_COUNT'])) if 'CLOUD_RUN_TASK_INDEX' in E else map(int,E.get('TEIL','0/1').split('/'))

@@ -55,9 +55,10 @@ UM=tex('unterlage','leather_white',.55,.55,0,1.1,.055);platte('unterlage',.72,.3
 AL=fein(mat('alu','#8d9296',.34,1.),1400,.05);SW=fein(mat('schwarz','#0a0b0c',.42));mo=link(D.objects.new('monitor',None));mo.location=(-.16,.20,0);mo.rotation_euler=(0,0,math.radians(5))
 platte('fuss',.24,.19,.006,.012,AL,(0,.03,0),mo,.0012);platte('saeule',.052,.016,.36,.007,AL,(0,.10,.004),mo,.0012);g=link(D.objects.new('schirm',None),mo);g.location=(0,.06,.315);g.rotation_euler=(math.radians(90-5),0,0)
 platte('geh',.622,.362,.011,.007,SW,(0,0,-.011),g,.0012);platte('ruecken',.36,.22,.026,.03,SW,(0,0,-.036),g,.006)
+kraft=lambda i:Image.fromarray((255*(np.asarray(i.convert('RGB')).astype('f4')/255)**1.45).astype('u1'))      # gegen das Ausbleichen heller Bildschirme
 def webbild(n,z):
-    im=Image.open(WEB+n).convert('RGB');im=im.crop((20,20,1507,769)) if 'zuerich' in n else im;w=Image.new('RGB',(2560,1440),(16,20,26));q=im.resize((2560,round(2560*im.height/im.width)),Image.LANCZOS);w.paste(q.crop((0,0,2560,1440)) if q.height>1440 else q,(0,max(0,(1440-q.height)//2)));w.save(T+z);return T+z
-WO=bild('web',.608,.342,webbild(C_['web'],W1.SZ+'_web.png'),g,(0,0,.0004),em=.95 if W1.SZ=='zuerich' else 1.5)
+    im=kraft(Image.open(WEB+n));w=Image.new('RGB',(2560,1440),(16,20,26));q=im.resize((2560,round(2560*im.height/im.width)),Image.LANCZOS);w.paste(q.crop((0,0,2560,1440)) if q.height>1440 else q,(0,max(0,(1440-q.height)//2)));w.save(T+z);return T+z
+WO=bild('web',.608,.342,webbild(C_['web'],W1.SZ+'_web.png'),g,(0,0,.0004),em=.95)
 # ---- Tastatur, Maus
 ta=link(D.objects.new('tast',None));ta.location=(-.27,-.20,.0032);ta.rotation_euler=(math.radians(2.5),0,math.radians(1.5));platte('tk',.365,.125,.0095,.010,AL,(0,0,.001),ta,.0018)
 KA=fein(mat('kappe','#17191b',.46,spec=.4),2600,.10);rh=[[1]*14,[1.5]+[1]*12+[1.5],[1.75]+[1]*11+[2.25],[2.25]+[1]*10+[2.75],[1.25,1.25,1.25,6,1.25,1.25,1.25,1.5]]
@@ -71,9 +72,9 @@ for v in o.data.vertices:
 for p in o.data.polygons:p.use_smooth=True
 rad=dreh('rad',[(0,-.0035),(.010,-.0035),(.0112,-.002),(.0112,.002),(.010,.0035),(0,.0035)],mat('gummi','#202225',.7),(0,.034,.0215),ma);rad.rotation_euler=(0,math.pi/2,0)
 # ---- Handy im Staender
-sr=WEB+C_['handy'];i=Image.open(sr).convert('RGB');RV=i.height/i.width;m=Image.new('L',(i.width*2,i.height*2));ImageDraw.Draw(m).rounded_rectangle((0,0,i.width*2-1,i.height*2-1),int(i.width*.26),fill=255);i=i.convert('RGBA');i.putalpha(m.resize(i.size,Image.LANCZOS));i.save(T+W1.SZ+'_handy.png')
+sr=WEB+C_['handy'];i=kraft(Image.open(sr));RV=i.height/i.width;m=Image.new('L',(i.width*2,i.height*2));ImageDraw.Draw(m).rounded_rectangle((0,0,i.width*2-1,i.height*2-1),int(i.width*.26),fill=255);i=i.convert('RGBA');i.putalpha(m.resize(i.size,Image.LANCZOS));i.save(T+W1.SZ+'_handy.png')
 ha=link(D.objects.new('handy',None));ha.location=(.185,-.045,.012);ha.rotation_euler=(math.radians(66),0,math.radians(-6));PW,PQ=.0700,.0700*RV;TI=fein(mat('titan','#4b5156',.28,1.),1800,.04);GL=mat('glas','#020203',.06,coat=1)
-platte('hr',PW+.0042,PQ+.0042,.0080,.0124,TI,(0,PQ/2,-.0040),ha,.0012);platte('hg',PW+.0026,PQ+.0026,.0004,.0116,GL,(0,PQ/2,.0040),ha,.0001);bild('hs',PW,PQ,T+W1.SZ+'_handy.png',ha,(0,PQ/2,.00455),em=.72 if W1.SZ=='zuerich' else 1.4,alpha=True)
+platte('hr',PW+.0042,PQ+.0042,.0080,.0124,TI,(0,PQ/2,-.0040),ha,.0012);platte('hg',PW+.0026,PQ+.0026,.0004,.0116,GL,(0,PQ/2,.0040),ha,.0001);bild('hs',PW,PQ,T+W1.SZ+'_handy.png',ha,(0,PQ/2,.00455),em=.72,alpha=True)
 platte('halter',.062,.060,.007,.008,AL,(.188,-.013,0),bev=.0015,rot=(0,0,math.radians(-6)));platte('hl',.05,.012,.012,.003,AL,(.185,-.049,.004),bev=.001,rot=(0,0,math.radians(-6)));platte('hs2',.045,.085,.004,.004,AL,(.190,.012,.005),bev=.001,rot=(math.radians(66),0,math.radians(-6)))
 # ---- 3D-Projektor mit echter Miniatur (swisstopo)
 PR=link(D.objects.new('projektor',None));PR.location=(.40,-.19,0);R=.150;HA,HB=.155,.105;BO=.013;AN=fein(mat('anthrazit','#121417',.30,.85),1700,.05);RI=mat('ring','#58dcef',.3,em=16)
@@ -137,17 +138,35 @@ if not os.environ.get('SZ1'):
 # ---- Szene 1 als Film: AUS = Ordner, SZ1 = Bilder "0:240", FPS
 import weg1 as W1
 FPS=float(os.environ.get('FPS','12'));os.makedirs(AUS,exist_ok=True)
-def karte(n,file,box,par,b):
-    i=Image.open(file).convert('RGB').crop(box);i=i.resize((i.width*3,i.height*3),Image.LANCZOS);m=Image.new('L',i.size);ImageDraw.Draw(m).rounded_rectangle((0,0,i.width-1,i.height-1),i.width//28,fill=255);i=i.convert('RGBA');i.putalpha(m);i.save(T+n+'.png');o=bild(n,b,b*i.height/i.width,T+n+'.png',par,(0,0,0),em=.85,alpha=True);return o
-(c1,z1),(c2,b2)=C_['k1'],C_['k2'];K1=karte('k1',WEB+C_['web'],c1,D.objects['schirm'],.30 if W1.SZ=='zuerich' else .38);K2=karte('k2',WEB+C_['handy'],c2,ha,b2)
+from PIL import ImageFilter
+def karte(n,file,par,b):
+    i=Image.open(file).convert('RGB');m=Image.new('L',i.size);ImageDraw.Draw(m).rounded_rectangle((0,0,i.width-1,i.height-1),i.width//28,fill=255);w,h=i.size;p=w//14;g=Image.new('RGBA',(w+2*p,h+2*p),(0,0,0,0));sm=Image.new('L',g.size);sm.paste(m.point(lambda v:v*150//255),(p,p+p//4));g.putalpha(sm.filter(ImageFilter.GaussianBlur(p/3)));i=kraft(i).convert('RGBA');i.putalpha(m);g.alpha_composite(i,(p,p));g.save(T+n+'.png');q=b*g.width/w;o=bild(n,q,q*g.height/g.width,T+n+'.png',par,(0,0,0),em=.72,alpha=True);return o
+K1=karte('k1',WEB+W1.SZ+'_k1.jpg',D.objects['schirm'],C_['b'][0]);K2=karte('k2',WEB+W1.SZ+'_k2.jpg',ha,C_['b'][1])
+# Handy bewegt sich: wind = im Wetter-Check nach unten wischen, see = Blatt hochziehen. Zweites Bild ab Zeile S, dort Zeile y+k
+WISCH=None
+if W1.SZ!='zuerich':
+    A_=kraft(Image.open(WEB+W1.SZ+'_handy.png'));B_=kraft(Image.open(WEB+W1.SZ+'_handy2.png'));HP=A_.height
+    if W1.SZ=='wind':KO=275;Z_=Image.new('RGB',(A_.width,2*(HP-KO)));Z_.paste(A_.crop((0,KO,A_.width,HP)),(0,0));Z_.paste(B_.crop((0,KO,A_.width,HP)),(0,HP-KO))
+    else:Z_=B_
+    Z_.save(T+W1.SZ+'_wisch.png');t=D.materials['hs'].node_tree;N=t.nodes.new;L=t.links.new;b=t.nodes['Principled BSDF'];i1=[n for n in t.nodes if n.type=='TEX_IMAGE'][0]
+    def ma(op,*v):
+        m=N('ShaderNodeMath');m.operation=op
+        for j,x_ in enumerate(v):(L(x_,m.inputs[j]) if hasattr(x_,'node') else setattr(m.inputs[j],'default_value',x_))
+        return m
+    uv=N('ShaderNodeUVMap');sp=N('ShaderNodeSeparateXYZ');L(uv.outputs[0],sp.inputs[0]);y_=ma('MULTIPLY',ma('SUBTRACT',1.,sp.outputs[1]).outputs[0],float(HP));VS=N('ShaderNodeValue');VK=N('ShaderNodeValue');v2=ma('SUBTRACT',1.,ma('DIVIDE',ma('ADD',y_.outputs[0],VK.outputs[0]).outputs[0],float(Z_.height)).outputs[0]);co=N('ShaderNodeCombineXYZ');L(sp.outputs[0],co.inputs[0]);L(v2.outputs[0],co.inputs[1]);i2=N('ShaderNodeTexImage');i2.image=D.images.load(T+W1.SZ+'_wisch.png');L(co.outputs[0],i2.inputs[0]);mi_=N('ShaderNodeMix');mi_.data_type='RGBA';L(ma('GREATER_THAN',y_.outputs[0],VS.outputs[0]).outputs[0],mi_.inputs[0]);L(i1.outputs[0],mi_.inputs[6]);L(i2.outputs[0],mi_.inputs[7]);L(mi_.outputs[2],b.inputs['Emission Color'])
+    def WISCH(t):
+        e=W1.ss(16.9+W1.DX,18.0+W1.DX,t)
+        if W1.SZ=='wind':VS.outputs[0].default_value=KO;VK.outputs[0].default_value=-KO+e*(HP-KO)
+        else:S__=1417+(478-1417)*e;VS.outputs[0].default_value=S__ if e>0 else 9999;VK.outputs[0].default_value=478-S__
 ALT=[]
 if C_['vor']:       # am Anfang noch die Bilder der vorigen Szene
-    V_=dict(zuerich=('zuerich_web.jpg','zuerich_handy.png'),wind=('wind_web.png','wind_handy.png'))[C_['vor']];ALT.append(bild('web0',.608,.342,webbild(V_[0],'alt_web.png'),D.objects['schirm'],(0,0,.0007),em=1.2));i=Image.open(WEB+V_[1]).convert('RGBA');m=Image.new('L',i.size);ImageDraw.Draw(m).rounded_rectangle((0,0,i.width-1,i.height-1),int(i.width*.13),fill=255);i.putalpha(m);i.save(T+'alt_handy.png');ALT.append(bild('hs0',PW,PQ,T+'alt_handy.png',ha,(0,PQ/2,.0049),em=1.,alpha=True))
+    V_=dict(zuerich=('zuerich_web.jpg','zuerich_handy.png'),wind=('wind_web.jpg','wind_handy2.png'))[C_['vor']];ALT.append(bild('web0',.608,.342,webbild(V_[0],'alt_web.png'),D.objects['schirm'],(0,0,.0007),em=.95));i=kraft(Image.open(WEB+V_[1])).convert('RGBA');m=Image.new('L',i.size);ImageDraw.Draw(m).rounded_rectangle((0,0,i.width-1,i.height-1),int(i.width*.13),fill=255);i.putalpha(m);i.save(T+'alt_handy.png');ALT.append(bild('hs0',PW,PQ,T+'alt_handy.png',ha,(0,PQ/2,.0049),em=.72,alpha=True))
 ss=W1.ss;feder=lambda t:0 if t<=0 else 1-math.exp(-6*t)*(math.cos(8*t)+.75*math.sin(8*t))
 RL=RI.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'];ZM=[q for q in D.materials['zone'].node_tree.nodes if q.type=='EMISSION'][0].inputs[1];r.use_motion_blur=True;r.motion_blur_shutter=.5;r.use_persistent_data=True;be=[CO,MD,K1,K2]
+DX=W1.DX
 def pose(t):
     c,z,d=W1.lage(t);p,q=W1.tisch(c),W1.tisch(z);CO.location=p;CO.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler();MD.location=(.300+.004*math.sin(t*1.1),-.270+.004*math.sin(t*.8+1),.078+W1.HUB+dict(zuerich=0,wind=.03,see=.085)[W1.SZ]+.002*math.sin(t*1.9))
-    u=feder(t-13.4)*(1-ss(15.5,15.9,t));K1.scale=(max(.001,u),)*3;xy=C_['k1'][1];K1.location=(-.19+xy[0]*u,.09-xy[1]*u,.004+.075*u);v=feder(t-17.6);K2.scale=(max(.001,v),)*3;K2.location=(0-.038*v,.078+.004*v,.006+.040*v)
+    u=feder(t-13.4-DX)*(1-ss(15.5+DX,15.9+DX,t));K1.scale=(max(.001,u),)*3;xy=C_['xy'];K1.location=(-.19+xy[0]*u,.09-xy[1]*u,.004+.075*u);v=feder(t-18.3-DX);K2.scale=(max(.001,v),)*3;K2.location=(0-.038*v,.078+.004*v,.006+.040*v)
     return (q-p).length,d
 Q_=os.environ['SZ1']
 for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(','))):
@@ -162,10 +181,11 @@ for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(',')
         u_=max(.0001,feder(t-.9)) if t<3 else 1.;MI.scale=(1,1,u_);MI.hide_render=t<.9
         for o in MI.children_recursive:o.hide_render=t<1.3
         for o in ALT:o.hide_render=t>4
-    uw=(1-W1.ss(2.9,3.55,t) if t<9 else W1.ss(11.7,12.5,t))
+    uw=(1-W1.ss(2.9,3.55,t) if t<9 else W1.ss(11.7+DX,12.5+DX,t))
     for k_ in UK:k_.value=uw
     for n_,z_ in WZ:n_.location.z=z_+max(0,z_-.034)*(UEB-1)*uw
-    if W1.SZ=='wind':wka.drehen(WN,t);[setattr(n.parent,'scale',(5.5-4.5*W1.ss(2.9,3.55,t) if t<9 else 1+4.5*W1.ss(11.7,12.5,t),)*3) for n,_ in WN]
-    MD.hide_render=False;[setattr(o,'hide_render',W1.lage(t)[2]<9000) for o in MD.children_recursive];K1.hide_render=t<13.4 or t>15.9;K2.hide_render=t<17.6
-    fz=(Vector((.36,-.24,.07))-CO.location).length if t<3.2 else fo if t>12.4 else 9.;cam.dof.use_dof=t<3.2 or t>12.4;cam.dof.focus_distance=fz;cam.lens=25
+    if W1.SZ=='wind':wka.drehen(WN,t);[setattr(n.parent,'scale',(5.5-4.5*W1.ss(2.9,3.55,t) if t<9 else 1+4.5*W1.ss(11.7+DX,12.5+DX,t),)*3) for n,_ in WN]
+    MD.hide_render=False;[setattr(o,'hide_render',W1.lage(t)[2]<9000) for o in MD.children_recursive];K1.hide_render=t<13.4+DX or t>15.9+DX;K2.hide_render=t<18.3+DX
+    if WISCH:WISCH(t)
+    fz=(Vector((.36,-.24,.07))-CO.location).length if t<3.2 else fo if t>12.4+DX else 9.;cam.dof.use_dof=t<3.2 or t>12.4+DX;cam.dof.focus_distance=fz;cam.lens=25
     RL.default_value=16+70*math.exp(-max(0,t-2.75)*3.2)*(t>2.75)+(45*math.exp(-abs(t-1.)*4) if W1.SZ!='zuerich' else 0);ZM.default_value=.55*(1+.8*math.exp(-max(0,t-2.75)*3)*(t>2.75));sc.frame_set(10);r.filepath=f'/tmp/{W1.SZ}_{os.getpid()}.png';t0=time.time();bpy.ops.render.render(write_still=True);shutil.copyfile(r.filepath,zi+'.t');os.replace(zi+'.t',zi);print('BILD',f,round(time.time()-t0,1),flush=True)
