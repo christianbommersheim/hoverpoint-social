@@ -7,3 +7,10 @@ Welt: Foto-Sonnenaufgang mit Bodennebel (Poly Haven `spruit_sunrise`, CC0, Strom
 - Auftrag: `render-auftraege/2026-12-31-kitz-12-start.json` als Vorlage, Name `kitz`.
 - Gemessen bei SP 112, RAUSCH 0.03: 16 bis 21 s je Bild, Aufbau 30 bis 65 s je Einstellung und Karte. 884 Bilder.
 - Texte und Ton: `titel-ton/`.
+
+## Ganzer Film (31.12.2026)
+- Auftrag 19, 8 Aufgaben: Start 19:14, Ende gegen 21:10. Jede Karte bekommt zusammenhängende Bilder, dadurch nur zwei bis drei Aufbauten je Karte.
+- `film.py schnitt` macht `roh1.mp4` (Bilder 1 bis 247) und `roh2.mp4` (308 bis 944). Lokal in JPG zerlegen, Wärmebilder 248 bis 307 dazulegen, dann `titel-ton/fertig24.sh`.
+- `hilfe/ab.sh` schickt einen Auftrag, `hilfe/hol.sh` holt Dateien ab.
+- Himmel: `himmel_putzen()` nimmt Leitungen und Masten heraus. Die Sonnenscheibe muss unverändert bleiben, sonst verliert die Wiese ihr goldenes Licht.
+- Überschriften auf hellem Himmel: Verlauf mit `mix-blend-mode:multiply` in dunklem Blau.
