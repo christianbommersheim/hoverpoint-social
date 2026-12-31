@@ -22,9 +22,9 @@ window.start=async(w,h)=>{W=w;H=h;await document.fonts.load('900 40px Arch');awa
  const gl=new GLTFLoader(),D=(await gl.loadAsync('hoverpoint-drohne.glb')).scene,PI=(await gl.loadAsync('pilot.glb')).scene;
  { // 0: Schwarz, dann das gruene Licht
   const s=new THREE.Scene(),d=drohne(D);s.add(d);umgebung(R,s,.35,env([['#5f86c8',.5,5,2,V(-3,4,-5)],['#36507c',.25,8,8,V(0,7,0)]]));const l=spot(s,'#86a8e6',16,V(-2.6,2.6,3.0),V(0,0,0),.5);
-  S[0]={s,l:[{l,r:.3}],cam:(t,u)=>{d.userData.blitz(t);d.userData.dreh(t);d.position.set(0,.02*Math.sin(t*1.8),0);d.rotation.set(-.03+.02*Math.sin(t*1.3),.42,.03*Math.sin(t*1.1));umg(s,.5*ss(.25,.95,u));l.intensity=60*ss(.25,.95,u);return{p:V(mix(.75,.55,u),mix(-.34,-.20,u),mix(-3.5,-2.85,u)).add(hand(t,.008)),a:V(0,mix(.26,.22,u),0),f:36,b:.010,fk:V(.05,-.02,-.2),ex:1.0}}}}
+  S[0]={s,l:[{l,r:.3}],cam:(t,u)=>{d.userData.blitz(t,t<.9?0:1);d.userData.dreh(t);d.position.set(0,.02*Math.sin(t*1.8),0);d.rotation.set(-.03+.02*Math.sin(t*1.3),.42,.03*Math.sin(t*1.1));umg(s,.5*ss(.25,.95,u));l.intensity=60*ss(.25,.95,u);return{p:V(mix(.75,.55,u),mix(-.34,-.20,u),mix(-3.5,-2.85,u)).add(hand(t,.008)),a:V(0,mix(.26,.22,u),0),f:36,b:.010,fk:V(.05,-.02,-.2),ex:1.0}}}}
  { // 2: nass, ganz nah
-  const s=new THREE.Scene(),d=drohne(D,1);s.add(d);umgebung(R,s,.38,env([['#7fa2dc',1.1,2.2,1.2,V(-3,2.5,-3)],['#ffb060',2.2,.5,.3,V(4,.6,-2)],['#ffb060',1.6,.35,.3,V(3,.3,-4)],['#33507e',.3,8,8,V(0,7,0)]]));const l=spot(s,'#9db9ea',26,V(2.6,1.5,-2.6),V(0,0,0),.5);
+  const s=new THREE.Scene(),d=drohne(D,1);s.add(d);umgebung(R,s,.62,env([['#7fa2dc',1.1,2.2,1.2,V(-3,2.5,-3)],['#ffb060',2.2,.5,.3,V(4,.6,-2)],['#ffb060',1.6,.35,.3,V(3,.3,-4)],['#33507e',.3,8,8,V(0,7,0)]]));const l=spot(s,'#9db9ea',26,V(2.6,1.5,-2.6),V(0,0,0),.5);
    for(let i=0;i<60;i++){const q=Math.random0,m=A(s,new THREE.CircleGeometry(.05+.09*q(),28),L(q()<.75?'#ff9a3c':'#ffe2b0',.25+.9*q()*q()),-6+15*q(),-1.9+1.5*q()*q(),-9);m.castShadow=m.receiveShadow=false}
   S[2]={s,l:[{l,r:.3}],cam:(t,u)=>{d.userData.blitz(t,.52);d.userData.dreh(t);d.rotation.set(-.02,.02*Math.sin(t),.015*Math.sin(t*1.4));return{p:V(mix(-.86,-.66,u),mix(.34,.25,u),mix(.98,.92,u)).add(hand(t,.003)),a:V(mix(-.17,-.13,u),mix(.10,.08,u),0),f:36,b:.008,fk:V(-.18,.04,.24),ex:1.05}}}}
  { // 4: Handy

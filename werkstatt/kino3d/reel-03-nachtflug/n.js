@@ -30,9 +30,9 @@ films.n=()=>{const s=set(),C=NC;s.d.visible=false;scene.remove(s.d);const K=.42;
    const e=ss(-.05,1.02,u);U.nite.value=mix(.0,1,ss(.02,.92,u));lam.userData.an.value=mix(.0,.75,ss(.0,.95,u));P=rel(s.M,mix(3,9,e),mix(-.5,-1.5,e),mix(1.7,34,Math.pow(e,1.25)));nase(P.clone().add(hand(t*1.3,.03)),YV+mix(.45,.15,e),-.09,.03*Math.sin(t*1.7));blitz(t);
    const c=rel(P,mix(-1.25,-1.75,e),mix(.10,.42,e),mix(-.20,.66,e)).add(hand(t,.02));f=base({cam:c,at:rel(P,6,mix(-.1,-.75,e),mix(1.35,-.55,e)),fov:54,near:.2,K:.9,fd:c.distanceTo(P),S:8})}
   else if(i==3){ // Pilot als Silhouette
-   pil.visible=true;const p0=rel(s.M,-1.1,.55,0);p0.y=H(p0.x,p0.z)+.0;pil.position.copy(p0);pil.rotation.y=Math.atan2(vF.x,vF.z)+.32;P=rel(s.M,24,mix(-9.5,-6.5,u),mix(8.2,10.2,u));nase(P,YV+1.2+u,-.10,.12);blitz(t,1.0);halo.userData.st.value*=7.;U.schein.value.set(p0.x+vF.x*.42,p0.y+1.24,p0.z+vF.z*.42,.030);
+   pil.visible=true;const p0=rel(s.M,-1.1,.55,0);p0.y=H(p0.x,p0.z)+.0;pil.position.copy(p0);pil.rotation.y=Math.atan2(vF.x,vF.z)+.32;P=rel(s.M,24,mix(-9.5,-6.5,u),mix(8.2,10.2,u));nase(P,YV+1.2+u,-.10,.12);blitz(t,1.0);halo.userData.st.value=.28+halo.userData.st.value*7.;U.schein.value.set(p0.x+vF.x*.42,p0.y+1.24,p0.z+vF.z*.42,.030);
    const c=rel(p0,mix(-3.3,-2.9,u),mix(.75,.35,u),1.12).add(hand(t,.012));f=base({cam:c,at:rel(p0,3,mix(-.75,-.65,u),mix(2.05,2.2,u)),fov:46,near:.1,K:3.2,fd:c.distanceTo(p0.clone().add(V(0,1.1,0))),S:8})}
   else if(i==5){ // Totale
-   const e=ss(0,1,u);P=rel(s.M,mix(-6,-14,u),mix(-4,-10,u),mix(56,62,u));nase(P,YV+Math.PI+.4,-.08,0);blitz(t);halo.userData.st.value*=16.;const c=rel(s.M,mix(-34,-66,e),mix(-10,-18,e),mix(44,52,e)).add(hand(t,.2));f=base({cam:c,at:rel(s.M,130,mix(4,0,e),mix(66,70,e)),fov:58,near:1,K:0,fd:90,S:8})}
+   const e=ss(0,1,u);P=rel(s.M,mix(-6,-14,u),mix(-4,-10,u),mix(56,62,u));nase(P,YV+Math.PI+.4,-.08,0);blitz(t);halo.userData.st.value=.7+halo.userData.st.value*16.;const c=rel(s.M,mix(-34,-66,e),mix(-10,-18,e),mix(44,52,e)).add(hand(t,.2));f=base({cam:c,at:rel(s.M,130,mix(4,0,e),mix(66,70,e)),fov:58,near:1,K:0,fd:90,S:8})}
   else{P=rel(s.M,0,0,1.6);nase(P,YV,0,0);dg.visible=halo.visible=false;U.bli.value.w=0;const c=rel(s.M,0,2,1.15);f=base({cam:c.add(hand(t,.002)),at:rel(s.M,14,3,1.9),fov:38,near:.1,K:0,S:8})}
   f.dr=dg;f.dsz=0;return f}}};

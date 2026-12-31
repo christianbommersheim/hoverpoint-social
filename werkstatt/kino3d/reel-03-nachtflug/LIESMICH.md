@@ -5,3 +5,4 @@ Schnitte auf 116,2 BPM: 0 / 4,13 / 10,33 / 15,49 / 20,65 / 25,82 / 29,95 s (718,
 - Pilot: `export.py` macht aus `werkstatt/signal3d/meter/pilot.blend` die Datei `pilot.glb` (MakeHuman, CC0).
 - Blinklicht: `blk(t)`, ein Blitz alle zwei Schläge, in beiden Dateien gleich halten.
 - Bilder genau am Schnitt mischen zwei Szenen: einzeln mit etwas späterer Zeit rechnen.
+- Alles rechnen: `alles.sh` (rund 85 Minuten, vorhandene Bilder werden übersprungen), dann `fr/` und `fn/` nach `voll/` zusammenführen, `ton.py`, `titel.py tv full`, `film.sh`.
