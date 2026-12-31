@@ -25,8 +25,8 @@ for o in D.objects:
         for s in o.material_slots:
             b=s.material.name.split('.')[0]
             if s.material.name!=b and b in D.materials and b!='led':s.material=D.materials[b]
-        if len(o.data.vertices)>4000:
-            m=o.modifiers.new('d','DECIMATE');m.ratio=.45
+        if len(o.data.vertices)>9000:
+            m=o.modifiers.new('d','DECIMATE');m.ratio=.6
 for m in D.materials:
     if m.use_nodes:
         q=m.node_tree.nodes.get('Principled BSDF')

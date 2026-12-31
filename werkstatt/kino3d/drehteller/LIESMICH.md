@@ -7,6 +7,7 @@
 2. `python3 tafeln.py` (Matte und Leuchttafeln). `karte.png` ist ein echter Bildschirm von web.hoverpoint.info/geozonen (31.12.2026).
 3. Probe: `./kontakt.sh 640 12 ORDNER 55,130,300,430,590`. Film: `./alles.sh ORDNER` (rund 4 Stunden auf 2 Kernen, vorhandene Bilder werden übersprungen).
 4. `schnitt.py ORDNER AUSGABE 0:720` (Titel, Wolken, Korn, End-Bild; Schriften `fett.ttf`/`mittel.ttf` aus @fontsource-variable/archivo erzeugen), dann `ton.py MUSIK.mp3` und ffmpeg.
+5. 15-Sekunden-Fassung aus denselben Bildern: `python3 kurz.py SCHNITTORDNER MUSIK.mp3 AUSGABE.mp4`, danach auf unter 25 MB bringen.
 
 Zeitachse in Schlägen (116,2 BPM): Sturz bei 6/17/29, heraus bei 13/25/41, Handy ab 42,8, End-Bild ab 48,5. Die Drohne bleibt an Flughafen und Küste nachweislich außerhalb der Zone.
 
