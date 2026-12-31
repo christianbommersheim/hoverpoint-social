@@ -232,7 +232,7 @@ def szene(k):
         return s,A,JE
     if k=='A':
         s=welt();A+=see(k);d=Drohne((0,0,0));props(d,A);led(d);fluglage(d,lambda t:((.05,-.35-.25*t,.45+.52*t+.10*t*t),(.05,0,math.pi+.45)),A)
-        A.append(Kam(lambda t:(Vector((-.10,1.15,.72+.10*t))+hand(t,.005),(.02,-3,.86+.40*t),36,3.2,(.05,-.35-.25*t,.5+.55*t),0)))
+        A.append(Kam(lambda t:(Vector((-.10,1.15,.72+.10*t))+hand(t,.005),(.02,-3,1.0+.62*t),36,3.2,(.05,-.35-.25*t,.5+.55*t),0)))
     if k=='B':
         s=welt();A+=see(k);pilot((.42,2.7,hz(.42,2.7)-.01),.06);d=Drohne((0,0,0));props(d,A);led(d,3);fluglage(d,lambda t:((-.75-.35*(t-t0),-9.5-1.2*(t-t0),4.0+1.15*(t-t0)),(.07,0,math.pi+.2)),A)
         def kam(t):q=ss(-.1,1.1,U(t));return Vector((.10,8.2-1.2*q,2.15+.10*q))+hand(t,.006),(-.10,-8,3.1+1.7*q),36,4.0,(.42,2.7,1.4),0
