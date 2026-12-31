@@ -15,12 +15,13 @@ class Kam:
         s.q=q;c=s.c;c.location=p;c.rotation_quaternion=q;c.data.lens=lens;c.data.dof.aperture_fstop=bl;c.data.dof.focus_distance=(fo-p).dot(v);kf(c,fr,'location','rotation_quaternion');c.data.keyframe_insert('lens',frame=fr);c.data.dof.keyframe_insert('focus_distance',frame=fr)
 class Wolke:
     # viele Teilchen als Punkt-Instanzen in Groessenklassen; f(p0,z,t)->Orte je Bild
-    def __init__(s,n,r0,r1,box,f,seed=3,farbe=(.8,.72,.6),kl=10,pot=4):
+    def __init__(s,n,r0,r1,box,f,seed=3,farbe=(.8,.72,.6),kl=10,pot=4,rund=0):
         g=np.random.default_rng(seed);s.f=f;s.t=[];m=mat('wolke',farbe,.9);t=nodes(m);out=next(x for x in t.nodes if x.type=='OUTPUT_MATERIAL');tr=N(m,'ShaderNodeBsdfTranslucent');tr.inputs[0].default_value=(*farbe,1);ad=N(m,'ShaderNodeAddShader');L(m,pr(m).outputs[0],ad.inputs[0]);L(m,tr.outputs[0],ad.inputs[1]);L(m,ad.outputs[0],out.inputs[0])
         q=np.linspace(0,1,kl+1);an=np.diff(q)
         for i in range(kl):
-            k=max(1,n//kl);r=r0+(r1-r0)*((i+.5)/kl)**pot;bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=r);b=bpy.context.object
-            for v in b.data.vertices:v.co*=g.uniform(.6,1.25)
+            k=max(1,n//kl);r=r0+(r1-r0)*((i+.5)/kl)**pot;bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3 if rund else 1,radius=r);b=bpy.context.object
+            for v in b.data.vertices:v.co*=g.uniform(.93,1.07) if rund else g.uniform(.6,1.25)
+            if rund:b.data.polygons.foreach_set('use_smooth',[True]*len(b.data.polygons))
             b.data.materials.append(m);p=g.uniform([box[0],box[2],box[4]],[box[1],box[3],box[5]],(k,3));me=bpy.data.meshes.new('w');me.from_pydata([tuple(x) for x in p],[],[]);o=bpy.data.objects.new('w',me);bpy.context.collection.objects.link(o);b.parent=o;b.location=(0,0,0);o.instance_type='VERTS';o.show_instancer_for_render=False;s.t.append((o,p,g.random((k,4))))
     def setz(s,t):
         for o,p,z in s.t:o.data.vertices.foreach_set('co',np.asarray(s.f(p,z,t),'f4').ravel());o.data.update();o.update_tag()
@@ -62,9 +63,9 @@ def szene(k):
         A.append(blaetter)
         def schnee(p,z,t):
             q=p.copy();x=t-t0-3.6;H=1.2;q[:,0]=h.x-.6+np.mod(p[:,0]-h.x+.6+.11*x*(.6+.8*z[:,0])+.012*np.sin(t*2+z[:,2]*9),1.2);q[:,2]=h.z-.6+np.mod(p[:,2]-h.z+.6-.19*x*(.6+.8*z[:,1]),H);weg=z[:,3]>ss(3.6,4.5,t-t0);q[weg]=(0,0,-80);return q
-        JE.append(Wolke(5200,.0005,.0021,(h.x-.6,h.x+.6,h.y-.20,h.y+1.6,h.z-.6,h.z+.6),schnee,8,(.92,.95,1),pot=2).setz)
+        JE.append(Wolke(9000,.0003,.0012,(h.x-.6,h.x+.6,h.y-.20,h.y+1.6,h.z-.6,h.z+.6),schnee,8,(.92,.95,1),pot=2,rund=1).setz)
         def samen(p,z,t):q=treib(.03)(p,z,t);q[:,0]+=.05*(t-t0);q[z[:,3]<q1(t)*1.01]=(0,0,-80);return q
-        JE.append(Wolke(170,.0003,.0011,(h.x-.5,h.x+.35,h.y-.12,h.y+.7,h.z-.3,h.z+.35),samen,9,(1,.95,.8)).setz)
+        JE.append(Wolke(170,.0003,.0011,(h.x-.5,h.x+.35,h.y-.12,h.y+.7,h.z-.3,h.z+.35),samen,9,(1,.95,.8),rund=1).setz)
     if k in('C','E','F'):
         s=werkstatt({'C':.17,'E':.22,'F':.34}[k]);bank(2.0,1.7,-.42);d=Drohne((0,0,0),0,(0 if k=='F' else 1,1,1,1));h=d.h;werkzeug(('kasten',))
     if k=='C':
