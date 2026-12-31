@@ -29,6 +29,6 @@ jobs:
           VORHER: ${{ github.event.before }}
         run: |
           gcloud auth login --brief --cred-file="$GOOGLE_APPLICATION_CREDENTIALS"
-          DATEIEN=$(git diff --name-only --diff-filter=AM "$VORHER" "$GITHUB_SHA" -- 'render-auftraege/*.json')
+          DATEIEN=$(git diff --name-only --no-renames --diff-filter=AM "$VORHER" "$GITHUB_SHA" -- 'render-auftraege/*.json')
           echo "$DATEIEN"
           python3 werkstatt/kino3d/gpu-render/auftrag.py $DATEIEN

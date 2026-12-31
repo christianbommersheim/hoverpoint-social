@@ -43,7 +43,7 @@ def start(a,n):
     sh('gcloud','run','jobs','execute',JOB,'--region',REG,'--project',PROJ,'--async','--tasks',str(wdh),'--task-timeout',f'{mi}m','--update-env-vars','^~^'+'~'.join(f'{k}={v}' for k,v in env.items()))
 def holen(a,n):
     o='/tmp/erg';shutil.rmtree(o,ignore_errors=True);os.makedirs(o)
-    S={'laeufe':lage(),'dateien':[x.split('/')[-1] for x in sh('gcloud','storage','ls',f'{BU}/film-{n}/','--project',PROJ,ok=True).split()]}
+    S={'laeufe':lage(),'dateien':[x.split('/')[-1] for x in sh('gcloud','storage','ls',f'{BU}/film-{n}/','--project',PROJ,ok=True).split() if not x.endswith((':','/'))]}
     S['bilder']=sum(x.endswith(('.jpg','.png')) for x in S['dateien']);S['dateien']=S['dateien'][:50];json.dump(S,open(o+'/stand.json','w'),indent=1)
     sh('gcloud','storage','cp','-r',f'{BU}/film-{n}/protokoll',o+'/','--project',PROJ,ok=True)
     for d in a.get('dateien',[]):
