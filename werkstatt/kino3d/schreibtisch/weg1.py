@@ -7,7 +7,7 @@ SZ=os.environ.get('SZ','zuerich')       # Szene: zuerich | wind | see
 CFG=dict(zuerich=dict(o=(2683600,1257400,3300.,420.),web='zuerich_web.jpg',handy='zuerich_handy.png',vor=None,k1=((40,137,337,233),(.10,.09)),k2=((230,880,720,1240),.095)),
     wind=dict(o=(2567900,1225300,2500.,800.),web='wind_web.png',handy='wind_handy.png',vor='zuerich',k1=((490,204,1209,338),(.19,.10)),k2=((16,470,469,870),.105)),
     see=dict(o=(2621900,1149700,2700.,1180.),web='see_web.png',handy='see_handy.png',vor='wind',k1=((365,461,1021,640),(.19,.12)),k2=((16,782,469,992),.105)))[SZ]
-EC,NC,KM,BA=CFG['o'];R=.150;S=R/KM;ROT=Matrix.Rotation(math.radians(25),3,'Z');PR=Vector((.40,-.19,.046))
+EC,NC,KM,BA=CFG['o'];R=.150;S=R/KM;ROT=Matrix.Rotation(math.radians(25),3,'Z');HUB=.030;PR=Vector((.40,-.19,.046+HUB))
 me_,mn_=Transformer.from_crs(4326,2056,always_xy=True).transform(8.55337,47.46339)
 px=[(655,222),(672,218),(700,262),(745,300),(800,360),(840,410),(880,440),(870,465),(830,470),(840,500),(855,515),(850,545),(800,565),(770,560),(735,500),(715,450),(640,430),(645,405),(715,410),(700,385),(680,330),(643,270)]
 w=lambda a,b:(me_+(a-763)*1000/58-EC,mn_-(b-387)*1000/58-NC);ZONE=[w(a,b) for a,b in px]
@@ -37,7 +37,9 @@ def rolle(t):
     return r
 def nah(t):         # Kamera hinter der Drohne, beim Halt langsam seitlich und zurueck
     P,_=drohne(t);q=Vector((DIR.y,-DIR.x,0));a=ss(T_STOP-1,T_RAUS+.5,t) if SZ=='zuerich' else .5*ss(4.5,11.5,t);C=P-DIR*(1.12+.45*a)+q*(.22-.75*a)+Vector((0,0,.34+.16*a));return C,P+DIR*22+Vector((0,0,-3.2-1.0*a))
-def tischlage(t):
+def tischlage(t):      # Kamera geht um HUB mit, damit die Sprungbilder der Welt unveraendert bleiben
+    a,z=tischlage0(t);h=HUB*(ss(0,2.4,t) if t<T_AN and SZ!='zuerich' else 1. if t<T_AN else 1-ss(T_ZUR-.2,15.6,t));return a+Vector((0,0,h)),z+Vector((0,0,h))
+def tischlage0(t):
     if t<T_AN and SZ!='zuerich':u=ss(0,2.6,t);k=ss(2.4,3.6,t);return Vector((.135,-.40,.175)).lerp(Vector((.24,-.80,.40)),u).lerp(Vector((.25,-.74,.36)),k),Vector((.150,-.02,.082)).lerp(Vector((.36,-.16,.06)),u)
     if t<T_AN:
         u=ss(0,3.6,t);return Vector((.10,-1.16,.60)).lerp(Vector((.20,-.98,.50)),u),Vector((.05,.05,.17)).lerp(Vector((.16,-.02,.12)),u)
