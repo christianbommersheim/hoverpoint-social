@@ -101,7 +101,7 @@ def baue(k):
                 p=mix(a[0]+Vector((.012,-.01,-.10)),dp,u)+bogen;p=p+(z-p)*max(0,g)*3.2;o=(a[4]*(1-u)+(y+x*.10)*u).normalized();return p,mix(a[1]+Vector((.012,0,0)),dz,u),38+(62-38)*u,4,o,mix(a[5],z,w(26.9,28.3,t))
             f.append(Kam(kam))
         if k=='S6':f.append(Schirm([(0,'schirm/verkehr_2900.png',2.4),(38.5,'schirm/verkehr_2300.png',2.4),(41,'schirm/verkehr_1700.png',2.4),(43.5,'schirm/verkehr_1100.png',2.4)]));f.append(Kam(lambda t:(ep+(ep-z)*(.12-.018*(t-36))+x*(.010-.002*(t-36)),ez,52,5.6,y,z),.7))
-        if k=='S12':f.append(Schirm([(0,'schirm/flug.png',2.0)]));f.append(Kam(lambda t:(dp+(dp-z)*(.10+.035*(t-74))-y*.012*(t-74),dz-y*.010,58,3.5,y+x*.08,z)))
+        if k=='S12':f.append(Schirm([(0,'schirm/gelandet.png',2.0)]));f.append(Kam(lambda t:(dp+(dp-z)*(-.12+.030*(t-74))-y*.006*(t-74),dz+y*.004,58,3.5,y+x*.08,z)))
     if k in('S7','S11'):
         wiese((-1.7,1.7,-6.2,.1),6200,frei=lambda x,y:math.hypot(x,y+1.55)<.47 or math.hypot(x-.12,y+.2)<.42,gr=(.55,.95));dreh('p1',[(0,.012),(.39,.012),(.40,.006),(.40,.0)],mat('pad',(.75,.13,.02),.7),None,96).location=(0,-1.55,0);dreh('p2',[(.30,.0125),(.33,.0125)],mat('padw',(.75,.75,.72),.7),None,96).location=(0,-1.55,0)
         D,L_=drohne();BZ=.0307
