@@ -1,12 +1,12 @@
 # Welt: Foto-Sonnenaufgang mit Bodennebel. Sonne im Bild bei u=.599, Höhe 8 Grad; Zielrichtung: -30 Grad (links) von +y
-W=bpy.data.worlds.new('w');S.world=W;W.use_nodes=True;wt=W.node_tree;en=wt.nodes.new('ShaderNodeTexEnvironment');en.image=bpy.data.images.load('/home/claude/ph/spruit_sunrise/spruit_sunrise.hdr');bg=wt.nodes['Background'];tcw=wt.nodes.new('ShaderNodeTexCoord');mpw=wt.nodes.new('ShaderNodeMapping')
+W=bpy.data.worlds.new('w');S.world=W;W.use_nodes=True;wt=W.node_tree;en=wt.nodes.new('ShaderNodeTexEnvironment');en.image=bpy.data.images.load('/home/claude/ph/spruit_sunrise/sauber.hdr');bg=wt.nodes['Background'];tcw=wt.nodes.new('ShaderNodeTexCoord');mpw=wt.nodes.new('ShaderNodeMapping')
 ZA=math.radians(90+30);UA=math.pi-.599*2*math.pi+0   # Blender: Bildmitte = -x-Richtung wird unten am Bild nachgemessen
 mpw.inputs['Rotation'].default_value=(0,0,-(ZA-UA));wt.links.new(tcw.outputs['Generated'],mpw.inputs[0]);wt.links.new(mpw.outputs[0],en.inputs[0]);wt.links.new(en.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=1;W.cycles.sampling_method='MANUAL';W.cycles.sample_map_resolution=4096
 so=Vector((math.cos(ZA)*math.cos(.14),math.sin(ZA)*math.cos(.14),math.sin(.14)))
 sl=bpy.data.lights.new('sonne','SUN');sl.energy=2.4;sl.color=(1,.70,.40);sl.angle=math.radians(1.2);o=bpy.data.objects.new('sonne',sl);C.objects.link(o);o.rotation_euler=(-so).to_track_quat('-Z','Y').to_euler()
 for n in('kz_sonne','kz_himmel','an_gegen','an_himmel'):
   o=bpy.data.objects.get(n)
-  if o:o.data.energy*=dict(kz_sonne=.75,kz_himmel=1.3,an_gegen=.8,an_himmel=.9)[n]
+  if o:o.data.energy*=dict(kz_sonne=.45,kz_himmel=.85,an_gegen=.8,an_himmel=.9)[n]
 # Traktor steht im Dunst
 for m in {m for o in TL if o.type=='MESH' for m in o.data.materials if m and m.node_tree}:
   t=m.node_tree;ou=next((n for n in t.nodes if n.type=='OUTPUT_MATERIAL'),None)

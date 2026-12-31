@@ -8,8 +8,16 @@ def vorlagen():
   for a,n,r in(('hdri','spruit_sunrise',os.environ.get('HIMMEL','16k')),('model','grass_medium_01','2k'),('model','grass_medium_02','2k'),('model','dandelion_01','2k'),('model','weed_plant_02','2k'),('model','celandine_01','2k'),('tex','weathered_planks','2k')):
     m=f'/home/claude/ph/{n}/.fertig_{r}'
     if not os.path.exists(m):subprocess.run([sys.executable,HIER+'/hol.py',a,n,r],cwd='/home/claude/ph',check=True);open(m,'w').write('1')
+def himmel_putzen():
+  # Stromleitungen aus dem Himmel nehmen: oberhalb der Bäume weichzeichnen, Sonne und Horizont bleiben
+  z='/home/claude/ph/spruit_sunrise/sauber.hdr'
+  if os.path.exists(z):return
+  import cv2,numpy as np
+  i=cv2.imread('/home/claude/ph/spruit_sunrise/spruit_sunrise.hdr',-1).astype(np.float32);H,W=i.shape[:2];k=W/16384;u0,u1=int(.44*W),int(.84*W);t=int(.462*H);g=np.log1p(i[:t,u0:u1]);kl=cv2.resize(g,None,fx=1/16/k,fy=1/16/k,interpolation=cv2.INTER_AREA);kl=cv2.medianBlur(kl,5);kl=cv2.GaussianBlur(kl,(0,0),4);b=np.expm1(cv2.resize(kl,(g.shape[1],g.shape[0]),interpolation=cv2.INTER_CUBIC))
+  u=np.linspace(.44,.84,u1-u0);gr=np.interp(u,[.44,.50,.555,.575,.620,.638,.665,.685,.70,.79,.84],[.36,.36,.375,.405,.405,.450,.451,.451,.453,.453,.42])*H   # Grenze je Richtung, knapp über den Baumkronen
+  y=np.arange(t)[:,None];m=np.clip((gr[None]-y)/(.004*H),0,1)[...,None].astype(np.float32);m*=np.clip(np.minimum((u-.44)/.01,(.84-u)/.01),0,1)[None,:,None].astype(np.float32);i[:t,u0:u1]=i[:t,u0:u1]*(1-m)+b*m;cv2.imwrite(z,i);print('Himmel geputzt',i.shape,flush=True)
 if __name__=='__main__' and 'EINST' not in os.environ:
-  vorlagen();A=sys.argv[1];Zi=os.environ.get('ZIEL','/tmp/film');os.makedirs(Zi,exist_ok=True)
+  vorlagen();himmel_putzen();A=sys.argv[1];Zi=os.environ.get('ZIEL','/tmp/film');os.makedirs(Zi,exist_ok=True)
   if A=='schnitt':
     fe=[i for i in range(1,945) if not os.path.exists(f'{Zi}/f{i:04d}.jpg')];print('fehlende Bilder',len(fe),fe[:20],flush=True)
     if fe:sys.exit(1)
@@ -36,8 +44,9 @@ s=s.replace("s_[:s_.index('PLAN=dict(')]","s_[:s_.index('PLAN=dict(')].replace('
 i=s.index("ge=teil('# ---------- Gelände'");j=s.index("exec(compile(teil('def hole(p,wurzel):'",i);s=s[:i]+"KZ=Vector((0,0,0))\n"+s[j:]
 s=s.replace("  if EI in'EFP':mulde(0,-.02,.22,.20,.4)\n","")
 # Kameras so drehen, dass nur der schöne Teil des Panoramas zu sehen ist
-r("D=[[TD,fe(-.62,-.45,1.10)","D=[[TD,fe(1.30,-.35,1.12)");r("[10.3,fe(-.30,-.55,1.38)","[10.3,fe(1.12,-.45,1.36)")
-r("H=[[28.2,fe(-.30,-.95,.44),fe(.10,.05,.27),38,3.2],[31.3,fe(-.14,-.62,.34),fe(.03,-.02,.135),40,4]]","H=[[28.2,fe(.24,-.98,.44),fe(.0,.05,.27),38,3.2],[31.3,fe(.12,-.66,.33),fe(.01,-.02,.135),42,4]]");r("'H':(.36,1.05,0)","'H':(-.22,1.10,0)")
+r("D=[[TD,fe(-.62,-.45,1.10)","D=[[TD,fe(1.62,-.10,1.12)");r("[10.3,fe(-.30,-.55,1.38)","[10.3,fe(1.50,-.22,1.36)")
+r("H=[[28.2,fe(-.30,-.95,.44),fe(.10,.05,.27),38,3.2],[31.3,fe(-.14,-.62,.34),fe(.03,-.02,.135),40,4]]","H=[[28.2,fe(.24,-.98,.44),fe(.0,.05,.27),38,3.2],[31.3,fe(.12,-.66,.33),fe(.01,-.02,.135),42,4]]");r("'H':(.36,1.05,0)","'H':(-.95,2.35,0)")
+for a_,b_ in(('#4F6A2A','#46562A'),('#6F7E30','#5F6A33'),('#A8935A','#8F8058')):s=s.replace(a_,b_)
 i=s.index("li=teil('# ---------- Licht'");j=s.index("if 'SCHIRM' in globals()",i);s=s[:i]+"print('Szene %.0f s'%(__import__('time').time()-t_start),flush=True);exec(open('wiese.py').read());exec(open('licht.py').read())\n"+s[j:]
 i=s.index("END=F1;i=q_.index('# ---------- Render')");s=s[:i]+"exec(open('rechnen.py').read())\n"
 exec(compile(s,'kitz_film','exec'))

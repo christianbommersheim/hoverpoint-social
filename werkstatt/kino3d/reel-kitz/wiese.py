@@ -18,7 +18,7 @@ def setze(q,x,y,hoehe_,ziel,kipp=.12):
 def roh(n,V,Fa,zu,m):
   me=bpy.data.meshes.new(n);me.from_pydata(V.tolist(),[],Fa.tolist());me.materials.append(M[m]);me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));at=me.attributes.new('zufall','FLOAT','POINT');at.data.foreach_set('value',np.asarray(zu,np.float32));return bpy.data.objects.new(n,me)
 exec(compile(teil('def fliese(','def lege('),'fliese','exec'))
-SENKEN=dict(A=[(-.01,0,.30,.25,.0),(0,-.45,.42,.50,.16),(.06,-1.0,.40,.50,.35)],H=[(-.01,0,.30,.25,.0),(.12,-.55,.42,.45,.14),(-.20,.62,.42,.62,.30)],K=[(0,0,.46,.40,.0),(-.16,-.80,.42,.60,.13),(-.30,-1.45,.40,.50,.2)],
+SENKEN=dict(A=[(-.01,0,.30,.25,.0),(0,-.45,.42,.50,.16),(.06,-1.0,.40,.50,.35)],H=[(-.01,0,.30,.25,.0),(.12,-.55,.42,.45,.14),(-.35,1.0,.40,.85,.40)],K=[(0,0,.46,.40,.0),(-.16,-.80,.42,.60,.13),(-.30,-1.45,.40,.50,.2)],
  M=[(0,0,.44,.36,.0),(.03,-.60,.42,.60,.14)],Z=[(.05,0,.52,.46,.0),(.55,-.75,.52,.75,.16),(1.15,-1.65,.55,.9,.25),(1.75,-2.6,.6,.8,.3)],E=[(0,0,.26,.24,.0)],F=[(0,0,.26,.24,.0)],P=[(0,0,.26,.24,.0)],G=[],D=[])[EI]
 def senke(x,y):
   h=1
