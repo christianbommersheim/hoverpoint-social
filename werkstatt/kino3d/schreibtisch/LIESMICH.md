@@ -21,9 +21,9 @@ Drei Szenen in einem Paket (`gpu/teaser-1.zip`, 10 MB): `SZ=zuerich|wind|see` in
 Geprüft hier ohne Karte: leere Umgebung, Daten laden, Aufteilung vollständig (729 Bilder), Schnitt 65 s. 
 
 ## Lauf über die Automatik (31.12., 16:29 bis 18:12) – geprüft
-Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst `rechnen` (9 Aufgaben), dann `schnitt` (1 Aufgabe, gut 5 Minuten), dann `holen`. `cloud.sh` wird nicht mehr gebraucht. Aktuelles Paket `gpu/teaser-4.zip`.
+Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst `rechnen` (9 Aufgaben), dann `schnitt` (1 Aufgabe, gut 5 Minuten), dann `holen`. `cloud.sh` wird nicht mehr gebraucht. Aktuelles Paket `gpu/teaser-6.zip`.
 - Zeiten bei 1280, 64 Strahlen: Tisch 1,5 bis 1,9 s, Zürich 5,5 s, Wind 6,4 s, See 9,8 s je Bild. Ein Durchgang 58 Kartenminuten.
-- Nur einen Teil neu rechnen: Umgebung `TISCH=tisch4` (alle Tischbilder) oder `WELT=welt5` (alle Flugbilder) nimmt neue Unterordner, der Rest bleibt. Dieselben Werte beim Schnitt angeben. Die gültige Vorschau hat `tisch3` und `welt4`.
+- Nur einen Teil neu rechnen: Umgebung `TISCH=tisch4` (alle Tischbilder) oder `WELT=welt5` (alle Flugbilder) nimmt neue Unterordner, der Rest bleibt. Dieselben Werte beim Schnitt angeben. Die gültige Vorschau hat `tisch5` und `welt5`.
 - Vor dem Schnitt warten, bis alle Aufgaben `ENDE 0` melden. `holen` liefert sonst den alten Film.
 - Projektor: rechteckiger Geländeblock (`HA`, `HB`), Überhöhung `UEB` läuft beim Sprung auf 1 zurück, `HUB` in `weg1.py` hebt Block und Kamera gemeinsam. Leuchtfarben unter AgX schwach halten (um 1), sonst wird Rot zu Rosa.
 
@@ -32,3 +32,9 @@ Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst
 - `flugzeug.py`: 69 neutrale 3D-Flugzeuge auf den Plätzen aus dem Luftbild. `retusche.py` entfernt dort die fotografierten.
 - `fels()` in `flughafen.py`: Felsscan seitlich auf Steilwände. Bäume jetzt als 3D-Bäume bis 1.300 m, keine Beulen aus dem Höhenscan mehr.
 - Volle Qualität gemessen (Auftrag `teaser-voll`, 18 Bilder, 1920, 160 Strahlen): Tisch 4 bis 10 s, Zürich 13 s, Wind 14 s, See 22 bis 31 s je Bild. Ganzer Film grob 4,5 bis 5 Kartenstunden. Die Probebilder liegen schon im Ordner und werden übersprungen.
+
+## App-Bildschirme und längere Flüge (31.12., 22:48)
+- Je Szene 27 s, davon rund 12 s Flug (`DX` in `weg1.py`), Film 86 s. Zeiten in `schnitt.py` (Texte, Ton) hängen daran.
+- `web/`: `*_handy.png` und `*_handy2.png` = Christians App-Screenshots (8.20, hell), `*_web.jpg` = Web-App hell, `*_k1.jpg`/`*_k2.jpg` = Karten, die aus Monitor und Handy treten. `WISCH` in `tisch.py` bewegt den Handy-Bildschirm.
+- Schrift ab Sekunde 18 je Szene steht im schwarzen Balken.
+- Vorschau: 106 Kartenminuten rechnen, 7 schneiden.
