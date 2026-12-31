@@ -1,0 +1,33 @@
+# 3D-Rendern auf der Google-Grafikkarte: startet bei jedem neuen Auftrag in render-auftraege/. Anleitung: werkstatt/kino3d/gpu-render/LIESMICH.md
+name: render-gpu
+on:
+  push:
+    branches: [main]
+    paths: ['render-auftraege/*.json']
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  auftrag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 50
+          filter: blob:none
+          sparse-checkout: |
+            render-auftraege
+            werkstatt/kino3d/gpu-render
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/633991788316/locations/global/workloadIdentityPools/github/providers/hoverpoint-social
+          service_account: render-starter@hoverpoint-backend.iam.gserviceaccount.com
+      - name: Auftrag ausfuehren
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VORHER: ${{ github.event.before }}
+        run: |
+          DATEIEN=$(git diff --name-only --diff-filter=AM "$VORHER" "$GITHUB_SHA" -- 'render-auftraege/*.json')
+          echo "$DATEIEN"
+          python3 werkstatt/kino3d/gpu-render/auftrag.py $DATEIEN
