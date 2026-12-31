@@ -34,10 +34,13 @@ def himmel_putzen():
   cv2.imwrite(z,i);print('Himmel geputzt',i.shape,flush=True)
 if __name__=='__main__' and 'EINST' not in os.environ:
   vorlagen();himmel_putzen();A=sys.argv[1];Zi=os.environ.get('ZIEL','/tmp/film');os.makedirs(Zi,exist_ok=True)
-  if A=='schnitt':
-    fe=[i for i in range(1,945) if not os.path.exists(f'{Zi}/f{i:04d}.jpg')];print('fehlende Bilder',len(fe),fe[:20],flush=True)
+  if A=='schnitt':   # zwei Rohfilme ohne die Wärmebilder 248 bis 307, die kommen am Rechner dazu
+    fe=[i for i in range(1,945) if not 248<=i<=307 and not os.path.exists(f'{Zi}/f{i:04d}.jpg')];print('fehlende Bilder',len(fe),fe[:20],flush=True)
     if fe:sys.exit(1)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','24','-start_number','1','-i',f'{Zi}/f%04d.jpg','-c:v','libx264','-preset','medium','-crf','15','-pix_fmt','yuv420p','/tmp/roh.mp4'],check=True);import shutil;shutil.copyfile('/tmp/roh.mp4',Zi+'/rohfilm.mp4');sys.exit()
+    import shutil
+    for n,a,z in(('roh1',1,247),('roh2',308,944)):
+      subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','24','-start_number',str(a),'-i',f'{Zi}/f%04d.jpg','-frames:v',str(z-a+1),'-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','medium','-crf','12',f'/tmp/{n}.mp4'],check=True);shutil.copyfile(f'/tmp/{n}.mp4',f'{Zi}/{n}.mp4');print(n,os.path.getsize(f'/tmp/{n}.mp4')//10**6,'MB',flush=True)
+    sys.exit()
   if A=='probe':
     PL=dict(A=(0,7.869),D=(7.869,10.3),M=(12.8,17.2),E=(17.2,20.8),F=(20.8,24.5),G=(24.5,28.2),H=(28.2,31.3),K=(31.3,33.6),P=(33.6,35.3),Z=(35.3,39.34));J={}
     for t in map(float,sys.argv[2].split(',')):J.setdefault(next(k for k,(a,b) in PL.items() if a<=t<b),[]).append(round(t*24)+1)
