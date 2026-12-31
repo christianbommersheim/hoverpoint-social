@@ -11,3 +11,11 @@ Offen: senkrechte Felswände sind verzogen (Felsmaterial seitlich auftragen), Be
 ## Szene 1 als Film (31.12., 20 s, Vorschau `Szene-1_Vorschau.mp4`)
 `weg1.py` = ein Kameraweg für Tisch und Welt (Umrechnung `tisch()`/`welt()`, Miniatur und Flughafen liegen exakt übereinander, Überblendung zwischen 2600 und 1100 m Abstand). `szene1.sh` rechnet `flughafen.py` und `tisch.py` (12 Bilder/s, 800 px, zusammen gut 1 Stunde ohne Grafikkarte: Flughafen ~21 s je Bild, Tisch ~12 s). `schnitt1.py ORDNER MUSIK AUS` setzt Farbe, Text, Ton. Skripte erwarten die Daten unter /home/claude/geo, /home/claude/ph, /home/claude/ml.
 Offen: Hand beim Schlag, Karten schärfer (Web-Bildschirm in doppelter Größe aufnehmen), Handy zeigt Hamburg statt Zürich, Terminal aus Höhendaten wirkt grob.
+
+## Umstellung auf die Google-Grafikkarte (31.12., 16:09 Auftrag Christian)
+Drei Szenen in einem Paket (`gpu/teaser-1.zip`, 10 MB): `SZ=zuerich|wind|see` in `weg1.py` (Ort, Bildschirme, Karten, Flugweg). Wind = Windpark Mont-Crosin, Räder an den amtlichen Standorten (BFE), See = Oeschinensee, Handy = Web-App in Handybreite.
+- `cloud.sh` läuft in Christians Cloud Shell: lädt das Paket hoch, legt den Job `teaser-render` an, rechnet mit drei Karten, schneidet und lädt den Film herunter. `vorschau` = 12 Bilder/s, 1280, 64 Strahlen, 9 Aufgaben. `voll` = 24 Bilder/s, 1920, 160 Strahlen, 24 Aufgaben.
+- `vorbereiten.sh` holt Landschaft und Modelle beim ersten Mal selbst und legt sie als `teaser-daten-1.tar` in den Bucket. Ändern sich die Daten, Nummer erhöhen.
+- `gpu.py` teilt die Bilder auf, überspringt vorhandene. Nach Änderungen an einer Szene die Bilder im Bucket (`film-teaser-*/SZENE`) löschen lassen, sonst bleiben die alten.
+- Neues Paket: Dateien wie in der ZIP zusammenstellen, Nummer hochzählen (auch in `cloud.sh`).
+Geprüft hier ohne Karte: leere Umgebung, Daten laden, Aufteilung vollständig (729 Bilder), Schnitt 65 s. **Nicht geprüft: Lauf auf der Karte, Zeiten, Kosten.**

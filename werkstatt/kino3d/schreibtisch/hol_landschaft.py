@@ -2,7 +2,8 @@
 import sys,os,json,urllib.request,numpy as np,rasterio,concurrent.futures as cf
 from rasterio.enums import Resampling
 from PIL import Image
-os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif',GDAL_HTTP_MAX_RETRY='4',GDAL_HTTP_RETRY_DELAY='2',CURL_CA_BUNDLE=os.environ.get('SSL_CERT_FILE') or os.path.expanduser('~/.ccr/ca-bundle.crt'))
+os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif',GDAL_HTTP_MAX_RETRY='4',GDAL_HTTP_RETRY_DELAY='2')
+if os.path.exists(os.path.expanduser('~/.ccr/ca-bundle.crt')):os.environ['CURL_CA_BUNDLE']=os.path.expanduser('~/.ccr/ca-bundle.crt')
 N=sys.argv[1];E0,E1,N0,N1,a,b,c,d=map(int,sys.argv[2:10]);os.makedirs(N,exist_ok=True);B='https://data.geo.admin.ch/api/stac/v0.9/collections/'
 from pyproj import Transformer
 T=Transformer.from_crs(2056,4326,always_xy=True)
