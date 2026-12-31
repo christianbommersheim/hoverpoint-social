@@ -38,11 +38,11 @@ def loese(s_,x):
   beug=np.cross(vor,palm);beug/=np.linalg.norm(beug)            # Drehung um beug führt vor -> palm
   dq=F[1][3]-F[1][0];dq/=np.linalg.norm(dq);ab=vor*.3+palm*-.2-quer*1.0;tb=np.cross(dq,ab);tb/=np.linalg.norm(tb)    # Daumen beugt zur Handfläche/kleinem Finger
   # Startlage: Finger zeigen vom Piloten weg und leicht nach innen, Handfläche nach innen oben
-  B0=np.stack([vor,palm,np.cross(vor,palm)],1);v1=np.array((-x*.35,-.90,.10));v1/=np.linalg.norm(v1);p1=np.array((-x*.80,.10,.55));p1-=v1*p1@v1;p1/=np.linalg.norm(p1);B1=np.stack([v1,p1,np.cross(v1,p1)],1)
+  B0=np.stack([vor,palm,np.cross(vor,palm)],1);v1=np.array((-x*.62,-.78,.10));v1/=np.linalg.norm(v1);p1=np.array((-x*.45,.20,.85));p1-=v1*p1@v1;p1/=np.linalg.norm(p1);B1=np.stack([v1,p1,np.cross(v1,p1)],1)
   if np.linalg.det(B0)*np.linalg.det(B1)<0:B1[:,2]*=-1
   R0=B1@B0.T;ell0=np.array((x*.30,-.02,1.04))
   def fk(v):
-    RW=Ro.from_rotvec(v[3:6]).as_matrix()@R0;W=RCP+RCR@np.array((-x*(.118),-.090,-.030))+v[:3]*.1;P={};rot={}
+    RW=Ro.from_rotvec(v[3:6]).as_matrix()@R0;W=RCP+RCR@np.array((-x*(.122),-.098,-.034))+v[:3]*.1;P={};rot={}
     for i,f in enumerate((2,3,4,5)):
       a1,a2,sp=v[6+3*i:9+3*i];pts=[RW@q for q in F[f]];ax=RW@beug;pa=RW@palm;rs=[]
       R1=Ro.from_rotvec(pa*sp).as_matrix();R1=Ro.from_rotvec((R1@ax)*a1).as_matrix()@R1;ax1=R1@ax;pts=[pts[0]]+[pts[0]+R1@(q-pts[0]) for q in pts[1:]];rs.append(R1)
@@ -52,25 +52,28 @@ def loese(s_,x):
     for j,a in((1,t[3]),(2,t[4])):Rj=Ro.from_rotvec(ax*a).as_matrix();pts=pts[:j+1]+[pts[j]+Rj@(q-pts[j]) for q in pts[j+1:]];rs.append(Rj)
     P[1]=np.array(pts)+W;rot[1]=rs;return W,RW,P,rot
   S_=lambda q:np.array((-x*q[0],q[1],q[2]))
-  ZT={1:S_((.0765,.010,.0385)),2:S_((.062,.064,-.006)),3:S_((.040,.026,-.021)),4:S_((.042,.002,-.022)),5:S_((.046,-.022,-.024))}
+  ZT={1:S_((.0600,.0235,.0430)),2:S_((.036,.036,-.0215)),3:S_((.030,.016,-.0212)),4:S_((.032,-.005,-.0212)),5:S_((.040,-.024,-.0205))}
   RA={1:.0095,2:.0085,3:.0085,4:.0082,5:.0072}
   def res(v):
     W,RW,P,_=fk(v);e=[]
     for f in(1,2,3,4,5):
-      G=geraet(P[f]);e+=list((G[3]-ZT[f])*(90 if f==1 else 45 if f==2 else 28));u=np.linspace(0,1,5)[:,None];seg=np.concatenate([G[j]*(1-u)+G[j+1]*u for j in range(3)]);d=sdf(seg)-RA[f]*np.where(np.arange(15)<5,1.15,1);e+=list(np.minimum(d,0)*260)
-      if f in(3,4,5):e+=list((sdf(G[2:4])-RA[f])*70)
+      G=geraet(P[f]);e+=list((G[3]-ZT[f])*(90 if f==1 else 32 if f==2 else 28));u=np.linspace(0,1,5)[:,None];seg=np.concatenate([G[j]*(1-u)+G[j+1]*u for j in range(3)]);d=sdf(seg)-RA[f]*np.where(np.arange(15)<5,1.15,1);e+=list(np.minimum(d,0)*260)
+      if f>1:e+=list(np.maximum(0,G[:,1]-.050)*150)
+      if f in(2,3,4,5):e+=list((sdf(G[2:4])-RA[f])*70)
+    T=geraet(P[1]);dt=T[3]-T[1];dt/=np.linalg.norm(dt);e+=[max(0,.93-dt@(S_((-.42,.86,.12))/np.linalg.norm((.42,.86,.12))))*30]
+    e+=list((T[1]-S_((.103,-.034,.012)))*30)
     k=[(P[f][0]*(1-q)+W*q) for f in(2,3,4,5) for q in(0,.35,.7)];d=sdf(geraet(np.array(k)))-.0145;e+=list(np.minimum(d,0)*260);e+=[max(0,d.min())*60]
-    uar=W-ell0;uar/=np.linalg.norm(uar);h=P[3][0]-W;h/=np.linalg.norm(h);e+=[max(0,.90-uar@h)*9]
+    uar=W-ell0;uar/=np.linalg.norm(uar);h=P[3][0]-W;h/=np.linalg.norm(h);e+=[max(0,.90-uar@h)*22]
     a=v[6:18].reshape(4,3)
     lim=lambda q,l,h,w:(max(0,l-q)+max(0,q-h))*w
     for i in range(4):e+=[lim(a[i,0],.05,1.35,6),lim(a[i,1],.12,1.75,6),lim(a[i,2],-.16,.16,12),a[i,2]*.6]
     for i in range(3):e+=[(a[i+1,0]-a[i,0])*.35*(i>0),(a[i+1,1]-a[i,1])*.35*(i>0)]
     e+=list(v[18:21]*.8)+[lim(v[21],-.05,.8,6),lim(v[22],.0,1.0,6)]+list(v[3:6]*.5);return np.array(e)
   best=None
-  for a1,a2 in((.5,.9),(.8,1.1),(.3,1.3)):
+  for a1,a2 in((.5,.9),(.8,1.1),(.3,1.3),(.9,.6),(.2,.6),(1.1,1.2)):
     v0=np.zeros(23);v0[6:18]=np.tile((a1,a2,0),4);v0[6:8]=(.3,.5);v0[21:23]=(.2,.3);r=least_squares(res,v0,max_nfev=300)
     if best is None or r.cost<best.cost:best=r
-  W,RW,P,rot=fk(best.x);print(s_,'Fehler %.3f'%best.cost,'Daumen mm',np.round(1000*np.linalg.norm(geraet(P[1])[3]-ZT[1]),1),'Abstände mm',[round(1000*float(sdf(geraet(P[f])[3])-RA[f]),1) for f in(1,2,3,4,5)],'tiefste',round(1000*min(float((sdf(geraet(P[f]))-RA[f]).min()) for f in P),1),'Winkel',np.round(np.degrees(best.x[6:]),0));return W,RW,rot
+  W,RW,P,rot=fk(best.x);print('Daumen',np.round(geraet(P[1]),3).tolist(),'Knöchel',[np.round(geraet(P[f][0]),3).tolist() for f in(2,5)],'Handgelenk',np.round(geraet(W),3));print(s_,'Fehler %.3f'%best.cost,'Daumen mm',np.round(1000*np.linalg.norm(geraet(P[1])[3]-ZT[1]),1),'Abstände mm',[round(1000*float(sdf(geraet(P[f])[3])-RA[f]),1) for f in(1,2,3,4,5)],'tiefste',round(1000*min(float((sdf(geraet(P[f]))-RA[f]).min()) for f in P),1),'Winkel',np.round(np.degrees(best.x[6:]),0));return W,RW,rot
 RUHE={s_:(A.matrix_world@A.pose.bones['wrist.'+s_].matrix).to_3x3().to_4x4() for s_ in 'LR'}
 LOES={'L':loese('L',1)};_W,_R,_r=LOES['L'];MS=np.diag((-1.,1,1));LOES['R']=(MS@_W,MS@_R@MS,{f:[MS@q@MS for q in v] for f,v in _r.items()})
 for s,x in(('L',1),('R',-1)):
