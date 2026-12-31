@@ -14,7 +14,7 @@ Alles liegt im Repo `christianbommersheim/hoverpoint-social`:
 2. Auftrag als neue Datei `render-auftraege/JJJJ-MM-TT-NAME-NR-start.json` auf `main` hochladen. GitHub startet den Lauf nach etwa 30 Sekunden.
 3. Auftrag „holen“ hochladen. Stand, Protokoll und gewünschte Dateien liegen danach auf dem Zweig `render-ergebnis/NAME`.
 
-Für jeden Schritt eine **neue Datei** anlegen. `NAME` nur Kleinbuchstaben, Ziffern, Bindestrich, je Film eindeutig. Nie den Namen eines anderen Chats verwenden (vergeben: `uhr`, `probe`).
+Für jeden Schritt eine **neue Datei** anlegen. `NAME` nur Kleinbuchstaben, Ziffern, Bindestrich, je Film eindeutig. Nie den Namen eines anderen Chats verwenden (vergeben: `uhr`, `probe`, `browser-test`, `teaser-…`).
 
 ### Starten
 ```json
@@ -58,7 +58,21 @@ mkdir -p /tmp/erg && git archive origin/render-ergebnis/mein-film | tar x -C /tm
 4. `render.use_persistent_data = True`, damit die Szene nur einmal lädt.
 5. Fortschritt mit `print(..., flush=True)`, das landet im Protokoll.
 
-Vorinstalliert: Blender 5.3.1 als `bpy`, numpy, scipy, Pillow, OpenCV, ffmpeg. Weitere Pakete oder Poly-Haven-Vorlagen im `befehl` laden (`pip install …`, `python3 /home/claude/ph/hol.py model|hdri|tex NAME 4k`). Der Weg gilt für Blender/Cycles. three.js-Reels laufen dort bisher nicht.
+Vorinstalliert: Blender 5.3.1 als `bpy`, numpy, scipy, Pillow, OpenCV, ffmpeg. Weitere Pakete oder Poly-Haven-Vorlagen im `befehl` laden (`pip install …`, `python3 /home/claude/ph/hol.py model|hdri|tex NAME 4k`). Der Weg gilt für Blender/Cycles und für three.js im Browser (nächster Abschnitt).
+
+## three.js- und Browser-Reels (`kino.js`)
+Am 31.12. geprüft: Chromium nutzt die Karte. Ein schwerer Shader in 1080×1920 brauchte 5,6 ms statt 607 ms je Bild. **Ein ganzes Reel ist so noch nicht gerechnet**, zuerst mit drei Bildern messen und mit der bisherigen Ausgabe vergleichen.
+- Im Auftrag unter `inhalt`: `"browser": "werkstatt/kino3d/gpu-render/browser"`, im `befehl`: `bash /home/claude/browser/browser.sh && python3 go.py …`
+- Chromium in `go.py` mit `channel='chromium'` und `args=['--use-angle=gl-egl','--use-gl=angle','--ignore-gpu-blocklist','--no-sandbox']` starten statt mit `swiftshader`.
+- `UNMASKED_RENDERER_WEBGL` ausgeben und abbrechen, wenn dort nicht „NVIDIA“ steht.
+- `node_modules` (three) mitgeben oder im Befehl installieren.
+
+## Was läuft wo?
+| Reel | Weg |
+|---|---|
+| Blender/Cycles | Grafikkarte, immer |
+| three.js mit `kino.js` | Grafikkarte, nach kurzem Vergleich |
+| 2D aus HTML, Texttafeln, Schnitt, Ton | im Chat, außer das Rechnen dauert dort über 30 Minuten |
 
 ## Regeln
 - **Vor jedem ganzen Film Christians OK holen**, mit geschätzter Zeit und Kosten. Einzelbilder und kurze Proben sind frei.
