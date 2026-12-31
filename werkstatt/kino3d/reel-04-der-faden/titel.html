@@ -7,7 +7,7 @@
 <script>
 // Zeiten auf 116,2 BPM: 0 4,13 10,33 15,49 20,65 25,82 29,95
 const Z='Beispielroute und Beispielzone, vereinfacht dargestellt.';
-const S=[[1.15,3.0,'v m',300,'Ein Punkt.'],[4.6,10.0,'v m',300,'Noch einer.|Eine Route.',['#fff','#35e0ee'],2.4],[12.3,15.3,'v',300,'Hoverpoint prüft|jeden Punkt.',['#fff','#ffb04a']],[26.3,99,'v m',300,'Erst die Route.|Dann der Flug.'],[10.6,15.3,'ft',0,Z],[21,25.6,'ft',0,Z]];
+const S=[[1.1,2.85,'v m',300,'Ein Punkt.'],[3.15,10.0,'v m',300,'Noch einer.|Eine Route.',['#fff','#35e0ee'],3.4],[12.3,15.3,'v',300,'Hoverpoint prüft|jeden Punkt.',['#fff','#ffb04a']],[26.3,99,'v m',300,'Erst die Route.|Dann der Flug.'],[10.6,15.3,'ft',0,Z],[21,25.6,'ft',0,Z]];
 $('x').innerHTML=S.map((s,i)=>`<div class="a ${s[2]}" id=e${i} style="${s[2]=='ft'?'':`top:${s[3]}px`}">${s[2]=='ft'?s[4]:s[4].split('|').map((l,j)=>`<div${s[5]?` style="color:${s[5][j]}"`:''}>${l.split(' ').map(w=>`<span data-z=${j}>${w}</span>`).join(' ')}</div>`).join('')}</div>`).join('');
 function draw(t){S.forEach((s,i)=>{const e=$('e'+i),out=cl((s[1]-t)/.22);if(t<s[0]||t>s[1]){e.style.opacity=0;return}
  if(s[2]=='ft'){e.style.opacity=Math.min(cl((t-s[0])/.4),out);return}
