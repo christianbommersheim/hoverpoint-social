@@ -1,0 +1,15 @@
+{
+ "art": "start",
+ "name": "heizwerk",
+ "aufgaben": 2,
+ "minuten": 25,
+ "ordner": "/home/claude/reelheizwerk",
+ "befehl": "python3 probe.py alle",
+ "umgebung": {"W": 1080, "SP": 256, "RAUSCH": 0.012, "HIMMEL": "8k"},
+ "inhalt": {
+  "reelheizwerk": "werkstatt/kino3d/reel-heizwerk",
+  "hoverpoint-social/werkstatt/kitz3d/meter/anna_neu.blend": "werkstatt/kitz3d/meter/anna_neu.blend",
+  "hoverpoint-social/werkstatt/kino3d/drohne-modell/hoverpoint-drohne.glb": "werkstatt/kino3d/drohne-modell/hoverpoint-drohne.glb"
+ },
+ "leeren": true
+}
