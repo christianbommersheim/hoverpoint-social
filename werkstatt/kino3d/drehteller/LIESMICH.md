@@ -12,3 +12,9 @@
 Zeitachse in Schlägen (116,2 BPM): Sturz bei 6/17/29, heraus bei 13/25/41, Handy ab 42,8, End-Bild ab 48,5. Die Drohne bleibt an Flughafen und Küste nachweislich außerhalb der Zone.
 
 **Flug durch das Objektiv** (Wunsch Christian, 31.12., 01:12): Bei Schlag 28 schnellt die Drohne herum, die Kamera fliegt in ihre Linse. `linse.py` rechnet das Innere mit durchsichtigem Hintergrund, `objektiv()` in `schnitt.py` setzt die Innenwelt ins Sensorfenster, das mitwächst, bis es das Bild füllt (Schlag 30 bis 33). Lässt sich mit jeder Szene als Ziel wiederverwenden.
+
+## Fassung mit App (31.12., gültige Richtung)
+Christian zu den ersten Fassungen: „noch so nichtssagend, da muss auch die App gezeigt werden“. Seitdem: Jede Welt stellt eine Frage, Hoverpoint antwortet auf dem Handy.
+1. `REIN=1 schnitt.py BILD REIN 0:545` (Bilder ohne Titel).
+2. `./handy_alles.sh HANDY` rechnet die vier App-Momente (`handy.py`, durchsichtiger Hintergrund, rund 80 Minuten). Bildschirme liegen in `app/`; neue Aufnahmen gleicher Größe (1280×2856) einfach ersetzen, dann Ausschnitte in `KA` prüfen.
+3. `appfilm.py REIN HANDY FERTIG MUSIK.mp3 AUSGABE.mp4` baut Halt, Unschärfe, Texte, Ton und End-Bild. `ton.py` muss vorher gelaufen sein.

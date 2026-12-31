@@ -55,6 +55,7 @@ def txt(d,im,s,f,y,col,a,x=None,sperr=0):
     im.paste(col,(0,0),la.point(lambda v:int(v*a)))
 WEI=(246,250,251);TITEL=[(.75,2.95,'Du willst fliegen.',WEI),(4.75,6.65,'Hier nicht.',(255,64,48)),(10.35,12.85,'Hier erst prüfen.',(255,178,44)),(17.55,20.75,'Hier schon.',(57,240,140)),(22.45,24.95,'Sieh es, bevor du startest.',WEI)]
 LETZT=None
+REIN=os.environ.get('REIN')      # REIN=1: ohne Titel, Hinweise und Korn, als Grundlage fuer appfilm.py
 for f in bl:
     t=f/FPS;fr=min(f,600);p=lambda m,g=fr:f'{IN}/{m}_{g:04d}.png';tt=fr/FPS;n=F.welt(tt);k=F.anteil(tt);inn=lambda:lade(p(f'innen{n}'));ti=lambda:lade(p('tisch'))
     a=inn() if k>=1 else ti() if k<=0 else ti()*(1-k)+inn()*k
@@ -73,8 +74,9 @@ for f in bl:
     if A.max()<.2:a=a+cv2.resize(g,(W,H),interpolation=cv2.INTER_LINEAR)*.55
     Yy,Xx=np.ogrid[-1:1:H*1j,-1:1:W*1j];a=a*(1-.30*np.clip((Xx**2*.75+Yy**2*.45),0,1.3)**1.5)[...,None]
     a=np.clip(a,0,1)**(1/2.2);l=a.mean(-1,keepdims=True);a=l+(a-l)*1.07;a=a+np.array([-.010,.002,.012],'f4')*(1-l)**2+np.array([.012,.003,-.012],'f4')*l**2
-    a=a+np.random.default_rng(f).standard_normal((H,W,1)).astype('f4')*.011;a=a*S(0,.35,t)*(1-S(29.55,29.98,t))
+    a=a+np.random.default_rng(f).standard_normal((H,W,1)).astype('f4')*(0 if REIN else .011);a=a*S(0,.35,t)*(1-S(29.55,29.98,t))
     im=Image.new('RGB',(1920,1080));im.paste(Image.fromarray((np.clip(a,0,1)*255+.5).astype('u1')),(0,Y0));d=ImageDraw.Draw(im)
+    if REIN:im.save(f'{OUT}/{f:04d}.jpg',quality=96,subsampling=0);continue
     for x,y,s,c in TITEL:
         q=S(x,x+.28,t)*(1-S(y-.25,y,t))
         if q>0:
