@@ -2,14 +2,15 @@
 <!-- Überschriften über dem 3D-Film (kitz3d/kitz.py, Blender). Bilder: kzk/f0001.jpg … -->
 <style>
 #fr{left:0;top:0;width:1080px;height:1920px}
-#vg{inset:0;background:linear-gradient(180deg,rgba(6,20,30,.62) 0,rgba(6,20,30,.46) 330px,rgba(6,20,30,.16) 470px,rgba(6,20,30,0) 600px),linear-gradient(0deg,rgba(0,14,18,.18) 0,rgba(0,14,18,0) 300px)}
+#vg{inset:0;mix-blend-mode:multiply;background:linear-gradient(180deg,#2c5068 0,#36586c 300px,#4a6877 440px,#8a9a9c 580px,#d6dbd6 700px,#fff 800px)}
+.h{text-shadow:0 2px 22px rgba(4,18,28,.42)}
 #top{left:56px;top:104px;display:flex;align-items:center;gap:14px}#top img{height:58px}#top b{font:800 38px Arch;color:#fff;letter-spacing:-.01em}#top i{font:700 28px Arch;font-style:normal;color:#1CC3D8}
 .h{left:64px;top:214px;width:960px;font-weight:900;font-stretch:88%;font-size:116px;line-height:.98;letter-spacing:-.02em;color:#fff;white-space:nowrap}
-.h .l{display:block;overflow:hidden;padding:.04em 0 .1em;margin-bottom:-.12em}.h .l>span{display:inline-block}.h em{font-style:normal;color:#F5B23E}.h u{text-decoration:none;color:#2BD3E8}
+.h .l{display:block;overflow:hidden;padding:.04em .3em .1em;margin:0 -.3em -.12em}.h .l>span{display:inline-block}.h em{font-style:normal;color:#F5B23E}.h u{text-decoration:none;color:#2BD3E8}
 #ft{left:64px;top:1572px;white-space:nowrap;font:500 23px Plex;color:#fff;background:rgba(0,14,18,.78);border-radius:12px;padding:8px 16px}
 </style>
 <img id=fr class=a><div id=vg class=a></div><div id=H></div>
-<div id=ft class=a>Szene in 3D nachgestellt. Bildschirme aus der Kitzrettungs-Demo, Daten und Wärmebild erfunden.</div>
+<div id=ft class=a>Szene in 3D nachgestellt. Bildschirme aus der Demo, Daten und Wärmebild erfunden.</div>
 <div id=top class=a><img src=img/logo1.png><b>Hoverpoint</b><i>Business</i></div><div id=fl class=a style="inset:0;background:#dffaff"></div>
 <script>
 const BAR=1.96721,T0=4*BAR,N=944;window.DUR=N/24;
