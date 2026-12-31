@@ -18,4 +18,11 @@ Drei Szenen in einem Paket (`gpu/teaser-1.zip`, 10 MB): `SZ=zuerich|wind|see` in
 - `vorbereiten.sh` holt Landschaft und Modelle beim ersten Mal selbst und legt sie als `teaser-daten-1.tar` in den Bucket. Ändern sich die Daten, Nummer erhöhen.
 - `gpu.py` teilt die Bilder auf, überspringt vorhandene. Nach Änderungen an einer Szene die Bilder im Bucket (`film-teaser-*/SZENE`) löschen lassen, sonst bleiben die alten.
 - Neues Paket: Dateien wie in der ZIP zusammenstellen, Nummer hochzählen (auch in `cloud.sh`).
-Geprüft hier ohne Karte: leere Umgebung, Daten laden, Aufteilung vollständig (729 Bilder), Schnitt 65 s. **Nicht geprüft: Lauf auf der Karte, Zeiten, Kosten.**
+Geprüft hier ohne Karte: leere Umgebung, Daten laden, Aufteilung vollständig (729 Bilder), Schnitt 65 s. 
+
+## Lauf über die Automatik (31.12., 16:29 bis 18:12) – geprüft
+Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst `rechnen` (9 Aufgaben), dann `schnitt` (1 Aufgabe, gut 5 Minuten), dann `holen`. `cloud.sh` wird nicht mehr gebraucht. Aktuelles Paket `gpu/teaser-3.zip`.
+- Zeiten bei 1280, 64 Strahlen: Tisch 1,5 bis 1,9 s, Zürich 5,5 s, Wind 6,4 s, See 9,8 s je Bild. Ein Durchgang 58 Kartenminuten.
+- Nur einen Teil neu rechnen: Umgebung `TISCH=tisch4` (alle Tischbilder) oder `WELTZ=welt4` (Flugszene Zürich) nimmt neue Unterordner, der Rest bleibt. Dieselben Werte beim Schnitt angeben. Die gültige Vorschau hat `tisch3` und `welt3`.
+- Vor dem Schnitt warten, bis alle Aufgaben `ENDE 0` melden. `holen` liefert sonst den alten Film.
+- Projektor: rechteckiger Geländeblock (`HA`, `HB`), Überhöhung `UEB` läuft beim Sprung auf 1 zurück, `HUB` in `weg1.py` hebt Block und Kamera gemeinsam. Leuchtfarben unter AgX schwach halten (um 1), sonst wird Rot zu Rosa.
