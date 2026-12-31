@@ -7,6 +7,7 @@ sl=bpy.data.lights.new('sonne','SUN');sl.energy=2.4;sl.color=(1,.70,.40);sl.angl
 for n in('kz_sonne','kz_himmel','an_gegen','an_himmel'):
   o=bpy.data.objects.get(n)
   if o and EI=='K':o.data.energy*=1.7
+  if o and EI=='Z' and n[:2]=='kz':o.data.energy*=.12
   if o:o.data.energy*=dict(kz_sonne=.45,kz_himmel=.85,an_gegen=.8,an_himmel=.9)[n]
 # Traktor steht im Dunst
 for m in {m for o in TL if o.type=='MESH' for m in o.data.materials if m and m.node_tree}:
@@ -17,3 +18,4 @@ if EI=='K':
   l_=bpy.data.lights.new('innen','AREA');l_.size=.22;l_.energy=.55;l_.color=(1,.80,.58);o=bpy.data.objects.new('innen',l_);C.objects.link(o);o.location=(-.02,-.235,.30);o.rotation_euler=(Vector((.03,-.05,.05))-o.location).to_track_quat('-Z','Y').to_euler();o.visible_camera=False
 if EI=='Z':   # Himmelslicht von vorn auf Kiste und Gras im Schatten
   l_=bpy.data.lights.new('vorn','AREA');l_.size=3;l_.energy=95;l_.color=(.80,.88,1);o=bpy.data.objects.new('vorn',l_);C.objects.link(o);o.location=(1.6,-3.6,3.0);o.rotation_euler=(Vector((.35,-.7,.1))-o.location).to_track_quat('-Z','Y').to_euler();o.visible_camera=False
+  l_=bpy.data.lights.new('innen','AREA');l_.size=.34;l_.energy=2.2;l_.color=(1,.80,.58);o=bpy.data.objects.new('innen',l_);C.objects.link(o);o.location=(.06,-.10,.385);o.rotation_euler=(Vector((.0,.0,.05))-o.location).to_track_quat('-Z','Y').to_euler();o.visible_camera=False

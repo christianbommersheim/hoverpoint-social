@@ -55,8 +55,8 @@ for i in range(520):
     b=e*(1.047 if k<2 else .698);o=ball('bl',.0062 if k<2 else .0045,(x+math.cos(b)*(.0085 if k<2 else .006),y+math.sin(b)*(.0085 if k<2 else .006),h+(.004 if k<2 else .012*(e%3))),m,None,1);o.scale=(1.2,.9,.45) if k<2 else (1,1,1)
   if k==1:ball('bm',.0055,(x,y,h+.002),'gelb',None,1)
 exec(compile(teil('def hole(p,wurzel):','def szenen_pilot') if s_.index('def hole(')<s_.index('def szenen_pilot') and 'def rampe' not in teil('def hole(p,wurzel):','def szenen_pilot') else teil('def hole(p,wurzel):','def rampe('),'hole','exec'))
-if EI in'AHK':
-  kz,KL=hole('/home/claude/mh/kitz2.blend','KITZ');kz.location=(0,0,.010)
+if EI in'AHKZ':
+  kz,KL=hole('/home/claude/mh/kitz2.blend','KITZ');kz.location=(0,0,.010) if EI!='Z' else (-.06,-.055,.010)
   OD=[o for o in KL if o.name.startswith('OHRD1') or o.name.startswith('OHRD0')]
   for f in range(F0-2,F1+4):
     t=(f-1)/FPS;kz.scale=(1,1,1+.016*math.sin(t*4.4));kz.keyframe_insert('scale',frame=f)
