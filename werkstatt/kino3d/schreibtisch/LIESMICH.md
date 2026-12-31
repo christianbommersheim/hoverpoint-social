@@ -7,3 +7,7 @@ Umbau nach Christians Regieidee vom 31.12., 13:13. Drei Standbilder liegen hier 
 Bilder: Schreibtisch 1600 px rund 145 s, Berge 1600 px rund 250 s, 1280 px rund 140 s (2 Kerne ohne Grafikkarte). Bäume stehen dort, wo der Laserscan echte zeigt. Speicher 8 GB ist knapp.
 Offen: senkrechte Felswände sind verzogen (Felsmaterial seitlich auftragen), Bewegung, Sprung vom Projektor in die Welt, Hand beim Schlag, Küste.
 `app/`: Bildschirme im Morgenlicht-Design (8.19), aus AppScreens „Morgenlicht 2026-12 Handy“ Revision 5.
+
+## Szene 1 als Film (31.12., 20 s, Vorschau `Szene-1_Vorschau.mp4`)
+`weg1.py` = ein Kameraweg für Tisch und Welt (Umrechnung `tisch()`/`welt()`, Miniatur und Flughafen liegen exakt übereinander, Überblendung zwischen 2600 und 1100 m Abstand). `szene1.sh` rechnet `flughafen.py` und `tisch.py` (12 Bilder/s, 800 px, zusammen gut 1 Stunde ohne Grafikkarte: Flughafen ~21 s je Bild, Tisch ~12 s). `schnitt1.py ORDNER MUSIK AUS` setzt Farbe, Text, Ton. Skripte erwarten die Daten unter /home/claude/geo, /home/claude/ph, /home/claude/ml.
+Offen: Hand beim Schlag, Karten schärfer (Web-Bildschirm in doppelter Größe aufnehmen), Handy zeigt Hamburg statt Zürich, Terminal aus Höhendaten wirkt grob.

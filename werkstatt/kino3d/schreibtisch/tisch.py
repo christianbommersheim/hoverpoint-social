@@ -1,5 +1,6 @@
 # Schreibtisch: python tisch.py BREITE SAMPLES AUS KAMERA(px,py,pz) ZIEL(x,y,z) BRENNWEITE FOKUS(x,y,z)
 import bpy,sys,os,math,numpy as np,glob,time
+sys.path.insert(0,'/home/claude/geo')
 from mathutils import Vector
 from PIL import Image,ImageDraw
 BR,SPP,AUS=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];P,Z=Vector(eval(sys.argv[4])),Vector(eval(sys.argv[5]));FL=float(sys.argv[6]);FO=Vector(eval(sys.argv[7]))
@@ -70,7 +71,7 @@ rad=dreh('rad',[(0,-.0035),(.010,-.0035),(.0112,-.002),(.0112,.002),(.010,.0035)
 # ---- Handy im Staender
 sr=os.environ.get('APP','/home/claude/ml/app/briefing.png');i=Image.open(sr).convert('RGB');RV=i.height/i.width;m=Image.new('L',(i.width*2,i.height*2));ImageDraw.Draw(m).rounded_rectangle((0,0,i.width*2-1,i.height*2-1),int(i.width*.30),fill=255);i=i.convert('RGBA');i.putalpha(m.resize(i.size,Image.LANCZOS));i.save(T+'handy.png')
 ha=link(D.objects.new('handy',None));ha.location=(.185,-.045,.012);ha.rotation_euler=(math.radians(66),0,math.radians(-6));PW,PQ=.0700,.0700*RV;TI=fein(mat('titan','#4b5156',.28,1.),1800,.04);GL=mat('glas','#020203',.06,coat=1)
-platte('hr',PW+.0042,PQ+.0042,.0080,.0124,TI,(0,PQ/2,-.0040),ha,.0012);platte('hg',PW+.0026,PQ+.0026,.0004,.0116,GL,(0,PQ/2,.0040),ha,.0001);bild('hs',PW,PQ,T+'handy.png',ha,(0,PQ/2,.00455),em=1.2,alpha=True)
+platte('hr',PW+.0042,PQ+.0042,.0080,.0124,TI,(0,PQ/2,-.0040),ha,.0012);platte('hg',PW+.0026,PQ+.0026,.0004,.0116,GL,(0,PQ/2,.0040),ha,.0001);bild('hs',PW,PQ,T+'handy.png',ha,(0,PQ/2,.00455),em=.72,alpha=True)
 platte('halter',.062,.060,.007,.008,AL,(.188,-.013,0),bev=.0015,rot=(0,0,math.radians(-6)));platte('hl',.05,.012,.012,.003,AL,(.185,-.049,.004),bev=.001,rot=(0,0,math.radians(-6)));platte('hs2',.045,.085,.004,.004,AL,(.190,.012,.005),bev=.001,rot=(math.radians(66),0,math.radians(-6)))
 # ---- 3D-Projektor mit echter Miniatur (swisstopo)
 PR=link(D.objects.new('projektor',None));PR.location=(.40,-.19,0);R=.150;AN=fein(mat('anthrazit','#121417',.30,.85),1700,.05);dreh('pk',[(0,.0),(.166,.0),(.170,.003),(.170,.020),(.167,.0245),(.160,.0265),(.156,.0262),(.155,.0235),(0,.0235)],AN,(0,0,0),PR);RI=mat('ring','#58dcef',.3,em=16);dreh('lr',[(.1712,.0098),(.1712,.0122)],RI,(0,0,0),PR);dreh('lr2',[(.1535,.0246),(.1555,.0246)],RI,(0,0,0),PR);dreh('gl',[(0,.0238),(.153,.0238)],mat('gl','#030506',.05,coat=1),(0,0,0),PR)
@@ -80,7 +81,7 @@ for e,n in ks:
     if os.path.exists(s):q=np.load(s)[::2,::2];h=np.where((q>h)&(q-h<60),q,h)
     a=(n1-1-n)*500;c=(e-e0)*500;G[a:a+500,c:c+500]=h;p=f'{ORT}/ortho_{e}-{n}.jpg'
     if os.path.exists(p):OR[a:a+500,c:c+500]=np.asarray(Image.open(p).resize((500,500),Image.LANCZOS))
-gx=lambda e:(e-e0*1000)/2;gy=lambda n:(n1*1000-n)/2;x0,x1,y0,y1=[int(v) for v in(gx(EC-KM),gx(EC+KM),gy(NC+KM),gy(NC-KM))];Image.fromarray(OR[y0:y1,x0:x1]).save(T+'mini.png');g_=G[y0:y1,x0:x1];n_=900;ii=np.linspace(0,g_.shape[0]-1,n_).astype(int);g_=g_[np.ix_(ii,ii)];ba=np.percentile(g_[g_>100],2);S_=R/KM;zz=np.clip(g_-ba,-10,400)*S_*2.0+.034
+gx=lambda e:(e-e0*1000)/2;gy=lambda n:(n1*1000-n)/2;x0,x1,y0,y1=[int(v) for v in(gx(EC-KM),gx(EC+KM),gy(NC+KM),gy(NC-KM))];Image.fromarray(OR[y0:y1,x0:x1]).save(T+'mini.png');g_=G[y0:y1,x0:x1];n_=900;ii=np.linspace(0,g_.shape[0]-1,n_).astype(int);g_=g_[np.ix_(ii,ii)];ba=420.;S_=R/KM;zz=np.clip(g_-ba,-80,400)*S_+.034
 xx,yy=np.meshgrid(np.linspace(-R,R,n_),np.linspace(R,-R,n_));rr=np.hypot(xx,yy);ix=np.arange(n_*n_).reshape(n_,n_);q=np.stack([ix[:-1,:-1],ix[1:,:-1],ix[1:,1:],ix[:-1,1:]],-1).reshape(-1,4);q=q[(rr.ravel()[q]<R*.995).all(1)];us=np.unique(q);mp=-np.ones(n_*n_,int);mp[us]=np.arange(len(us));v=np.stack([xx.ravel()[us],yy.ravel()[us],zz.ravel()[us]],-1);q=mp[q]
 me=D.meshes.new('mini');me.vertices.add(len(v));me.vertices.foreach_set('co',v.ravel().astype('f4'));me.loops.add(q.size);me.loops.foreach_set('vertex_index',q.ravel().astype('i4'));me.polygons.add(len(q));me.polygons.foreach_set('loop_start',np.arange(0,q.size,4,dtype='i4'));me.update();uv=me.uv_layers.new();uv.data.foreach_set('uv',((v[q.ravel()][:,:2]/R+1)/2).ravel().astype('f4'))
 x=D.materials.new('mini');x.use_nodes=True;t=x.node_tree;b=t.nodes['Principled BSDF'];i=t.nodes.new('ShaderNodeTexImage');i.image=D.images.load(T+'mini.png');t.links.new(i.outputs[0],b.inputs['Base Color']);t.links.new(i.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.22;b.inputs['Roughness'].default_value=.75;me.materials.append(x);o=link(D.objects.new('mini',me),PR);o.location=(0,0,.012);o.rotation_euler=(0,0,math.radians(25));MI=o
@@ -88,13 +89,13 @@ a=np.linspace(0,2*np.pi,721)[:-1];rk=zz[np.clip(((1-np.sin(a)*.99)/2*(n_-1)).ast
 # Sperrzone nach der Karte
 from pyproj import Transformer
 me_,mn_=Transformer.from_crs(4326,2056,always_xy=True).transform(8.55337,47.46339);px=[(655,222),(672,218),(700,262),(745,300),(800,360),(840,410),(880,440),(870,465),(830,470),(840,500),(855,515),(850,545),(800,565),(770,560),(735,500),(715,450),(640,430),(645,405),(715,410),(700,385),(680,330),(643,270)]
-po=[((me_+(a_-763)*1000/58-EC)*S_,(mn_-(b_-387)*1000/58-NC)*S_) for a_,b_ in px];k=len(po);zo=[(a_,b_,.036) for a_,b_ in po]+[(a_,b_,.066) for a_,b_ in po];x=D.materials.new('zone');x.use_nodes=True;t=x.node_tree;t.nodes.clear();ou=t.nodes.new('ShaderNodeOutputMaterial');mx=t.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.085;e_=t.nodes.new('ShaderNodeEmission');e_.inputs[0].default_value=(1,.05,.02,1);e_.inputs[1].default_value=3.2;t.links.new(t.nodes.new('ShaderNodeBsdfTransparent').outputs[0],mx.inputs[1]);t.links.new(e_.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],ou.inputs[0]);me=D.meshes.new('zone');me.from_pydata(zo,[],[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)]+[tuple(range(k,2*k))]);me.materials.append(x);link(D.objects.new('zone',me),MI)
-cu=D.curves.new('zk','CURVE');cu.dimensions='3D';cu.bevel_depth=.00055;sp=cu.splines.new('POLY');sp.points.add(k-1);[setattr(sp.points[i],'co',(*zo[k+i],1)) for i in range(k)];sp.use_cyclic_u=True;cu.materials.append(mat('zk','#ff4030',.4,em=9));link(D.objects.new('zk',cu),MI)
+po=[((me_+(a_-763)*1000/58-EC)*S_,(mn_-(b_-387)*1000/58-NC)*S_) for a_,b_ in px];k=len(po);zo=[(a_,b_,.0335) for a_,b_ in po]+[(a_,b_,.0476) for a_,b_ in po];x=D.materials.new('zone');x.use_nodes=True;t=x.node_tree;t.nodes.clear();ou=t.nodes.new('ShaderNodeOutputMaterial');mx=t.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.085;e_=t.nodes.new('ShaderNodeEmission');e_.inputs[0].default_value=(1,.05,.02,1);e_.inputs[1].default_value=3.2;t.links.new(t.nodes.new('ShaderNodeBsdfTransparent').outputs[0],mx.inputs[1]);t.links.new(e_.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],ou.inputs[0]);me=D.meshes.new('zone');me.from_pydata(zo,[],[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)]+[tuple(range(k,2*k))]);me.materials.append(x);link(D.objects.new('zone',me),MI)
+cu=D.curves.new('zk','CURVE');cu.dimensions='3D';cu.bevel_depth=.00042;sp=cu.splines.new('POLY');sp.points.add(k-1);[setattr(sp.points[i],'co',(*zo[k+i],1)) for i in range(k)];sp.use_cyclic_u=True;cu.materials.append(mat('zk','#ff4030',.4,em=9));link(D.objects.new('zk',cu),MI)
 # Drohne in klein
 v0=set(D.objects);bpy.ops.import_scene.gltf(filepath='/home/claude/hoverpoint-social/werkstatt/kino3d/drohne-modell/hoverpoint-drohne.glb');neu=[o for o in D.objects if o not in v0];bpy.context.view_layer.update();pt=[o.matrix_world@Vector(c) for o in neu if o.type=='MESH' for c in o.bound_box];gr=max(max(p[i] for p in pt)-min(p[i] for p in pt) for i in range(2));g=link(D.objects.new('drohne',None))
 for o in neu:
     if o.parent is None:o.parent=g
-g.scale=(.040/gr,)*3;g.location=(.285,-.285,.088);g.rotation_euler=(math.radians(-6),0,math.radians(-52))
+g.scale=(.040/gr,)*3;MD=g;g.location=(.300,-.270,.078);g.rotation_euler=(math.radians(-6),0,math.radians(-52))
 # ---- Beiwerk
 g=hole('desk_lamp_arm_01');g.location=(-.80,.22,0);g.rotation_euler=(0,0,math.radians(-140))
 g=hole('potted_plant_04');g.location=(.56,.27,0);g.scale=(1.1,)*3
@@ -105,4 +106,30 @@ def fl(n,loc,ziel,w,h,e,c):l=D.lights.new(n,'AREA');l.shape='RECTANGLE';l.size=w
 fl('warm',(-.74,.02,.52),(-.50,-.10,0),.10,.10,5.5,'#ffbe7a');fl('fenster',(2.4,-.6,1.5),(0,0,.1),1.3,1.5,26,'#8fb4ff');fl('kante',(-1.6,1.0,1.4),(0,0,.2),.8,.5,12,'#ffb07a');fl('spot',(.40,-.35,1.0),(.40,-.19,0),.18,.18,2.6,'#fff0dc');fl('oben',(.3,-1.6,1.9),(0,0,0),1.6,.8,6,'#d8e2f0')
 wo=D.worlds.new('w');sc.world=wo;wo.use_nodes=True;t=wo.node_tree;e_=t.nodes.new('ShaderNodeTexEnvironment');e_.image=D.images.load(PH+'dresden_station_night/dresden_station_night.hdr');t.links.new(e_.outputs[0],t.nodes['Background'].inputs[0]);t.nodes['Background'].inputs[1].default_value=.10
 cam=D.cameras.new('c');CO=link(D.objects.new('c',cam));sc.camera=CO;CO.location=P;CO.rotation_euler=(Z-P).to_track_quat('-Z','Y').to_euler();cam.lens=FL;cam.clip_start=.005;cam.dof.use_dof=True;cam.dof.focus_distance=(FO-P).length;cam.dof.aperture_fstop=float(os.environ.get('BL','2.8'));cam.dof.aperture_blades=8
-r=sc.render;r.engine='CYCLES';c=sc.cycles;c.samples=SPP;c.use_denoising=True;c.max_bounces=6;c.sample_clamp_indirect=6;r.resolution_x=BR;r.resolution_y=round(BR/2.39/2)*2;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=float(os.environ.get('EX','.6'));r.image_settings.file_format='PNG';r.filepath=AUS;t0=time.time();bpy.ops.render.render(write_still=True);print('BILD',round(time.time()-t0,1))
+r=sc.render;r.engine='CYCLES';c=sc.cycles;c.samples=SPP;c.use_denoising=True;c.max_bounces=6;c.sample_clamp_indirect=6;r.resolution_x=BR;r.resolution_y=round(BR/2.39/2)*2;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=float(os.environ.get('EX','.6'));r.image_settings.file_format='PNG'
+if not os.environ.get('SZ1'):
+    r.filepath=AUS;t0=time.time();bpy.ops.render.render(write_still=True);print('BILD',round(time.time()-t0,1));sys.exit()
+# ---- Szene 1 als Film: AUS = Ordner, SZ1 = Bilder "0:240", FPS
+import weg1 as W1
+FPS=float(os.environ.get('FPS','12'));os.makedirs(AUS,exist_ok=True)
+def karte(n,file,box,par,b):
+    i=Image.open(file).convert('RGB').crop(box);i=i.resize((i.width*3,i.height*3),Image.LANCZOS);m=Image.new('L',i.size);ImageDraw.Draw(m).rounded_rectangle((0,0,i.width-1,i.height-1),i.width//28,fill=255);i=i.convert('RGBA');i.putalpha(m);i.save(T+n+'.png');o=bild(n,b,b*i.height/i.width,T+n+'.png',par,(0,0,0),em=.85,alpha=True);return o
+K1=karte('k1','/home/claude/geo/web_zuerich.jpg',(40,137,337,233),D.objects['schirm'],.30);K2=karte('k2','/home/claude/ml/app/briefing.png',(40,1300,1119,1735),ha,.105)
+ss=W1.ss;feder=lambda t:0 if t<=0 else 1-math.exp(-6*t)*(math.cos(8*t)+.75*math.sin(8*t))
+RL=RI.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'];ZM=[q for q in D.materials['zone'].node_tree.nodes if q.type=='EMISSION'][0].inputs[1];r.use_motion_blur=True;r.motion_blur_shutter=.5;r.use_persistent_data=True;be=[CO,MD,K1,K2]
+def pose(t):
+    c,z,d=W1.lage(t);p,q=W1.tisch(c),W1.tisch(z);CO.location=p;CO.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler();MD.location=(.300+.004*math.sin(t*1.1),-.270+.004*math.sin(t*.8+1),.078+.002*math.sin(t*1.9))
+    u=feder(t-13.4)*(1-ss(15.5,15.9,t));K1.scale=(max(.001,u),)*3;K1.location=(-.19+.10*u,.09-.06*u,.004+.075*u);v=feder(t-17.6);K2.scale=(max(.001,v),)*3;K2.location=(0-.038*v,.078+.004*v,.006+.040*v)
+    return (q-p).length,d
+Q_=os.environ['SZ1']
+for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(','))):
+    t=f/FPS;zi=f'{AUS}/{f:04d}.png'
+    if W1.anteil(t)>=1 or os.path.exists(zi):continue
+    for o in be:o.animation_data_clear()
+    for k in(-1,1,0):
+        fo,d=pose(t+k/FPS)
+        for o in be:
+            for p in('location','rotation_euler','scale'):o.keyframe_insert(p,frame=10+k)
+    MD.hide_render=False;[setattr(o,'hide_render',W1.lage(t)[2]<9000) for o in MD.children_recursive];K1.hide_render=t<13.4 or t>15.9;K2.hide_render=t<17.6
+    fz=(Vector((.36,-.24,.06))-CO.location).length if t<3.2 else fo if t>12.4 else 9.;cam.dof.use_dof=t<3.2 or t>12.4;cam.dof.focus_distance=fz;cam.lens=25
+    RL.default_value=16+70*math.exp(-max(0,t-2.75)*3.2)*(t>2.75);ZM.default_value=3.2*(1+.8*math.exp(-max(0,t-2.75)*3)*(t>2.75));sc.frame_set(10);r.filepath=AUS+'/_.png';t0=time.time();bpy.ops.render.render(write_still=True);os.rename(r.filepath,zi);print('BILD',f,round(time.time()-t0,1),flush=True)
