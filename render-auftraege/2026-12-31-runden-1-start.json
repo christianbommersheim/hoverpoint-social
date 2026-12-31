@@ -1,0 +1,7 @@
+{
+ "art": "start", "name": "runden", "lauf": "probe1", "aufgaben": 1, "minuten": 40,
+ "ordner": "/home/claude/runden",
+ "befehl": "bash holen.sh && python3 b6.py A B1 B2 B3 C D E F",
+ "umgebung": {"W": 1080, "SP": 400},
+ "inhalt": {"runden": "werkstatt/kino3d/reel-06-zehntausend-runden/blender"}
+}
