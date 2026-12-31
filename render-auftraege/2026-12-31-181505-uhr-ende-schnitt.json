@@ -1,0 +1,1 @@
+{"art":"start","name":"uhr-ende","aufgaben":1,"minuten":10,"ordner":"/home/claude/uhr","befehl":"ffmpeg -y -v error -framerate 24 -start_number 1776 -i /daten/film-uhr-ende/f%04d.jpg -c:v libx264 -crf 15 -pix_fmt yuv420p /tmp/e.mp4 && cp /tmp/e.mp4 /daten/film-uhr-ende/ende.mp4","umgebung":{"LAUF":"schnitt"}}
