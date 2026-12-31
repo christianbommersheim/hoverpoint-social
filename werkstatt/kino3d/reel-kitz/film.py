@@ -45,6 +45,14 @@ if __name__=='__main__' and 'EINST' not in os.environ:
     ks=sorted(J);n=int(os.environ.get('CLOUD_RUN_TASK_COUNT',1));i=int(os.environ.get('CLOUD_RUN_TASK_INDEX',0));r=0
     for k in ks[i::n]:r|=subprocess.run([sys.executable,HIER+'/film.py','x'],env=dict(os.environ,EINST=k,BILDER=','.join(map(str,J[k])))).returncode
     sys.exit(r)
+  if A=='alle':
+    # Bilder zusammenhängend auf die Karten verteilen, damit jede Karte nur zwei bis drei Szenen aufbaut
+    TD=4*1.96721;PL=dict(A=(0,TD),D=(TD,10.3),M=(12.8,17.2),E=(17.2,20.8),F=(20.8,24.5),G=(24.5,28.2),H=(28.2,31.3),K=(31.3,33.6),P=(33.6,35.3),Z=(35.3,944/24))
+    L=[(k,f) for k in REIHE for f in range(round(PL[k][0]*24+1),round(PL[k][1]*24+1))];n=int(os.environ.get('CLOUD_RUN_TASK_COUNT',1));i=int(os.environ.get('CLOUD_RUN_TASK_INDEX',0));L=L[len(L)*i//n:len(L)*(i+1)//n];r=0;print('Karte',i,'von',n,L[0],L[-1],len(L),flush=True)
+    for k in REIHE:
+      b=[f for q,f in L if q==k and not os.path.exists(f'{Zi}/f{f:04d}.jpg')]
+      if b and not os.environ.get('NUR_PLAN'):r|=subprocess.run([sys.executable,HIER+'/film.py','x'],env=dict(os.environ,EINST=k,BILDER=','.join(map(str,b)))).returncode
+    sys.exit(r)
   r=0
   for k in(REIHE if A=='alle' else A.split(',')):r|=subprocess.run([sys.executable,HIER+'/film.py','x'],env=dict(os.environ,EINST=k)).returncode
   sys.exit(r)
