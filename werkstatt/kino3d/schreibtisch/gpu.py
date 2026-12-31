@@ -12,7 +12,7 @@ def liste():
     return L
 def rechnen():
     ti,tn=(int(E['CLOUD_RUN_TASK_INDEX']),int(E['CLOUD_RUN_TASK_COUNT'])) if 'CLOUD_RUN_TASK_INDEX' in E else map(int,E.get('TEIL','0/1').split('/'))
-    L=liste();g=[dict(tisch=1.,welt=1.6 if z!='see' else 2.2)[a] for z,a,_ in L];s=sum(g);c=0;M=[]
+    L=liste();g=[dict(tisch=1.,welt=2.4 if z!='see' else 4.8)[a] for z,a,_ in L];s=sum(g);c=0;M=[]
     for x,w in zip(L,g):
         if ti<=(c+w/2)/s*tn<ti+1:M.append(x)
         c+=w
