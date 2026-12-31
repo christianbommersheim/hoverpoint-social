@@ -1,0 +1,19 @@
+{
+ "art": "start",
+ "name": "teaser-vorschau",
+ "lauf": "schnitt6",
+ "aufgaben": 1,
+ "minuten": 40,
+ "ordner": "/home/claude/geo",
+ "befehl": "bash vorbereiten.sh && python3 gpu.py schnitt",
+ "umgebung": {
+  "FPS": 12,
+  "BREITE": 1280,
+  "STRAHLEN": 64,
+  "HOEHE": 720,
+  "VORSCHAU": 1,
+  "TISCH": "tisch5",
+  "WELT": "welt5"
+ },
+ "paket_datei": "werkstatt/kino3d/schreibtisch/gpu/teaser-6.zip"
+}

@@ -2,7 +2,7 @@
 import sys,os,cv2,numpy as np,subprocess,math,importlib
 sys.path.insert(0,'/home/claude/geo');import bpy
 from PIL import Image,ImageDraw,ImageFont
-ZI,MU=sys.argv[1:3];FPS=int(os.environ.get('FPS','12'));Q=int(os.environ.get('HOEHE','720'))/720;w_=lambda v:int(round(v*Q));BB,HH_,HB=w_(1280),w_(720),w_(536);OB=w_(92);TMP='/tmp/schnitt_f';os.makedirs(TMP,exist_ok=True);F=ImageFont.truetype('/home/claude/fett.ttf',w_(62));K=ImageFont.truetype('/home/claude/mittel.ttf',w_(17))
+ZI,MU=sys.argv[1:3];FPS=int(os.environ.get('FPS','12'));Q=int(os.environ.get('HOEHE','720'))/720;w_=lambda v:int(round(v*Q));BB,HH_,HB=w_(1280),w_(720),w_(536);OB=w_(92);TMP='/tmp/schnitt_f';os.makedirs(TMP,exist_ok=True);F=ImageFont.truetype('/home/claude/fett.ttf',w_(62));K=ImageFont.truetype('/home/claude/mittel.ttf',w_(17));FB=ImageFont.truetype('/home/claude/fett.ttf',w_(40))
 W={}
 for z in('zuerich','wind','see'):
     os.environ['SZ']=z;sys.modules.pop('weg1',None);W[z]=importlib.import_module('weg1')
@@ -31,10 +31,11 @@ def bild(n):
     im=Image.new('RGB',(BB,HH_));im.paste(Image.fromarray((i[...,::-1]*255).astype('u1')),(0,OB));d=ImageDraw.Draw(im,'RGBA')
     for u,v,s in TX[z]:
         p=S(u,u+.3,t)*(1-S(v-.25,v,t))
-        if p>0:
+        if p>0 and u>18:d.text((w_(60),w_(641+8*(1-p))),s,font=FB,fill=(247,250,251,int(255*p)))      # Schreibtisch: Schrift im Balken, nicht auf hellen Bildschirmen
+        elif p>0:
             for dx in(-w_(2),0,w_(2)):d.text((w_(60)+dx,w_(522+14*(1-p))),s,font=F,fill=(0,8,12,int(110*p)))
             d.text((w_(60),w_(520+14*(1-p))),s,font=F,fill=(247,250,251,int(255*p)))
-    d.text((w_(60),w_(648)),('Vorschau · ' if os.environ.get('VORSCHAU') else '')+'Landschaft © swisstopo · Karte © OpenStreetMap · Geozonen BAZL · Windräder BFE',font=K,fill=(130,146,152,255));return cv2.cvtColor(np.asarray(im),cv2.COLOR_RGB2BGR)
+    q_=('Vorschau · ' if os.environ.get('VORSCHAU') else '')+'© swisstopo · © OpenStreetMap · BAZL · BFE';d.text((w_(1220)-d.textlength(q_,font=K),w_(660)),q_,font=K,fill=(130,146,152,255));return cv2.cvtColor(np.asarray(im),cv2.COLOR_RGB2BGR)
 if len(sys.argv)>3:
     for n in map(int,sys.argv[3].split(',')):cv2.imwrite(f'{ZI}/{n:04d}.jpg',bild(n))
     sys.exit()
