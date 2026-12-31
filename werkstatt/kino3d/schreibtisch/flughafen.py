@@ -83,9 +83,9 @@ if SZ=='see':
     t.links.new(last.outputs[0],b.inputs['Normal']);dunst(m);me.materials.append(m)
 if SZ!='zuerich':W1.ZONE=[(9e4+i,9e4+i%2) for i in range(4)]
 k=len(W1.ZONE);zo=[(*p,-25) for p in W1.ZONE]+[(*p,300) for p in W1.ZONE]
-x=D.materials.new('zone');x.use_nodes=True;t=x.node_tree;t.nodes.clear();ou=t.nodes.new('ShaderNodeOutputMaterial');mx=t.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.085;e_=t.nodes.new('ShaderNodeEmission');e_.inputs[0].default_value=(1,.05,.02,1);e_.inputs[1].default_value=2.;t.links.new(t.nodes.new('ShaderNodeBsdfTransparent').outputs[0],mx.inputs[1]);t.links.new(e_.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],ou.inputs[0])
-me=D.meshes.new('zone');me.from_pydata(zo,[],[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)]+[tuple(range(k,2*k))]);me.materials.append(x);bpy.context.collection.objects.link(D.objects.new('zone',me));ZO=D.objects['zone'];o=ZO;o.visible_diffuse=False;o.visible_shadow=False
-lm=D.materials.new('zk');lm.use_nodes=True;b=lm.node_tree.nodes['Principled BSDF'];b.inputs['Emission Color'].default_value=(1,.09,.05,1);b.inputs['Emission Strength'].default_value=5;CU=[];KU=[];ZO.location.z=BA
+x=D.materials.new('zone');x.use_nodes=True;t=x.node_tree;t.nodes.clear();ou=t.nodes.new('ShaderNodeOutputMaterial');mx=t.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.085;e_=t.nodes.new('ShaderNodeEmission');e_.inputs[0].default_value=(1,.004,.004,1);e_.inputs[1].default_value=1.;t.links.new(t.nodes.new('ShaderNodeBsdfTransparent').outputs[0],mx.inputs[1]);t.links.new(e_.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],ou.inputs[0])
+me=D.meshes.new('zone');me.from_pydata(zo,[],[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)]);me.materials.append(x);bpy.context.collection.objects.link(D.objects.new('zone',me));ZO=D.objects['zone'];o=ZO;o.visible_diffuse=False;o.visible_shadow=False
+lm=D.materials.new('zk');lm.use_nodes=True;b=lm.node_tree.nodes['Principled BSDF'];b.inputs['Emission Color'].default_value=(1,.004,.004,1);b.inputs['Base Color'].default_value=(.2,0,0,1);b.inputs['Emission Strength'].default_value=1.;CU=[];KU=[];ZO.location.z=BA
 for hh in(300,200,100,None):
     cu=D.curves.new('zk','CURVE');cu.dimensions='3D';cu.bevel_depth=.3
     if hh:sp=cu.splines.new('POLY');sp.points.add(k-1);[setattr(sp.points[i],'co',(*W1.ZONE[i],hh,1)) for i in range(k)];sp.use_cyclic_u=True
@@ -112,6 +112,6 @@ for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(',')
     for i,cu in enumerate(CU):cu.bevel_depth=max(.22 if i in(0,3) else .10,min(8.,d*.0035))
     hz=.46+.54*W1.ss(400,1500,d)
     for o in KU+[ZO]:o.scale.z=hz
-    pu=W1.puls(t);nz_=1-W1.ss(300,1100,d);mx.inputs[0].default_value=.085*(1-nz_)+nz_*(.022+.075*max(0,pu-.55));e_.inputs[1].default_value=1.6+.8*pu;b.inputs['Emission Strength'].default_value=2.5+5*pu
+    pu=W1.puls(t);nz_=1-W1.ss(300,1100,d);mx.inputs[0].default_value=.085*(1-nz_)+nz_*(.015+.10*max(0,pu-.55));e_.inputs[1].default_value=.6+.3*pu;b.inputs['Emission Strength'].default_value=.45+.6*pu
     if WN:wka.drehen(WN,t)
     cam.dof.use_dof=d<50;cam.clip_start=.05 if d<300 else 1.;sc.frame_set(10);r.filepath=f'/tmp/{W1.SZ}_{os.getpid()}.png';t0=time.time();bpy.ops.render.render(write_still=True);shutil.copyfile(r.filepath,zi+'.t');os.replace(zi+'.t',zi);print('BILD',f,round(time.time()-t0,1),flush=True)
