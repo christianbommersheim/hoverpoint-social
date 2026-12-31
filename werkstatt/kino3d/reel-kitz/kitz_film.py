@@ -108,13 +108,13 @@ if EI in'DZ':
 def kasten(n,l,sz,m,p,r_=(0,0,0),b=.002):
   bpy.ops.mesh.primitive_cube_add(size=1);o=bpy.context.object;o.name=n;o.data.transform(Matrix.Diagonal((*sz,1)));mo=o.modifiers.new('b','BEVEL');mo.width=b;mo.segments=2;o.data.materials.append(m);o.parent=p;o.location=l;o.rotation_euler=r_;return o
 if EI in'KZ':
-  hz_=bpy.data.materials.new('holz');hz_.use_nodes=True;tn=hz_.node_tree;pb=tn.nodes['Principled BSDF'];tc=tn.nodes.new('ShaderNodeTexCoord');oi=tn.nodes.new('ShaderNodeObjectInfo');mp=tn.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(5,48,48);ad=tn.nodes.new('ShaderNodeVectorMath');cb=tn.nodes.new('ShaderNodeCombineXYZ');mu=tn.nodes.new('ShaderNodeMath');mu.operation='MULTIPLY';mu.inputs[1].default_value=30;tn.links.new(oi.outputs['Random'],mu.inputs[0]);[tn.links.new(mu.outputs[0],cb.inputs[i_]) for i_ in range(3)];tn.links.new(tc.outputs['Object'],mp.inputs['Vector']);tn.links.new(mp.outputs[0],ad.inputs[0]);tn.links.new(cb.outputs[0],ad.inputs[1])
+  hz_=bpy.data.materials.new('holz');hz_.use_nodes=True;tn=hz_.node_tree;pb=tn.nodes['Principled BSDF'];tc=tn.nodes.new('ShaderNodeTexCoord');oi=tn.nodes.new('ShaderNodeObjectInfo');mp=tn.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(2.2,75,75);ad=tn.nodes.new('ShaderNodeVectorMath');cb=tn.nodes.new('ShaderNodeCombineXYZ');mu=tn.nodes.new('ShaderNodeMath');mu.operation='MULTIPLY';mu.inputs[1].default_value=30;tn.links.new(oi.outputs['Random'],mu.inputs[0]);[tn.links.new(mu.outputs[0],cb.inputs[i_]) for i_ in range(3)];tn.links.new(tc.outputs['Object'],mp.inputs['Vector']);tn.links.new(mp.outputs[0],ad.inputs[0]);tn.links.new(cb.outputs[0],ad.inputs[1])
   no_=tn.nodes.new('ShaderNodeTexNoise');no_.inputs['Detail'].default_value=8;no_.inputs['Distortion'].default_value=.6;tn.links.new(ad.outputs[0],no_.inputs['Vector']);ra=tn.nodes.new('ShaderNodeValToRGB');ra.color_ramp.elements[0].position=.32;ra.color_ramp.elements[0].color=(.13,.075,.036,1);ra.color_ramp.elements[1].position=.68;ra.color_ramp.elements[1].color=(.42,.27,.14,1);tn.links.new(no_.outputs[0],ra.inputs[0]);tn.links.new(ra.outputs[0],pb.inputs['Base Color']);bu=tn.nodes.new('ShaderNodeBump');bu.inputs['Distance'].default_value=.0012;bu.inputs['Strength'].default_value=.7;tn.links.new(no_.outputs[0],bu.inputs['Height']);tn.links.new(bu.outputs[0],pb.inputs['Normal']);pb.inputs['Roughness'].default_value=.82
   M['nagel']=mat('nagel','#8A8C8C',.35);KI=empty('KISTE');BX,BY,BH=.66,.54,.40;RK=random.Random(8)
   for sx in(-1,1):
     for sy in(-1,1):kasten('po',(sx*(BX/2-.018),sy*(BY/2-.018),BH/2),(BH-.01,.034,.034),hz_,KI,(0,math.pi/2,0))
-  for z in(.045,.135,.225,.315,.385):
-    h_=.062 if z<.38 else .040
+  for z in(.026,.178,.272,.370):
+    h_=.046 if z<.03 else .062 if z<.38 else .044
     for sy in(-1,1):
       kasten('la',(RK.uniform(-.004,.004),sy*(BY/2+.006),z),(BX+.02,.013,h_),hz_,KI,(0,RK.gauss(0,.006),0))
       for sx in(-1,1):o=ball('na',.0032,(sx*(BX/2-.018),sy*(BY/2+.0132),z),'nagel',None,1);o.parent=KI
@@ -147,7 +147,7 @@ KAM=dict(A=[[0,fe(.10,-1.36,1.02),fe(-.30,.0,.80),42,4],[2.9,fe(.07,-1.24,.96),f
  F=[[20.8,fe(.27,.02,1.72),fe(-.09,-.300,1.150),38,2.8],[24.5,fe(.045,-.143,1.585),fe(-.094,-.303,1.150),42,2.8]],
  G=[[24.5,GA(.035,-.150,1.560),GA(-.090,-.312,1.165),48,2.4],[28.2,GA(.020,-.165,1.520),GA(-.090,-.314,1.172),56,2.8]],
  H=[[28.2,fe(-.30,-.95,.44),fe(.10,.05,.27),38,3.2],[31.3,fe(-.14,-.62,.34),fe(.03,-.02,.135),40,4]],
- K=[[31.3,fe(-.34,-1.62,.44),fe(-.010,-.09,.130),92,5.6],[33.6,fe(-.27,-1.50,.36),fe(-.005,-.09,.125),92,5.6]],
+ K=[[31.3,fe(-.30,-1.60,.36),fe(-.005,-.09,.120),88,5.6],[33.6,fe(-.20,-1.42,.25),fe(.012,-.09,.092),92,5.6]],
  P=[[33.6,fe(.06,-.12,1.60),fe(-.092,-.303,1.155),42,2.8],[35.3,fe(.03,-.150,1.57),fe(-.092,-.305,1.160),44,2.8]],
  Z=[[35.3,fe(1.75,-2.35,1.28),fe(.16,.3,1.05),31,4],[40,fe(2.25,-3.10,1.62),fe(.10,.3,1.22),31,4]])[EI]
 FOK=dict(A=lambda t:Vector((.030,-.105,.055)),D=lambda t:pos(t),M=lambda t:Vector((0,-.02,.41)),E=lambda t:Vector((.03,-.12,1.35)),F=lambda t:Vector((-.095,-.31,1.15)),G=lambda t:Vector((-.095,-.31,1.15))+gang(t),H=lambda t:Vector((.030,-.105,.055)),K=lambda t:Vector((.03,-.13,.06)),P=lambda t:Vector((-.095,-.31,1.15)),Z=lambda t:Vector((.4,.2,.9)))
