@@ -1,7 +1,7 @@
 # Schreibtisch: python tisch.py BREITE SAMPLES AUS KAMERA(px,py,pz) ZIEL(x,y,z) BRENNWEITE FOKUS(x,y,z)
 import bpy,sys,os,math,numpy as np,glob,time
 sys.path.insert(0,'/home/claude/geo');import weg1 as W1;WEB='/home/claude/geo/web/';C_=W1.CFG
-from mathutils import Vector
+from mathutils import Vector,Matrix
 from PIL import Image,ImageDraw
 BR,SPP,AUS=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];P,Z=Vector(eval(sys.argv[4])),Vector(eval(sys.argv[5]));FL=float(sys.argv[6]);FO=Vector(eval(sys.argv[7]))
 D=bpy.data;bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;PH='/home/claude/ph/';T='/tmp/tx/';os.makedirs(T,exist_ok=True);H=lambda h:tuple(((int(h[i:i+2],16)/255)**2.2) for i in(1,3,5))
@@ -79,7 +79,7 @@ platte('halter',.062,.060,.007,.008,AL,(.188,-.013,0),bev=.0015,rot=(0,0,math.ra
 # ---- 3D-Projektor mit echter Miniatur (swisstopo)
 PR=link(D.objects.new('projektor',None));PR.location=(.40,-.19,0);R=.150;HA,HB=.155,.105;BO=.013;AN=fein(mat('anthrazit','#121417',.30,.85),1700,.05);RI=mat('ring','#58dcef',.3,em=16)
 platte('pk',.262,.162,.0150,.014,AN,(0,0,.001),PR,.0016);platte('lr',.2628,.1628,.0014,.0144,RI,(0,0,.0060),PR,.0003);platte('gl',.236,.136,.0006,.008,mat('gl','#030506',.05,coat=1),(0,0,.0158),PR,.0002);platte('sl',.214,.114,.0004,.006,RI,(0,0,.0162),PR,.0001);platte('gl2',.2115,.1115,.0005,.005,mat('gl3','#030506',.05,coat=1),(0,0,.0163),PR,.0001)
-ORT='/home/claude/geo/'+dict(zuerich='zuerich',wind='windpark',see='oeschinen')[W1.SZ];ks=[tuple(map(int,os.path.basename(f)[4:-4].split('-'))) for f in glob.glob(ORT+'/dem_*.npy')];EC,NC,KM=W1.EC,W1.NC,W1.KM;e0=min(k[0] for k in ks);n1=max(k[1] for k in ks)+1;ne=max(k[0] for k in ks)-e0+1;nn=n1-min(k[1] for k in ks);G=np.zeros((nn*500,ne*500),'f4');OR=np.zeros((nn*500,ne*500,3),'u1')
+ORT='/home/claude/geo/'+dict(zuerich='zuerich',wind='windpark',see='lungern')[W1.SZ];ks=[tuple(map(int,os.path.basename(f)[4:-4].split('-'))) for f in glob.glob(ORT+'/dem_*.npy')];EC,NC,KM=W1.EC,W1.NC,W1.KM;e0=min(k[0] for k in ks);n1=max(k[1] for k in ks)+1;ne=max(k[0] for k in ks)-e0+1;nn=n1-min(k[1] for k in ks);G=np.zeros((nn*500,ne*500),'f4');OR=np.zeros((nn*500,ne*500,3),'u1')
 for e,n in ks:
     h=np.load(f'{ORT}/dem_{e}-{n}.npy');s=f'{ORT}/dsm_{e}-{n}.npy'
     if os.path.exists(s):q=np.load(s)[::2,::2];h=np.where((q>h)&(q-h<60),q,h)
@@ -184,6 +184,24 @@ if MON:
     def mpose(j):
         u=min(1.,max(0.,j/MON));e=1-(1-u)**2.1;t=TE-(MON-j)/FPS;c,z,_=W1.lage(max(W1.T_ZUR,t));p,q=W1.tisch(c),W1.tisch(z);V=p-PM;d=math.exp(math.log(.0032)*(1-e)+math.log(V.length)*e);r_=NM.lerp(V.normalized(),W1.ss(.35,1.,e)).normalized();o=PM+r_*d;f=(-NM).lerp((q-p).normalized(),W1.ss(.45,1.,e)).normalized();CO.location=o;CO.rotation_euler=f.to_track_quat('-Z','Y').to_euler();return d
     pose0=pose
+    MODUS=os.environ.get('MODUS','mon')
+    if MODUS!='mon':
+        if MODUS=='blatt':
+            W1.rad_waehlen([(W1.welt(MI.matrix_world@n.parent.location)+Vector((0,0,95))+Matrix.Rotation(n.parent.rotation_euler[2],3,'Z')@Vector((0,5.4,0)),n.parent.rotation_euler[2],p) for n,p in WN]);T0_=W1.T_RAUS+W1.BL_AN;JW=round(W1.BL_WI*FPS)
+            def start(j):c,z,up,_=W1.blatt(T0_+j/FPS);return W1.tisch(c),(W1.tisch(z)-W1.tisch(c)).normalized()
+            PM=W1.tisch(W1.RAD['o']-Vector((0,0,W1.BR_)))
+        else:
+            JW=0;PM=W1.tisch(Vector((-60,-250,688.4)));r0=Vector((.10,-.62,.62)).normalized();start=lambda j:(PM+r0*.0105,(PM+Vector((-.03,.10,.018))-(PM+r0*.0105)).normalized())
+            me=D.meshes.new('ww');P4=[W1.tisch(Vector((x_,y_,688.9))) for x_,y_ in((-800,-1800),(1340,-1800),(1340,1690),(-800,1690))];me.from_pydata(P4,[],[(0,1,2,3)]);x=D.materials.new('ww');x.use_nodes=True;t=x.node_tree;N=t.nodes.new;L=t.links.new;b=t.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.006,.20,.23,1);b.inputs['Roughness'].default_value=.05;b.inputs['IOR'].default_value=1.33;b.inputs['Emission Color'].default_value=(.01,.30,.34,1);b.inputs['Emission Strength'].default_value=.35;g_=N('ShaderNodeNewGeometry');vs=N('ShaderNodeVectorMath');vs.operation='DISTANCE';vs.inputs[1].default_value=PM;L(g_.outputs['Position'],vs.inputs[0]);RT=N('ShaderNodeValue')
+            def mt(op,*v):
+                q=N('ShaderNodeMath');q.operation=op
+                for j_,a_ in enumerate(v):(L(a_,q.inputs[j_]) if hasattr(a_,'node') else setattr(q.inputs[j_],'default_value',a_))
+                return q.outputs[0]
+            r_=vs.outputs['Value'];wv=mt('MULTIPLY',mt('SINE',mt('SUBTRACT',mt('MULTIPLY',r_,3100.),mt('MULTIPLY',RT.outputs[0],26.))),mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',r_,-130.)),mt('LESS_THAN',r_,mt('MULTIPLY',RT.outputs[0],.034))));nz=N('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=900.;nz.inputs['Detail'].default_value=4;L(g_.outputs['Position'],nz.inputs['Vector']);bu=N('ShaderNodeBump');bu.inputs['Strength'].default_value=.55;bu.inputs['Distance'].default_value=.00022;L(mt('ADD',mt('MULTIPLY',wv,1.1),nz.outputs[0]),bu.inputs['Height']);L(bu.outputs[0],b.inputs['Normal']);me.materials.append(x);link(D.objects.new('ww',me))
+            TR_=[];rg=np.random.default_rng(8);wm=mat('tropf','#dff6fa',.02,spec=.6);wm.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=.9
+            for i_ in range(46):bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=1);o=bpy.context.object;[setattr(p_,'use_smooth',True) for p_ in o.data.polygons];o.data.materials.append(wm);a_=rg.uniform(0,6.28);TR_.append((o,a_,rg.uniform(.006,.030),rg.uniform(.05,.145),rg.uniform(.00018,.00062)))
+        def mpose(j):
+            k=max(0,j-JW);u=min(1.,k/(MON-JW));e=1-(1-u)**2.3;t=TE-(MON-j)/FPS;c,z,_=W1.lage(max(W1.T_ZUR,t));p,q=W1.tisch(c),W1.tisch(z);p0,f0=start(min(j,JW));V=p-PM;d0=(p0-PM).length;d=math.exp(math.log(d0)*(1-e)+math.log(V.length)*e);o=PM+(p0-PM).normalized().lerp(V.normalized(),W1.ss(.10,1.,e)).normalized()*d;f=f0.lerp((PM-o).normalized(),.85*W1.ss(0,.45,e)*(1-W1.ss(.5,1,e))).normalized().lerp((q-p).normalized(),W1.ss(.45,1.,e)).normalized();CO.location=o;CO.rotation_euler=f.to_track_quat('-Z','Y').to_euler();return d
 for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(','))):
     if MON:
         zi=f'{AUS}/{f:04d}.png';t=TE;sc.cycles.seed=f
@@ -201,7 +219,20 @@ for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(',')
         for n_,z_ in WZ:n_.location.z=z_+max(0,z_-.034)*(UEB-1)
         if W1.SZ=='wind':wka.drehen(WN,t);[setattr(n.parent,'scale',(5.5,)*3) for n,_ in WN]
         if WISCH:WISCH(t)
-        PV.outputs[0].default_value=1-W1.ss(.008,.035,d);cam.lens=25;cam.dof.use_dof=d>.25;cam.dof.focus_distance=d;RL.default_value=16;ZM.default_value=.55;sc.frame_set(10);r.filepath=f'/tmp/mon_{W1.SZ}_{os.getpid()}.png';t0=time.time();bpy.ops.render.render(write_still=True);shutil.copyfile(r.filepath,zi+'.t');os.replace(zi+'.t',zi);print('BILD',f,round(time.time()-t0,1),flush=True);continue
+        if MODUS=='blatt':
+            e=W1.ss(.35,1.,max(0,f-JW)/(MON-JW));cam.clip_start=.00002
+            for k_ in UK:k_.value=e
+            for n_,z_ in WZ:n_.location.z=z_+max(0,z_-.034)*(UEB-1)*e
+            for q in(-1,1,0):
+                t_=T0_+(f+q)/FPS;wka.drehen(WN,W1.radzeit(t_)*(1-e)+(TE-(MON-f-q)/FPS)*e);[n.keyframe_insert('rotation_euler',frame=10+q) for n,_ in WN]
+            [setattr(n.parent,'scale',(1+4.5*e,)*3) for n,_ in WN]
+        if MODUS=='see':
+            cam.clip_start=.0005;RT.outputs[0].default_value=f/FPS+.12
+            for o,a_,r_s,v_,g_r in TR_:
+                for q in(-1,1,0):
+                    u=max(0,(f+q)/FPS);o.location=PM+Vector((math.cos(a_)*r_s*(.25+2.2*u),math.sin(a_)*r_s*(.25+2.2*u),.001+v_*u-.5*.42*u*u));o.scale=(g_r,g_r,g_r*1.2);o.keyframe_insert('location',frame=10+q)
+                o.hide_render=o.location.z<PM.z
+        PV.outputs[0].default_value=1-W1.ss(.008,.035,d)*(MODUS=='mon');cam.lens=25;cam.dof.use_dof=d>.25 or MODUS=='see';cam.dof.focus_distance=d;cam.dof.aperture_fstop=2.8 if d>.25 else 2.8+14*(1-d/.25);RL.default_value=16;ZM.default_value=.55;sc.frame_set(10);r.filepath=f'/tmp/mon_{W1.SZ}_{os.getpid()}.png';t0=time.time();bpy.ops.render.render(write_still=True);shutil.copyfile(r.filepath,zi+'.t');os.replace(zi+'.t',zi);print('BILD',f,round(time.time()-t0,1),flush=True);continue
     t=f/FPS;zi=f'{AUS}/{f:04d}.png';sc.cycles.seed=f
     if W1.anteil(t)>=1 or os.path.exists(zi):continue
     for o in be:o.animation_data_clear()

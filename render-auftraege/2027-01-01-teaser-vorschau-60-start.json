@@ -1,0 +1,4 @@
+{"art":"start","name":"teaser-vorschau","lauf":"urlaub-daten","aufgaben":1,"minuten":60,"ordner":"/home/claude/geo",
+ "befehl":"bash vorbereiten.sh && ls -la /daten/teaser-daten-3.tar && NUR=b,d JEDES=34 python3 gpu.py neu",
+ "umgebung":{"FPS":24,"BREITE":1280,"STRAHLEN":64},
+ "paket_datei":"werkstatt/kino3d/schreibtisch/gpu/teaser-15.zip"}

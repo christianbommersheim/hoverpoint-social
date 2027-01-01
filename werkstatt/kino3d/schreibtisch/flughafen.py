@@ -5,7 +5,9 @@ a=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 ORT,BR,SPP,AUS=a[0],int(a[1]),int(a[2]),a[3];F=25.
 D=bpy.data;bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
 sys.path.insert(0,'/home/claude/geo');import weg1 as W1;E0,N0,LV=W1.EC,W1.NC,0.
-P=W1.drohne(8.)[0];Z=P+W1.DIR*1000
+P=W1.drohne(8.)[0];Z=P+W1.DIR*1000;SCH=os.environ.get('SCH','')
+if SCH:
+    import urlaub as UR;P=UR.ORTE['d' if SCH=='e' else SCH];Z=P+UR.blick(SCH)*1000
 def dunst(mt,L=26000.):
     "Luftperspektive: Ferne mischt sich mit Himmelslicht"
     t=mt.node_tree;o=next(n for n in t.nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output);src=o.inputs[0].links[0].from_socket;cd=t.nodes.new('ShaderNodeCameraData');m=t.nodes.new('ShaderNodeMath');m.operation='DIVIDE';m.inputs[1].default_value=-L;t.links.new(cd.outputs['View Distance'],m.inputs[0]);e=t.nodes.new('ShaderNodeMath');e.operation='EXPONENT';t.links.new(m.outputs[0],e.inputs[0]);k=t.nodes.new('ShaderNodeMath');k.operation='SUBTRACT';k.inputs[0].default_value=1;t.links.new(e.outputs[0],k.inputs[1])
@@ -23,7 +25,7 @@ def fels(t,b,h,g):
     gro,mit=bx('cliff_side/Diffuse',130.),bx('rock_face_03/Diffuse',34.);k=N('ShaderNodeValToRGB');L(grau(mi('OVERLAY',.75,gro,mit)),k.inputs[0]);e=k.color_ramp.elements;e[0].position=.05;e[0].color=(.10,.10,.095,1);e[1].position=.55;e[1].color=(.74,.71,.64,1);q=e.new(.22);q.color=(.40,.385,.35,1)
     # senkrechte Wasserstreifen und Baenke
     sp=N('ShaderNodeMapping');sp.inputs['Scale'].default_value=(.05,.05,.006);L(g.outputs['Position'],sp.inputs[0]);st=N('ShaderNodeTexNoise');st.inputs['Detail'].default_value=7;L(sp.outputs[0],st.inputs['Vector']);col=mi('MULTIPLY',.65,k.outputs[0],N('ShaderNodeCombineColor').outputs[0]);cc=[n for n in t.nodes if n.type=='COMBINE_COLOR'][0];w_=mr(st.outputs[0],.38,.62,.45,1.15);[L(w_,cc.inputs[i]) for i in range(3)]
-    se=N('ShaderNodeSeparateXYZ');L(g.outputs['Normal'],se.inputs[0]);rn=N('ShaderNodeTexNoise');rn.inputs['Scale'].default_value=.035;rn.inputs['Detail'].default_value=8;L(g.outputs['Position'],rn.inputs['Vector']);ad=N('ShaderNodeMath');ad.operation='MULTIPLY_ADD';L(rn.outputs[0],ad.inputs[0]);ad.inputs[1].default_value=.30;L(se.outputs[2],ad.inputs[2]);f_=mr(ad.outputs[0],.70,.90,.80,0.);L(mi('MIX',f_,h.outputs[0],col),b.inputs['Base Color'])
+    se=N('ShaderNodeSeparateXYZ');L(g.outputs['Normal'],se.inputs[0]);rn=N('ShaderNodeTexNoise');rn.inputs['Scale'].default_value=.035;rn.inputs['Detail'].default_value=8;L(g.outputs['Position'],rn.inputs['Vector']);ad=N('ShaderNodeMath');ad.operation='MULTIPLY_ADD';L(rn.outputs[0],ad.inputs[0]);ad.inputs[1].default_value=.30;L(se.outputs[2],ad.inputs[2]);f0=mr(ad.outputs[0],.70,.90,.80,0.);cs=N('ShaderNodeSeparateColor');L(h.outputs[0],cs.inputs[0]);gd=N('ShaderNodeMath');gd.operation='SUBTRACT';L(cs.outputs[1],gd.inputs[0]);L(cs.outputs[0],gd.inputs[1]);f1=mr(gd.outputs[0],.004,.022,1.,0.);fm=N('ShaderNodeMath');fm.operation='MULTIPLY';L(f0,fm.inputs[0]);L(f1,fm.inputs[1]);f_=fm.outputs[0];L(mi('MIX',f_,h.outputs[0],col),b.inputs['Base Color'])
     di=N('ShaderNodeBump');di.inputs['Distance'].default_value=2.2;L(f_,di.inputs['Strength']);L(grau(mit),di.inputs['Height']);di.name='felsbump'
 def netz(n,X,Y,H,img):
     r,c=H.shape;v=np.empty((r*c,3),'f4');v[:,0]=X.ravel();v[:,1]=Y.ravel();v[:,2]=H.ravel();i=np.arange(r*c).reshape(r,c);q=np.stack([i[:-1,:-1],i[1:,:-1],i[1:,1:],i[:-1,1:]],-1).reshape(-1,4)
@@ -54,15 +56,19 @@ for e,n in ks:
     s=f'{ORT}/dsm_{e}-{n}.npy';h=np.load(f'{ORT}/dem_{e}-{n}.npy')
     if os.path.exists(s):
             q=np.load(s);q=np.maximum(np.maximum(q[::2,::2],q[1::2,1::2]),h);kr=np.clip(q-h,0,45);X_=(np.arange(500)*2+1)+e*1000-E0;Y_=(1000-np.arange(500)*2-1)+n*1000-N0;XX,YY=np.meshgrid(X_,Y_);dd=np.hypot(XX-P.x,YY-P.y);kr_=gaussian_filter(kr,.8);mx=(kr_==maximum_filter(kr_,size=3))&(kr>3.5)&(dd<BW)&(kr<42)
-            img=np.asarray(__import__('PIL.Image',fromlist=['x']).open(f'{ORT}/ortho_{e}-{n}.jpg').resize((500,500))).astype('f4');gr_=(img[...,1]>=img[...,2]*1.0)&(img.mean(-1)<135);mx&=gr_
-            for i_,j_ in zip(*np.nonzero(mx)):BA.append((X_[j_],Y_[i_],h[i_,j_]-LV,kr[i_,j_]))
-            f_=0. if BW>50 else 1.;h=h+np.where((q-h<45)&(gruen(gr_) if SZ=='zuerich' else True),q-h,0)*f_
+            img=np.asarray(__import__('PIL.Image',fromlist=['x']).open(f'{ORT}/ortho_{e}-{n}.jpg').resize((500,500))).astype('f4');gr_=(img[...,1]>=img[...,2]*1.0)&(img.mean(-1)<(160 if SZ=='see' else 135));mx&=gr_
+            for i_,j_ in zip(*np.nonzero(mx)):BA.append((X_[j_],Y_[i_],h[i_,j_]-LV,kr[i_,j_],img[i_,j_].mean()))
+            f_=0. if BW>50 else 1.;h=h+np.where((q-h<45)&(gruen(gr_) if SZ=='zuerich' else True),q-h,0)*(f_ if SZ!='see' else np.maximum(f_,np.clip((dd-BW)/30,0,1)))
     G[(n1-1-n)*500:(n1-n)*500,(e-e0)*500:(e-e0+1)*500]=h
 G[-1]=G[-2];G[:,-1]=G[:,-2];G[~(G>100)]=np.nanmin(np.where(G>100,G,np.nan))
 SEE=None;KA={}
 if SZ=='zuerich':import retusche;retusche.machen(ORT)
 for e,n in ks:
-    nah=os.path.exists(f'{ORT}/dsm_{e}-{n}.npy');mi=Vector((e*1000+500-E0-P.x,n*1000+500-N0-P.y,0));ab=mi.length;bl0=(Z-P);bl0.z=0;hin=False;st=25 if hin else 1 if nah and ab<900 else 2 if ab<1900 else 5 if ab<3800 else 10;r=slice((n1-1-n)*500,(n1-n)*500+1,st);c=slice((e-e0)*500,(e-e0+1)*500+1,st);H=G[r,c]-LV;k=H.shape[0];X,Y=np.meshgrid(np.linspace(0,1000,k)+e*1000-E0,np.linspace(1000,0,k)+n*1000-N0);KA[(e,n)]=netz(f't{e}-{n}',X,Y,H,klein(e,n,512 if hin else 8192 if ab<1100 else 2048 if ab<1700 else 1024 if ab<3000 else 400))
+    nah=os.path.exists(f'{ORT}/dsm_{e}-{n}.npy');mi=Vector((e*1000+500-E0-P.x,n*1000+500-N0-P.y,0));ab=mi.length;bl0=(Z-P);bl0.z=0;hin=False;st=25 if hin else 1 if nah and ab<900 else 2 if ab<1900 else 5 if ab<3800 else 10;st=st if ab<9000 else 20
+    if os.environ.get('SPAR'):
+        if ab>1500 and mi.normalized().dot(bl0.normalized())<.30:continue
+        st=st*2 if st<4 else st
+    r=slice((n1-1-n)*500,(n1-n)*500+1,st);c=slice((e-e0)*500,(e-e0+1)*500+1,st);H=G[r,c]-LV;k=H.shape[0];X,Y=np.meshgrid(np.linspace(0,1000,k)+e*1000-E0,np.linspace(1000,0,k)+n*1000-N0);KA[(e,n)]=netz(f't{e}-{n}',X,Y,H,klein(e,n,512 if hin else int(os.environ.get('ORTHO','8192')) if ab<1100 else 2048 if ab<1700 else 1024 if ab<3000 else 400))
 if BW>50:
     # Baeume
     rg=np.random.default_rng(4);TR=[]
@@ -74,11 +80,16 @@ if BW>50:
         if '/textures/' in im.filepath:im.filepath='/home/claude/ph/'+im.filepath.split('ph/')[-1]
     for mt in {m for o,_ in TR+KL for m in o.materials if m}:dunst(mt)
     blick=(Z-P);blick.z=0;blick.normalize();nb=0;CB=D.collections.new('wald');sc.collection.children.link(CB)
-    for x_,y_,z_,k_ in BA:
+    LA=quell('tree_small_02')+quell('island_tree_02') if SZ=='see' else []
+    [dunst(m) for m in {m for o,_ in LA for m in o.materials if m}]
+    for x_,y_,z_,k_,hl in BA:
         d_=Vector((x_-P.x,y_-P.y,0));
         if d_.length>60 and d_.normalized().dot(blick)<.25 and 'PANO' not in os.environ:continue
-        o,hz=(KL if k_<9 or d_.length>160 else TR)[int(rg.integers(3))];q=D.objects.new('b',o);s_=k_/hz;q.scale=(s_*rg.uniform(.9,1.2),s_*rg.uniform(.9,1.2),s_*rg.uniform(1.,1.12));q.location=(x_+rg.uniform(-.8,.8),y_+rg.uniform(-.8,.8),z_-.3);q.rotation_euler=(rg.normal(0,.02),rg.normal(0,.02),rg.uniform(0,6.28));CB.objects.link(q);nb+=1
+        o,hz=LA[int(rg.integers(len(LA)))] if LA and hl>66 else (KL if k_<9 or d_.length>160 else TR)[int(rg.integers(3))];q=D.objects.new('b',o);s_=k_/hz;q.scale=(s_*rg.uniform(.9,1.2),s_*rg.uniform(.9,1.2),s_*rg.uniform(1.,1.12));q.location=(x_+rg.uniform(-.8,.8),y_+rg.uniform(-.8,.8),z_-.3);q.rotation_euler=(rg.normal(0,.02),rg.normal(0,.02),rg.uniform(0,6.28));CB.objects.link(q);nb+=1
     print('Baeume',len(BA),nb)
+if os.environ.get('SPAR'):
+    for im in D.images:
+        if im.size[0]>2048 or '/ph/' in im.filepath and im.size[0]>1024:im.scale(1024,1024);im.pack()
 # Himmel, Sonne
 w=D.worlds.new('w');sc.world=w;w.use_nodes=True;t=w.node_tree;x=t.nodes.new('ShaderNodeTexEnvironment');x.image=D.images.load('/home/claude/ph/kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky.hdr');mp=t.nodes.new('ShaderNodeMapping');tc=t.nodes.new('ShaderNodeTexCoord');mp.inputs['Rotation'].default_value[2]=math.radians(float(os.environ.get('HR','150')));t.links.new(tc.outputs['Generated'],mp.inputs[0]);t.links.new(mp.outputs[0],x.inputs[0]);t.links.new(x.outputs[0],t.nodes['Background'].inputs[0]);t.nodes['Background'].inputs[1].default_value=.75
 l=D.lights.new('s','SUN');l.energy=4.2;l.angle=.009;l.color=(1,.93,.82);o=D.objects.new('s',l);bpy.context.collection.objects.link(o);az=math.radians(float(os.environ.get('AZ','215')));el=math.radians(float(os.environ.get('EL','38')));o.rotation_euler=Vector((math.sin(az)*math.cos(el),math.cos(az)*math.cos(el),math.sin(el))).to_track_quat('Z','Y').to_euler()
@@ -97,14 +108,16 @@ def grund(a,b):e,n=a+W1.EC,b+W1.NC;j,i=int((e-e0*1000)/2),int((n1*1000-n)/2);ret
 if SZ=='zuerich':
     import gebaeude,flugzeug;gebaeude.bauen('/home/claude/geo/gebaeude_zuerich.npz',W1.EC,W1.NC,{k_:o_.data.materials[0] for k_,o_ in KA.items()},dunst);flugzeug.bauen(W1.EC,W1.NC,grund,dunst)
 if SZ=='wind':
-    import wka;wm=D.materials.new('wka');wm.use_nodes=True;q=wm.node_tree.nodes['Principled BSDF'];q.inputs['Base Color'].default_value=(.82,.84,.86,1);q.inputs['Roughness'].default_value=.4;dunst(wm);WN=wka.bauen(W1,grund,1.,lambda p:p,None,wm,None)
+    import wka;wm=D.materials.new('wka');wm.use_nodes=True;q=wm.node_tree.nodes['Principled BSDF'];q.inputs['Base Color'].default_value=(.82,.84,.86,1);q.inputs['Roughness'].default_value=.4;t=wm.node_tree;ge=t.nodes.new('ShaderNodeTexCoord');mp=t.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1.6,1.6,.10);t.links.new(ge.outputs['Object'],mp.inputs[0]);nz=t.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=1.3;nz.inputs['Detail'].default_value=8;t.links.new(mp.outputs[0],nz.inputs['Vector']);cr=t.nodes.new('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].position=.28;e[0].color=(.60,.62,.62,1);e[1].position=.52;e[1].color=(.82,.84,.86,1);t.links.new(nz.outputs[0],cr.inputs[0]);t.links.new(cr.outputs[0],q.inputs['Base Color']);dunst(wm);WN=wka.bauen(W1,grund,1.,lambda p:p,None,wm,None)
 if SZ=='see':
-    lz=1580.55;me=D.meshes.new('w');me.from_pydata([(-2000,-1000,lz),(1300,-1000,lz),(1300,700,lz),(-2000,700,lz)],[],[(0,1,2,3)]);bpy.context.collection.objects.link(D.objects.new('w',me));m=D.materials.new('w');m.use_nodes=True;t=m.node_tree;b=t.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.010,.115,.135,1);b.inputs['Roughness'].default_value=.06;b.inputs['IOR'].default_value=1.33;q=t.nodes.new('ShaderNodeNewGeometry');last=None
-    for sca,st,di in((.22,.35,.22),(.045,.30,.7)):
+    lz=688.2;me=D.meshes.new('w');me.from_pydata([(-800,-1800,lz),(1340,-1800,lz),(1340,1690,lz),(-800,1690,lz)],[],[(0,1,2,3)]);bpy.context.collection.objects.link(D.objects.new('w',me));m=D.materials.new('w');m.use_nodes=True;t=m.node_tree;b=t.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.010,.115,.135,1);b.inputs['Roughness'].default_value=.06;b.inputs['IOR'].default_value=1.33;q=t.nodes.new('ShaderNodeNewGeometry');last=None
+    for sca,st,di in(((2.2,.55,.07),(.55,.60,.28)) if SCH in('b','c','e') else ())+((.22,.35,.22),(.045,.30,.7)):
         nz=t.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=sca;nz.inputs['Detail'].default_value=5;t.links.new(q.outputs['Position'],nz.inputs['Vector']);bu=t.nodes.new('ShaderNodeBump');bu.inputs['Strength'].default_value=st;bu.inputs['Distance'].default_value=di;t.links.new(nz.outputs[0],bu.inputs['Height'])
         if last:t.links.new(last.outputs[0],bu.inputs['Normal'])
         last=bu
+    gf=t.nodes.new('ShaderNodeTexNoise');gf.inputs['Scale'].default_value=.035;gf.inputs['Detail'].default_value=7;t.links.new(q.outputs['Position'],gf.inputs['Vector']);cr=t.nodes.new('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].position=.36;e[0].color=(.006,.085,.110,1);e[1].position=.66;e[1].color=(.016,.150,.160,1);t.links.new(gf.outputs[0],cr.inputs[0]);t.links.new(cr.outputs[0],b.inputs['Base Color'])
     t.links.new(last.outputs[0],b.inputs['Normal']);dunst(m);me.materials.append(m)
+    if SCH:import urlaub_dinge;DI=urlaub_dinge.bauen(SCH,UR,dunst,grund)
 if SZ!='zuerich':W1.ZONE=[(9e4+i,9e4+i%2) for i in range(4)]
 k=len(W1.ZONE);zo=[(*p,-25) for p in W1.ZONE]+[(*p,300) for p in W1.ZONE]
 x=D.materials.new('zone');x.use_nodes=True;t=x.node_tree;t.nodes.clear();ou=t.nodes.new('ShaderNodeOutputMaterial');mx=t.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.085;e_=t.nodes.new('ShaderNodeEmission');e_.inputs[0].default_value=(1,.004,.004,1);e_.inputs[1].default_value=1.;t.links.new(t.nodes.new('ShaderNodeBsdfTransparent').outputs[0],mx.inputs[1]);t.links.new(e_.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],ou.inputs[0])
@@ -135,6 +148,10 @@ if LIN:
 def pose(t):
     if LIN:
         c,z,d,p,nk,gz=W1.lin(t,MASS);CO.location=c;CO.rotation_euler=(z-c).to_track_quat('-Z','Y').to_euler();g.location=p;g.rotation_euler=(nk,0,gz);[setattr(o,'rotation_euler',(PB[o.name].x,PB[o.name].y,PB[o.name].z+(1 if i%2 else -1)*t*37)) for i,o in enumerate(PRO)];return d
+    if SCH:
+        a_,b_=UR.ZEIT[SCH];c,z,br,p,nk,ro,ku=UR.pose(SCH,t);CO.location=c;CO.rotation_euler=(z-c).to_track_quat('-Z','Y').to_euler();cam.lens=br;g.location=p;g.rotation_euler=(nk,ro,-math.radians(ku));[setattr(o,'rotation_euler',(PB[o.name].x,PB[o.name].y,PB[o.name].z+(1 if i%2 else -1)*t*37)) for i,o in enumerate(PRO)];return (p-c).length
+    if BLT:
+        c,z,up,d=W1.blatt(t);CO.location=c;CO.rotation_euler=W1.rot(z-c,up);p,nk=W1.drohne(min(t,W1.T_RAUS+.6));g.location=p;g.rotation_euler=(nk,W1.rolle(t),-math.atan2(W1.DIR.x,W1.DIR.y));[setattr(o,'rotation_euler',(PB[o.name].x,PB[o.name].y,PB[o.name].z+(1 if i%2 else -1)*t*37)) for i,o in enumerate(PRO)];return d
     c,z,d=W1.lage(t);CO.location=c;CO.rotation_euler=(z-c).to_track_quat('-Z','Y').to_euler();p,nk=W1.drohne(t);g.location=p;g.rotation_euler=(nk,W1.rolle(t),-math.atan2(W1.DIR.x,W1.DIR.y));[setattr(o,'rotation_euler',(PB[o.name].x,PB[o.name].y,PB[o.name].z+(1 if i%2 else -1)*t*37)) for i,o in enumerate(PRO)];return d
 if 'PANO' in os.environ:      # Rundumbild vom Ort der Drohne beim Einfrieren, Umgebung fuer makro.py
     W=int(os.environ['PANO']);P_=W1.drohne(W1.T_RAUS)[0];g.hide_render=True;[setattr(o,'hide_render',True) for o in g.children_recursive];CO.location=P_;CO.rotation_euler=(math.pi/2,0,0);cam.type='PANO';cam.panorama_type='EQUIRECTANGULAR';cam.dof.use_dof=False;cam.clip_start=1.;r.resolution_x=W;r.resolution_y=W//2;r.use_motion_blur=False
@@ -143,10 +160,13 @@ if 'PANO' in os.environ:      # Rundumbild vom Ort der Drohne beim Einfrieren, U
     mx.inputs[0].default_value=.012
     if WN:wka.drehen(WN,W1.T_RAUS)
     r.image_settings.file_format='OPEN_EXR';r.image_settings.color_depth='16';r.filepath=f'/tmp/pano_{os.getpid()}.exr';t0=time.time();bpy.ops.render.render(write_still=True);shutil.copyfile(r.filepath,f'{AUS}/pano.t');os.replace(f'{AUS}/pano.t',f'{AUS}/pano.exr');i_=D.images.load(f'{AUS}/pano.exr');i_.scale(3072,1536);sc.render.image_settings.file_format='HDR';sc.render.image_settings.color_mode='RGB';i_.filepath_raw=f'{AUS}/klein.hdr';i_.file_format='HDR';i_.save();print('BILD pano',round(time.time()-t0,1),flush=True);sys.exit()
-Q_=os.environ['SZ1']
+Q_=os.environ['SZ1'];BLT=bool(os.environ.get('BLATT'))
+if BLT:
+    from bpy_extras.object_utils import world_to_camera_view as wcv;import json;bpy.context.view_layer.update();W1.rad_waehlen([(n.matrix_world.translation.copy(),n.parent.rotation_euler[2],p) for n,p in WN])
 for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(','))):
     t=f/FPS;zi=f'{AUS}/{f:04d}.png';sc.cycles.seed=f
-    if (W1.anteil(t)<=0 and not LIN) or os.path.exists(zi):continue
+    if (not SCH and not BLT and W1.anteil(t)<=0 and not LIN) or os.path.exists(zi):continue
+    if SCH:DI(t)
     for o in be:o.animation_data_clear()
     for q in(-1,1,0):
         d=pose(t+q/FPS)
@@ -156,7 +176,11 @@ for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(',')
     hz=.46+.54*W1.ss(400,1500,d)
     for o in KU+[ZO]:o.scale.z=hz
     pu=W1.puls(t);nz_=1-W1.ss(300,1100,d);mx.inputs[0].default_value=.085*(1-nz_)+nz_*(.006+.040*max(0,pu-.55));e_.inputs[1].default_value=.6+.3*pu;b.inputs['Emission Strength'].default_value=.40+.75*pu
-    if WN:wka.drehen(WN,t)
-    cam.dof.use_dof=d<50;cam.clip_start=.05 if d<300 else 1.
+    if WN and not BLT:wka.drehen(WN,t)
+    if BLT:
+        for q in(-1,1,0):
+            wka.drehen(WN,W1.radzeit(t+q/FPS));[n.keyframe_insert('rotation_euler',frame=10+q) for n,_ in WN]
+    cam.dof.use_dof=d<50 and SCH!='e';cam.clip_start=.05 if d<300 else 1.
     if LIN:cam.clip_start=.002;cam.dof.focus_distance=max(.02,d if d<1.2 else 1.7);cam.dof.aperture_fstop=16 if d>.3 else 16+(.3-d)*120
+    if BLT:cam.dof.use_dof=False;cam.clip_start=.05;sc.frame_set(10);bpy.context.view_layer.update();json.dump([tuple(wcv(sc,CO,q_)) for q_ in W1.blattachse(t)],open(f'{AUS}/{f:04d}.json','w'))
     sc.frame_set(10);r.filepath=f'/tmp/{W1.SZ}_{os.getpid()}.png';t0=time.time();bpy.ops.render.render(write_still=True);shutil.copyfile(r.filepath,zi+'.t');os.replace(zi+'.t',zi);print('BILD',f,round(time.time()-t0,1),flush=True)

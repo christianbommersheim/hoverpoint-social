@@ -21,7 +21,7 @@ Drei Szenen in einem Paket (`gpu/teaser-1.zip`, 10 MB): `SZ=zuerich|wind|see` in
 Geprüft hier ohne Karte: leere Umgebung, Daten laden, Aufteilung vollständig (729 Bilder), Schnitt 65 s. 
 
 ## Lauf über die Automatik (31.12., 16:29 bis 18:12) – geprüft
-Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst `rechnen` (9 Aufgaben), dann `schnitt` (1 Aufgabe, gut 5 Minuten), dann `holen`. `cloud.sh` wird nicht mehr gebraucht. Aktuelles Paket `gpu/teaser-14.zip`.
+Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst `rechnen` (9 Aufgaben), dann `schnitt` (1 Aufgabe, gut 5 Minuten), dann `holen`. `cloud.sh` wird nicht mehr gebraucht. Aktuelles Paket `gpu/teaser-15.zip`.
 - Zeiten bei 1280, 64 Strahlen: Tisch 1,5 bis 1,9 s, Zürich 5,5 s, Wind 6,4 s, See 9,8 s je Bild. Ein Durchgang 58 Kartenminuten.
 - Nur einen Teil neu rechnen: Umgebung `TISCH=tisch4` (alle Tischbilder) oder `WELT=welt5` (alle Flugbilder) nimmt neue Unterordner, der Rest bleibt. Dieselben Werte beim Schnitt angeben. Die gültige Vorschau hat `tisch5` und `welt5`.
 - Vor dem Schnitt warten, bis alle Aufgaben `ENDE 0` melden. `holen` liefert sonst den alten Film.
@@ -40,7 +40,7 @@ Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst
 - Vorschau: 106 Kartenminuten rechnen, 7 schneiden.
 
 ## Volle Fassung (01.01.2027, 02:15) – fertig
-Name `teaser-voll`, Ordner `tisch6` und `welt6`, Paket `gpu/teaser-14.zip`. 1920×1080, 24 Bilder/s, 2.064 Bilder, 86 s, −16 LUFS. Rechnen 427 Kartenminuten in 11 Aufgaben (je 33 bis 43 Minuten), Schnitt 19 Minuten.
+Name `teaser-voll`, Ordner `tisch6` und `welt6`, Paket `gpu/teaser-15.zip`. 1920×1080, 24 Bilder/s, 2.064 Bilder, 86 s, −16 LUFS. Rechnen 427 Kartenminuten in 11 Aufgaben (je 33 bis 43 Minuten), Schnitt 19 Minuten.
 Je Bild: Tisch 5,6 s, Zürich 12,4 s, Wind 14,2 s, See 30,2 s. Der fertige Film liegt nicht im Repo, sondern bei Christian im APP-Ordner und im Speicher der Automatik.
 Nur ein anderes Handybild oder die Hand: neuen Ordner `TISCH=tisch7` mit `SZENEN=…` rechnen (rund 30 Kartenminuten je Szene), vorher die übrigen Tischbilder übernehmen oder mitrechnen.
 

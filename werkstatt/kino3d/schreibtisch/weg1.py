@@ -6,7 +6,7 @@ import os,json
 SZ=os.environ.get('SZ','zuerich')       # Szene: zuerich | wind | see
 CFG=dict(zuerich=dict(o=(2683600,1257400,3300.,420.),web='zuerich_web.jpg',handy='zuerich_handy.png',vor=None,xy=(.10,.09),b=(.30,.098)),
     wind=dict(o=(2567900,1225300,2500.,800.),web='wind_web.jpg',handy='wind_handy.png',vor='zuerich',xy=(.19,.10),b=(.38,.088)),
-    see=dict(o=(2621900,1149700,2700.,1180.),web='see_web.jpg',handy='see_handy.png',vor='wind',xy=(.19,.12),b=(.38,.100)))[SZ]
+    see=dict(o=(2655000,1183300,2700.,480.),web='see_web.jpg',handy='see_handy.png',vor='wind',xy=(.19,.12),b=(.38,.100)))[SZ]
 EC,NC,KM,BA=CFG['o'];R=.150;S=R/KM;ROT=Matrix.Rotation(math.radians(25),3,'Z');HUB=.030;PR=Vector((.40,-.19,.046+HUB))
 me_,mn_=Transformer.from_crs(4326,2056,always_xy=True).transform(8.55337,47.46339)
 px=[(655,222),(672,218),(700,262),(745,300),(800,360),(840,410),(880,440),(870,465),(830,470),(840,500),(855,515),(850,545),(800,565),(770,560),(735,500),(715,450),(640,430),(645,405),(715,410),(700,385),(680,330),(643,270)]
@@ -20,11 +20,11 @@ DX=6.      # so viel laenger ist jede Flugszene gegenueber der ersten Fassung
 T_REIN,T_AN,T_STOP,T_RAUS,T_ZUR,ENDE=2.9,4.7,9.+DX,11.+DX,12.4+DX,21.+DX
 if SZ!='zuerich':
     # Startpunkt, Richtung (Grad, Nord=0), Hoehe absolut
-    e,n_,az,HOEHE=dict(wind=(2567240,1224905,52.,1322.),see=(2620700,1149905,100.,1772.))[SZ];az=math.radians(az);DIR=Vector((math.sin(az),math.cos(az),0));T_STOP=ENDE;HALT=Vector((e-EC,n_-NC,0));ZONE=[]
+    e,n_,az,HOEHE=dict(wind=(2567240,1224905,52.,1322.),see=(2655610,1184700,203.,806.))[SZ];az=math.radians(az);DIR=Vector((math.sin(az),math.cos(az),0));T_STOP=ENDE;HALT=Vector((e-EC,n_-NC,0));ZONE=[]
 BOE=[(7.4,.8),(9.6,-.8),(11.6,1.),(13.6,-1.),(15.2,.9)] if SZ=='wind' else []
 def drohne(t):
     if SZ!='zuerich':
-        v,st=dict(wind=(9.,.4),see=(11.,-1.0))[SZ];x=max(0,t-3.5);p=HALT+DIR*(v*x)+Vector((0,0,HOEHE+st*x+math.sin(t*1.3)*.12));q=Vector((DIR.y,-DIR.x,0))
+        v,st=dict(wind=(9.,.4),see=(11.,-2.6))[SZ];x=max(0,t-3.5);p=HALT+DIR*(v*x)+Vector((0,0,HOEHE+st*x+math.sin(t*1.3)*.12));q=Vector((DIR.y,-DIR.x,0))
         for t0,a in BOE:
             if t>t0:u=t-t0;p=p+q*(a*1.1*(1-math.exp(-3.5*u))*math.exp(-.9*u))-Vector((0,0,.45*math.sin(min(math.pi,2.6*u))*math.exp(-.6*u)))
         return p,-.10
@@ -37,7 +37,7 @@ def rolle(t):
     if SZ=='wind':r+=.035*math.sin(7.3*t)+.03*math.sin(11.9*t+1)
     return r
 def nah(t):         # Kamera hinter der Drohne, beim Halt langsam seitlich und zurueck
-    P,_=drohne(t);q=Vector((DIR.y,-DIR.x,0));a=ss(T_STOP-1,T_RAUS+.5,t) if SZ=='zuerich' else .85*ss(4.5,11.5+DX,t);C=P-DIR*(1.12+.45*a)+q*(.22-.75*a)+Vector((0,0,.34+.16*a));return C,P+DIR*22+Vector((0,0,-3.2-1.0*a))
+    P,_=drohne(t);q=Vector((DIR.y,-DIR.x,0));a=ss(T_STOP-1,T_RAUS+.5,t) if SZ=='zuerich' else .85*ss(4.5,11.5+DX,t);C=P-DIR*(1.12+.45*a)+q*(.22-.75*a)+Vector((0,0,.34+.16*a));return C,P+DIR*22+Vector((0,0,-3.2-1.0*a if SZ!='see' else -1.9))
 def tischlage(t):      # Kamera geht um HUB mit, damit die Sprungbilder der Welt unveraendert bleiben
     a,z=tischlage0(t);h=HUB*(ss(0,2.4,t) if t<T_AN and SZ!='zuerich' else 1. if t<T_AN else 1-ss(T_ZUR-.2,15.6+DX,t));return a+Vector((0,0,h)),z+Vector((0,0,h))
 def tischlage0(t):
@@ -65,6 +65,40 @@ def lin(t,MASS):
     P=P+Vector((0,0,.006*math.sin(t*2.1)*min(1,u)));C0=P+(nah(T_RAUS)[0]-drohne(T_RAUS)[0]);h=C0-P;h.z=0;h.normalize();w0=math.atan2(DIR.y,DIR.x);w1=math.atan2(h.y,h.x);dw=(w1-w0+math.pi)%(2*math.pi)-math.pi;g=w0+dw*ss(0,1.45,u);n=Vector((math.cos(g),math.sin(g),0));L=P+n*(LINSE.y*MASS)+Vector((0,0,LINSE.z*MASS))
     q=min(1.,max(0.,(u-1.05)/(63/24-1.05)));k=q*q*(2-q);d0=(C0-L).length;d=math.exp(math.log(d0)*(1-k)+math.log(.0127)*k);r=(C0-L).normalized().lerp(h,ss(0,.62,q)).normalized();c=L+r*d
     f0=(nah(T_RAUS)[1]-nah(T_RAUS)[0]).normalized();f=f0.lerp((L-c).normalized(),ss(.1,1.25,u)).normalized();return c,c+f*max(.02,d),d,P,nk*(1-ss(0,.5,u)),g-math.pi/2
+# --- Windrad-Uebergang: Kamera fliegt an den Rotor, ein Blatt wischt langsam durchs Bild, dahinter steht der Schreibtisch
+BL_AN,BL_WI,BL_TI=1.5,20/24,52/24      # Anflug, Wischen, Schreibtischteil (beginnt mit dem Wischen), Sekunden ab T_RAUS
+RAD=None;BR_=17.;AB_=9.5
+def rot(f,up):
+    z=-f.normalized();x=up.cross(z).normalized();y=z.cross(x);return Matrix((x,y,z)).transposed().to_euler()
+def rad_waehlen(W):
+    "naechstes Windrad links vorn: Nabe, Achse, Phase"
+    global RAD
+    P=drohne(T_RAUS)[0];b=None
+    for o,g,p in W:
+        v=o-P;v.z=0;q=v.normalized().dot(DIR);k=v.length*(1 if q>.35 else 9)
+        if b is None or k<b[0]:b=(k,o,g,p)
+    _,o,g,p=b;ach=Matrix.Rotation(g,3,'Z')@Vector((0,1,0));C=nah(T_RAUS)[0];s=1 if (C-o).dot(ach)>0 else -1;rad=Matrix.Rotation(g,3,'Z')@Vector((1,0,0));RAD=dict(o=o,ach=ach*s,rad=rad,p=p,g=g)
+    # Winkel des Wischens: Blatt zeigt nach unten und kommt an der Kamera vorbei
+    ta=T_RAUS+BL_AN+BL_WI/2;RAD['ziel']=math.pi;roh=(p+ta*1.55)%(2*math.pi/3);RAD['v']=(math.pi+.32-roh)%(2*math.pi/3)
+def radzeit(t):
+    "Rotorzeit: Zeitlupe beim Wischen; so verschoben, dass das Blatt genau senkrecht steht, wenn es in der Bildmitte ist"
+    u=t-T_RAUS;ta=BL_AN+BL_WI/2;vl=.80
+    def F(x):      # Weg bei Geschwindigkeit 1 -> vl zwischen .7 und 1.35 s
+        a,b=.7,1.35
+        if x<=a:return x
+        k=min(1,(x-a)/(b-a));i=a+(b-a)*(k-(1-vl)*(k**3-k**4/2))
+        return i+max(0,x-b)*vl
+    sh=(RAD['v']/1.55)+(ta-F(ta));return T_RAUS+F(u)+sh*ss(0,1.0,u)
+def blattachse(t):
+    w=RAD['p']+radzeit(t)*1.55;best=None
+    for i in range(3):
+        a=w+i*2*math.pi/3;r=RAD['rad']*math.sin(a)+Vector((0,0,math.cos(a)))
+        if best is None or r.z<best.z:best=r
+    return RAD['o']+best*(BR_-6),RAD['o']+best*(BR_+6)
+def blatt(t):
+    "Kamera, Ziel, Oben, Abstand zum Blatt"
+    u=t-T_RAUS;C0,Z0=nah(T_RAUS);v=(nah(T_RAUS)[0]-nah(T_RAUS-.05)[0])/.05;C1=RAD['o']-Vector((0,0,BR_))+RAD['ach']*AB_+RAD['ach'].cross(Vector((0,0,1)))*-5.5;e=ss(0,BL_AN,u);e=e*e*(1.6-.6*e);M=C0+DIR*6+Vector((0,0,7));c=C0.lerp(M,e).lerp(M.lerp(C1+RAD['ach']*26,e),e).lerp(M.lerp(C1+RAD['ach']*26,e).lerp(C1,e),e)+v*(min(u,.9)-min(u,.9)**2/1.8)
+    f0=(Z0-C0).normalized();f1=(-RAD['ach']);zp=(RAD['o']-Vector((0,0,BR_*.6))-c).normalized();f=f0.lerp(zp,ss(.05,.8,u)).lerp(f1,ss(.8,BL_AN,u)).normalized();return c,c+f*10,Vector((0,0,1)),(c-C1).length+AB_
 if __name__=='__main__':
     def drin(p):
         c=False;j=len(ZONE)-1
