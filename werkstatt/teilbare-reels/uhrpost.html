@@ -96,7 +96,7 @@ const P=[
  ['5','Rückweg zum Start','Pfeil und Entfernung zu deinem Startpunkt.','rueck'],
  ['6','Ein Tipp ins Flugbuch','Gelandet – Flug ist eingetragen.','buch'],
  ['7','Nachweis-QR','Kontrolle? Code zeigen. Auch ohne Handy, über WLAN oder LTE der Uhr.','img:4_nachweis'],
- ['end','Welche Funktion nutzt du zuerst?','Nummer in die Kommentare 👇 · Hoverpoint für Wear OS · Apple Watch folgt','img:menue'],
+ ['end','Welche Funktion nutzt du zuerst?','Nummer in die Kommentare 👇 · Hoverpoint für Wear OS und Apple Watch','img:menue'],
 ];
 const n=+new URLSearchParams(location.search).get('s')||0,[k,t,sub,scr]=P[n];
 root.innerHTML=`${k=='cover'||k=='end'?'':`<div class=a style="left:70px;top:210px;font:900 130px/1 Arch;color:transparent;-webkit-text-stroke:4px #7FE7D9">${k}</div>`}
