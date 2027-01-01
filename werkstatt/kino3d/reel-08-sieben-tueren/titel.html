@@ -6,7 +6,7 @@
 <div id=top class=a><i><img src=img/logo1.png></i><b>Hoverpoint</b></div><div id=x></div>
 <script>
 // Zeiten auf 116,2 BPM: 0 4,13 10,33 15,49 20,65 25,82 29,95
-const S=[[.5,3.95,'v m',300,'Wer muss|zustimmen?'],[4.5,10.1,'v m',1500,'Bahn?|Wasserstraße?|Kontrollzone?',0,1.55],[10.8,15.3,'ft',0,'Beispieldaten. Welche Stellen zuständig sind, hängt vom Ort ab.'],[16.0,20.4,'v m',300,'Ein Antrag|je Stelle.'],[26.3,99,'v m',290,'Du musst nur wissen,|wo du klopfst.'],[26.3,99,'ft',0,'Ob zugestimmt wird, entscheidet die Stelle.']];
+const S=[[.5,3.95,'v m',300,'Wer muss|zustimmen?'],[4.5,10.1,'v m',1500,'Bahn?|Wasserstraße?|Kontrollzone?',0,1.55],[10.8,15.3,'ft',0,'Beispieldaten. Welche Stellen zuständig sind, hängt vom Ort ab.'],[16.0,20.4,'v m',1500,'Ein Antrag|je Stelle.'],[26.3,99,'v m',290,'Du musst nur wissen,|wo du klopfst.'],[26.3,99,'ft',0,'Ob zugestimmt wird, entscheidet die Stelle.']];
 $('x').innerHTML=S.map((s,i)=>`<div class="a ${s[2]}" id=e${i} style="${s[2]=='ft'?'':`top:${s[3]}px`}">${s[2]=='ft'?s[4]:s[4].split('|').map((l,j)=>`<div${s[5]?` style="color:${s[5][j]}"`:''}>${l.split(' ').map(w=>`<span data-z=${j}>${w}</span>`).join(' ')}</div>`).join('')}</div>`).join('');
 function draw(t){S.forEach((s,i)=>{const e=$('e'+i),out=cl((s[1]-t)/.22);if(t<s[0]||t>s[1]){e.style.opacity=0;return}
  if(s[2]=='ft'){e.style.opacity=Math.min(cl((t-s[0])/.4),out);return}

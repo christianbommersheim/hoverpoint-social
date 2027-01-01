@@ -94,11 +94,11 @@ class Tuer:
         if fr is not None:
             s.l.data.keyframe_insert('energy',frame=fr)
             if not s.offen:s.g.inputs[1].keyframe_insert('default_value',frame=fr)
-def portal(T,hell=.95,tiefe=1.12,weit=5.5,br=7.4,mitte=(0,1.55)):
+def portal(T,hell=1.55,tiefe=1.12,weit=5.5,br=4.5,mitte=(0,1.15)):
     # Kasten hinter der Tuer; die Waende zeigen das Stadtbild auf einer gedachten Ebene, dadurch stimmt die Verschiebung
     m=bpy.data.materials.new('portal');t=nodes(m);t.nodes.clear();ge=N(m,'ShaderNodeNewGeometry');sp,si=N(m,'ShaderNodeSeparateXYZ'),N(m,'ShaderNodeSeparateXYZ');L(m,ge.outputs['Position'],sp.inputs[0]);L(m,ge.outputs['Incoming'],si.inputs[0]);ox,oy=T.e.location[:2];q=math_(m,'DIVIDE',math_(m,'SUBTRACT',sp.outputs[1],oy-weit),math_(m,'MAXIMUM',si.outputs[1],.05))
     x=math_(m,'SUBTRACT',sp.outputs[0],math_(m,'MULTIPLY',si.outputs[0],q));z=math_(m,'SUBTRACT',sp.outputs[2],math_(m,'MULTIPLY',si.outputs[2],q));u=math_(m,'ADD',math_(m,'DIVIDE',math_(m,'SUBTRACT',ox+mitte[0],x),br),.5);v=math_(m,'ADD',math_(m,'DIVIDE',math_(m,'SUBTRACT',z,mitte[1]),br*1.5),.5);co=N(m,'ShaderNodeCombineXYZ');L(m,u,co.inputs[0]);L(m,v,co.inputs[1]);b=bild(m,TU+'stadt.jpg',co.outputs[0],True);next(n for n in t.nodes if n.type=='TEX_IMAGE').extension='EXTEND'
-    e=N(m,'ShaderNodeEmission');L(m,b,e.inputs[0]);e.inputs[1].default_value=hell;o=N(m,'ShaderNodeOutputMaterial');L(m,e.outputs[0],o.inputs[0]);a,c=LW/2+.03,LH+.03;V=[(x_*(a if y_==0 else a-.02),-.126+y_*(-tiefe),ZS+z_*(c if y_==0 else c-.03)) for y_ in(0,1) for x_,z_ in((-1,0),(1,0),(1,1),(-1,1))];me=bpy.data.meshes.new('p');me.from_pydata(V,[],[(4,5,6,7),(0,4,7,3),(1,2,6,5),(3,7,6,2)]);me.materials.append(m);p=ob('portal',me,T.e);p.visible_shadow=False
+    e=N(m,'ShaderNodeEmission');ga=N(m,'ShaderNodeGamma');ga.inputs[1].default_value=1.45;L(m,b,ga.inputs[0]);L(m,mixf(m,1.0,ga.outputs[0],(.93,.97,1.12),'MULTIPLY'),e.inputs[0]);e.inputs[1].default_value=hell;o=N(m,'ShaderNodeOutputMaterial');L(m,e.outputs[0],o.inputs[0]);a,c=LW/2+.03,LH+.03;V=[(x_*(a if y_==0 else a-.02),-.126+y_*(-tiefe),ZS+z_*(c if y_==0 else c-.03)) for y_ in(0,1) for x_,z_ in((-1,0),(1,0),(1,1),(-1,1))];me=bpy.data.meshes.new('p');me.from_pydata(V,[],[(4,5,6,7),(0,4,7,3),(1,2,6,5),(3,7,6,2)]);me.materials.append(m);p=ob('portal',me,T.e);p.visible_shadow=False
     kast((0,-.126-tiefe/2,ZS-.05),(LW+.04,tiefe,.10),MA['st'],T.e,.004);return e
 def briefmat():
     m=mat('brief',(.72,.66,.54),.82);p=pr(m);uv=N(m,'ShaderNodeUVMap');L(m,bild(m,TU+'brief.png',uv.outputs[0],True),p.inputs['Base Color']);p.inputs['Subsurface Weight'].default_value=.0;po=N(m,'ShaderNodeTexCoord').outputs['Object'];b=N(m,'ShaderNodeBump');b.inputs['Distance'].default_value=.0003;b.inputs['Strength'].default_value=.4;L(m,noi(m,po,260,5),b.inputs['Height']);L(m,b.outputs[0],p.inputs['Normal']);return m
@@ -130,9 +130,11 @@ def matte(ort,r=.42):
     for j in range(k-1):
         for i in range(n):F.append((1+j*n+i,1+(j+1)*n+i,1+(j+1)*n+(i+1)%n,1+j*n+(i+1)%n))
     me=bpy.data.meshes.new('m');me.from_pydata(V,[],F);me.materials.append(m);me.polygons.foreach_set('use_smooth',[True]*len(F));o=ob('matte',me);o.location=ort;s=o.modifiers.new('s','SOLIDIFY');s.thickness=.004;bpy.ops.mesh.primitive_torus_add(major_radius=r,minor_radius=.005,major_segments=96);q=bpy.context.object;q.location=ort;q.scale=(1,1,.8);q.data.materials.append(mat('saum',(.72,.27,.05),.7));return o
-def rasen(x0,x1,y0,y1,weg,nah=None,hoch=.5,n=340,gr=.8):
+_fl=k7.flicken
+k7.flicken=lambda sd,gr,n,lod,bl=0,ho=1.:_fl(sd,gr,n,lod,(1 if sd==21 else 0) if bl and gr<1 else bl,ho)   # kleine Kacheln: nur vereinzelt Loewenzahn
+def rasen(x0,x1,y0,y1,weg,nah=None,hoch=.5,n=340,gr=.4):
     # Wiese mit Aussparungen: weg = Liste (x,y,halbe Breite, halbe Tiefe)
-    wiese(x0,x1,y0,y1,gr=gr,n=int(n*gr*gr/2.56),nah=nah,hoch=hoch,frei=lambda x,y:any(abs(x-a)<b+gr*.42 and abs(y-c)<d+gr*.42 for a,c,b,d in weg))
+    wiese(x0,x1,y0,y1,gr=gr,n=int(n*gr*gr/2.56),nah=nah,hoch=hoch,frei=lambda x,y:any(abs(x-a)<b+gr*.5 and abs(y-c)<d+gr*.5 for a,c,b,d in weg))
     wiese_rand=0
 REIHE=[(-1.22,-6.4),(-.34,-8.3),(.56,-10.0),(1.48,-11.7),(2.44,-13.3),(3.42,-14.9),(4.42,-16.5)]
 def szene(k):
@@ -154,28 +156,28 @@ def szene(k):
         P=[(-1.32,-5.0),(1.55,-5.6),(-2.95,-7.2),(.30,-9.4),(3.1,-8.0),(-1.45,-11.5),(1.9,-12.0)];T=[Tuer(n,P[i],[-.0,.0,.12,0,-.1,.15,0][i]) for i,n in enumerate(['klinik','fluss','turm','gleis','natur','strom','haus'])]
         rasen(-9,9,-26,1,[(x,y+.25,.85,.6) for x,y in P]+[(0,0,.16,.16)],(-4,1,4),.5);grosswiese(-9,9,-26,1)
         bm=briefmat();g=R(5);y=-.040
-        for i in range(7):o=brief(bm,bau=.001);o.scale=(.72,)*3;o.rotation_euler=(math.pi/2+.10,g.normal()*.02,g.normal()*.03);o.location=(.046+g.normal()*.003,y-i*.0046,z0+.0442)
+        for i in range(7):o=brief(bm,bau=.001);o.scale=(.72,)*3;o.rotation_euler=(-math.pi/2+.10,g.normal()*.02,g.normal()*.03);o.location=(.046+g.normal()*.003,y-i*.0046,z0+.0442)
         ga=mat('garn',(.42,.27,.13),.9);kast((.066,y-.0135,z0+.0445),(.0018,.042,.0905),ga,None,.0008)
         ph=telefon(TU+'schirm/47.jpg',(-.004,.014),.22,math.pi+.05);ph.location.z+=z0;pr(bpy.data.materials['schirm']).inputs['Emission Strength'].default_value=1.7;no=next(x for x in bpy.data.materials['schirm'].node_tree.nodes if x.type=='TEX_IMAGE')
         if os.path.exists(TU+'schirm/47.jpg'):bi=[bpy.data.images.load(f'{TU}schirm/{i:02d}.jpg') for i in range(48)];JE.append(lambda t:setattr(no,'image',bi[min(47,max(0,round(47*(W_(t)-.45)/3.3)))]))
         for i,q in enumerate(T):A.append(lambda t,fr,i=i,q=q:q.an(.0 if W_(t)<1.15+i*.33 else 1.5*ss(1.15+i*.33,1.45+i*.33,W_(t)),fr))
         licht((.55,.65,z0+.55),(0,0,z0+.06),3.2,.30,WARM,1.4);licht((-.6,.5,z0+.5),(0,0,z0+.06),.9,.5,(.80,.88,1))
-        def kam(t):e=ss(0,.62,U(t));return Vector((mix(.10,.012,e),mix(.66,.475,e)-.012*U(t),z0+mix(.175,.128,e)))+hand(t,.0009),(mix(.02,-.002,e),.0,z0+mix(.092,.090,e)),45,5.0,(-.004,.018,z0+.08),0
+        def kam(t):e=ss(0,.62,U(t));return Vector((mix(.10,.012,e),mix(.62,.435,e)-.012*U(t),z0+mix(.175,.128,e)))+hand(t,.0009),(mix(.02,-.002,e),.0,z0+mix(.092,.090,e)),45,5.0,(-.004,.018,z0+.08),0
         A.append(Kam(kam))
     if k=='D':
         s=himmel(.42,.9,.25,hoch=5,tint=(.93,.95,1.08));gem();D_=1.80;O=['turm','fluss','gleis','klinik','natur','strom','haus'];T=[Tuer(n,(.25-i*D_,-i*.55),0) for i,n in enumerate(O)];[q.an(1.5) for q in T]
         rasen(-16,7,-30,3.2,[(.25-i*D_,-i*.55+.25,.85,.6) for i in range(7)],(-5,3,7),.42);grosswiese(-16,7,-30,3.2);bm=briefmat()
         for i,q in enumerate(T):
-            b=brief(bm,.324,.185,.004,.007);z=R(40+i).random(6);tl=1.25+i*.42;x0,y0=q.e.location[:2]
+            b=brief(bm,.324,.185,.004,.007);z=R(40+i).random(6);tl=1.05+i*.50;x0,y0=q.e.location[:2]
             def fl(t,fr,b=b,z=z,tl=tl,x0=x0,y0=y0):
                 x=W_(t)-tl;g=cl((x+1.7)/1.7);e=1-(1-g)**1.7;y=y0+mix(2.5,.52,e) if x<0 else y0+.52-.40*x;h=ZS+.007+.62*(1-ss(.15,1,g))*(.7+.5*z[0]);b.location=(x0+(z[1]-.5)*.16+(z[2]-.5)*.9*(1-e),max(y,y0-.20),h if y>y0-.19 else -3);f=1-g;b.rotation_euler=(-1.0*ss(0,.55,f)+.18*f*math.sin(t*4+z[3]*6),.45*f*math.sin(t*3.1+z[4]*6),(z[5]-.5)*.22+.9*f*(z[2]-.5));kf(b,fr,'location','rotation_euler')
             A.append(fl)
-        def kam(t):q=ss(-.1,1.1,U(t));return Vector((.02-.45*q,2.45-.20*q,.66-.06*q))+hand(t,.003),(-1.55-.45*q,-1.0,.60),29,4.5,(-1.2-.7*q,-.1-.3*q,.1),0
+        def kam(t):q=ss(-.1,1.1,U(t));return Vector((-.15-1.75*q,2.35-.75*q,1.22-.06*q))+hand(t,.003),(-1.45-2.0*q,-.45-.85*q,.46),30,4.5,(-1.2-2.0*q,-.1-.9*q,.1),0
         A.append(Kam(kam))
     if k=='E':
         s=himmel(.30,.45,.1,hoch=5,tint=(.92,.95,1.08));gem();T=Tuer('turm',(0,-3.2),0,1);po=portal(T);pass
         rasen(-9,9,-26,2.4,[(0,-2.95,.85,.6)],(-3.5,2,5),.46);grosswiese(-9,9,-26,2.4)
-        l=licht((0,-4.15,1.55),(0,0,.25),0,(.90,1.9),(1,.66,.38),1.9);l.visible_camera=False;dunst((0,-1.2,1.3),(5,5,2.8),.003)
+        l=licht((0,-4.15,1.55),(0,0,.25),0,(.90,1.9),(1,.66,.38),1.9);l.visible_camera=False;dunst((0,-1.2,1.3),(5,3.2,2.8),.0015)
         def auf(t,fr):x=W_(t);w=1.42*ss(.35,3.7,x);T.b.rotation_euler=(0,0,w);kf(T.b,fr,'rotation_euler');l.data.energy=170*ss(.1,1.2,w);l.data.keyframe_insert('energy',frame=fr);T.an(1.4*(1-ss(0,.25,w)),fr)
         A.append(auf);zi=T.rz
         def kam(t):q=ss(-.05,1.1,U(t));return Vector((.10*(1-q),1.75-1.15*q,1.42+.10*q))+hand(t,.004),(0,-3.2,1.36+.06*q),35,4.0,(0,-3.1,1.4),0
