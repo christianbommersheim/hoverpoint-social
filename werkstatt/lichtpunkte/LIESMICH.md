@@ -5,3 +5,6 @@ Erstes Reel: „Ein Satz genügt“ (34 s + 6 s End-Screen). Alles besteht aus 6
 3. Probebilder: `python3 r.py pr 3.3,18.9,29.5` (Sekunden). Film: `python3 r.py voll 0 1 x`. Vorhandene Bilder werden übersprungen.
 4. `python3 ton.py` (-20 LUFS), `bash film.sh ZIEL.mp4` (unter 25 MB).
 Neue Szene: Formation `f_...(t)` liefert x, y, Größe, Helligkeit, Farbe je Punkt, in `FO` und `DA_` eintragen, Schnittzeiten in `C`. Schrift: Klasse `Text`.
+
+## Fassung 2 (01.01.2027): `r2.py`, `ton2.py`, `film2.sh`
+Christian fand Fassung 1 nicht mitreißend. Neu: echte Kamera im Raum (`kam(t)`), Bewegungsunschärfe als Striche, Pilot (`pilot.glb` aus kino3d/reel-03-nachtflug, daneben legen), Höhenlinien-Gelände, Verfolgung des Lichts, Schwarm, Wirbel, Stille, Knall auf den Musikeinsatz bei 82,46 s, Überflug der Drohne. `r2.py` lädt `r.py`. Film: zweimal parallel `python3 r2.py v2 0 2 x` und `python3 r2.py v2 1 2 x`, rund 9 Minuten. Schnitte in `TC`.
