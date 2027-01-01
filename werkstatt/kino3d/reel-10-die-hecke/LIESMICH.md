@@ -8,3 +8,4 @@ Schnitte auf 116,2 BPM wie Reel 03 bis 09 (719 Bilder). Name in der Automatik: `
 - Regel geprüft am 01.01.2027: § 21h Abs. 3 Nr. 7 LuftVO (gesetze-im-internet.de).
 - Gemessen bei 1080x1920, 128 Strahlen: B 24 bis 28, C 29, D 25, E 12 bis 17, F 24 bis 32 s je Bild, das erste Bild je Aufgabe rund 4 Minuten (Anlauf). Hochgerechnet für den ganzen Film rund 6 Kartenstunden, gut 2 Stunden Wartezeit mit 3 Karten.
 - Offen vor dem Film: Christians OK, Schnittstellen und Bewegung prüfen (Anfang und Ende jeder Szene), danach Ton.
+- Film gestartet am 01.01.2027, 21:42 Uhr (9 Aufgaben). Danach: `h10.py schnitt` über die Automatik, Titel `titel.py ORDNER full`, Ton `ton.py Weitblick.mp3`, Zusammenbau `../reel-06-zehntausend-runden/film.sh` mit `../end-screen/End-Screen-3D.mp4`.
