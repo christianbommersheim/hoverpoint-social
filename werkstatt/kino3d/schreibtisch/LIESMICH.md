@@ -38,3 +38,8 @@ Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst
 - `web/`: `*_handy.png` und `*_handy2.png` = Christians App-Screenshots (8.20, hell), `*_web.jpg` = Web-App hell, `*_k1.jpg`/`*_k2.jpg` = Karten, die aus Monitor und Handy treten. `WISCH` in `tisch.py` bewegt den Handy-Bildschirm.
 - Schrift ab Sekunde 18 je Szene steht im schwarzen Balken.
 - Vorschau: 106 Kartenminuten rechnen, 7 schneiden.
+
+## Volle Fassung (01.01.2027, 02:15) – fertig
+Name `teaser-voll`, Ordner `tisch6` und `welt6`, Paket `gpu/teaser-7.zip`. 1920×1080, 24 Bilder/s, 2.064 Bilder, 86 s, −16 LUFS. Rechnen 427 Kartenminuten in 11 Aufgaben (je 33 bis 43 Minuten), Schnitt 19 Minuten.
+Je Bild: Tisch 5,6 s, Zürich 12,4 s, Wind 14,2 s, See 30,2 s. Der fertige Film liegt nicht im Repo, sondern bei Christian im APP-Ordner und im Speicher der Automatik.
+Nur ein anderes Handybild oder die Hand: neuen Ordner `TISCH=tisch7` mit `SZENEN=…` rechnen (rund 30 Kartenminuten je Szene), vorher die übrigen Tischbilder übernehmen oder mitrechnen.
