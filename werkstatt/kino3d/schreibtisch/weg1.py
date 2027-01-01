@@ -56,6 +56,15 @@ def lage(t):
 def anteil(t):      # 1 = Flughafen, 0 = Schreibtisch
     d=lage(t)[2];return 1. if d<1100 else 0. if d>2600 else 1-(math.log(d)-math.log(1100))/(math.log(2600)-math.log(1100))
 puls=lambda t:.55+1.1*ss(T_STOP-1.2,T_STOP-.4,t)*(.5+.5*math.cos((t-T_STOP)*2*math.pi*.85))
+# --- Flug durch die Linse: ersetzt den Ruecksprung (Bilder T_RAUS bis L_EIN), danach 45/24 s Objektiv (linse.py), dann Schreibtisch ab T_ZUR
+L_EIN=T_RAUS+63/24;LINSE=Vector((0,.244,-.0295))      # Linsenmitte im Drohnenmodell, LINSE wird in flughafen.py gemessen
+def lin(t,MASS):
+    "Kamera, Ziel, Abstand, Drohnenort, Neigung, Gier; MASS = Massstab des Drohnenmodells"
+    u=max(0.,t-T_RAUS);tb=min(t,T_RAUS);P,nk=drohne(tb);e=1/48
+    if SZ!='zuerich':v=(drohne(T_RAUS)[0]-drohne(T_RAUS-e)[0])/e;b=1.5;v.z=0;x=min(u,b);P=drohne(T_RAUS)[0]+v*(x-x*x/(2*b))
+    P=P+Vector((0,0,.006*math.sin(t*2.1)*min(1,u)));C0=P+(nah(T_RAUS)[0]-drohne(T_RAUS)[0]);h=C0-P;h.z=0;h.normalize();w0=math.atan2(DIR.y,DIR.x);w1=math.atan2(h.y,h.x);dw=(w1-w0+math.pi)%(2*math.pi)-math.pi;g=w0+dw*ss(0,1.45,u);n=Vector((math.cos(g),math.sin(g),0));L=P+n*(LINSE.y*MASS)+Vector((0,0,LINSE.z*MASS))
+    q=min(1.,max(0.,(u-1.05)/(63/24-1.05)));k=q*q*(2-q);d0=(C0-L).length;d=math.exp(math.log(d0)*(1-k)+math.log(.0127)*k);r=(C0-L).normalized().lerp(h,ss(0,.62,q)).normalized();c=L+r*d
+    f0=(nah(T_RAUS)[1]-nah(T_RAUS)[0]).normalized();f=f0.lerp((L-c).normalized(),ss(.1,1.25,u)).normalized();return c,c+f*max(.02,d),d,P,nk*(1-ss(0,.5,u)),g-math.pi/2
 if __name__=='__main__':
     def drin(p):
         c=False;j=len(ZONE)-1

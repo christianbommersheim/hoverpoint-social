@@ -28,8 +28,23 @@ def rechnen():
                 if any(w in l for w in('BILD','Karte','KEINE','Error','rror:','Baeume')) or l.startswith('  File'):print(z,a,l.rstrip(),flush=True)
             r=p.wait();da=sum(os.path.exists(f'{O}/{f:04d}.png') for f in F);print(f'## {z} {a}: {da}/{len(F)} Bilder in {(time.time()-t)/60:.1f} Minuten, {(time.time()-t)/max(1,da):.1f} s je Bild, Ende {r}',flush=True);fehl+=len(F)-da
     sys.exit(1 if fehl else 0)
+def lin():
+    "Nur der Flug durch die Linse: 3 x 63 Bilder aussen (LIN=1), 45 Bilder Objektiv"
+    ti,tn=(int(E['CLOUD_RUN_TASK_INDEX']),int(E['CLOUD_RUN_TASK_COUNT'])) if 'CLOUD_RUN_TASK_INDEX' in E else map(int,E.get('TEIL','0/1').split('/'));fe=FPS/24;LO=E.get('LINO','lin7');L=[('linse',j,1.) for j in range(round(516*fe)-round(471*fe))]+[(z,f,2. if z!='see' else 4.) for z in SZ for f in range(round(408*fe),round(471*fe))];s=sum(x[2] for x in L);c=0;M=[];fehl=0
+    for x in L:
+        if ti<=(c+x[2]/2)/s*tn<ti+1:M.append(x)
+        c+=x[2]
+    for z in['linse']+SZ:
+        O=f'{ZIEL}/{z}/{LO}';os.makedirs(O,exist_ok=True);na=(lambda f:f'{O}/linse_{f:04d}.png') if z=='linse' else (lambda f:f'{O}/{f:04d}.png');F=[f for q,f,_ in M if q==z and not os.path.exists(na(f))]
+        if not F:continue
+        t=time.time();w=','.join(map(str,F));k=[PY,'linse.py',B,str(int(SP)*3),O,w] if z=='linse' else [PY,'flughafen.py',LAND[z],B,SP,O];e=dict(E,FPS=str(FPS)) if z=='linse' else dict(E,SZ=z,SZ1=w,LIN='1',FPS=str(FPS),**LICHT[z]);p=subprocess.Popen(k,cwd=HIER,env=e,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        for l in p.stdout:
+            if any(w_ in l for w_ in('BILD','Karte','KEINE','Error','rror:')) or l.startswith('  File'):print(z,'lin',l.rstrip(),flush=True)
+        r=p.wait();da=sum(os.path.exists(na(f)) for f in F);print(f'## {z} lin: {da}/{len(F)} Bilder in {(time.time()-t)/60:.1f} Minuten, {(time.time()-t)/max(1,da):.1f} s je Bild, Ende {r}',flush=True);fehl+=len(F)-da
+    sys.exit(1 if fehl else 0)
 def schnitt():
-    f=[x for x in liste() if not os.path.exists(f'{ZIEL}/{x[0]}/{TI if x[1]=="tisch" else WE}/{x[2]:04d}.png')];print('fehlende Bilder',len(f),f[:10],flush=True)
-    if f:sys.exit(1)
-    subprocess.run([PY,'schnitt.py','/tmp/film.mp4','/home/claude/geo/musik.mp3'],cwd=HIER,env=dict(E,BILDER=ZIEL),check=True);import shutil;shutil.copyfile('/tmp/film.mp4',f'{ZIEL}/teaser.mp4');print('FERTIG',f'{ZIEL}/teaser.mp4',os.path.getsize('/tmp/film.mp4')//1000000,'MB',flush=True)
-{'rechnen':rechnen,'schnitt':schnitt}[sys.argv[1]]()
+    fe=FPS/24;LO=E.get('LINO','lin7');fl=[f'{z}/{j}' for z in SZ[:1 if 'BIS' in E else 9] for j in range(round(408*fe),round(471*fe)) if not os.path.exists(f'{ZIEL}/{z}/{LO}/{j:04d}.png')]+[f'linse/{j}' for j in range(round(516*fe)-round(471*fe)) if not os.path.exists(f'{ZIEL}/linse/{LO}/linse_{j:04d}.png')]
+    f=[x for x in liste() if not os.path.exists(f'{ZIEL}/{x[0]}/{TI if x[1]=="tisch" else WE}/{x[2]:04d}.png')];print('fehlende Bilder',len(f),f[:10],'Linsenflug',len(fl),fl[:10],flush=True)
+    if f or fl:sys.exit(1)
+    subprocess.run([PY,'schnitt.py','/tmp/film.mp4','/home/claude/geo/musik.mp3'],cwd=HIER,env=dict(E,BILDER=ZIEL),check=True);import shutil;shutil.copyfile('/tmp/film.mp4',f'{ZIEL}/'+E.get('FILM','teaser.mp4'));print('FERTIG',E.get('FILM','teaser.mp4'),os.path.getsize('/tmp/film.mp4')//1000000,'MB',flush=True)
+{'rechnen':rechnen,'lin':lin,'schnitt':schnitt}[sys.argv[1]]()

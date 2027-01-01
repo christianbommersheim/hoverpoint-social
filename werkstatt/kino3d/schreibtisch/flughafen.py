@@ -122,12 +122,23 @@ for hh in(300,200,100,None):
 FPS=float(os.environ.get('FPS','12'));r.use_motion_blur=True;r.motion_blur_shutter=.5;be=[CO,g]+PRO;PB={o.name:o.rotation_euler.copy() for o in PRO}
 for o in PRO:o.rotation_mode='XYZ'
 PB={o.name:o.rotation_euler.copy() for o in PRO}
+LIN=bool(os.environ.get('LIN'));MASS=.36/gr
+if LIN:
+    bpy.context.view_layer.update()
+    gi=D.objects['netz_gimbal'];mi_=[i for i,m in enumerate(gi.data.materials) if m.name.startswith('objglas')];V_=[g.matrix_world.inverted()@gi.matrix_world@gi.data.vertices[v].co for p in gi.data.polygons if p.material_index in mi_ for v in p.vertices];W1.LINSE=Vector([(min(v[i] for v in V_)+max(v[i] for v in V_))/2 for i in range(3)]);W1.LINSE.y=max(v.y for v in V_)
+    for m in gi.data.materials:
+        if m.name.startswith('objglas'):b_=m.node_tree.nodes['Principled BSDF'];[m.node_tree.links.remove(l_) for n_ in('Base Color','Normal','Roughness') for l_ in list(b_.inputs[n_].links)];b_.inputs['Base Color'].default_value=(.002,.003,.005,1);b_.inputs['Metallic'].default_value=0;b_.inputs['Roughness'].default_value=.06;b_.inputs['Specular IOR Level'].default_value=.18;b_.inputs['Coat Weight'].default_value=0
+    for ri,(ra,fa,st) in enumerate(((.0140,(.55,.58,.60),.0006),(.0118,(.10,.35,.55),.0004),(.0096,(.50,.28,.10),.0004),(.0072,(.25,.12,.45),.0003),(.0048,(.08,.40,.38),.0003))):      # Linsenfassungen und Verguetung
+        bpy.ops.mesh.primitive_torus_add(major_radius=ra,minor_radius=st,major_segments=96,minor_segments=10);o_=bpy.context.object;o_.parent=g;o_.location=(W1.LINSE.x,W1.LINSE.y+.0002,W1.LINSE.z);o_.rotation_euler=(math.pi/2,0,0);m=D.materials.new('fassung');m.use_nodes=True;b_=m.node_tree.nodes['Principled BSDF'];b_.inputs['Base Color'].default_value=(*fa,1);b_.inputs['Metallic'].default_value=1;b_.inputs['Roughness'].default_value=.25;o_.data.materials.append(m);[setattr(p_,'use_smooth',True) for p_ in o_.data.polygons]
+    print('Linse BILDTEIL',W1.LINSE,'Radius',(max(v.x for v in V_)-min(v.x for v in V_))/2*MASS)
 def pose(t):
+    if LIN:
+        c,z,d,p,nk,gz=W1.lin(t,MASS);CO.location=c;CO.rotation_euler=(z-c).to_track_quat('-Z','Y').to_euler();g.location=p;g.rotation_euler=(nk,0,gz);[setattr(o,'rotation_euler',(PB[o.name].x,PB[o.name].y,PB[o.name].z+(1 if i%2 else -1)*t*37)) for i,o in enumerate(PRO)];return d
     c,z,d=W1.lage(t);CO.location=c;CO.rotation_euler=(z-c).to_track_quat('-Z','Y').to_euler();p,nk=W1.drohne(t);g.location=p;g.rotation_euler=(nk,W1.rolle(t),-math.atan2(W1.DIR.x,W1.DIR.y));[setattr(o,'rotation_euler',(PB[o.name].x,PB[o.name].y,PB[o.name].z+(1 if i%2 else -1)*t*37)) for i,o in enumerate(PRO)];return d
 Q_=os.environ['SZ1']
 for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(','))):
     t=f/FPS;zi=f'{AUS}/{f:04d}.png';sc.cycles.seed=f
-    if W1.anteil(t)<=0 or os.path.exists(zi):continue
+    if (W1.anteil(t)<=0 and not LIN) or os.path.exists(zi):continue
     for o in be:o.animation_data_clear()
     for q in(-1,1,0):
         d=pose(t+q/FPS)
@@ -138,4 +149,6 @@ for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(',')
     for o in KU+[ZO]:o.scale.z=hz
     pu=W1.puls(t);nz_=1-W1.ss(300,1100,d);mx.inputs[0].default_value=.085*(1-nz_)+nz_*(.006+.040*max(0,pu-.55));e_.inputs[1].default_value=.6+.3*pu;b.inputs['Emission Strength'].default_value=.40+.75*pu
     if WN:wka.drehen(WN,t)
-    cam.dof.use_dof=d<50;cam.clip_start=.05 if d<300 else 1.;sc.frame_set(10);r.filepath=f'/tmp/{W1.SZ}_{os.getpid()}.png';t0=time.time();bpy.ops.render.render(write_still=True);shutil.copyfile(r.filepath,zi+'.t');os.replace(zi+'.t',zi);print('BILD',f,round(time.time()-t0,1),flush=True)
+    cam.dof.use_dof=d<50;cam.clip_start=.05 if d<300 else 1.
+    if LIN:cam.clip_start=.002;cam.dof.focus_distance=max(.02,d if d<1.2 else 1.7);cam.dof.aperture_fstop=16 if d>.3 else 16+(.3-d)*120
+    sc.frame_set(10);r.filepath=f'/tmp/{W1.SZ}_{os.getpid()}.png';t0=time.time();bpy.ops.render.render(write_still=True);shutil.copyfile(r.filepath,zi+'.t');os.replace(zi+'.t',zi);print('BILD',f,round(time.time()-t0,1),flush=True)
