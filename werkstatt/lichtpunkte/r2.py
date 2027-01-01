@@ -147,7 +147,7 @@ def handy(I,t):
     splat(I,np.float32(x),np.float32(y),np.full(N,1.0,np.float32),np.float32(np.where(hd,.16,.62)*k*(.6+1.1*np.exp(-3*(1-np.cos(la+t*2.2))))),np.float32(np.where((R3<.4)[:,None],CY,WARM)))
 T2=[Text(['Ein Pilot.','Eine Idee.'],150,300,.55,3.45,[WH,GOLD]),Text(['Er schreibt mir','einen Satz.'],124,290,5.15,8.2,[WH,GOLD]),Text(['Und er ist','nicht allein.'],142,290,TC[2]+.25,TC[3]-.35,[WH,CY]),
  Text(['Aus einem Satz','wurde das.'],112,250,TC[5]+.25,TC[6]-.4,[WH,CY]),Text(['Gebaut aus','euren Ideen.'],146,270,TC[6]+.5,TC[6]+3.55,[WH,CY]),Text(['Welche','fehlt noch?'],146,270,TC[6]+3.9,TC[7]-.4,[WH,GOLD])]
-fu2=Image.new('L',(W,H));d=ImageDraw.Draw(fu2);s='Beispielroute, vereinfacht dargestellt.';d.text(((W-d.textlength(s,font=ft))/2,1790),s,font=ft,fill=255);fu2=np.asarray(fu2,np.float32)/255
+fu2=Image.new('L',(W,H));d=ImageDraw.Draw(fu2);s='Aufnahme aus der Hoverpoint Web-App · Karte: © OpenStreetMap';d.text(((W-d.textlength(s,font=ft))/2,1790),s,font=ft,fill=255);fu2=np.asarray(fu2,np.float32)/255
 SP3=rg.normal(0,1,(2600,3));SP3/=np.linalg.norm(SP3,axis=1,keepdims=True);SP3[:,1]=np.abs(SP3[:,1])*.9+.02;SB=rg.random(2600)**4
 def bild(n):
     t=n/FPS;I=np.zeros((H,W,3),np.float32);I+=np.float32([.0012,.004,.0075]);sh=lambda q:np.searchsorted(TC,q,'right');t0=t-DZT if sh(t-DZT)==sh(t) or t<TC[4] and t>.05 else t;t0=max(t0,0)
@@ -192,7 +192,7 @@ def bild(n):
     an=cv2.GaussianBlur(np.clip(b1-1.6,0,5)*(1-.85*ss(17.2,17.7,t)*(1-ss(18.16,18.24,t))),(0,0),sigmaX=42,sigmaY=2.2).max(2,keepdims=True)*np.float32([.16,.42,.80])*.36;I+=cv2.resize(bl+an,(W,H),interpolation=cv2.INTER_LINEAR)
     I*=1.35*vig[:,:,None].astype(np.float32);mx=I.max(2,keepdims=True)+1e-6;O=.42*(1-np.exp(-I))+.58*I/mx*(1-np.exp(-mx*.85));O=O**(1/1.5)
     if inP:
-        s=t-TC[5];R,o=telefon(t);im=np.asarray(Image.open(f'sch/{int(cl((s-.45)/2.9)*69):03d}.png').convert('RGB').resize((SW*2,SH*2),1),np.float32)/255;im=np.dstack([im,_rm2]);q=np.array([[-.5,1.023,0],[.5,1.023,0],[.5,-1.023,0],[-.5,-1.023,0]])@R.T+o;dst=np.float32(np.stack([W/2+FP*q[:,0]/q[:,2],H/2-FP*q[:,1]/q[:,2]],1));M=cv2.getPerspectiveTransform(np.float32([[0,0],[SW*2,0],[SW*2,SH*2],[0,SH*2]]),dst);wi=cv2.warpPerspective(im,M,(W,H),flags=cv2.INTER_AREA);hk=ss(.5,.95,s)*(1-ss(TC[6]-.12,TC[6],t));a=wi[:,:,3:]*hk;O=O*(1-a)+wi[:,:,:3]*.97*a;O=O*(1-fu2[:,:,None]*hk)+fu2[:,:,None]*hk*.85
+        s=t-TC[5];R,o=telefon(t);im=np.asarray(Image.open(f'sch2/{min(125,int(round(s*24))):03d}.png').convert('RGB').resize((SW*2,SH*2),1),np.float32)/255;im=np.dstack([im,_rm2]);q=np.array([[-.5,1.023,0],[.5,1.023,0],[.5,-1.023,0],[-.5,-1.023,0]])@R.T+o;dst=np.float32(np.stack([W/2+FP*q[:,0]/q[:,2],H/2-FP*q[:,1]/q[:,2]],1));M=cv2.getPerspectiveTransform(np.float32([[0,0],[SW*2,0],[SW*2,SH*2],[0,SH*2]]),dst);wi=cv2.warpPerspective(im,M,(W,H),flags=cv2.INTER_AREA);hk=ss(.5,.95,s)*(1-ss(TC[6]-.12,TC[6],t));a=wi[:,:,3:]*hk;O=O*(1-a)+wi[:,:,:3]*.97*a;O=O*(1-fu2[:,:,None]*hk)+fu2[:,:,None]*hk*.85
     ta=top[:,:,3:]*(ss(.1,.6,t)*(1-ss(TC[7]-.5,TC[7]-.1,t)));O=O*(1-ta)+top[:,:,:3]*ta
     return (cl(O+np.random.default_rng(n).normal(0,.0075,(H,W,1)).astype(np.float32))*255+.5).astype(np.uint8)
 V3_r=rg.normal(0,1,(7000,3));lbr=rg.random(2600);_an=rg.random(2600)*6.28;_ra=150*np.sqrt(rg.random(2600));lbx=_ra*np.sin(_an);lbz=_ra*np.cos(_an);lbc=np.where(rg.random((2600,1))<.3,CY,GOLD);_rm=Image.new('L',(SW*2,SH*2));ImageDraw.Draw(_rm).rounded_rectangle([0,0,SW*2-1,SH*2-1],180,fill=255);_rm2=np.asarray(_rm,np.float32)/255
