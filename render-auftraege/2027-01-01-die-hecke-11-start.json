@@ -1,0 +1,26 @@
+{
+ "art": "start",
+ "name": "die-hecke",
+ "aufgaben": 9,
+ "minuten": 60,
+ "ordner": "/home/claude/hecke",
+ "befehl": "bash holen.sh && python3 h10.py alle",
+ "umgebung": {
+  "W": 1080,
+  "SP": 128
+ },
+ "inhalt": {
+  "klartext": "werkstatt/kino3d/reel-07-klartext",
+  "runden/b6.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/b6.py",
+  "runden/film6.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/film6.py",
+  "runden/look.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/look.py",
+  "runden/hoverpoint-drohne.glb": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/hoverpoint-drohne.glb",
+  "runden/spur.png": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/spur.png",
+  "hoverpoint-social/werkstatt/signal3d/meter/pilot.blend": "werkstatt/signal3d/meter/pilot.blend",
+  "nacht": "werkstatt/kino3d/reel-09-ueber-nacht",
+  "tueren/stadt.py": "werkstatt/kino3d/reel-08-sieben-tueren/stadt.py",
+  "tueren/t8.py": "werkstatt/kino3d/reel-08-sieben-tueren/t8.py",
+  "hecke": "werkstatt/kino3d/reel-10-die-hecke"
+ },
+ "leeren": true
+}

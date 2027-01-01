@@ -60,7 +60,7 @@ def szene_(k):
     if k=='C':
         sonne(SO,14);s,setz=welt(['abend'],EX);TS=tal(setz);setz({'abend':1});PD=(CX+.42,-2.75);garten(setz,TS,cx=CX,frei=[(*PD,.24,.24)]);matte((*PD,.045));mann((CX-.50,-2.45,0),.52,-.03,funke=True);d=Drohne((0,0,0),0,led=3);d.w.rotation_mode='XYZ';props(d,A);un=-d.unten+.052;A.append(zeit)
         def flug(t,fr):
-            x=X(t);w=ss(.0,1.5,x);q=ss(1.0,4.3,x);h=mix(1.75,0,q);d.w.location=Vector((mix(CX-.05,PD[0],ss(.5,2.9,x)),mix(-3.3,PD[1],ss(.3,2.9,x)),un+h))+hand(t*1.6,.010*min(1,h*3));d.w.rotation_euler=(.05*(1-q),.06*math.sin(w*math.pi)+.02*math.sin(t*1.3)*min(1,h*2),math.pi+.1+2.3*w);kf(d.w,fr,'location','rotation_euler')
+            x=X(t);w=ss(.0,1.5,x);q=ss(1.0,4.3,x);h=mix(1.75,0,q);d.w.location=Vector((mix(CX-.05,PD[0],ss(.5,2.9,x)),mix(-3.3,PD[1],ss(.3,2.9,x)),un+h))+hand(t*1.6,.010*min(1,h*3))+Vector((.0004*x,.0002*x,0));d.w.rotation_euler=(.05*(1-q),.06*math.sin(w*math.pi)+.02*math.sin(t*1.3)*min(1,h*2),math.pi+.1+2.3*w);kf(d.w,fr,'location','rotation_euler')
         A.append(flug)
         def kam(t):q=ss(-.15,1.1,U(t));return Vector((CX+.10-.06*q,.75-.25*q,1.40-.08*q))+hand(t,.004),(CX,-10,1.50-.10*q),31,4.0,(CX,-2.7,.9),0
         A.append(Kam(kam))
@@ -83,7 +83,7 @@ def szene_(k):
         s,setz=welt(['daemmer'],.15);setz({'daemmer':1.9});bl,l,yt=haustuer();e,G=mann((.30,-1.75,0),-.42);n,Gn=nachbar((-.12,yt-3.4,.12),math.pi);bl.rotation_mode='XYZ'
         kb=klemmbrett((0,-.37,1.14),(.75,0,math.pi),1.);kb.parent=e;tp,_=vorlage('potted_plant_04',(0,0,0),0,TP);tp.parent=n;tp.location=(0,-.37,1.06)
         def auf(t,fr):
-            x=X(t);w=-1.32*ss(2.35,4.5,x)-.003*max(0,x);bl.rotation_euler=(0,0,w);kf(bl,fr,'rotation_euler');q=ss(.55,2.2,x);n.location=Vector((mix(.10,-.13,q),mix(yt-3.4,yt-1.0,q)-.10*ss(2.2,3.2,x),.12+.012*abs(math.sin(x*5.2))*(1-ss(1.9,2.2,x))));kf(n,fr,'location');i=MA['klingel'].inputs['Emission Strength'];i.default_value=2.5+14*math.exp(-abs(x-.35)*9);i.keyframe_insert('default_value',frame=fr)
+            x=X(t);w=1.42*ss(2.35,4.5,x)+.003*max(0,x-2.3);bl.rotation_euler=(0,0,w);kf(bl,fr,'rotation_euler');q=ss(.55,2.2,x);n.location=Vector((mix(.10,-.13,q),mix(yt-3.4,yt-1.22,q)-.26*ss(2.2,3.1,x),.12+.012*abs(math.sin(x*5.2))*(1-ss(1.9,2.2,x))))+Vector((.003*math.sin(x*1.1),.002*x,0));kf(n,fr,'location');i=MA['klingel'].inputs['Emission Strength'];i.default_value=2.5+14*math.exp(-abs(x-.35)*9);i.keyframe_insert('default_value',frame=fr)
         A.append(auf)
         def kam(t):q=ss(-.1,1.1,U(t));return Vector((-.12+.05*q,.95-.45*q,1.50+.02*q))+hand(t,.004),(-.02,-10,1.16),32,2.0,(.25,-1.9,1.3),0
         A.append(Kam(kam))
