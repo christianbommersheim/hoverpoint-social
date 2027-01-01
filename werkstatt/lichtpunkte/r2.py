@@ -140,14 +140,14 @@ def menge(t,tau=.34):
 # ---- Laternen im Schlussbild
 NLA=1700;lax=rg.uniform(-60,60,NLA);laz=-rg.uniform(3.5,105,NLA)**1.0;lat=rg.uniform(-9,6.5,NLA);lav=rg.uniform(.9,2.2,NLA);lac=np.where(rg.random((NLA,1))<.22,CY,np.where(rg.random((NLA,1))<.6,GOLD,WARM))
 def telefon(t):
-    s=t-TC[5];k=1-np.exp(-s*4.2)*np.cos(s*5);ya=-1.25*(1-k)-.30+.44*ss(.3,4.8,s);pi=.16-.20*ss(0,4.5,s);z=2.3-.30*ss(.5,5,s)+2.5*np.exp(-s*5);R=rot(ya,pi,.03*np.sin(s));return R,V3(0,-.145*z,z)
-FP=1100;hp=rr(N,-.5,-1.023,.5,1.023,.135);hd=R2>.72;ht=np.where(rg.random(N)<.35,.07,0.)
+    s=t-TC[5];k=1-np.exp(-s*4.2)*np.cos(s*5);ya=-1.25*(1-k)-.30+.44*ss(.3,4.8,s);pi=.16-.20*ss(0,4.5,s);z=2.44-.30*ss(.5,5,s)+2.5*np.exp(-s*5);R=rot(ya,pi,.03*np.sin(s));return R,V3(0,-.145*z,z)
+FP=1100;hp=rr(N,-.5,-1.111,.5,1.111,.135);hd=R2>.72;ht=np.where(rg.random(N)<.35,.07,0.)
 def handy(I,t):
     R,o=telefon(t);d=np.where(hd,np.abs(V[:,2])*.05,np.abs(V[:,2])*.0025);n=hp/np.linalg.norm(hp,axis=1,keepdims=True);k=ss(.0,.75,t-TC[5]-R3*.35);P=np.concatenate([hp*1.035+n*d[:,None],(ht+np.where(hd,V[:,0]*.05,0))[:,None]],1)+V*(1-k)[:,None]*.9;q=P@R.T+o;x=W/2+FP*q[:,0]/q[:,2];y=H/2-FP*q[:,1]/q[:,2];la=np.arctan2(hp[:,1],hp[:,0])
     splat(I,np.float32(x),np.float32(y),np.full(N,1.0,np.float32),np.float32(np.where(hd,.16,.62)*k*(.6+1.1*np.exp(-3*(1-np.cos(la+t*2.2))))),np.float32(np.where((R3<.4)[:,None],CY,WARM)))
 T2=[Text(['Ein Pilot.','Eine Idee.'],150,300,.55,3.45,[WH,GOLD]),Text(['Er schreibt mir','einen Satz.'],124,290,5.15,8.2,[WH,GOLD]),Text(['Und er ist','nicht allein.'],142,290,TC[2]+.25,TC[3]-.35,[WH,CY]),
  Text(['Aus einem Satz','wurde das.'],112,250,TC[5]+.25,TC[6]-.4,[WH,CY]),Text(['Gebaut aus','euren Ideen.'],146,270,TC[6]+.5,TC[6]+3.55,[WH,CY]),Text(['Welche','fehlt noch?'],146,270,TC[6]+3.9,TC[7]-.4,[WH,GOLD])]
-fu2=Image.new('L',(W,H));d=ImageDraw.Draw(fu2);s='Aufnahme aus der Hoverpoint Web-App · Karte: © OpenStreetMap';d.text(((W-d.textlength(s,font=ft))/2,1790),s,font=ft,fill=255);fu2=np.asarray(fu2,np.float32)/255
+fu2=Image.new('L',(W,H));d=ImageDraw.Draw(fu2);s='Aufnahme aus der Hoverpoint-App · Karte: © OpenStreetMap';d.text(((W-d.textlength(s,font=ft))/2,1790),s,font=ft,fill=255);fu2=np.asarray(fu2,np.float32)/255
 SP3=rg.normal(0,1,(2600,3));SP3/=np.linalg.norm(SP3,axis=1,keepdims=True);SP3[:,1]=np.abs(SP3[:,1])*.9+.02;SB=rg.random(2600)**4
 def bild(n):
     t=n/FPS;I=np.zeros((H,W,3),np.float32);I+=np.float32([.0012,.004,.0075]);sh=lambda q:np.searchsorted(TC,q,'right');t0=t-DZT if sh(t-DZT)==sh(t) or t<TC[4] and t>.05 else t;t0=max(t0,0)
@@ -192,10 +192,17 @@ def bild(n):
     an=cv2.GaussianBlur(np.clip(b1-1.6,0,5)*(1-.85*ss(17.2,17.7,t)*(1-ss(18.16,18.24,t))),(0,0),sigmaX=42,sigmaY=2.2).max(2,keepdims=True)*np.float32([.16,.42,.80])*.36;I+=cv2.resize(bl+an,(W,H),interpolation=cv2.INTER_LINEAR)
     I*=1.35*vig[:,:,None].astype(np.float32);mx=I.max(2,keepdims=True)+1e-6;O=.42*(1-np.exp(-I))+.58*I/mx*(1-np.exp(-mx*.85));O=O**(1/1.5)
     if inP:
-        s=t-TC[5];R,o=telefon(t);im=np.asarray(Image.open(f'sch2/{min(125,int(round(s*24))):03d}.png').convert('RGB').resize((SW*2,SH*2),1),np.float32)/255;im=np.dstack([im,_rm2]);q=np.array([[-.5,1.023,0],[.5,1.023,0],[.5,-1.023,0],[-.5,-1.023,0]])@R.T+o;dst=np.float32(np.stack([W/2+FP*q[:,0]/q[:,2],H/2-FP*q[:,1]/q[:,2]],1));M=cv2.getPerspectiveTransform(np.float32([[0,0],[SW*2,0],[SW*2,SH*2],[0,SH*2]]),dst);wi=cv2.warpPerspective(im,M,(W,H),flags=cv2.INTER_AREA);hk=ss(.5,.95,s)*(1-ss(TC[6]-.12,TC[6],t));a=wi[:,:,3:]*hk;O=O*(1-a)+wi[:,:,:3]*.97*a;O=O*(1-fu2[:,:,None]*hk)+fu2[:,:,None]*hk*.85
+        s=t-TC[5];R,o=telefon(t);im=np.asarray(Image.open(f'sch3/{min(125,int(round(s*24))):03d}.png').convert('RGB'),np.float32)/255;im=np.dstack([im,_rm2]);q=np.array([[-.5,1.111,0],[.5,1.111,0],[.5,-1.111,0],[-.5,-1.111,0]])@R.T+o;dst=np.float32(np.stack([W/2+FP*q[:,0]/q[:,2],H/2-FP*q[:,1]/q[:,2]],1));M=cv2.getPerspectiveTransform(np.float32([[0,0],[1159,0],[1159,2576],[0,2576]]),dst);wi=cv2.warpPerspective(im,M,(W,H),flags=cv2.INTER_AREA);hk=ss(.5,.95,s)*(1-ss(TC[6]-.12,TC[6],t));a=wi[:,:,3:]*hk;km=ss(1.5,1.72,s)*(1-ss(3.5,3.76,s));O=O*(1-a)+wi[:,:,:3]*(.97-.52*km)*a
+        if km>0:
+            weg=ss(3.4,3.76,s);f=(.92+.80*ss(1.55,2.1,s)+.06*ss(2,3.5,s))*(1-.42*weg);hw,hh_=.46*f,.368*f;ye=.397-.33*ss(1.55,2.1,s)+.05*weg;zf=.06+.36*ss(1.55,2.1,s);mm=np.array([[-hw,ye+hh_,zf*-1],[hw,ye+hh_,-zf],[hw,ye-hh_,-zf],[-hw,ye-hh_,-zf]]);R2_=R*.5+np.eye(3)*.5;q=mm@R2_.T+o;ds=np.float32(np.stack([W/2+FP*q[:,0]/q[:,2],H/2-FP*q[:,1]/q[:,2]],1));kc=cv2.warpPerspective(KARTE,cv2.getPerspectiveTransform(np.float32([[0,0],[1,0],[1,1],[0,1]])*np.float32([KARTE.shape[1],KARTE.shape[0]]),ds),(W,H),flags=cv2.INTER_AREA);ka=kc[:,:,3:]*km
+            sch=cv2.GaussianBlur(cv2.resize(kc[:,:,3],(W//4,H//4)),(0,0),9);sch=cv2.resize(sch,(W,H))[:,:,None]*km;O=O*(1-.35*sch)+np.float32([.10,.50,.58])*sch*.75;O=O*(1-ka)+kc[:,:,:3]*ka
+        O=O*(1-fu2[:,:,None]*hk)+fu2[:,:,None]*hk*.85
     ta=top[:,:,3:]*(ss(.1,.6,t)*(1-ss(TC[7]-.5,TC[7]-.1,t)));O=O*(1-ta)+top[:,:,:3]*ta
     return (cl(O+np.random.default_rng(n).normal(0,.0075,(H,W,1)).astype(np.float32))*255+.5).astype(np.uint8)
-V3_r=rg.normal(0,1,(7000,3));lbr=rg.random(2600);_an=rg.random(2600)*6.28;_ra=150*np.sqrt(rg.random(2600));lbx=_ra*np.sin(_an);lbz=_ra*np.cos(_an);lbc=np.where(rg.random((2600,1))<.3,CY,GOLD);_rm=Image.new('L',(SW*2,SH*2));ImageDraw.Draw(_rm).rounded_rectangle([0,0,SW*2-1,SH*2-1],180,fill=255);_rm2=np.asarray(_rm,np.float32)/255
+V3_r=rg.normal(0,1,(7000,3));lbr=rg.random(2600);_an=rg.random(2600)*6.28;_ra=150*np.sqrt(rg.random(2600));lbx=_ra*np.sin(_an);lbz=_ra*np.cos(_an);lbc=np.where(rg.random((2600,1))<.3,CY,GOLD);_rm=Image.new('L',(1159,2576));ImageDraw.Draw(_rm).rounded_rectangle([0,0,1158,2575],150,fill=255);_rm2=np.asarray(_rm,np.float32)/255
+def _karte():
+    k=cv2.imread('app/karte.png')[:,:,::-1].astype(np.float32)/255;h,w=k.shape[:2];m=Image.new('L',(w,h));ImageDraw.Draw(m).rounded_rectangle([0,0,w-1,h-1],46,fill=255);r=Image.new('L',(w,h));ImageDraw.Draw(r).rounded_rectangle([3,3,w-4,h-4],44,outline=255,width=8);m=np.asarray(m,np.float32)/255;r=np.asarray(r,np.float32)[:,:,None]/255;return np.dstack([k*(1-r)+np.float32([.75,1,1])*r,m])
+KARTE=_karte()
 if __name__=='__main__':
     import time;o=sys.argv[1];os.makedirs(o,exist_ok=True);fr=range(int(sys.argv[2]),F2,int(sys.argv[3])) if len(sys.argv)>4 else [int(float(z)*FPS) for z in sys.argv[2].split(',')]
     for n in fr:
