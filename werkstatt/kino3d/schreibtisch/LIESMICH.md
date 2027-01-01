@@ -21,7 +21,7 @@ Drei Szenen in einem Paket (`gpu/teaser-1.zip`, 10 MB): `SZ=zuerich|wind|see` in
 Geprüft hier ohne Karte: leere Umgebung, Daten laden, Aufteilung vollständig (729 Bilder), Schnitt 65 s. 
 
 ## Lauf über die Automatik (31.12., 16:29 bis 18:12) – geprüft
-Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst `rechnen` (9 Aufgaben), dann `schnitt` (1 Aufgabe, gut 5 Minuten), dann `holen`. `cloud.sh` wird nicht mehr gebraucht. Aktuelles Paket `gpu/teaser-17.zip`.
+Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst `rechnen` (9 Aufgaben), dann `schnitt` (1 Aufgabe, gut 5 Minuten), dann `holen`. `cloud.sh` wird nicht mehr gebraucht. Aktuelles Paket `gpu/teaser-18.zip`.
 - Zeiten bei 1280, 64 Strahlen: Tisch 1,5 bis 1,9 s, Zürich 5,5 s, Wind 6,4 s, See 9,8 s je Bild. Ein Durchgang 58 Kartenminuten.
 - Nur einen Teil neu rechnen: Umgebung `TISCH=tisch4` (alle Tischbilder) oder `WELT=welt5` (alle Flugbilder) nimmt neue Unterordner, der Rest bleibt. Dieselben Werte beim Schnitt angeben. Die gültige Vorschau hat `tisch5` und `welt5`.
 - Vor dem Schnitt warten, bis alle Aufgaben `ENDE 0` melden. `holen` liefert sonst den alten Film.
@@ -40,7 +40,7 @@ Aufträge `render-auftraege/2026-12-31-teaser-vorschau-*` sind die Vorlage: erst
 - Vorschau: 106 Kartenminuten rechnen, 7 schneiden.
 
 ## Volle Fassung (01.01.2027, 02:15) – fertig
-Name `teaser-voll`, Ordner `tisch6` und `welt6`, Paket `gpu/teaser-17.zip`. 1920×1080, 24 Bilder/s, 2.064 Bilder, 86 s, −16 LUFS. Rechnen 427 Kartenminuten in 11 Aufgaben (je 33 bis 43 Minuten), Schnitt 19 Minuten.
+Name `teaser-voll`, Ordner `tisch6` und `welt6`, Paket `gpu/teaser-18.zip`. 1920×1080, 24 Bilder/s, 2.064 Bilder, 86 s, −16 LUFS. Rechnen 427 Kartenminuten in 11 Aufgaben (je 33 bis 43 Minuten), Schnitt 19 Minuten.
 Je Bild: Tisch 5,6 s, Zürich 12,4 s, Wind 14,2 s, See 30,2 s. Der fertige Film liegt nicht im Repo, sondern bei Christian im APP-Ordner und im Speicher der Automatik.
 Nur ein anderes Handybild oder die Hand: neuen Ordner `TISCH=tisch7` mit `SZENEN=…` rechnen (rund 30 Kartenminuten je Szene), vorher die übrigen Tischbilder übernehmen oder mitrechnen.
 
@@ -60,3 +60,14 @@ Christian zur ersten Probe: „nicht spektakulär genug, außerdem nicht realist
 - Gemessen: außen 2,9 s je Bild, im Objektiv 14 bis 26 s, Monitor 5,2 s. Szene 1 zusammen 27 Kartenminuten.
 - Hier im Chat reicht der Speicher nicht für das Rundumbild. Zum Testen `klein.hdr` abholen und als `PANOF` angeben.
 - **Ganzer Film fertig (01.01.2027, 19:40):** `teaser-voll/teaser-bullet.mp4`, 101,9 s, Full HD. Bullet-Time-Lauf 61 Kartenminuten, Schnitt 22 Minuten. Liegt bei Christian auf dem Laptop, nicht im Repo.
+
+## Drei verschiedene Rückwege und neue Urlaubsszene (01.01.2027, abends)
+Christian, 18:54: Überleitung von 3D zum Schreibtisch „jedes mal anders“, Urlaubsszene zu lang, „da muss mehr passieren“.
+- **Flughafen:** Flug durch die Linse (unverändert).
+- **Wind:** Kamera fliegt ans Windrad, ein Blatt wischt durchs Bild, links davon steht schon der Schreibtisch. Deckungsgleich, weil beide Welten dieselbe Kamera haben (`weg1.blatt`, `flughafen.py` mit `BLATT=1`, `tisch.py` mit `MODUS=blatt`). Ordner `wind/bla7_w`, `wind/bla7_t`.
+- **See:** Sturz in den See, unter Wasser (`wasser.py`, Ordner `see/was7`), Auftauchen aus dem Mini-See auf dem Projektor (`tisch.py` mit `MODUS=see`, Ordner `see/auf7`). Gischt, Wasserlinie und Tropfen entstehen in `schnitt.py`.
+- **Ort gewechselt:** Oeschinensee raus, dort ist Drohnenfliegen gerichtlich verboten (oeschinensee.ch). Neu: Lungernsee (OW). Amtliche Karte am 01.01.2027 im 500-m-Raster abgefragt: über dem See keine Zone, der 5-km-Bereich Meiringen beginnt südwestlich. Örtliches Verbot nicht gefunden.
+- **Einstellungen** (`urlaub.py`, Dinge in `urlaub_dinge.py`): a Anflug, b Steg und Ruderboote, c Segelboot von oben, d Steigflug bis an das 120-m-Netz, e Sturz. Laubbäume in `laub.py` (undurchsichtige Blätter, Poly-Haven-Laubbäume wurden schwarz).
+- Rechnen: `python3 gpu.py neu`, Auswahl mit `NUR=a,b,...`, Messen mit `JEDES=17`. Im Chat: `SPAR=1 ORTHO=2048`, sonst reicht der Speicher nicht.
+- Gemessen in Full HD: a 17,8 s, b 18,5 s, c 15 s, d 16 s, e 19,5 s, Wasser 7,8 s, Auftauchen 7,3 s, Windrad 13,4 s je Bild.
+- `schnitt.py`: Ausschnitt mit `VON` und `BIS` (Sekunden). Ganzer Film 93,8 s.

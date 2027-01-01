@@ -39,6 +39,16 @@ def tropfen(i,u):
         if x1<=x0 or y1<=y0:continue
         X=(GX[y0:y1,x0:x1]-x)/rr;Y=(GY[y0:y1,x0:x1]-yy)/(rr*1.35);q=X*X+Y*Y;m=np.clip((1-q)*3,0,1)*a;dx[y0:y1,x0:x1]-=X*rr*3.2*m;dy[y0:y1,x0:x1]-=Y*rr*3.6*m;gl[y0:y1,x0:x1]+=m*(np.exp(-((X+.35)**2+(Y+.45)**2)*16)*.55-np.clip(q-.55,0,1)*.45)
     return np.clip(cv2.remap(i,GX+dx,GY+dy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)+gl[...,None],0,1)
+PR_,PA_=np.hypot(GX-BB/2,(GY-HB/2)*1.25)/(BB/2),np.arctan2(GY-HB/2,GX-BB/2)
+def strahl(n,r,sd):
+    "weiches Rauschen in Richtung und Abstand: Wasserfaeden vom Mittelpunkt nach aussen"
+    g=np.random.default_rng(sd).random((r,n)).astype('f4');g=cv2.resize(np.hstack([g,g[:,:2]]),(1440,720),interpolation=cv2.INTER_CUBIC);return g
+ST1,ST2=strahl(90,7,1),strahl(260,14,2)
+def gischt(v,j):
+    "Eintauchen: Wasserfaeden und Luftschwall schiessen nach aussen, loesen sich in 9 Bildern auf"
+    if j>9:return v
+    zo=1+j*.34;X=((PA_+math.pi)/(2*math.pi)).astype('f4');X1,X2=X*1120+80,X*1260+45;Y=(np.clip(PR_/zo+.10*(j%3)*0,0,1.2)/1.2*700).astype('f4');a=cv2.remap(ST1,X1,Y,cv2.INTER_LINEAR);b=cv2.remap(ST2,X2,Y,cv2.INTER_LINEAR);f=a*.62+b*.38;auf=j/9;rand=S(.0,.75,PR_ if False else 0)
+    loch=np.clip((PR_-.12-1.05*auf)/.45,0,1);loch=loch*loch*(3-2*loch);q=np.clip((f-.66+.52*(1-auf)**1.3)/.34,0,1);q=q*q*(3-2*q)*np.maximum(loch,(1-auf)**5);q=cv2.GaussianBlur(q.astype('f4'),(0,0),(1.5+2.5*auf)*Q)[...,None]*min(1,1.6*(1-auf));li=(.80+.20*b)[...,None];return np.clip(v*(1-.90*q)+np.array([.95,.95,.84],'f4')*li*.90*q,0,1)
 def szene(z,O,q):
     "Filmbild q der Szene; jede Szene hat ihren eigenen Rueckweg an den Schreibtisch"
     E_=dict(zuerich=L2,wind=WT,see=ST_)[z]
@@ -57,7 +67,7 @@ def szene(z,O,q):
         (x0,y0,_),(x1,y1,_)=json.load(open(f'{O}/bla7_w/{q*FS:04d}.json'));y=1-(GY+.5)/HB;x=x0+(x1-x0)*(y-y0)/(y1-y0);k=np.clip((x*BB-GX)/(5*Q)+.5,0,1)[...,None];return v*k+w*(1-k),18.9
     wa=lambda j:np.clip(lade(f'{O}/was7/{min(27,max(0,j))*1:04d}.png'),0,1);au=lambda j:lade(f'{O}/auf7/{max(0,j):04d}.png');j=(q-SA)*FS;wl=(j-22)/9
     if wl<=0:
-        v=wa(j);k=math.exp(-j/2.6);sc=1+j*.22;M_=cv2.getRotationMatrix2D((BB/2,HB/2),j*5,sc);fo=np.clip((cv2.warpAffine(RF,M_,(BB,HB),borderMode=cv2.BORDER_REFLECT)*.55+cv2.warpAffine(RA,M_,(BB,HB),borderMode=cv2.BORDER_REFLECT)*.45-.62+.42*k)*5,0,1)[...,None]*min(1,k*1.3);return v*(1-fo)+np.array([.97,.95,.86],'f4')*fo,18.9      # Gischt beim Eintauchen
+        return gischt(wa(j),j),18.9      # Gischt beim Eintauchen
     jt=j-28;b=au(jt)
     if wl<1:      # Wasserlinie laeuft nach unten ueber die Linse
         ly=HB*(-.12+1.28*wl)+HB*.045*np.sin(GX/BB*9+j*.9)+HB*.02*np.sin(GX/BB*23-j*1.3);d=(GY-ly)/(HB*.045);k=np.clip(d*1.2+.5,0,1)[...,None];sh=np.exp(-d*d*.7)*HB*.05;a=cv2.remap(wa(j),GX,GY-sh,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT);b=cv2.remap(tropfen(b,0.),GX,GY+sh,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT);ra=(np.exp(-((d-.15)*2.6)**2)*.42-np.exp(-((d+.75)*2.)**2)*.16)[...,None];return np.clip(b*(1-k)+a*k+ra*np.array([1,.98,.88]),0,1),18.9
