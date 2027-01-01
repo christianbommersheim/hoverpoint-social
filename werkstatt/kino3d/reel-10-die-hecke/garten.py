@@ -34,8 +34,8 @@ def tab(p0,p1,m,rot=0):
 def blattm(n='hblatt',hell=1.):
     m=mat(n,(.06,.11,.02),.42);p=pr(m);uv=N(m,'ShaderNodeUVMap');sp=N(m,'ShaderNodeSeparateXYZ');L(m,uv.outputs[0],sp.inputs[0]);u,v=sp.outputs[0],sp.outputs[1];at=N(m,'ShaderNodeVertexColor');at.layer_name='z';sc=N(m,'ShaderNodeSeparateColor');L(m,at.outputs[0],sc.inputs[0]);z,w,tief=sc.outputs
     s=math_(m,'ABSOLUTE',math_(m,'SUBTRACT',u,.5));ad=math_(m,'ABSOLUTE',math_(m,'SUBTRACT',math_(m,'FRACT',math_(m,'MULTIPLY',math_(m,'SUBTRACT',v,math_(m,'MULTIPLY',s,.62)),9)),.5));ri=rng(m,ad,0,.13,1,0);mi=rng(m,s,.0,.035,1,0);ad=math_(m,'MAXIMUM',ri,mi)
-    f=mixf(m,z,tuple(hell*c for c in(.030,.072,.012)),tuple(hell*c for c in(.085,.135,.020)));f=mixf(m,rng(m,w,.94,1,0,.5),f,(.15,.14,.03));f=mixf(m,math_(m,'MULTIPLY',ad,.40),f,(.16,.22,.06));f=mixf(m,tief,mixf(m,1.,f,(.22,.24,.22),'MULTIPLY'),f);L(m,f,p.inputs['Base Color'])
-    b=N(m,'ShaderNodeBump');b.invert=True;b.inputs['Distance'].default_value=.0006;b.inputs['Strength'].default_value=.7;L(m,ad,b.inputs['Height']);L(m,b.outputs[0],p.inputs['Normal']);tr=N(m,'ShaderNodeBsdfTranslucent');L(m,mixf(m,1.,f,(1.9,2.1,.9),'MULTIPLY'),tr.inputs[0]);mx=N(m,'ShaderNodeMixShader');mx.inputs[0].default_value=.38;L(m,p.outputs[0],mx.inputs[1]);L(m,tr.outputs[0],mx.inputs[2]);o=next(x for x in m.node_tree.nodes if x.type=='OUTPUT_MATERIAL');L(m,mx.outputs[0],o.inputs[0]);return m
+    f=mixf(m,z,tuple(hell*c for c in(.024,.072,.016)),tuple(hell*c for c in(.062,.128,.026)));f=mixf(m,rng(m,w,.94,1,0,.5),f,(.15,.14,.03));f=mixf(m,math_(m,'MULTIPLY',ad,.40),f,(.16,.22,.06));f=mixf(m,tief,mixf(m,1.,f,(.22,.24,.22),'MULTIPLY'),f);L(m,f,p.inputs['Base Color'])
+    b=N(m,'ShaderNodeBump');b.invert=True;b.inputs['Distance'].default_value=.0006;b.inputs['Strength'].default_value=.7;L(m,ad,b.inputs['Height']);L(m,b.outputs[0],p.inputs['Normal']);tr=N(m,'ShaderNodeBsdfTranslucent');L(m,mixf(m,1.,f,(1.3,2.1,.8),'MULTIPLY'),tr.inputs[0]);mx=N(m,'ShaderNodeMixShader');mx.inputs[0].default_value=.38;L(m,p.outputs[0],mx.inputs[1]);L(m,tr.outputs[0],mx.inputs[2]);o=next(x for x in m.node_tree.nodes if x.type=='OUTPUT_MATERIAL');L(m,mx.outputs[0],o.inputs[0]);return m
 def blaetter(P,Nn,gr,g,m,tief):
     # P Orte, Nn Richtung der Blattflaeche, gr Laenge; Blatt: 3 x 6 Punkte, gefaltet und gebogen
     t=np.array([0,.14,.36,.62,.84,1.]);br=np.array([.04,.24,.34,.29,.15,.005]);k=len(P);up=np.array([0,0,-1.])+g.normal(0,.55,(k,3));nn=Nn/np.linalg.norm(Nn,axis=1)[:,None];a=up-nn*(up*nn).sum(1)[:,None];a/=np.linalg.norm(a,axis=1)[:,None];q=np.cross(nn,a);V=np.empty((k,18,3),'f4');U=np.empty((18,2),'f4');bg=g.uniform(.05,.35,k);fa=g.uniform(.10,.40,k)
@@ -129,7 +129,7 @@ def schirm(ort,h=2.75,r=1.45,hm=None,sm=None,kipp=.10):
     zyl(.24,.09,bpy.data.materials.get('rand') or hm,e,(0,0,.05),(0,0,0),.01);return e
 # ---------- Haus (Gartenseite)
 def haus():
-    X,Y,B,T=HAUS;ho=2.95;fi=ho+T/2*.86;pu=tex('putz','white_stucco_02',2.2,(1.10,1.03,.90),(.8,1),1.);zi=tex('ziegel','clay_roof_tiles_02',1.,(.60,.40,.29),(.55,.95),1.2,1,1.);we=mat('weiss',(.72,.70,.66),.45);gl=mat('scheibe',(.012,.016,.020),.04);pr(gl).inputs['Specular IOR Level'].default_value=.8;wa=mat('warm',(.02,.02,.02),.05);pr(wa).inputs['Emission Color'].default_value=(1,.60,.27,1);pr(wa).inputs['Emission Strength'].default_value=.30;dk=mat('holzdach',(.10,.065,.04),.7)
+    X,Y,B,T=HAUS;ho=2.95;fi=ho+T/2*.86;pu=tex('putz','white_stucco_02',2.2,(1.10,1.03,.90),(.8,1),1.);zi=tex('ziegel','clay_roof_tiles_02',1.,(.44,.33,.27),(.55,.95),1.2,1,1.);we=mat('weiss',(.72,.70,.66),.45);gl=mat('scheibe',(.012,.016,.020),.04);pr(gl).inputs['Specular IOR Level'].default_value=.8;wa=mat('warm',(.02,.02,.02),.05);pr(wa).inputs['Emission Color'].default_value=(1,.60,.27,1);pr(wa).inputs['Emission Strength'].default_value=.30;dk=mat('holzdach',(.10,.065,.04),.7)
     x0,x1=X-B/2,X+B/2;V=[(x0,Y,0),(x1,Y,0),(x1,Y,ho),(x0,Y,ho),(x0,Y-T,0),(x1,Y-T,0),(x1,Y-T,ho),(x0,Y-T,ho),(x0,Y-T/2,fi),(x1,Y-T/2,fi)];netz('haus',V,[(1,0,3,2),(4,5,6,7),(0,4,7,8,3),(5,1,2,9,6)],pu)
     ue,uo=.55,.45;sl=math.hypot(T/2+ue,(T/2+ue)*.86);z0=ho-ue*.86+.14;z1=fi+.14
     for s in(1,-1):
@@ -168,7 +168,7 @@ def zaun(x0,x1,y=HY):
         me.materials.append(m);o=ob('latte',me);o.location=(c,y,0);o.rotation_euler=(g.normal()*.006,g.normal()*.006,0);q=o.modifiers.new('b','BEVEL');q.width=.003;q.segments=2
     for x in(x0-.02,x1+.02,(x0+x1)/2):tab((x-.045,y-.15,0),(x+.045,y-.06,1.16),m)
 def boden(loch=()):
-    er=bpy.data.materials['erde'];pr(er).inputs['Base Color'].default_value=(.040,.031,.017,1)
+    er=bpy.data.materials['erde'];pr(er).inputs['Base Color'].default_value=(.026,.040,.013,1)
     for o in [o for o in bpy.data.objects if o.name.startswith('boden')]:bpy.data.objects.remove(o)
     a,b,c,d=PX-PB/2-.1,PX+PB/2+.1,PY-PL/2-.1,PY+PL/2+.1;X=[-120,a,b,120];Y=[-46.3,c,d,220];V=[(x,y,-.03) for y in Y for x in X];F=[(j*4+i,j*4+i+1,j*4+i+5,j*4+i+4) for j in range(3) for i in range(3) if (i,j)!=(1,1)];netz('boden',V,F,er)
 def garten(setz,TS,frei=(),cx=-1.,nah=True,vorn=1):
@@ -191,7 +191,7 @@ def garten(setz,TS,frei=(),cx=-1.,nah=True,vorn=1):
 def grenze(farbe=(1,.36,.05),y=HY,x0=-14,x1=13,h=7):
     m=bpy.data.materials.new('grenze');t=nodes(m);t.nodes.clear();ou=N(m,'ShaderNodeOutputMaterial');tr=N(m,'ShaderNodeBsdfTransparent');em=N(m,'ShaderNodeEmission');s=N(m,'ShaderNodeSeparateXYZ');po=N(m,'ShaderNodeNewGeometry').outputs['Position'];L(m,po,s.inputs[0]);x,_,z=s.outputs;k=N(m,'ShaderNodeValue');ho=N(m,'ShaderNodeValue');ho.outputs[0].default_value=1
     li=lambda v,n,b:math_(m,'LESS_THAN',math_(m,'ABSOLUTE',math_(m,'SUBTRACT',math_(m,'FRACT',math_(m,'MULTIPLY',v,n)),.5)),b)
-    a=math_(m,'MAXIMUM',li(x,2.,.009),li(z,2.,.009));fu=math_(m,'EXPONENT',math_(m,'MULTIPLY',math_(m,'SUBTRACT',z,HH-.05),-5.5));fa=math_(m,'EXPONENT',math_(m,'MULTIPLY',math_(m,'SUBTRACT',z,HH),-.55));q=math_(m,'ADD',math_(m,'MULTIPLY',fu,1.5),math_(m,'MULTIPLY',fa,math_(m,'ADD',math_(m,'MULTIPLY',a,.55),math_(m,'MULTIPLY',rng(m,noi(m,po,.5,4),.35,.7,.3,1.3),.10))));q=math_(m,'MULTIPLY',q,math_(m,'GREATER_THAN',z,HH-.10));L(m,math_(m,'MULTIPLY',q,k.outputs[0]),em.inputs[1]);em.inputs[0].default_value=(*farbe,1);ad=N(m,'ShaderNodeAddShader');L(m,tr.outputs[0],ad.inputs[0]);L(m,em.outputs[0],ad.inputs[1]);L(m,ad.outputs[0],ou.inputs[0])
+    a=math_(m,'MAXIMUM',li(x,2.,.009),li(z,2.,.009));fu=math_(m,'EXPONENT',math_(m,'MULTIPLY',math_(m,'SUBTRACT',z,HH-.05),-5.5));fa=math_(m,'EXPONENT',math_(m,'MULTIPLY',math_(m,'SUBTRACT',z,HH),-.55));q=math_(m,'ADD',math_(m,'MULTIPLY',fu,.55),math_(m,'MULTIPLY',fa,math_(m,'ADD',math_(m,'MULTIPLY',a,.55),math_(m,'MULTIPLY',rng(m,noi(m,po,.5,4),.35,.7,.3,1.3),.10))));q=math_(m,'MULTIPLY',q,math_(m,'GREATER_THAN',z,HH-.10));L(m,math_(m,'MULTIPLY',q,k.outputs[0]),em.inputs[1]);em.inputs[0].default_value=(*farbe,1);ad=N(m,'ShaderNodeAddShader');L(m,tr.outputs[0],ad.inputs[0]);L(m,em.outputs[0],ad.inputs[1]);L(m,ad.outputs[0],ou.inputs[0])
     o=netz('grenze',[(x0,y,1.5),(x1,y,1.5),(x1,y,h+2),(x0,y,h+2)],[(0,1,2,3)],m);o.visible_shadow=False
     def setz(v,fr):k.outputs[0].default_value=v;k.outputs[0].keyframe_insert('default_value',frame=fr)
     return setz

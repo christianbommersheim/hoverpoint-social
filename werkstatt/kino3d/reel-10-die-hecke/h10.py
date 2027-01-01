@@ -1,7 +1,7 @@
 # Reel 10 "Die Hecke" (Blender/Cycles). python3 h10.py A,B,C,D,E,F|alle|schnitt   Umgebung wie film6.py, HD=8k|1k Himmel, WALD=Zahl der Baeume
 from garten import *
 def sonne(a,h):
-    z=ort.ZEIT['abend'];z['ti']=(1.0,.97,.98);z['st']=.78;z['a']=a;z['so']=(a,h,5.4,(1,.62,.30))
+    z=ort.ZEIT['abend'];z['ti']=(1.0,.97,.98);z['st']=.78;z['a']=a;z['so']=(a,h,5.4,(1,.71,.44))
 NAMEN='Koerper Kappe Schirm Haar Brauen Augel Auger Sphere Kragen Fernsteuerung PILOT griff Jacke Hose'.split()
 def nachbar(ort_,dreh=0,nick=0,dr=0,hut=1):
     # zweite Person: gleiche Figur ohne Rucksack und Fernsteuerung, Strickjacke, Gartenhut
@@ -18,24 +18,27 @@ def nachbar(ort_,dreh=0,nick=0,dr=0,hut=1):
             if v is not None:bw=N(m,'ShaderNodeRGBToBW');L(m,v,bw.inputs[0]);L(m,mixf(m,1.,f,rng(m,bw.outputs[0],0,.10,.65,1.25),'MULTIPLY'),i)
             else:i.default_value=(*f,1)
     if hut:
-        h,q=vorlage('fishermans_hat',(0,0,0),math.pi,1.0);h.parent=e;h.location=(0,-.018,1.722);h.rotation_euler=(-.06,0,math.pi)
+        h,q=vorlage('fishermans_hat',(0,0,0),math.pi,1.0);h.parent=e;h.location=(0,-.022,1.762);h.rotation_euler=(-.06,0,math.pi)
         if nick:p=Vector((0,.03,1.50));r=Matrix.Rotation(nick,3,'X');h.location=p+r@(Vector(h.location)-p);h.rotation_euler=(r@h.rotation_euler.to_matrix()).to_euler()
     e.scale=(.965,)*3
     if nick or dr:kopf(G,nick,dr)
     return e,G
-def klemmbrett(ort_,rot,sk=1.,papier=True):
+def papier(ort_,rot,e=None):
+    m=mat('papier',(.8,.8,.78),.85);p=pr(m);uv=N(m,'ShaderNodeUVMap');L(m,mixf(m,1.,bild(m,HE+'schirm/blatt.png',uv.outputs[0],True),(.86,.85,.81),'MULTIPLY'),p.inputs['Base Color']);n=12;V=[];U=[];F=[];w,h=.198,.280
+    for j in range(n+1):
+        for i in range(n+1):u,v=i/n,j/n;V.append(((u-.5)*w,-.152+v*h,.0045+.010*(1-v)**3*(.3+u)));U.append((u,v))
+    for j in range(n):
+        for i in range(n):q=j*(n+1)+i;F.append((q,q+1,q+n+2,q+n+1))
+    me=bpy.data.meshes.new('blatt');me.from_pydata(V,[],F);u=me.uv_layers.new(name='UVMap')
+    for l in me.loops:u.data[l.index].uv=U[l.vertex_index]
+    me.polygons.foreach_set('use_smooth',[True]*len(F));me.materials.append(m);o=ob('blatt',me,e)
+    if not e:o.location=Vector(ort_)-Vector((0,0,.0045));o.rotation_euler=(0,0,rot)
+    return o
+def klemmbrett(ort_,rot,sk=1.,bogen=True):
     e,_=vorlage('clipboard',(0,0,0),0,sk);e.location=ort_;e.rotation_euler=rot
-    if papier:
-        m=mat('papier',(.8,.8,.78),.85);p=pr(m);uv=N(m,'ShaderNodeUVMap');L(m,mixf(m,1.,bild(m,HE+'schirm/blatt.png',uv.outputs[0],True),(.86,.85,.81),'MULTIPLY'),p.inputs['Base Color']);n=12;V=[];U=[];F=[];w,h=.198,.280
-        for j in range(n+1):
-            for i in range(n+1):u,v=i/n,j/n;V.append(((u-.5)*w,-.152+v*h,.0045+.010*(1-v)**3*(.3+u)));U.append((u,v))
-        for j in range(n):
-            for i in range(n):q=j*(n+1)+i;F.append((q,q+1,q+n+2,q+n+1))
-        me=bpy.data.meshes.new('blatt');me.from_pydata(V,[],F);u=me.uv_layers.new(name='UVMap')
-        for l in me.loops:u.data[l.index].uv=U[l.vertex_index]
-        me.polygons.foreach_set('use_smooth',[True]*len(F));me.materials.append(m);ob('blatt',me,e)
+    if bogen:papier((0,0,0),0,e)
     return e
-CX=-1.15;SO=float(os.environ.get('SO',-100));EX=float(os.environ.get('EX',.0))
+CX=-1.15;TP=float(os.environ.get('TP',1.));SO=float(os.environ.get('SO',-100));EX=float(os.environ.get('EX',.0))
 def szene(k):
     r=szene_(k)
     for m in bpy.data.materials:
@@ -52,7 +55,7 @@ def szene_(k):
         A.append(Kam(kam))
     if k=='B':
         sonne(SO,14);s,setz=welt(['abend'],EX);TS=tal(setz);setz({'abend':1});garten(setz,TS,cx=CX);gz=grenze();A.append(zeit);A.append(lambda t,fr:gz(.75*ss(2.1,3.3,X(t))*(1+.5*math.exp(-max(0,X(t)-3.0)*2)),fr))
-        def kam(t):q=ss(.0,.62,U(t));r=ss(.55,1.1,U(t));return Vector((CX+.10,-2.1-1.55*q,1.30+2.75*q+.06*r))+hand(t,.004),(CX-.05,-11,mix(1.25,.45,q)),27,5.6,(CX,mix(-4.6,-10,q),mix(1.3,.4,q)),0
+        def kam(t):q=ss(.0,.62,U(t));r=ss(.55,1.1,U(t));return Vector((CX+.10,-2.1-.70*q,1.30+2.75*q+.06*r))+hand(t,.004),(CX-.05,-11,mix(1.25,.45,q)),27,5.6,(CX,mix(-4.6,-10,q),mix(1.3,.4,q)),0
         A.append(Kam(kam))
     if k=='C':
         sonne(SO,14);s,setz=welt(['abend'],EX);TS=tal(setz);setz({'abend':1});PD=(CX+.42,-2.75);garten(setz,TS,cx=CX,frei=[(*PD,.24,.24)]);matte((*PD,.045));mann((CX-.50,-2.45,0),.52,-.03,funke=True);d=Drohne((0,0,0),0,led=3);d.w.rotation_mode='XYZ';props(d,A);un=-d.unten+.052;A.append(zeit)
@@ -67,18 +70,18 @@ def szene_(k):
             if '_chair_0' in o.name:o.hide_render=True;o.hide_viewport=True
         bpy.context.view_layer.update();tx,ty=CX+.02,-1.45;dg=bpy.context.evaluated_depsgraph_get();z0=max(s.ray_cast(dg,Vector((tx+a,ty+b,1.3)),Vector((0,0,-1)))[1].z for a in(-.06,-.02,.02,.05) for b in(-.03,.0,.03));print('Tisch',round(z0,3),flush=True)
         w,_=vorlage('watering_can_metal_01',(tx+.03,ty-.155,z0),math.pi/2+.25,1.0)
-        ph=telefon(HE+'schirm/47.jpg',(tx,ty),.25,math.pi+.05);ph.location.z+=z0;pr(bpy.data.materials['schirm']).inputs['Emission Strength'].default_value=1.15;no=next(x for x in bpy.data.materials['schirm'].node_tree.nodes if x.type=='TEX_IMAGE')
+        ph=telefon(HE+'schirm/47.jpg',(tx,ty),.25,math.pi+.05);ph.location.z+=z0;pr(bpy.data.materials['schirm']).inputs['Emission Strength'].default_value=1.35;no=next(x for x in bpy.data.materials['schirm'].node_tree.nodes if x.type=='TEX_IMAGE')
         bi=[bpy.data.images.load(f'{HE}schirm/{i:02d}.jpg') for i in range(48)];JE.append(lambda t:setattr(no,'image',bi[min(47,max(0,round(47*(X(t)-.35)/3.2)))]))
-        klemmbrett((tx+.165,ty+.250,z0+.004),(0,0,math.pi-.30));g,q=vorlage('stationery_supplies',(0,0,0),0)
+        papier((tx+.030,ty+.235,z0+.0008),math.pi-.20);g,q=vorlage('stationery_supplies',(0,0,0),0)
         for o in q:
-            if 'pen_fancy' in o.name:o.parent=None;o.location=(tx-.015,ty+.16,z0+.006);o.rotation_euler=(0,0,2.5)
+            if 'pen_fancy' in o.name:o.parent=None;o.location=(tx-.065,ty+.262,z0+.008);o.rotation_euler=(0,0,2.75)
             elif o.type=='MESH':o.hide_render=True
         licht((tx-.6,ty+.75,z0+.55),(tx,ty,z0+.07),2.6,.4,(1,.84,.66));A.append(zeit)
         def kam(t):e=ss(0,.62,U(t));return Vector((mix(tx+.10,tx+.008,e),mix(ty+.60,ty+.42,e)-.010*U(t),z0+mix(.30,.215,e)))+hand(t,.0009),(mix(tx-.01,tx-.001,e),ty,z0+mix(.070,.066,e)),45,9,(tx,ty+.01,z0+.075),0
         A.append(Kam(kam))
     if k=='E':
         s,setz=welt(['daemmer'],.15);setz({'daemmer':1.9});bl,l,yt=haustuer();e,G=mann((.30,-1.75,0),-.42);n,Gn=nachbar((-.12,yt-3.4,.12),math.pi);bl.rotation_mode='XYZ'
-        kb=klemmbrett((0,-.37,1.14),(.75,0,math.pi),1.);kb.parent=e
+        kb=klemmbrett((0,-.37,1.14),(.75,0,math.pi),1.);kb.parent=e;tp,_=vorlage('potted_plant_04',(0,0,0),0,TP);tp.parent=n;tp.location=(0,-.37,1.06)
         def auf(t,fr):
             x=X(t);w=-1.32*ss(2.35,4.5,x)-.003*max(0,x);bl.rotation_euler=(0,0,w);kf(bl,fr,'rotation_euler');q=ss(.55,2.2,x);n.location=Vector((mix(.10,-.13,q),mix(yt-3.4,yt-1.0,q)-.10*ss(2.2,3.2,x),.12+.012*abs(math.sin(x*5.2))*(1-ss(1.9,2.2,x))));kf(n,fr,'location');i=MA['klingel'].inputs['Emission Strength'];i.default_value=2.5+14*math.exp(-abs(x-.35)*9);i.keyframe_insert('default_value',frame=fr)
         A.append(auf)
