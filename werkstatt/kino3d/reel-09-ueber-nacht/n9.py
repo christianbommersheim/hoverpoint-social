@@ -15,6 +15,10 @@ def mann(ort,dreh=0,nick=0,dr=0,funke=False):
             while p:
                 if p.name=='Fernsteuerung' or p.name.startswith('griff'):o.hide_render=True
                 p=p.parent
+    for n in bpy.data.materials['p_hose'].node_tree.nodes:          # keine hellen Scheuerstellen
+        if n.type=='VALTORGB':
+            c=[list(x.color) for x in n.color_ramp.elements];mi=[sum(q[i] for q in c)/len(c) for i in range(4)]
+            for x,q in zip(n.color_ramp.elements,c):x.color=[mi[i]+.18*(q[i]-mi[i]) for i in range(4)]
     if nick or dr:kopf(G,nick,dr)
     return e,G
 PILOT=(-.98,-4.3,0)
@@ -31,7 +35,7 @@ def szene(k):
         s,setz=welt(['abend','daemmer','nacht','dawn'],.1);TS=tal(setz);anhoehe(setz,TS,-45,45,-47,118,None,.5,n=260);ku=Kuppel()
         def zeit(t,fr):
             x=X(t);a=1-ss(.0,1.15,x);b=ss(.0,1.0,x)*(1-ss(.9,2.1,x));n=ss(.9,2.1,x)*(1-ss(4.75,5.9,x));d=ss(4.7,6.0,x);g=dict(abend=a,daemmer=b,nacht=n,dawn=d);lo=ss(.0,1.15,x)
-            setz(g,fr,[(-15-5*lo,6.5-7.5*lo,5.2*a*(1-.6*lo),(1,.60-.15*lo,.28-.12*lo)),(50-50*ss(1,6,x),38,.95*n,(.55,.72,1))],stern=-.13*x);h=mix(150,0,1-(1-cl((x-1.35)/2.55))**2.1) if x>1.35 else 150;la=max(0,x-3.9)
+            setz(g,fr,[(-15-5*lo,6.5-7.5*lo,5.2*a*(1-.6*lo),(1,.60-.15*lo,.28-.12*lo)) if x<2.5 else (26,2+3*d,1.6*d,(1,.62,.38)),(50-50*ss(1,6,x),38,2.4*n,(.55,.72,1))],stern=-.13*x);h=mix(92,0,1-(1-cl((x-1.35)/2.55))**2.1) if x>1.35 else 92;la=max(0,x-3.9)
             ku.setz(h,(ss(1.3,2.0,x)*(1+.9*math.exp(-la*3.2)*(x>3.9)))*(1-ss(4.9,6.05,x)),fr)
         A.append(zeit)
         def kam(t):
@@ -49,7 +53,7 @@ def szene(k):
         vorlage('modified_thermos',(bx+.022,yl-.080,z0),float(os.environ.get('TH',.9)),.80)
         A.append(lambda t,fr:ku.setz(0,5.5*ss(1.75,2.7,X(t))*(1+.3*math.exp(-max(0,X(t)-2.5)*2)),fr,1200))
         licht((bx-.45,yl+.75,z0+.55),(bx,yl,z0+.07),1.6,.4,(1,.90,.78))
-        def kam(t):e=ss(0,.62,U(t));return Vector((mix(bx+.09,bx+.010,e),mix(yl+.55,yl+.375,e)-.010*U(t),z0+mix(.20,.125,e)))+hand(t,.0009),(mix(bx-.01,bx-.002,e),yl,z0+mix(.105,.094,e)),44,15,(bx,yl,z0+.08),0
+        def kam(t):e=ss(0,.62,U(t));return Vector((mix(bx+.09,bx+.010,e),mix(yl+.55,yl+.345,e)-.010*U(t),z0+mix(.20,.125,e)))+hand(t,.0009),(mix(bx-.01,bx-.002,e),yl,z0+mix(.105,.094,e)),44,15,(bx,yl,z0+.08),0
         A.append(Kam(kam))
     if k=='E':
         s,setz=welt(['morgen'],-.25);TS=tal(setz);setz({'morgen':1});anhoehe(setz,TS,nah=(-7,2,4));SP_=[Springer(f) for f in FB];mann((-.62,-3.6,0),-.05,-.42)
@@ -57,7 +61,7 @@ def szene(k):
         for i,(p,tz) in enumerate(JU):
             S=SP_[i];z=R(20+i).random(4)
             def fl(t,fr,S=S,p=p,tz=tz,z=z,i=i):
-                x=X(t)-tz;fa=34;v=6.0;y=max(0,x);w=-fa*min(0,x)+0;fahrt=7.5*(y-1.2*(1-math.exp(-y/1.2)));ab=v*y+(fa-v)*.55*(1-math.exp(-y/.55));ri=.5+z[0]*.9-.16*y*(1 if i%2 else -1);dx=math.sin(ri)*fahrt;S.setz(Vector((p[0]+dx*.5,p[1]-math.cos(ri)*fahrt*.25,p[2]+w-ab*.62)),ri,x,fr,0,.16*ss(1.6,3,y)*(1 if i%2 else -1))
+                x=X(t)-tz;fa=34;v=6.0;y=max(0,x);w=-fa*min(0,x)+0;fahrt=7.5*(y-1.2*(1-math.exp(-y/1.2)));ab=v*y+(fa-v)*.55*(1-math.exp(-y/.55));ri=(-.9 if i==0 else .5)+z[0]*.9-.16*y*(1 if i%2 else -1);dx=math.sin(ri)*fahrt;S.setz(Vector((p[0]+dx*.5,p[1]-math.cos(ri)*fahrt*.25,p[2]+w-ab*.62)),ri,x,fr,0,.16*ss(1.6,3,y)*(1 if i%2 else -1))
             A.append(fl)
         def kam(t):q=ss(-.1,1.1,U(t));return Vector((.28-.10*q,.55-.15*q,1.02+.04*q))+hand(t,.004),(.0,-10,mix(4.3,5.15,q)),29,6.3,(-.6,-4.2,1.5),0
         A.append(Kam(kam))

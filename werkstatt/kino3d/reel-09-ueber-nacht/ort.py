@@ -13,7 +13,7 @@ ZEIT=dict(
  abend=dict(h='sunset',a=-15,el=6,st=.62,ti=(1.12,.98,.84),so=(-15,6.5,5.2,(1,.60,.28)),du=((1.0,.56,.30),.52,1500),li=.15),
  daemmer=dict(h='dusk_2',a=-20,el=0,st=.20,ti=(.92,.86,1.05),so=(-20,1,0,(1,.5,.3)),du=((.42,.30,.42),.16,1500),li=.8),
  nacht=dict(h='night',a=-150,el=0,st=.20,ti=(.50,.70,1.25),so=(38,38,.55,(.55,.72,1)),du=((.10,.16,.34),.10,1700),li=1.),
- dawn=dict(h='dawn',a=24,el=0,st=.30,ti=(1.0,.95,1.02),so=(24,1,0,(1,.6,.35)),du=((.72,.60,.62),.30,1300),li=.5),
+ dawn=dict(h='dawn',a=24,el=0,st=.42,ti=(1.0,.95,1.02),so=(24,4,1.3,(1,.6,.35)),du=((.72,.58,.58),.20,1500),li=.5),
  morgen=dict(h='morning',a=40,el=20,st=1.05,ti=(1.03,1.0,.95),so=(40,20,4.6,(1,.86,.66)),du=((.70,.80,.92),.55,2100),li=0.))
 def welt(zeiten,ex=0.):
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -52,7 +52,7 @@ def welt(zeiten,ex=0.):
     setz.luft=LU;return s,setz
 def luft(m,LU):
     # Luftperspektive ohne Rauschen: Ferne mischt sich mit der Dunstfarbe
-    t=nodes(m);out=next(x for x in t.nodes if x.type=='OUTPUT_MATERIAL' and x.inputs[0].is_linked);q=out.inputs[0].links[0].from_socket;cd=N(m,'ShaderNodeCameraData');d=math_(m,'DIVIDE',cd.outputs['View Distance'],1500);r=d.node.inputs[1];f=math_(m,'SUBTRACT',1,math_(m,'EXPONENT',math_(m,'MULTIPLY',d,-1)));lp=N(m,'ShaderNodeLightPath');f=math_(m,'MULTIPLY',f,lp.outputs['Is Camera Ray']);e=N(m,'ShaderNodeEmission');mx=N(m,'ShaderNodeMixShader');L(m,f,mx.inputs[0]);L(m,q,mx.inputs[1]);L(m,e.outputs[0],mx.inputs[2]);L(m,mx.outputs[0],out.inputs[0]);LU.append((e,r))
+    t=nodes(m);out=next(x for x in t.nodes if x.type=='OUTPUT_MATERIAL' and x.inputs[0].is_linked);q=out.inputs[0].links[0].from_socket;cd=N(m,'ShaderNodeCameraData');d=math_(m,'DIVIDE',cd.outputs['View Distance'],1500);r=d.node.inputs[1];f=math_(m,'SUBTRACT',1,math_(m,'EXPONENT',math_(m,'MULTIPLY',d,-1)));lp=N(m,'ShaderNodeLightPath');f=math_(m,'MULTIPLY',f,lp.outputs['Is Camera Ray']);e=N(m,'ShaderNodeEmission');mx=N(m,'ShaderNodeMixShader');al=next((l.from_socket for l in t.links if l.to_socket.name=='Alpha'),None);f=math_(m,'MULTIPLY',f,al) if al else f;L(m,f,mx.inputs[0]);L(m,q,mx.inputs[1]);L(m,e.outputs[0],mx.inputs[2]);L(m,mx.outputs[0],out.inputs[0]);LU.append((e,r))
 def holen(d,f):
     with bpy.data.libraries.load(f'{PH}{d}/{d}.blend') as(a,b):b.objects=[x for x in a.objects if f(x)]
     return [o for o in b.objects if o and o.type=='MESH']
