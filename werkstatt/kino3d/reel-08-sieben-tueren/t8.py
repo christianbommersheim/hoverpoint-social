@@ -141,7 +141,7 @@ def szene(k):
     A=[];JE=[];t0,t1=CU['ABCDEF'.index(k)],CU['ABCDEF'.index(k)+1];U=lambda t:(t-t0)/(t1-t0);W_=lambda t:t-t0
     if k=='A':
         s=himmel(.9,4.6,-.1);gem();T=[Tuer(n,REIHE[i],-.10) for i,n in enumerate(['turm','gleis','klinik','fluss','natur','strom','haus'])];DO=(.44,-3.25)
-        rasen(-9,13,-34,0,[(x,y+.25,.85,.6) for x,y in REIHE]+[(*DO,.38,.38)],(-9,0,5),.5);grosswiese(-9,13,-34,0);matte((*DO,.045));d=Drohne((*DO,.050),math.pi+.35,led=2)
+        rasen(-9,13,-34,0,[(x,y+.25,.85,.6) for x,y in REIHE]+[(*DO,.24,.24)],(-9,0,5),.5);grosswiese(-9,13,-34,0);matte((*DO,.045));d=Drohne((*DO,.050),math.pi+.35,led=2)
         def kam(t):q=ss(-.15,1.1,U(t));return Vector((.10-.10*q,.25-.25*q,1.05+.95*q))+hand(t,.004),(.10,-10,1.05+.25*q),30,5.6,(-.6,-7.5,1.4),0
         A.append(Kam(kam))
     if k=='B':
@@ -184,7 +184,7 @@ def szene(k):
         A.append(Kam(kam))
     if k=='F':
         s=himmel(.30,.45,.1,hoch=5,tint=(.92,.95,1.08));gem();P=[(.0,-7.0),(1.56,-7.6),(-1.56,-7.6),(2.74,-9.4),(-2.74,-9.4),(3.8,-11.8),(-3.8,-11.8)];T=[Tuer(n,P[i],-.11*(P[i][0]>0)*(P[i][0])+.11*(P[i][0]<0)*(-P[i][0]),i==0) for i,n in enumerate(['turm','fluss','klinik','gleis','natur','strom','haus'])];[q.an(1.4) for q in T[1:]];T[0].b.rotation_euler=(0,0,1.42);portal(T[0]);DO=(0,-1.10)
-        rasen(-10,10,-28,1.4,[(x,y+.25,.85,.6) for x,y in P]+[(*DO,.40,.40)],(-4,1.4,4),.42);grosswiese(-10,10,-28,1.4)
+        rasen(-10,10,-28,1.4,[(x,y+.25,.85,.6) for x,y in P]+[(*DO,.24,.24)],(-4,1.4,4),.42);grosswiese(-10,10,-28,1.4)
         l=licht((0,-7.95,1.55),(0,-2,.25),130,(.90,1.9),(1,.66,.38),1.9);l.visible_camera=False;dunst((0,-3.2,1.4),(8,7,3.2),.003);matte((*DO,.05));d=Drohne((*DO,.055),math.pi+.32,led=3);licht((.9,.5,1.1),(*DO,.1),5,.6,(.80,.88,1))
         def kam(t):q=ss(-.1,1.15,U(t));return Vector((.16-.08*q,.62+.16*q,.50+.10*q))+hand(t,.003),(0,-3,mix(.95,1.06,q)),28,4.0,(0,-1.05,.12),0
         A.append(Kam(kam))
