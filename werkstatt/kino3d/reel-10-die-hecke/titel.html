@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=base.js></script>
+<style>html,body{background:transparent!important}
+#top{left:56px;top:104px;display:flex;align-items:center;gap:14px}#top i{width:66px;height:66px;border-radius:17px;background:#fff;display:flex;align-items:center;justify-content:center}#top img{height:52px}#top b{font:800 38px Arch;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.v{left:60px;width:960px;text-align:center;color:#fff;font:800 82px/1.1 Arch;font-stretch:92%;letter-spacing:-.012em;text-shadow:0 2px 10px rgba(0,16,20,.6),0 0 50px rgba(0,16,20,.6)}.m{font-weight:900;font-size:96px;line-height:1;letter-spacing:-.025em}
+.ft{left:60px;top:1585px;width:960px;text-align:center;white-space:nowrap;font:600 26px Plex;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.7)}.f3{top:1690px}.z{font-size:70px;line-height:1.24}.v span{display:inline-block;white-space:pre}</style>
+<div id=top class=a><i><img src=img/logo1.png></i><b>Hoverpoint</b></div><div id=x></div>
+<script>
+// Zeiten auf 116,2 BPM: 0 4,13 10,33 15,49 20,65 25,82 29,95
+const S=[[.5,3.95,'v m',300,'Nur kurz rüber?'],[5.9,9.95,'v',300,'Wohngrundstücke|sind tabu.',0,.5],[6.6,9.9,'ft',0,'Beispielzone, vereinfacht dargestellt'],[11.0,15.3,'v',300,'Außer der Eigentümer|sagt Ja.',0,.9],[11.6,15.3,'ft',0,'Weitere Ausnahmen stehen in § 21h LuftVO'],[16.2,20.45,'ft f3',0,'Beispieldaten. Vorlage mit Pro, keine Rechtsberatung.'],[26.2,99,'v z',300,'Einmal fragen ist leichter|als zweimal streiten.',0,.9]];
+$('x').innerHTML=S.map((s,i)=>`<div class="a ${s[2]}" id=e${i} style="${s[2].startsWith('ft')?'':`top:${s[3]}px`}">${s[2].startsWith('ft')?s[4]:s[4].split('|').map((l,j)=>`<div${s[5]?` style="color:${s[5][j]}"`:''}>${l.split(' ').map(w=>`<span data-z=${j}>${w}</span>`).join(' ')}</div>`).join('')}</div>`).join('');
+function draw(t){S.forEach((s,i)=>{const e=$('e'+i),out=cl((s[1]-t)/.22);if(t<s[0]||t>s[1]){e.style.opacity=0;return}
+ if(s[2].startsWith('ft')){e.style.opacity=Math.min(cl((t-s[0])/.4),out);return}
+ e.style.opacity=out;let n=0,lz=-1;e.querySelectorAll('span').forEach(q=>{const z=+q.dataset.z;if(s[6]&&z!=lz)n=0;lz=z;const k=eo(cl((t-s[0]-(s[6]||0)*z-n++*.075)/.5));q.style.opacity=k;q.style.filter=k<1?`blur(${((1-k)*14).toFixed(1)}px)`:'none';q.style.transform=k<1?`translateY(${((1-k)*24).toFixed(1)}px)`:'none'});
+ e.style.transform=`scale(${(1+.022*cl((t-s[0])/(Math.min(s[1],30)-s[0]))).toFixed(4)})`})}
+</script>
