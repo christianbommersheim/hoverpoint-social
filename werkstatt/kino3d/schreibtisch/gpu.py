@@ -1,6 +1,6 @@
 # Verteilt alle Bilder des Teasers auf die Aufgaben eines Cloud-Run-Jobs.  python3 gpu.py rechnen|schnitt
 # Umgebung: ZIEL, FPS, BREITE, STRAHLEN, HOEHE (Film), SZENEN; Aufteilung ueber CLOUD_RUN_TASK_INDEX/COUNT oder TEIL=i/n
-import os,sys,subprocess,time
+import os,sys,subprocess,time,shutil
 E=os.environ;PY=sys.executable;HIER='/home/claude/geo';ZIEL=E.get('ZIEL','/home/claude/film');FPS=int(E.get('FPS','12'));B=E.get('BREITE','1280');SP=E.get('STRAHLEN','64');SZ=E.get('SZENEN','zuerich,wind,see').split(',')
 LICHT=dict(zuerich=dict(AZ='215',EL='34',EX='0',BW='1000'),wind=dict(AZ='215',EL='34',EX='0',BW='1300'),see=dict(AZ='238',EL='33',EX='.5',HR='170',BW=E.get('WALD','1300')));LAND=dict(zuerich='zuerich',wind='windpark',see='oeschinen')
 WE=E.get('WELT','welt')      # wie TISCH, fuer die Weltbilder
@@ -42,10 +42,20 @@ def lin():
             if any(w_ in l for w_ in('BILD','Karte','KEINE','Error','rror:')) or l.startswith('  File'):print(z,'lin',l.rstrip(),flush=True)
         r=p.wait();da=sum(os.path.exists(na(f)) for f in F);print(f'## {z} lin: {da}/{len(F)} Bilder in {(time.time()-t)/60:.1f} Minuten, {(time.time()-t)/max(1,da):.1f} s je Bild, Ende {r}',flush=True);fehl+=len(F)-da
     sys.exit(1 if fehl else 0)
-NA,NM=120,32      # Bilder Flug ins Objektiv (makro.py), Bilder aus dem Monitor heraus (tisch.py MON), bei 24 Bildern/s
+NA,NM=138,32      # Bilder Flug ins Objektiv (makro.py), Bilder aus dem Monitor heraus (tisch.py MON), bei 24 Bildern/s
 def makro():
     "Neuer Linsenflug: je Szene NA Bilder makro.py und NM Bilder tisch.py MON. Rundumbilder muessen da sein (pano)"
-    ti,tn=(int(E['CLOUD_RUN_TASK_INDEX']),int(E['CLOUD_RUN_TASK_COUNT'])) if 'CLOUD_RUN_TASK_INDEX' in E else map(int,E.get('TEIL','0/1').split('/'));MO=E.get('MAKO','mak10');L=[(z,a,f,1. if a=='mon' else 1.2 if f<62 else 2.2) for z in SZ for a,n in(('mon',NM),('mak',NA)) for f in range(n)];s=sum(x[3] for x in L);c=0;M=[];fehl=0
+    ti,tn=(int(E['CLOUD_RUN_TASK_INDEX']),int(E['CLOUD_RUN_TASK_COUNT'])) if 'CLOUD_RUN_TASK_INDEX' in E else map(int,E.get('TEIL','0/1').split('/'));MO=E.get('MAKO','mak14');L=[(z,a,f,1. if a=='mon' else 1.2 if f<80 else 2.2) for z in SZ for a,n in(('mon',NM),('mak',NA)) for f in range(n)];s=sum(x[3] for x in L);c=0;M=[];fehl=0
+    for x in L:
+        if ti<=(c+x[3]/2)/s*tn<ti+1:M.append(x)
+        c+=x[3]
+    alt=f'{ZIEL}/zuerich/mak10_mak'      # Flug im Objektiv der Probe passt unveraendert, nur 18 Bilder spaeter
+    if 'zuerich' in SZ and ti==0 and os.path.isdir(alt):
+        os.makedirs(f'{ZIEL}/zuerich/{MO}_mak',exist_ok=True)
+        for f in range(68,120):
+            q=f'{ZIEL}/zuerich/{MO}_mak/{f+18:04d}.png'
+            if not os.path.exists(q) and os.path.exists(f'{alt}/{f:04d}.png'):shutil.copyfile(f'{alt}/{f:04d}.png',q+'.t');os.replace(q+'.t',q)
+    L=[x for x in L if not(x[0]=='zuerich' and x[1]=='mak' and 86<=x[2]<138 and os.path.exists(f'{alt}/{x[2]-18:04d}.png'))];s=sum(x[3] for x in L);c=0;M=[]
     for x in L:
         if ti<=(c+x[3]/2)/s*tn<ti+1:M.append(x)
         c+=x[3]
@@ -67,7 +77,7 @@ def pano():
         if os.path.exists(f'{O}/klein.hdr'):continue
         r=subprocess.run([PY,'flughafen.py',LAND[z],'1920',SP,O],cwd=HIER,env=dict(E,SZ=z,PANO=E.get('PANO','10240'),SZ1='0',FPS='24',**LICHT[z]),capture_output=True,text=True);print(z,(r.stdout+r.stderr)[-600:],os.listdir(O),flush=True)
 def schnitt():
-    MO=E.get('MAKO','mak10');fl=[f'{z}/{a}/{f}' for z in SZ[:1 if 'BIS' in E else 9] for a,n in(('mon',NM),('mak',NA)) for f in range(n) if not os.path.exists(f'{ZIEL}/{z}/'+('mon11' if a=='mon' else f'{MO}_mak')+f'/{f:04d}.png')]
+    MO=E.get('MAKO','mak14');fl=[f'{z}/{a}/{f}' for z in SZ[:1 if 'BIS' in E else 9] for a,n in(('mon',NM),('mak',NA)) for f in range(n) if not os.path.exists(f'{ZIEL}/{z}/'+('mon11' if a=='mon' else f'{MO}_mak')+f'/{f:04d}.png')]
     f=[x for x in liste() if not os.path.exists(f'{ZIEL}/{x[0]}/{TI if x[1]=="tisch" else WE}/{x[2]:04d}.png')];print('fehlende Bilder',len(f),f[:10],'Linsenflug',len(fl),fl[:10],flush=True)
     if f or fl:sys.exit(1)
     subprocess.run([PY,'schnitt.py','/tmp/film.mp4','/home/claude/geo/musik.mp3'],cwd=HIER,env=dict(E,BILDER=ZIEL),check=True);import shutil;shutil.copyfile('/tmp/film.mp4',f'{ZIEL}/'+E.get('FILM','teaser.mp4'));print('FERTIG',E.get('FILM','teaser.mp4'),os.path.getsize('/tmp/film.mp4')//1000000,'MB',flush=True)

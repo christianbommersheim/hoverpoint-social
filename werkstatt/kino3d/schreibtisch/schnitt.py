@@ -10,7 +10,7 @@ S=W['see'].ss
 TX=dict(zuerich=[(.5,2.6,'Du willst fliegen.'),(6.4,11.6,'Darf ich hier fliegen?'),(14.9,17.1,'Stopp.'),(19.2,21.7,'Hoverpoint zeigt es dir.'),(24.2,26.8,'Im Web und auf dem Handy.')],
     wind=[(6.2,11.2,'Und der Wind da oben?'),(13.8,17.2,'Zu stark.'),(19.2,21.7,'Du weißt es vorher.'),(24.2,26.8,'Für jede Höhe.')],
     see=[(6.6,12.6,'Und im Urlaub?'),(19.2,21.7,'Regeln für rund 140 Länder.'),(24.2,26.8,'Alles für deinen Flug.')])
-SQ=os.environ.get('BILDER','/home/claude/film');FE=FPS/24;NA,NM=120*FPS//24,32*FPS//24;FS=24//FPS;L0,L1,L3=round(408*FE),round(408*FE)+NA,round(451*FE);L2=L1+NM;LX=L2-L3;LD=LX/FPS;MS=27*FPS+LX      # Linsenflug: L0 bis L1 um die Drohne und ins Objektiv (makro.py), bis L2 aus dem Monitor heraus, dann Tischbild L3
+SQ=os.environ.get('BILDER','/home/claude/film');FE=FPS/24;NA,NM=138*FPS//24,32*FPS//24;FS=24//FPS;L0,L1,L3=round(408*FE),round(408*FE)+NA,round(451*FE);L2=L1+NM;LX=L2-L3;LD=LX/FPS;MS=27*FPS+LX      # Linsenflug: L0 bis L1 um die Drohne und ins Objektiv (makro.py), bis L2 aus dem Monitor heraus, dann Tischbild L3
 SZ=[(z,f'{SQ}/{z}',MS) for z in('zuerich','wind','see')];EN=5*FPS;N=sum(x[2] for x in SZ)+EN;END=cv2.imread('/home/claude/geo/web/endbild.jpg')
 def lade(p):
     i=cv2.imread(p);return None if i is None else cv2.resize(i,(BB,HB),interpolation=cv2.INTER_LANCZOS4).astype('f4')/255
@@ -28,7 +28,7 @@ def szene(z,O,q):
     "Filmbild q der Szene: alte Bilder, Flug ins Objektiv, aus dem Monitor heraus, alte Bilder"
     if q<L0:return roh(z,O,q),q/FPS
     if q>=L2:return roh(z,O,q-LX),(q-LX)/FPS
-    M=os.environ.get('MAKO','mak10');mk=lambda j:ton_(z,lade(f'{O}/{M}_mak/{j*FS:04d}.png'))
+    M=os.environ.get('MAKO','mak14');mk=lambda j:ton_(z,lade(f'{O}/{M}_mak/{j*FS:04d}.png'))
     if q<L1:return mk(q-L0),min(18.9,q/FPS)
     j=q-L1;v=lade(f'{O}/mon11/{j*FS:04d}.png');k=S(-1/24,3.2/24,j/FPS)
     return (v if k>=1 else v*k+mk(NA-1)*(1-k)),18.9
@@ -59,7 +59,7 @@ an=lambda a,b,f=.2:ss(a-f,a+f,T)*(1-ss(b-f,b+f,T));v=np.zeros_like(fx);OS=27+LD
 for i,g in enumerate((186,193,201,208)):ph=2*np.pi*np.cumsum(g*(1.03+.03*np.sin(T*1.1+i)+.05*np.sin(T*3.7+i)*an(33.5+LD,44+LD)))/SR;x=sum(np.sin(ph*m)/m**.85 for m in range(1,9));v[i%2]+=x;v[1-i%2]+=x*.45
 fx+=flt(flt(v,2800),150,'high')*.010*sum(an(o+4.2,o+17.4) for o in(0,OS,2*OS))
 for o in(0,OS,2*OS):
-    put(klack(140,.35,14),o+2.8,.9,0,.5);put(boom(44,2.2),o+2.84,.8,0,.4);put(whoosh(1.25,160,4200),o+2.85,.75);put(boom(38,2.),o+4.15,.6,0,.5);put(boom(62,1.6),o+17.02,.55,0,.5);put(whoosh(1.5,90,900)[::-1].copy(),o+17.05,.55);put(whoosh(1.9,220,3000),o+17.3,.42,-.25,.2);put(boom(38,1.6),o+19.25,.40,0,.6);put(whoosh(1.1,160,5200),o+19.45,.70);put(boom(44,1.6),o+20.32,.6,0,.5);[put(klack(1300+170*i,.05,60),o+20.56+.045*i,.30,.1*(-1)**i) for i in range(8)];put(whoosh(1.1,400,7000),o+20.95,.6);put(boom(54,1.9),o+22.03,.8,0,.5);put(whoosh(1.2,140,4200)[::-1].copy(),o+22.02,.45)
+    put(klack(140,.35,14),o+2.8,.9,0,.5);put(boom(44,2.2),o+2.84,.8,0,.4);put(whoosh(1.25,160,4200),o+2.85,.75);put(boom(38,2.),o+4.15,.6,0,.5);put(boom(62,1.8),o+17.02,.6,0,.5);put(whoosh(1.5,90,1100)[::-1].copy(),o+17.02,.6);put(whoosh(1.3,220,3000),o+17.1,.40,-.25,.2);[put(whoosh(.42,70,420),o+17.55+x,.34,p,.25) for x,p in((0,-.5),(.16,.5),(.40,-.4),(.75,.5),(1.25,-.5),(1.85,.5),(2.45,-.3))];put(boom(34,2.4),o+18.0,.34,0,.6);put(boom(38,1.6),o+20.0,.40,0,.6);put(whoosh(1.1,160,5200),o+20.2,.70);put(boom(44,1.6),o+21.07,.6,0,.5);[put(klack(1300+170*i,.05,60),o+21.31+.045*i,.30,.1*(-1)**i) for i in range(8)];put(whoosh(1.1,400,7000),o+21.7,.6);put(boom(54,1.9),o+22.78,.8,0,.5);put(whoosh(1.2,140,4200)[::-1].copy(),o+22.77,.45)
     for t,g in((19.45,784),(24.35,988)):put(klack(520,.1,50),o+t+LD,.25);put(glocke(g,1.),o+t+LD+.02,.09,.1,.5)
     if o:put(whoosh(.7,300,3000),o+.55,.3);put(glocke(587,1.6),o+1.0,.09,.2,.6)
 for t in(14.95,14.95+1/.85):put(glocke(392,1.2),t,.20,0,.4);put(boom(60,.8),t,.35)

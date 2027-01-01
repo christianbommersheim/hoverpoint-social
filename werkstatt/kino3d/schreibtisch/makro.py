@@ -6,7 +6,7 @@ from mathutils import Vector,Matrix,Euler
 from mathutils.noise import noise
 D=bpy.data;K=10.;FPS=float(os.environ.get('FPS','24'));ss=W1.ss
 # Zeiten in Sekunden ab T_RAUS
-T_VORN,T_RUHE,T_GLAS,T_SENS=2.10,2.70,3.30,5.00
+T_VORN,T_RUHE,T_GLAS,T_SENS=2.85,3.45,4.05,5.75
 RL=.0152*K;LC=Vector((0,.2442*K,-.0400*K))      # Radius des Frontglases, Mitte der Frontebene (Drohnenmodell x K)
 SEN=5.6                                         # Tiefe des Sensors in Linsenradien
 def zahl():return round(T_SENS*FPS)
@@ -130,12 +130,18 @@ if __name__=='__main__':
     # schwaches Licht hinter der Blende (Streulicht vom Sensor) und im Tubus
     def li(z,e,c,x=0,y=0,s=.25):l=D.lights.new('l','POINT');l.energy=e;l.color=c;l.shadow_soft_size=s*RL;o=link(D.objects.new('l',l),AX);o.location=(x,y,z);o.visible_transmission=False;o.visible_camera=False;return l
     L1=li(.62,2.2,(.80,.90,1.),.55,.5,.10);L2=li(2.25,1.1,(1.,.86,.70),-.35,.35,.08);L3=li(3.5,1.0,(.75,.88,1.),.3,-.35,.08);L4=li(4.9,1.0,(1.,.93,.84),-.5,.7,.2)
+    # schwebende Pollen im Sonnenlicht, geben der Zeitlupe Tiefe
+    WU=link(D.objects.new('wu',None));ST=link(D.objects.new('st',None));rg=np.random.default_rng(5);PO=mat('pollen',(.95,.93,.86),.8);PO.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.95,.85,1);PO.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.35;me=None
+    for i in range(int(os.environ.get('POLLEN','130'))):
+        if me is None:bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1);o=bpy.context.object;me=o.data;me.materials.append(PO)
+        else:o=link(D.objects.new('po',me))
+        a=rg.uniform(-math.pi,math.pi);q=rg.uniform(2.2,9.5);o.parent=ST;o.location=LC+Vector((q*math.sin(a),q*math.cos(a),rg.uniform(-2.5,3.2)));o.scale=(rg.uniform(.006,.017),)*3
     # ---- Kamera
     cam=D.cameras.new('c');CO=link(D.objects.new('c',cam));sc.camera=CO;cam.clip_start=.0004;cam.clip_end=5000;CO.rotation_mode='QUATERNION';cam.dof.use_dof=True;cam.dof.aperture_blades=9
     C0,Z0=W1.nah(W1.T_RAUS);rel=(DREH@(C0-P0))*(K/MASS);bl0=(DREH@(Z0-C0)).normalized();ro0=math.atan2(-rel.x,rel.y);rad0=math.hypot(rel.x,rel.y);SEI=1. if ro0>0 else -1.
     # Stuetzpunkte zylindrisch um die Linse: Zeit, Winkel (0 = vor der Nase), Abstand, Hoehe
     r0=rel-LC;ro0=math.atan2(-r0.x,r0.y);ro0=ro0 if SEI>0 else ro0;rad0=math.hypot(r0.x,r0.y)
-    STZ=[(0.,ro0,rad0,r0.z),(.85,SEI*1.95,7.2,1.9),(1.48,SEI*1.05,5.4,.55),(T_VORN,SEI*.22,2.6,-.12),(T_RUHE,0.,.62,0.)]
+    STZ=[(0.,ro0,rad0,r0.z),(.80,SEI*1.95,7.2,1.9),(2.15,SEI*1.02,5.5,.58),(T_VORN,SEI*.22,2.6,-.12),(T_RUHE,0.,.62,0.)]
     def hermite(t):
         i=max(j for j in range(len(STZ)) if STZ[j][0]<=t or j==0);i=min(i,len(STZ)-2);g=lambda j,k:0. if j in(0,len(STZ)-1) and k!=2 else (STZ[min(j+1,len(STZ)-1)][k]-STZ[max(j-1,0)][k])/(STZ[min(j+1,len(STZ)-1)][0]-STZ[max(j-1,0)][0]);a,b=STZ[i],STZ[i+1];h=b[0]-a[0];u=(t-a[0])/h;return [(2*u**3-3*u*u+1)*a[k]+(u**3-2*u*u+u)*h*g(i,k)+(-2*u**3+3*u*u)*b[k]+(u**3-u*u)*h*g(i+1,k) for k in(1,2,3)]
     def tiefe(t):      # Ort auf der Linsenachse in Linsenradien, negativ = vor dem Glas
@@ -147,21 +153,28 @@ if __name__=='__main__':
         w=(u-.62)/.38;return SEN-math.exp(math.log(.75)*(1-w)+math.log(.021)*w)
     def pose(t):
         if t<T_RUHE:
-            a,rr,h=hermite(t);p=LC+Vector((-math.sin(a)*rr,math.cos(a)*rr,h));zi=Vector((0,.05*K,0)).lerp(LC,ss(1.1,2.05,t));f=bl0.lerp((zi-p).normalized(),ss(0,.75,t)).normalized();roll=.10*SEI*math.sin(math.pi*ss(.2,2.3,t));fo=(zi-p).length if t>.3 else 4.5;br=25+ (40-25)*ss(1.35,T_RUHE,t);ap=11.
+            a,rr,h=hermite(t);p=LC+Vector((-math.sin(a)*rr,math.cos(a)*rr,h));zi=Vector((0,.05*K,0)).lerp(LC,ss(1.6,2.8,t));f=bl0.lerp((zi-p).normalized(),ss(0,.75,t)).normalized();roll=.10*SEI*math.sin(math.pi*ss(.2,3.05,t));fo=(zi-p).length if t>.3 else 4.5;br=25+ (40-25)*ss(2.1,T_RUHE,t);ap=11.
         else:
-            z=tiefe(t);wk=(ss(T_RUHE,T_GLAS,t))*(1-ss(T_GLAS+.55,T_SENS-.5,t));p=LC+Vector((.10*wk*math.sin(z*.9),0,.08*wk*math.cos(z*.8)))*RL+Vector((0,-z*RL,0));f=Vector((0,-1,0));f=(f+Vector((.03*wk*math.cos(t*2),0,.02*wk))).normalized();roll=math.pi*ss(T_GLAS+.35,T_SENS-.25,t)
+            z=tiefe(t);wk=(ss(T_RUHE,T_GLAS,t))*(1-ss(T_GLAS+.55,T_SENS-.5,t));p=LC+Vector((.10*wk*math.sin(z*.9),0,.08*wk*math.cos(z*.8)))*RL+Vector((0,-z*RL,0));f=Vector((0,-1,0));f=(f+Vector((.03*wk*math.cos((t-.75)*2),0,.02*wk))).normalized();roll=math.pi*ss(T_GLAS+.35,T_SENS-.25,t)
             zf=-.05 if t<T_GLAS-.1 else 2.8 if z<2.2 else SEN;fo=max(.006,(zf-z)*RL);br=40+(24-40)*ss(T_GLAS-.25,T_GLAS+.35,t);ap=11. if t<T_GLAS else 30.
         q=f.to_track_quat('-Z','Y');from mathutils import Quaternion
         CO.location=p;CO.rotation_quaternion=q@Quaternion((0,0,1),roll);cam.lens=br;return p,fo,ap
-    r=sc.render;r.engine='CYCLES';import karte;karte.an(sc);c=sc.cycles;c.samples=SPP;c.use_denoising=True;c.max_bounces=14;c.transmission_bounces=12;c.glossy_bounces=5;c.transparent_max_bounces=16;c.sample_clamp_indirect=4;c.caustics_refractive=True;c.caustics_reflective=False;r.resolution_x=BR;r.resolution_y=round(BR/2.39/2)*2;r.use_persistent_data=True;r.use_motion_blur=True;r.motion_blur_shutter=.5;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=float(os.environ.get('EX','0'));r.image_settings.file_format='PNG';be=[CO]+PRO
+    r=sc.render;r.engine='CYCLES';import karte;karte.an(sc);c=sc.cycles;c.samples=SPP;c.use_denoising=True;c.max_bounces=14;c.transmission_bounces=12;c.glossy_bounces=5;c.transparent_max_bounces=16;c.sample_clamp_indirect=4;c.caustics_refractive=True;c.caustics_reflective=False;r.resolution_x=BR;r.resolution_y=round(BR/2.39/2)*2;r.use_persistent_data=True;r.use_motion_blur=True;r.motion_blur_shutter=.5;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=float(os.environ.get('EX','0'));r.image_settings.file_format='PNG';be=[CO,ST,WU]+PRO
+    # Rumpf an einem eigenen Gelenk, Gimbal und Objektiv stehen still
+    PIV=Vector((0,.14*K,.01*K));WU=be[2]
+    WU.location=PIV;bpy.context.view_layer.update()
+    for o in neu:
+        if o.parent is DR or o.parent==DR:
+            if 'gimbal' in o.name:continue
+            o.parent=WU;o.matrix_parent_inverse=WU.matrix_world.inverted()@DR.matrix_world
     nk=nk0
     for f in bl:
         t=f/FPS;c.seed=f
         for o in be:o.animation_data_clear()
         for k in(-1,1,0):
             p,fo,ap=pose(max(0,t+k/FPS));CO.keyframe_insert('location',frame=10+k);CO.keyframe_insert('rotation_quaternion',frame=10+k)
-            # Zeit friert ein: Rotoren laufen in 0,5 s fast aus
-            tt=max(0,t+k/FPS);ph=37*(min(tt,.5)-min(tt,.5)**2)+.55*tt
+            # Bullet-Time: in 0,55 s von Echtzeit in extreme Zeitlupe, Rotoren drehen sichtbar langsam weiter, der Rumpf pendelt nach, die Kamera am Gimbal bleibt ruhig
+            tt=max(0,t+k/FPS);u_=min(1,tt/.55);ph=2.6*tt+(37-2.6)*.55/3*(1-(1-u_)**3);w_=math.sin(math.pi*ss(0,T_RUHE,tt));WU.rotation_euler=(-.075*w_,SEI*.085*math.sin(2*math.pi*ss(0,T_RUHE,tt))*.8,0);WU.location=PIV+Vector((0,0,.10*w_));WU.keyframe_insert('rotation_euler',frame=10+k);WU.keyframe_insert('location',frame=10+k);ST.location=Vector((SEI*.5,-.9,.28))*(tt-T_GLAS/2);ST.keyframe_insert('location',frame=10+k)
             for i,o in enumerate(PRO):o.rotation_euler=(PB[o.name].x,PB[o.name].y,PB[o.name].z+(1 if i%2 else -1)*((W1.T_RAUS)*37+ph));o.keyframe_insert('rotation_euler',frame=10+k)
         z=tiefe(t) if t>=T_RUHE else -9;oe=.10+.56*ss(.6,2.3,z)
         for o in BL_:o.location=(0,oe+0.,0);o.rotation_euler[2]=.35-.30*ss(.6,2.3,z)
