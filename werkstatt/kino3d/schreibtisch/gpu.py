@@ -51,10 +51,10 @@ def makro():
         c+=x[3]
     for z in SZ:
         for a in('mon','mak'):
-            O=f'{ZIEL}/{z}/{MO}_{a}';os.makedirs(O,exist_ok=True);F=[f for q,b,f,_ in M if q==z and b==a and not os.path.exists(f'{O}/{f:04d}.png')]
+            O=f'{ZIEL}/{z}/'+('mon11' if a=='mon' else f'{MO}_mak');os.makedirs(O,exist_ok=True);F=[f for q,b,f,_ in M if q==z and b==a and not os.path.exists(f'{O}/{f:04d}.png')]
             if not F:continue
             t=time.time();w=','.join(map(str,F));e=dict(E,SZ=z,SZ1=w,FPS='24',PANOF=f'{ZIEL}/{z}/{E.get("PANOO","pano9")}/pano.exr',**LICHT[z])
-            if a=='mon':e['MON']=str(NM);e.pop('EX',None)
+            if a=='mon':e['MON']=str(NM)
             k=[PY,'tisch.py',B,SP,O,'(0,0,1)','(0,1,0)','25','(0,1,0)'] if a=='mon' else [PY,'makro.py',B,str(int(int(SP)*1.6)),O,w];p=subprocess.Popen(k,cwd=HIER,env=e,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
             for l in p.stdout:
                 if any(w_ in l for w_ in('BILD','Karte','KEINE','Error','rror:')) or l.startswith('  File'):print(z,a,l.rstrip(),flush=True)
@@ -67,7 +67,7 @@ def pano():
         if os.path.exists(f'{O}/klein.hdr'):continue
         r=subprocess.run([PY,'flughafen.py',LAND[z],'1920',SP,O],cwd=HIER,env=dict(E,SZ=z,PANO=E.get('PANO','10240'),SZ1='0',FPS='24',**LICHT[z]),capture_output=True,text=True);print(z,(r.stdout+r.stderr)[-600:],os.listdir(O),flush=True)
 def schnitt():
-    MO=E.get('MAKO','mak10');fl=[f'{z}/{a}/{f}' for z in SZ[:1 if 'BIS' in E else 9] for a,n in(('mon',NM),('mak',NA)) for f in range(n) if not os.path.exists(f'{ZIEL}/{z}/{MO}_{a}/{f:04d}.png')]
+    MO=E.get('MAKO','mak10');fl=[f'{z}/{a}/{f}' for z in SZ[:1 if 'BIS' in E else 9] for a,n in(('mon',NM),('mak',NA)) for f in range(n) if not os.path.exists(f'{ZIEL}/{z}/'+('mon11' if a=='mon' else f'{MO}_mak')+f'/{f:04d}.png')]
     f=[x for x in liste() if not os.path.exists(f'{ZIEL}/{x[0]}/{TI if x[1]=="tisch" else WE}/{x[2]:04d}.png')];print('fehlende Bilder',len(f),f[:10],'Linsenflug',len(fl),fl[:10],flush=True)
     if f or fl:sys.exit(1)
     subprocess.run([PY,'schnitt.py','/tmp/film.mp4','/home/claude/geo/musik.mp3'],cwd=HIER,env=dict(E,BILDER=ZIEL),check=True);import shutil;shutil.copyfile('/tmp/film.mp4',f'{ZIEL}/'+E.get('FILM','teaser.mp4'));print('FERTIG',E.get('FILM','teaser.mp4'),os.path.getsize('/tmp/film.mp4')//1000000,'MB',flush=True)

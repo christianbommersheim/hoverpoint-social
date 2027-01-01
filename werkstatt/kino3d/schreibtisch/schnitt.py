@@ -30,7 +30,7 @@ def szene(z,O,q):
     if q>=L2:return roh(z,O,q-LX),(q-LX)/FPS
     M=os.environ.get('MAKO','mak10');mk=lambda j:ton_(z,lade(f'{O}/{M}_mak/{j*FS:04d}.png'))
     if q<L1:return mk(q-L0),min(18.9,q/FPS)
-    j=q-L1;v=lade(f'{O}/{M}_mon/{j*FS:04d}.png');k=S(-1/24,3.2/24,j/FPS)
+    j=q-L1;v=lade(f'{O}/mon11/{j*FS:04d}.png');k=S(-1/24,3.2/24,j/FPS)
     return (v if k>=1 else v*k+mk(NA-1)*(1-k)),18.9
 def bild(n):
     q=n
