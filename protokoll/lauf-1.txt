@@ -1,0 +1,51 @@
+Paket /daten/pakete/sieben-tueren.zip 0.7 s
+grass_medium_02 5 MB
+dandelion_01 8 MB
+grass_medium_01 21 MB
+oak_veneer_01 43 MB
+rough_concrete 48 MB
+grasslands_sunset 100 MB
+wooden_stool_01 40 MB
+[ WARN:0@19.307] global loadsave.cpp:1108 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+00:00.842  system.path      | WARNING Could not get a list of mounted file-systems
+00:02.613  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+KARTE OPTIX ['NVIDIA L4']
+09:34:04 | INFO: Data are loaded, start creating Blender stuff
+09:34:04 | INFO: Blender create Mesh node buegel.002
+09:34:04 | INFO: Blender create Mesh node blatt.008
+09:34:04 | INFO: Blender create Mesh node blatt.010
+09:34:04 | INFO: Blender create Mesh node blatt.012
+09:34:04 | INFO: Blender create Mesh node blatt.014
+09:34:04 | INFO: Blender create Mesh node arm.004
+09:34:05 | INFO: glTF import finished in 0.34s
+A Aufbau 10.4 s
+BILD A 11 246.3 s
+KARTE OPTIX ['NVIDIA L4']
+B Aufbau 9.6 s
+BILD B 115 16.3 s
+BILD B 127 13.9 s
+KARTE OPTIX ['NVIDIA L4']
+Hocker 0.422
+C Aufbau 9.8 s
+BILD C 261 17.5 s
+BILD C 273 14.4 s
+KARTE OPTIX ['NVIDIA L4']
+D Aufbau 9.8 s
+BILD D 385 16.4 s
+BILD D 397 13.4 s
+KARTE OPTIX ['NVIDIA L4']
+E Aufbau 3.1 s
+BILD E 509 18.8 s
+BILD E 521 16.6 s
+KARTE OPTIX ['NVIDIA L4']
+09:55:57 | INFO: Data are loaded, start creating Blender stuff
+09:55:57 | INFO: Blender create Mesh node buegel.002
+09:55:57 | INFO: Blender create Mesh node blatt.008
+09:55:57 | INFO: Blender create Mesh node blatt.010
+09:55:57 | INFO: Blender create Mesh node blatt.012
+09:55:57 | INFO: Blender create Mesh node blatt.014
+09:55:57 | INFO: Blender create Mesh node arm.004
+09:55:58 | INFO: glTF import finished in 0.33s
+F Aufbau 9.9 s
+BILD F 631 25.4 s
+ENDE 0 nach 26.7 Minuten
