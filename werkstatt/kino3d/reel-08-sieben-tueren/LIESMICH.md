@@ -7,4 +7,6 @@ Schnitte auf 116,2 BPM wie Reel 03 bis 07: 0 / 4,13 / 10,33 / 15,49 / 20,65 / 25
 - Wiederverwendbar: `Tuer` (Kassettentür mit Relief, Klopfer, Licht im Spalt), `relief.py` (sieben eigene Reliefs als Höhenkarten: turm, gleis, fluss, klinik, natur, strom, haus), `portal` (Blick durch die Tür auf ein Bild mit richtiger Verschiebung), `brief`, `matte` (Landeplatz), `stadt.py` (eigene Kleinstadt am Abend, Beispielort, Ergebnis `stadt.jpg`).
 - Handybild `schirm08.html` nach der Web-App (`ApplicationDetail.tsx`, `Applications` und `Workflow` in `de.json`, 31.12.2026), Beispieldaten. Dass die Zeilen nacheinander erscheinen, ist nur im Film so.
 - Gemessen bei 1080x1920, 128 Strahlen, Rauschgrenze 0,02: A rund 17 (bei 192 Strahlen), B 14, C 15, D 14, E 16, F 25 s je Bild, dazu rund 5 Minuten Anlauf je Aufgabe. Zusammen rund 4 Kartenstunden.
-- Ton fehlt noch. Der ganze Film ist noch nicht gerechnet (wartet auf Christians OK).
+- Film gerechnet am 01.01.2027: 719 Bilder, 9 Aufgaben zu je rund 26 Minuten, zusammen 3,9 Kartenstunden. Schnitt über `python3 t8.py schnitt`, Titel `titel.py ORDNER full`, Ton `ton.py Weitblick.mp3`, Zusammenbau mit `../reel-06-zehntausend-runden/film.sh`.
+- Achtung bei bewegten Teilen: Wechselt ein Objekt von bewegt zu still, rechnet Cycles (`use_persistent_data`) genau ein Bild mit falschem Licht. Deshalb bewegt sich das Türblatt minimal weiter.
+- Ton: ruhiger Teil von Weitblick bis Schlag 42, Einsatz bei der offenen Tür, dreimal Klopfen am Anfang und bei der Botschaft. Nur gemessen, nicht gehört.
