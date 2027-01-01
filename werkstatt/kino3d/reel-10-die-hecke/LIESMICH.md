@@ -6,3 +6,5 @@ Schnitte auf 116,2 BPM wie Reel 03 bis 09 (719 Bilder). Name in der Automatik: `
 - Wiederverwendbar (`garten.py`): `hecke` (Hainbuche, einzelne Blätter), `pool`, `liege`, `schirm`, `haus` (Gartenseite), `zaun`, `haustuer` (Milchglas, Flur, Klingel), `grenze` (Licht über der Hecke), `tex` (Poly-Haven-Oberfläche). In `h10.py`: `nachbar` (zweite Person), `klemmbrett`.
 - Handybild `schirm10.html` und Papier `blatt.html` nach der Web-App (`OwnerConsentSheet.tsx`, `Permits.ownerConsent` in `de.json`, 01.01.2027), Beispieldaten, auf dem Handy gekürzt. Die Vorlage ist in App und Web-App Pro.
 - Regel geprüft am 01.01.2027: § 21h Abs. 3 Nr. 7 LuftVO (gesetze-im-internet.de).
+- Gemessen bei 1080x1920, 128 Strahlen: B 24 bis 28, C 29, D 25, E 12 bis 17, F 24 bis 32 s je Bild, das erste Bild je Aufgabe rund 4 Minuten (Anlauf). Hochgerechnet für den ganzen Film rund 6 Kartenstunden, gut 2 Stunden Wartezeit mit 3 Karten.
+- Offen vor dem Film: Christians OK, Schnittstellen und Bewegung prüfen (Anfang und Ende jeder Szene), danach Ton.
