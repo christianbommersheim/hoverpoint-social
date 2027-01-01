@@ -12,7 +12,7 @@ vogel(.1,C[3],16,.010);vogel(C[5],V,8,.013)
 platsch(1.0,.05,.3,150,900);platsch(2.6,.04,-.2,150,900);tropfen(.5,C[1],14,.010,.2)
 auf=ss(C[1]+1.,C[1]+3.,T)*(1-ss(C[2]-.1,C[2]+.3,T));fx+=bett(350,1900,auf*(.45+.55*np.sin(T*3.7)**2)*(.7+.3*np.sin(T*1.3)))*.020;tropfen(C[1]+1.6,C[2],26,.022);platsch(C[1]+2.0,.07,.3)
 # Drohne: schwebt vor der Hecke, bleibt zurueck, dreht ab und landet (Aufsetzen 4,3 s nach dem Schnitt)
-fx+=rotor(.75*an(-1,C[1],.1)+.16*an(C[1],C[2],.15)+.9*ss(C[2]-.1,C[2]+.1,T)*(1-ss(C[2]+4.25,C[2]+4.95,T)))*.040;put(klack(240,.16,34),C[2]+4.28,.13,-.1,.1)
+fx+=rotor(2.6*an(-1,C[1],.1)+.16*an(C[1],C[2],.15)+.9*ss(C[2]-.1,C[2]+.1,T)*(1-ss(C[2]+4.25,C[2]+4.95,T)))*.040;put(klack(240,.16,34),C[2]+4.28,.13,-.1,.1)
 # Kamera steigt, Grenze leuchtet auf
 put(whoosh(1.6,250,2600),C[1]+.9,.09,0,.3);put(boom(40,2.6),C[1]+2.75,.26,0,.6);[put(glocke(g_,2.6),C[1]+2.75+.05*i,.022,(-.4,.4,0)[i],1.) for i,g_ in enumerate((293.66,349.23,440))]
 fx+=np.array([np.sin(2*np.pi*(73.4+d)*T)+.5*np.sin(2*np.pi*(146.8+d)*T) for d in(0,.3)])*ss(C[1]+2.1,C[1]+3.,T)*(1-ss(C[2]-.1,C[2]+.25,T))*.014
