@@ -82,11 +82,12 @@ def bild(n):
     i,t=szene(z,O,q);h=np.clip(i-.72,0,1);i=i+cv2.GaussianBlur(h,(0,0),16*Q)*.5;y,x=np.ogrid[-1:1:HB*1j,-1:1:BB*1j];i=i*(1-.22*np.clip(x**2*.7+y**2*.4,0,1.2))[...,None];bl=np.exp(-max(0,t-2.8)*9)*.35*(t>2.8);i=np.clip(i+bl*np.array([1.,.95,.6]),0,1)
     im=Image.new('RGB',(BB,HH_));im.paste(Image.fromarray((i[...,::-1]*255).astype('u1')),(0,OB));d=ImageDraw.Draw(im,'RGBA')
     for u,v,s in TX[z]:
+        y_=238 if s=='Und im Urlaub?' else 520      # am See oben auf den Bergen, sonst verdeckt die Schrift die Drohne
         p=S(u,u+.3,t)*(1-S(v-.25,v,t))
         if p>0 and u>18:d.text((w_(60),w_(641+8*(1-p))),s,font=FB,fill=(247,250,251,int(255*p)))      # Schreibtisch: Schrift im Balken, nicht auf hellen Bildschirmen
         elif p>0:
-            for dx in(-w_(2),0,w_(2)):d.text((w_(60)+dx,w_(522+14*(1-p))),s,font=F,fill=(0,8,12,int(110*p)))
-            d.text((w_(60),w_(520+14*(1-p))),s,font=F,fill=(247,250,251,int(255*p)))
+            for dx in(-w_(2),0,w_(2)):d.text((w_(60)+dx,w_(y_+2+14*(1-p))),s,font=F,fill=(0,8,12,int(110*p)))
+            d.text((w_(60),w_(y_+14*(1-p))),s,font=F,fill=(247,250,251,int(255*p)))
     q_=('Vorschau · ' if os.environ.get('VORSCHAU') else '')+'© swisstopo · © OpenStreetMap · BAZL · BFE';d.text((w_(1220)-d.textlength(q_,font=K),w_(660)),q_,font=K,fill=(130,146,152,255));return cv2.cvtColor(np.asarray(im),cv2.COLOR_RGB2BGR)
 if len(sys.argv)>3:
     for n in map(int,sys.argv[3].split(',')):cv2.imwrite(f'{ZI}/{n:04d}.jpg',bild(n))
