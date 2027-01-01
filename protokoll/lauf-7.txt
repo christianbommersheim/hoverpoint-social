@@ -1,0 +1,90 @@
+Paket /daten/pakete/die-hecke.zip 0.8 s
+dandelion_01 8 MB
+grass_medium_02 5 MB
+planter_box_01 3 MB
+grass_medium_01 21 MB
+white_stucco_02 10 MB
+stationery_supplies 9 MB
+clay_roof_tiles_02 9 MB
+rough_concrete 13 MB
+oak_veneer_01 9 MB
+potted_plant_04 9 MB
+concrete_pavers_03 7 MB
+patio_tiles 7 MB
+rubber_duck_toy 1 MB
+periwinkle_plant 10 MB
+garden_gnome 8 MB
+qwantani_dusk_2_puresky 69 MB
+fishermans_hat 13 MB
+industrial_wall_sconce 9 MB
+watering_can_metal_01 15 MB
+qwantani_morning_puresky 68 MB
+laminate_floor_02 10 MB
+qwantani_sunset_puresky 66 MB
+clipboard 40 MB
+potted_plant_01 76 MB
+potted_plant_02 84 MB
+wooden_lantern_01 70 MB
+tree_small_02 129 MB
+outdoor_table_chair_set_01 172 MB
+fir_tree_01 274 MB
+00:00.197  system.path      | WARNING Could not get a list of mounted file-systems
+00:01.786  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+21:58:44 | INFO: Data are loaded, start creating Blender stuff
+21:58:44 | INFO: Blender create Mesh node buegel.002
+21:58:45 | INFO: Blender create Mesh node blatt.008
+21:58:45 | INFO: Blender create Mesh node blatt.010
+21:58:45 | INFO: Blender create Mesh node blatt.012
+21:58:45 | INFO: Blender create Mesh node blatt.014
+21:58:45 | INFO: Blender create Mesh node arm.004
+21:58:45 | INFO: glTF import finished in 0.42s
+A Aufbau 24.1 s
+BILD A 77 265.2 s
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+B Aufbau 23.5 s
+BILD B 214 30.3 s
+BILD B 226 25.1 s
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+22:14:39 | INFO: Data are loaded, start creating Blender stuff
+22:14:39 | INFO: Blender create Mesh node buegel.002
+22:14:40 | INFO: Blender create Mesh node blatt.008
+22:14:40 | INFO: Blender create Mesh node blatt.010
+22:14:40 | INFO: Blender create Mesh node blatt.012
+22:14:40 | INFO: Blender create Mesh node blatt.014
+22:14:40 | INFO: Blender create Mesh node arm.004
+22:14:40 | INFO: glTF import finished in 0.42s
+C Aufbau 25.7 s
+BILD C 344 29.5 s
+BILD C 356 22.9 s
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+Tisch 0.732
+D Aufbau 23.6 s
+BILD D 468 24.8 s
+BILD D 480 19.5 s
+KARTE OPTIX ['NVIDIA L4']
+E Aufbau 2.6 s
+BILD E 592 17.2 s
+BILD E 604 11.5 s
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+22:28:28 | INFO: Data are loaded, start creating Blender stuff
+22:28:28 | INFO: Blender create Mesh node buegel.002
+22:28:28 | INFO: Blender create Mesh node blatt.008
+22:28:28 | INFO: Blender create Mesh node blatt.010
+22:28:28 | INFO: Blender create Mesh node blatt.012
+22:28:28 | INFO: Blender create Mesh node blatt.014
+22:28:28 | INFO: Blender create Mesh node arm.004
+22:28:28 | INFO: glTF import finished in 0.44s
+F Aufbau 26.1 s
+BILD F 697 31.4 s
+ENDE 0 nach 35.0 Minuten

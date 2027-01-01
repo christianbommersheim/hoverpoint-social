@@ -1,0 +1,168 @@
+Paket /daten/pakete/die-hecke.zip 0.8 s
+grass_medium_02 5 MB
+grass_medium_01 21 MB
+dandelion_01 8 MB
+rubber_duck_toy 1 MB
+laminate_floor_02 10 MB
+potted_plant_04 9 MB
+concrete_pavers_03 7 MB
+white_stucco_02 10 MB
+rough_concrete 13 MB
+planter_box_01 3 MB
+industrial_wall_sconce 9 MB
+fishermans_hat 13 MB
+stationery_supplies 9 MB
+oak_veneer_01 9 MB
+garden_gnome 8 MB
+watering_can_metal_01 15 MB
+patio_tiles 7 MB
+clipboard 40 MB
+clay_roof_tiles_02 9 MB
+qwantani_dusk_2_puresky 69 MB
+qwantani_sunset_puresky 66 MB
+potted_plant_01 76 MB
+qwantani_morning_puresky 68 MB
+potted_plant_02 84 MB
+wooden_lantern_01 70 MB
+tree_small_02 129 MB
+outdoor_table_chair_set_01 172 MB
+fir_tree_01 274 MB
+Traceback (most recent call last):
+  File "/home/claude/ph/hol.py", line 10, in <module>
+    for k,v in f['include'].items():s(v['url'],f'{N}/{k}')
+                                    ~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ph/hol.py", line 6, in s
+    if not os.path.exists(p):os.makedirs(os.path.dirname(p) or '.',exist_ok=True);open(p,'wb').write(g(u))
+                                                                                                     ~^^^
+  File "/home/claude/ph/hol.py", line 3, in <lambda>
+    A,N,R=sys.argv[1:4];g=lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'hoverpoint-teaser'}),timeout=120).read()
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/client.py", line 510, in read
+    s = self._safe_read(self.length)
+  File "/usr/local/lib/python3.13/http/client.py", line 667, in _safe_read
+    data = self.fp.read(cursize)
+  File "/usr/local/lib/python3.13/socket.py", line 723, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/ssl.py", line 1315, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/ssl.py", line 1149, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+00:00.652  system.path      | WARNING Could not get a list of mounted file-systems
+00:03.695  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+22:03:48 | INFO: Data are loaded, start creating Blender stuff
+22:03:48 | INFO: Blender create Mesh node buegel.002
+22:03:48 | INFO: Blender create Mesh node blatt.008
+22:03:48 | INFO: Blender create Mesh node blatt.010
+22:03:48 | INFO: Blender create Mesh node blatt.012
+22:03:48 | INFO: Blender create Mesh node blatt.014
+22:03:48 | INFO: Blender create Mesh node arm.004
+22:03:48 | INFO: glTF import finished in 0.41s
+A Aufbau 25.2 s
+04:28.207  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_disp_1k.png does not exist.
+04:28.207  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_nor_gl_1k.exr does not exist.
+04:28.207  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_opacity_1k.png does not exist.
+04:28.207  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_rough_1k.exr does not exist.
+04:28.209  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg failed to load.
+04:28.209  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg failed to load.
+04:28.209  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_translucency_1k.png does not exist.
+04:28.554  cycles           | ERROR Failed to load 6 image files
+BILD A 88 263.7 s
+OpenImageIO exited with a pending error message that was never
+retrieved via OIIO::geterror(). This was the error message:
+Empty file "/home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg"
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+B Aufbau 24.3 s
+08:47.230  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_disp_1k.png does not exist.
+08:47.230  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_nor_gl_1k.exr does not exist.
+08:47.230  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_opacity_1k.png does not exist.
+08:47.230  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_rough_1k.exr does not exist.
+08:47.230  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg failed to load.
+08:47.231  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg failed to load.
+08:47.231  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_translucency_1k.png does not exist.
+08:47.544  cycles           | ERROR Failed to load 6 image files
+BILD B 231 30.1 s
+BILD B 243 25.3 s
+OpenImageIO exited with a pending error message that was never
+retrieved via OIIO::geterror(). This was the error message:
+Empty file "/home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg"
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+22:19:53 | INFO: Data are loaded, start creating Blender stuff
+22:19:53 | INFO: Blender create Mesh node buegel.002
+22:19:53 | INFO: Blender create Mesh node blatt.008
+22:19:53 | INFO: Blender create Mesh node blatt.010
+22:19:53 | INFO: Blender create Mesh node blatt.012
+22:19:53 | INFO: Blender create Mesh node blatt.014
+22:19:53 | INFO: Blender create Mesh node arm.004
+22:19:54 | INFO: glTF import finished in 0.43s
+C Aufbau 32.0 s
+16:36.955  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_disp_1k.png does not exist.
+16:36.955  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_nor_gl_1k.exr does not exist.
+16:36.955  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_opacity_1k.png does not exist.
+16:36.955  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_rough_1k.exr does not exist.
+16:36.955  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg failed to load.
+16:36.956  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg failed to load.
+16:36.956  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_translucency_1k.png does not exist.
+16:37.203  cycles           | ERROR Failed to load 6 image files
+BILD C 358 29.3 s
+BILD C 370 23.5 s
+OpenImageIO exited with a pending error message that was never
+retrieved via OIIO::geterror(). This was the error message:
+Empty file "/home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg"
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+Tisch 0.732
+D Aufbau 25.3 s
+22:33.101  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_disp_1k.png does not exist.
+22:33.101  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_nor_gl_1k.exr does not exist.
+22:33.101  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_opacity_1k.png does not exist.
+22:33.101  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_rough_1k.exr does not exist.
+22:33.102  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg failed to load.
+22:33.102  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg failed to load.
+22:33.102  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_translucency_1k.png does not exist.
+22:33.377  cycles           | ERROR Failed to load 6 image files
+BILD D 482 25.2 s
+BILD D 494 19.8 s
+KARTE OPTIX ['NVIDIA L4']
+E Aufbau 2.6 s
+BILD E 606 17.3 s
+BILD E 618 11.6 s
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+22:33:53 | INFO: Data are loaded, start creating Blender stuff
+22:33:53 | INFO: Blender create Mesh node buegel.002
+22:33:53 | INFO: Blender create Mesh node blatt.008
+22:33:53 | INFO: Blender create Mesh node blatt.010
+22:33:53 | INFO: Blender create Mesh node blatt.012
+22:33:53 | INFO: Blender create Mesh node blatt.014
+22:33:53 | INFO: Blender create Mesh node arm.004
+22:33:53 | INFO: glTF import finished in 0.43s
+F Aufbau 26.4 s
+30:37.806  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_disp_1k.png does not exist.
+30:37.806  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_nor_gl_1k.exr does not exist.
+30:37.806  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_opacity_1k.png does not exist.
+30:37.806  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_rough_1k.exr does not exist.
+30:37.806  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg failed to load.
+30:37.807  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg failed to load.
+30:37.807  cycles           | WARNING Image file /home/claude/ph/periwinkle_plant/textures/periwinkle_plant_translucency_1k.png does not exist.
+30:38.083  cycles           | ERROR Failed to load 6 image files
+BILD F 708 31.7 s
+OpenImageIO exited with a pending error message that was never
+retrieved via OIIO::geterror(). This was the error message:
+Empty file "/home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg"
+OpenImageIO exited with a pending error message that was never
+retrieved via OIIO::geterror(). This was the error message:
+Empty file "/home/claude/ph/periwinkle_plant/textures/periwinkle_plant_diff_1k.jpg"
+ENDE 0 nach 37.3 Minuten
