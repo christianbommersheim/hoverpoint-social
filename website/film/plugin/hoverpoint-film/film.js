@@ -17,7 +17,9 @@ s.querySelector('.hpfilm-los').addEventListener('click',()=>{
  if(!f.src)f.src=a+(schmal.matches||spar?'hoverpoint-film-720.mp4':'hoverpoint-film-1080.mp4');
  k.showModal();lauf();const p=f.play();if(p)p.catch(()=>{});
 });
-k.querySelector('.hpfilm-zu').addEventListener('click',()=>k.close());
-k.addEventListener('click',e=>{if(e.target===k)k.close()});
+const zu=()=>{f.pause();k.close()}; /* sofort still, nicht erst beim close-Ereignis */
+k.querySelector('.hpfilm-zu').addEventListener('click',zu);
+k.addEventListener('click',e=>{if(e.target===k)zu()});
+k.addEventListener('cancel',()=>f.pause());
 k.addEventListener('close',()=>{f.pause();lauf()});
 })();

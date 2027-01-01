@@ -2,11 +2,11 @@
 /**
  * Plugin Name: Hoverpoint Film
  * Description: Kinoband mit dem Hoverpoint-Film auf der deutschen Startseite, zwischen den Kennzahlen und „Der Unterschied“. Videos liegen auf dem eigenen Server, keine Cookies. Quelle: Repo hoverpoint-social, Ordner website/film.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Hoverpoint
  */
 if (!defined('ABSPATH')) exit;
-const HPFILM_V = '1.0.0';
+const HPFILM_V = '1.0.1';
 const HPFILM_SEITE = 18; /* deutsche Startseite; der Film hat deutsche Schrift */
 add_action('wp_enqueue_scripts', function () {
     if (!is_page(HPFILM_SEITE)) return;
