@@ -1,0 +1,4 @@
+{"art":"start","name":"teaser-voll","lauf":"pano","aufgaben":1,"minuten":50,"ordner":"/home/claude/geo",
+ "befehl":"bash vorbereiten.sh && python3 gpu.py pano",
+ "umgebung":{"STRAHLEN":128,"PANO":10240},
+ "paket_datei":"werkstatt/kino3d/schreibtisch/gpu/teaser-10.zip"}

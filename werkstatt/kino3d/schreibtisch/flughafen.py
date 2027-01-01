@@ -76,7 +76,7 @@ if BW>50:
     blick=(Z-P);blick.z=0;blick.normalize();nb=0;CB=D.collections.new('wald');sc.collection.children.link(CB)
     for x_,y_,z_,k_ in BA:
         d_=Vector((x_-P.x,y_-P.y,0));
-        if d_.length>60 and d_.normalized().dot(blick)<.25:continue
+        if d_.length>60 and d_.normalized().dot(blick)<.25 and 'PANO' not in os.environ:continue
         o,hz=(KL if k_<9 or d_.length>160 else TR)[int(rg.integers(3))];q=D.objects.new('b',o);s_=k_/hz;q.scale=(s_*rg.uniform(.9,1.2),s_*rg.uniform(.9,1.2),s_*rg.uniform(1.,1.12));q.location=(x_+rg.uniform(-.8,.8),y_+rg.uniform(-.8,.8),z_-.3);q.rotation_euler=(rg.normal(0,.02),rg.normal(0,.02),rg.uniform(0,6.28));CB.objects.link(q);nb+=1
     print('Baeume',len(BA),nb)
 # Himmel, Sonne
@@ -136,6 +136,13 @@ def pose(t):
     if LIN:
         c,z,d,p,nk,gz=W1.lin(t,MASS);CO.location=c;CO.rotation_euler=(z-c).to_track_quat('-Z','Y').to_euler();g.location=p;g.rotation_euler=(nk,0,gz);[setattr(o,'rotation_euler',(PB[o.name].x,PB[o.name].y,PB[o.name].z+(1 if i%2 else -1)*t*37)) for i,o in enumerate(PRO)];return d
     c,z,d=W1.lage(t);CO.location=c;CO.rotation_euler=(z-c).to_track_quat('-Z','Y').to_euler();p,nk=W1.drohne(t);g.location=p;g.rotation_euler=(nk,W1.rolle(t),-math.atan2(W1.DIR.x,W1.DIR.y));[setattr(o,'rotation_euler',(PB[o.name].x,PB[o.name].y,PB[o.name].z+(1 if i%2 else -1)*t*37)) for i,o in enumerate(PRO)];return d
+if 'PANO' in os.environ:      # Rundumbild vom Ort der Drohne beim Einfrieren, Umgebung fuer makro.py
+    W=int(os.environ['PANO']);P_=W1.drohne(W1.T_RAUS)[0];g.hide_render=True;[setattr(o,'hide_render',True) for o in g.children_recursive];CO.location=P_;CO.rotation_euler=(math.pi/2,0,0);cam.type='PANO';cam.panorama_type='EQUIRECTANGULAR';cam.dof.use_dof=False;cam.clip_start=1.;r.resolution_x=W;r.resolution_y=W//2;r.use_motion_blur=False
+    for i,cu in enumerate(CU):cu.bevel_depth=.24 if i in(0,3) else .12
+    for o in KU+[ZO]:o.scale.z=.46
+    mx.inputs[0].default_value=.012
+    if WN:wka.drehen(WN,W1.T_RAUS)
+    r.image_settings.file_format='OPEN_EXR';r.image_settings.color_depth='16';r.filepath=f'/tmp/pano_{os.getpid()}.exr';t0=time.time();bpy.ops.render.render(write_still=True);shutil.copyfile(r.filepath,f'{AUS}/pano.t');os.replace(f'{AUS}/pano.t',f'{AUS}/pano.exr');i_=D.images.load(f'{AUS}/pano.exr');i_.scale(3072,1536);sc.render.image_settings.file_format='HDR';sc.render.image_settings.color_mode='RGB';i_.filepath_raw=f'{AUS}/klein.hdr';i_.file_format='HDR';i_.save();print('BILD pano',round(time.time()-t0,1),flush=True);sys.exit()
 Q_=os.environ['SZ1']
 for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(','))):
     t=f/FPS;zi=f'{AUS}/{f:04d}.png';sc.cycles.seed=f
