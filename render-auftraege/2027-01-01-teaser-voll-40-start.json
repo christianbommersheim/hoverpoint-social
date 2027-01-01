@@ -1,0 +1,4 @@
+{"art":"start","name":"teaser-voll","lauf":"schnitt-ueber","aufgaben":1,"minuten":45,"ordner":"/home/claude/geo",
+ "befehl":"bash vorbereiten.sh && VON=45.8 BIS=54.3 FILM=u-wind.mp4 python3 gpu.py schnitt && rm -rf /tmp/schnitt_f && VON=73.3 BIS=80.55 FILM=u-see.mp4 python3 gpu.py schnitt",
+ "umgebung":{"FPS":24,"BREITE":1920,"STRAHLEN":160,"HOEHE":1080,"TISCH":"tisch6","WELT":"welt6"},
+ "paket_datei":"werkstatt/kino3d/schreibtisch/gpu/teaser-17.zip"}
