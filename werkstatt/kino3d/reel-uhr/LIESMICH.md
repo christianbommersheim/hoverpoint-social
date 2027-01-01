@@ -9,10 +9,12 @@ Probebilder: `Uhr-Reel_Probebilder.jpg`. Noch kein Film, Freigabe offen.
 - Zeiten auf 2 Kernen, 720x1280, 80 Strahlen: Uhr 2 bis 3,5 Minuten je Bild, Himmel-Einstellungen unter 1,5 Minuten.
 - `film.py`: ganzer Film in 13 Einstellungen (84 s). Grafikkarte: `../gpu-render/`.
 
-## Fassung 2 (01.01.2027, in Arbeit)
+## Fassung 2 (01.01.2027, fertig, Freigabe offen)
 Christian: Uhr sitzt nicht in einer Linie mit dem Handrücken, Hände zu grob, Film zeigt zu wenig von der Uhr-App.
 - `arm_rig.blend`: neuer linker Arm mit Hand, Nägeln, Sehnen und Skelett. Quelle: Blender Studio Human Base Meshes 1.4.1 (CC0), gebaut mit `aus.py`, `rig.py`, `rig2.py`. Rechte Hand = gespiegelt.
 - `arm.py`: Uhr flach auf dem Handrücken (Abweichung gemessen rund 2 Grad), Band folgt dem Querschnitt des Handgelenks, Haut gibt nach, Ärmel, Haare, Haltungen. Für andere Reels nutzbar.
 - `griff.py`: legt die Hände rechnerisch an die Fernsteuerung an, Ergebnis `griff.json`.
 - `szene2.py`: neue Einstellungen R T K L Q H E. Bildschirme `schirm/n_*.png` sind echte App-Seiten (`FilmShots.kt.txt`).
 - Den Rollwinkel in `uhr.py` (`dreh_=48`) nicht mehr verwenden, er war die Ursache für den falschen Sitz.
+- `film2.py`: Bewegungen der zehn neuen Einstellungen. Ganzer Film: 1.380 Bilder, 224 Strahlen, 87 Minuten, 6 bis 9,5 s je Bild, dichte Wiese 25 s. Die uebrigen Szenen kommen aus dem Rohfilm der Fassung 1.
+- `fassung2/`: Titel, Ton (Musik setzt beim Blick auf die Uhr ein, 20,3 s, Schlag auf das Schlussbild 78,5 s) und Zusammenbau, 84,5 s.
