@@ -1,0 +1,21 @@
+Paket /daten/pakete/uhr-zwei.zip 0.5 s
+00:00.203  system.path      | WARNING Could not get a list of mounted file-systems
+Aufgabe 7 E 1577 1619
+00:03.286  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX ['NVIDIA L4']
+10:19:32 | INFO: Data are loaded, start creating Blender stuff
+10:19:32 | INFO: Blender create Mesh node buegel.002
+10:19:32 | INFO: Blender create Mesh node blatt.008
+10:19:32 | INFO: Blender create Mesh node blatt.010
+10:19:32 | INFO: Blender create Mesh node blatt.012
+10:19:32 | INFO: Blender create Mesh node blatt.014
+10:19:32 | INFO: Blender create Mesh node arm.004
+10:19:33 | INFO: glTF import finished in 0.88s
+E 43 Bilder 25.1 s je Bild
+Aufgabe 7 Q 1620 1727
+Karte OPTIX ['NVIDIA L4']
+Q 108 Bilder 7.5 s je Bild
+Aufgabe 7 Z 1728 1729
+Karte OPTIX ['NVIDIA L4']
+Z 2 Bilder 10.2 s je Bild
+ENDE 0 nach 31.9 Minuten

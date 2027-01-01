@@ -1,0 +1,13 @@
+Paket /daten/pakete/uhr-zwei.zip 0.5 s
+00:00.580  system.path      | WARNING Could not get a list of mounted file-systems
+K 96 fehlend 0
+L 108 fehlend 0
+V 144 fehlend 0
+A 144 fehlend 0
+T 156 fehlend 0
+H 240 fehlend 0
+W 108 fehlend 0
+E 120 fehlend 0
+Q 108 fehlend 0
+Z 156 fehlend 0
+ENDE 0 nach 2.3 Minuten

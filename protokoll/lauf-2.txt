@@ -1,0 +1,10 @@
+Paket /daten/pakete/uhr-zwei.zip 0.6 s
+00:00.469  system.path      | WARNING Could not get a list of mounted file-systems
+Aufgabe 2 V 558 599
+00:04.377  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Karte OPTIX ['NVIDIA L4']
+V 42 Bilder 8.2 s je Bild
+Aufgabe 2 A 600 711
+Karte OPTIX ['NVIDIA L4']
+A 112 Bilder 9.5 s je Bild
+ENDE 0 nach 23.6 Minuten
