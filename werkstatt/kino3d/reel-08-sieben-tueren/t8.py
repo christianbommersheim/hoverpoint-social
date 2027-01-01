@@ -157,7 +157,7 @@ def szene(k):
         rasen(-9,9,-26,1,[(x,y+.25,.85,.6) for x,y in P]+[(0,0,.16,.16)],(-4,1,4),.5);grosswiese(-9,9,-26,1)
         bm=briefmat();g=R(5);y=-.040
         for i in range(7):o=brief(bm,bau=.001);o.scale=(.72,)*3;o.rotation_euler=(-math.pi/2+.10,g.normal()*.02,g.normal()*.03);o.location=(.046+g.normal()*.003,y-i*.0046,z0+.0442)
-        ga=mat('garn',(.42,.27,.13),.9);kast((.066,y-.0135,z0+.0445),(.0018,.042,.0905),ga,None,.0008)
+        ga=mat('garn',(.42,.27,.13),.9);kast((.054,y-.0135,z0+.0445),(.0018,.042,.0905),ga,None,.0008)
         ph=telefon(TU+'schirm/47.jpg',(-.004,.014),.22,math.pi+.05);ph.location.z+=z0;pr(bpy.data.materials['schirm']).inputs['Emission Strength'].default_value=1.7;no=next(x for x in bpy.data.materials['schirm'].node_tree.nodes if x.type=='TEX_IMAGE')
         if os.path.exists(TU+'schirm/47.jpg'):bi=[bpy.data.images.load(f'{TU}schirm/{i:02d}.jpg') for i in range(48)];JE.append(lambda t:setattr(no,'image',bi[min(47,max(0,round(47*(W_(t)-.45)/3.3)))]))
         for i,q in enumerate(T):A.append(lambda t,fr,i=i,q=q:q.an(.0 if W_(t)<1.15+i*.33 else 1.5*ss(1.15+i*.33,1.45+i*.33,W_(t)),fr))
