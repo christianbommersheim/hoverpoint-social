@@ -59,3 +59,4 @@ Christian zur ersten Probe: „nicht spektakulär genug, außerdem nicht realist
 - Startpunkt am Monitor (`PU` in `tisch.py`): Sperrzone auf der Karte, rote Ampel im Wetter-Check, grüne Schweiz im Regelwerk.
 - Gemessen: außen 2,9 s je Bild, im Objektiv 14 bis 26 s, Monitor 5,2 s. Szene 1 zusammen 27 Kartenminuten.
 - Hier im Chat reicht der Speicher nicht für das Rundumbild. Zum Testen `klein.hdr` abholen und als `PANOF` angeben.
+- **Ganzer Film fertig (01.01.2027, 19:40):** `teaser-voll/teaser-bullet.mp4`, 101,9 s, Full HD. Bullet-Time-Lauf 61 Kartenminuten, Schnitt 22 Minuten. Liegt bei Christian auf dem Laptop, nicht im Repo.
