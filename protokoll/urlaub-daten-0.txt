@@ -1,0 +1,21 @@
+Paket /daten/pakete/teaser-vorschau.zip 0.6 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+513 513 513 {'2024', '2021'}
+tree_small_02 84 MB
+island_tree_02 60 MB
+OK [('BezierCurve.003', 376155)]
+OK [('mesh.002', 316491)]
+-rw-rw-rw- 1 root root 930508800 Jan  1 18:33 /daten/teaser-daten-3.tar
+b 01:12.732  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+b Karte OPTIX ['NVIDIA L4']
+b BILD 170 19.1
+b BILD 204 14.1
+## b: 2/2 Bilder in 1.9 Minuten, 56.3 s je Bild, Ende 0
+d 01:09.654  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+d Karte OPTIX ['NVIDIA L4']
+d BILD 306 19.2
+d BILD 340 16.3
+d BILD 374 16.5
+## d: 3/3 Bilder in 2.1 Minuten, 41.4 s je Bild, Ende 0
+ENDE 0 nach 5.7 Minuten

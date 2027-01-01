@@ -1,0 +1,117 @@
+Paket /daten/pakete/teaser-vorschau.zip 0.4 s
+[notice] To update, run: pip install --upgrade pip
+143 143 143 {'2025'}
+00:00.808  system.path      | WARNING Could not get a list of mounted file-systems
+155 155 155 {'2024', '2023'}
+97 97 97 {'2024', '2023'}
+desk_lamp_arm_01 16 MB
+potted_plant_04 9 MB
+binder_notebook 6 MB
+Camera_01 31 MB
+american_walnut_veneer 30 MB
+beige_wall_001 2 MB
+leather_white 12 MB
+cliff_side 34 MB
+rock_face_03 44 MB
+kloofendal_48d_partly_cloudy_puresky 20 MB
+dresden_station_night 1 MB
+fir_tree_01 274 MB
+fir_sapling_medium 63 MB
+OK [('NurbsPath.003', 88980), ('NurbsPath.005', 64508), ('NurbsPath.007', 34656)]
+OK [('NurbsPath.003', 6013), ('NurbsPath.004', 5613), ('NurbsPath.002', 9588)]
+Daten geladen
+zuerich welt Baeume 2784 584
+zuerich welt 00:22.669  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+zuerich welt Karte OPTIX ['NVIDIA L4']
+zuerich welt Flugzeuge BILDTEIL 69
+zuerich welt BILD 56 11.3
+zuerich welt BILD 57 6.9
+zuerich welt BILD 58 6.8
+zuerich welt BILD 59 6.9
+zuerich welt BILD 60 6.8
+zuerich welt BILD 61 6.7
+zuerich welt BILD 62 6.8
+zuerich welt BILD 63 6.8
+zuerich welt BILD 64 6.8
+zuerich welt BILD 65 6.8
+zuerich welt BILD 66 6.8
+zuerich welt BILD 67 7.0
+zuerich welt BILD 68 6.7
+zuerich welt BILD 69 6.8
+zuerich welt BILD 70 6.7
+zuerich welt BILD 71 6.8
+zuerich welt BILD 72 6.8
+zuerich welt BILD 73 6.8
+zuerich welt BILD 74 6.8
+zuerich welt BILD 75 6.8
+zuerich welt BILD 76 6.8
+zuerich welt BILD 77 6.7
+zuerich welt BILD 78 6.8
+zuerich welt BILD 79 6.8
+zuerich welt BILD 80 6.7
+zuerich welt BILD 81 6.8
+zuerich welt BILD 82 6.8
+zuerich welt BILD 83 6.7
+zuerich welt BILD 84 6.8
+zuerich welt BILD 85 6.8
+zuerich welt BILD 86 6.7
+zuerich welt BILD 87 6.7
+zuerich welt BILD 88 6.8
+zuerich welt BILD 89 6.7
+zuerich welt BILD 90 6.7
+zuerich welt BILD 91 6.7
+zuerich welt BILD 92 6.7
+zuerich welt BILD 93 6.8
+zuerich welt BILD 94 6.7
+zuerich welt BILD 95 7.0
+zuerich welt BILD 96 6.9
+zuerich welt BILD 97 6.7
+zuerich welt BILD 98 6.9
+zuerich welt BILD 99 6.9
+zuerich welt BILD 100 6.9
+zuerich welt BILD 101 6.8
+zuerich welt BILD 102 6.7
+zuerich welt BILD 103 6.7
+zuerich welt BILD 104 6.9
+zuerich welt BILD 105 6.9
+zuerich welt BILD 106 6.8
+zuerich welt BILD 107 6.7
+zuerich welt BILD 108 6.7
+zuerich welt BILD 109 6.9
+zuerich welt BILD 110 6.8
+zuerich welt BILD 111 6.8
+zuerich welt BILD 112 6.8
+zuerich welt BILD 113 6.8
+zuerich welt BILD 114 6.8
+zuerich welt BILD 115 6.8
+zuerich welt BILD 116 6.8
+zuerich welt BILD 117 6.8
+zuerich welt BILD 118 6.8
+zuerich welt BILD 119 6.8
+zuerich welt BILD 120 6.8
+zuerich welt BILD 121 6.8
+zuerich welt BILD 122 6.9
+zuerich welt BILD 123 7.0
+zuerich welt BILD 124 6.8
+zuerich welt BILD 125 6.8
+zuerich welt BILD 126 6.8
+zuerich welt BILD 127 6.7
+zuerich welt BILD 128 6.7
+zuerich welt BILD 129 6.8
+zuerich welt BILD 130 6.8
+zuerich welt BILD 131 6.8
+zuerich welt BILD 132 6.8
+zuerich welt BILD 133 6.9
+zuerich welt BILD 134 6.8
+zuerich welt BILD 135 6.9
+zuerich welt BILD 136 7.0
+zuerich welt BILD 137 6.9
+zuerich welt BILD 138 6.9
+zuerich welt BILD 139 7.0
+zuerich welt BILD 140 7.0
+zuerich welt BILD 141 7.2
+zuerich welt BILD 142 7.1
+zuerich welt BILD 143 7.1
+zuerich welt BILD 144 7.1
+## zuerich welt: 89/89 Bilder in 10.8 Minuten, 7.3 s je Bild, Ende 0
+ENDE 0 nach 12.8 Minuten

@@ -1,0 +1,58 @@
+Paket /daten/pakete/teaser-vorschau.zip 0.4 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+see welt Baeume 2412 1099
+see welt 00:15.034  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+see welt Karte OPTIX ['NVIDIA L4']
+see welt BILD 46 13.7
+see welt BILD 47 10.6
+see welt BILD 48 11.5
+see welt BILD 49 11.5
+see welt BILD 50 11.0
+see welt BILD 51 10.5
+see welt BILD 52 10.0
+see welt BILD 53 9.2
+see welt BILD 54 9.0
+see welt BILD 55 9.5
+see welt BILD 56 9.6
+see welt BILD 57 9.4
+see welt BILD 58 9.0
+see welt BILD 59 9.0
+see welt BILD 60 9.0
+see welt BILD 61 8.9
+see welt BILD 62 9.0
+see welt BILD 63 9.0
+see welt BILD 64 9.0
+see welt BILD 65 9.0
+see welt BILD 66 9.0
+see welt BILD 67 9.0
+see welt BILD 68 9.5
+see welt BILD 69 9.1
+see welt BILD 70 9.4
+see welt BILD 71 9.4
+see welt BILD 72 9.2
+see welt BILD 73 9.1
+see welt BILD 74 9.0
+see welt BILD 75 9.0
+see welt BILD 76 9.8
+see welt BILD 77 9.6
+see welt BILD 78 9.1
+see welt BILD 79 9.1
+see welt BILD 80 9.4
+see welt BILD 81 9.6
+see welt BILD 82 9.7
+see welt BILD 83 9.0
+see welt BILD 84 9.7
+see welt BILD 85 9.1
+see welt BILD 86 9.2
+see welt BILD 87 9.0
+see welt BILD 88 8.9
+see welt BILD 89 8.9
+see welt BILD 90 9.0
+see welt BILD 91 9.0
+see welt BILD 92 9.0
+see welt BILD 93 8.9
+see welt BILD 94 9.0
+see welt BILD 95 9.4
+## see welt: 50/50 Bilder in 8.3 Minuten, 9.9 s je Bild, Ende 0
+ENDE 0 nach 9.0 Minuten

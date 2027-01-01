@@ -1,0 +1,8 @@
+Paket /daten/pakete/teaser-vorschau.zip 0.5 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+fehlende Bilder 0 []
+00:00.086  system.path      | WARNING Could not get a list of mounted file-systems
+4176000 86.0
+FERTIG /daten/film-teaser-vorschau/teaser.mp4 26 MB
+ENDE 0 nach 6.8 Minuten

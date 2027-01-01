@@ -1,0 +1,39 @@
+Paket /daten/pakete/teaser-vorschau.zip 0.6 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+Lungernsee aus Archiv
+a 01:24.212  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+a Karte OPTIX ['NVIDIA L4']
+a BILD 85 22.7
+a BILD 102 19.7
+a BILD 119 17.8
+a BILD 136 17.7
+a BILD 153 17.6
+## a: 5/5 Bilder in 3.1 Minuten, 36.8 s je Bild, Ende 0
+b 01:13.464  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+b Karte OPTIX ['NVIDIA L4']
+b BILD 170 22.0
+b BILD 187 18.7
+b BILD 204 18.4
+b BILD 221 18.1
+## b: 4/4 Bilder in 2.7 Minuten, 39.9 s je Bild, Ende 0
+c 01:06.983  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+c Karte OPTIX ['NVIDIA L4']
+c BILD 238 17.9
+c BILD 255 14.8
+c BILD 272 14.6
+c BILD 289 14.6
+## c: 4/4 Bilder in 2.2 Minuten, 33.0 s je Bild, Ende 0
+d 01:08.745  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+d Karte OPTIX ['NVIDIA L4']
+d BILD 306 16.7
+d BILD 323 14.5
+d BILD 340 15.8
+d BILD 357 16.5
+d BILD 374 16.1
+## d: 5/5 Bilder in 2.5 Minuten, 30.3 s je Bild, Ende 0
+e 01:14.603  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+e Karte OPTIX ['NVIDIA L4']
+e BILD 391 21.0
+## e: 1/1 Bilder in 1.6 Minuten, 97.5 s je Bild, Ende 0
+ENDE 0 nach 13.1 Minuten

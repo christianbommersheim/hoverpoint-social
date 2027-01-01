@@ -1,0 +1,81 @@
+Paket /daten/pakete/teaser-vorschau.zip 0.4 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+wind tisch 00:11.190  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+wind tisch Karte OPTIX ['NVIDIA L4']
+wind tisch BILD 231 4.9
+wind tisch BILD 232 1.5
+wind tisch BILD 233 1.5
+wind tisch BILD 234 1.5
+wind tisch BILD 235 1.5
+wind tisch BILD 236 1.4
+wind tisch BILD 237 1.4
+wind tisch BILD 238 1.5
+wind tisch BILD 239 1.5
+## wind tisch: 9/9 Bilder in 0.5 Minuten, 3.5 s je Bild, Ende 0
+wind welt 00:16.211  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+wind welt Karte OPTIX ['NVIDIA L4']
+wind welt BILD 41 7.5
+wind welt BILD 42 6.1
+wind welt BILD 43 6.4
+wind welt BILD 44 6.5
+wind welt BILD 45 6.1
+wind welt BILD 46 5.9
+wind welt BILD 47 5.9
+wind welt BILD 48 6.3
+wind welt BILD 49 6.3
+wind welt BILD 50 6.4
+wind welt BILD 51 6.0
+wind welt BILD 52 5.8
+wind welt BILD 53 5.8
+wind welt BILD 54 6.2
+wind welt BILD 55 6.2
+wind welt BILD 56 6.0
+wind welt BILD 57 5.9
+wind welt BILD 58 5.7
+wind welt BILD 59 5.8
+wind welt BILD 60 5.8
+wind welt BILD 61 5.8
+wind welt BILD 62 5.7
+wind welt BILD 63 5.8
+wind welt BILD 64 5.8
+wind welt BILD 65 6.2
+wind welt BILD 66 6.3
+wind welt BILD 67 6.3
+wind welt BILD 68 6.2
+wind welt BILD 69 6.5
+wind welt BILD 70 5.9
+wind welt BILD 71 6.2
+wind welt BILD 72 6.3
+wind welt BILD 73 6.3
+wind welt BILD 74 6.4
+wind welt BILD 75 6.3
+wind welt BILD 76 6.3
+wind welt BILD 77 5.9
+wind welt BILD 78 6.2
+wind welt BILD 79 6.3
+wind welt BILD 80 5.9
+wind welt BILD 81 5.8
+wind welt BILD 82 5.9
+wind welt BILD 83 5.8
+wind welt BILD 84 5.8
+wind welt BILD 85 5.8
+wind welt BILD 86 5.8
+wind welt BILD 87 5.8
+wind welt BILD 88 5.8
+wind welt BILD 89 5.8
+wind welt BILD 90 5.8
+wind welt BILD 91 5.8
+wind welt BILD 92 5.8
+wind welt BILD 93 6.4
+wind welt BILD 94 6.3
+wind welt BILD 95 6.2
+wind welt BILD 96 6.3
+wind welt BILD 97 6.3
+wind welt BILD 98 5.9
+wind welt BILD 99 6.2
+wind welt BILD 100 6.3
+wind welt BILD 101 6.3
+wind welt BILD 102 6.3
+## wind welt: 62/62 Bilder in 6.6 Minuten, 6.4 s je Bild, Ende 0
+ENDE 0 nach 7.9 Minuten

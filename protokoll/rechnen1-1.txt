@@ -1,0 +1,105 @@
+Paket /daten/pakete/teaser-vorschau.zip 0.4 s
+[notice] To update, run: pip install --upgrade pip
+143 143 143 {'2025'}
+155 155 155 {'2023', '2024'}
+97 97 97 {'2024', '2023'}
+desk_lamp_arm_01 16 MB
+potted_plant_04 9 MB
+binder_notebook 6 MB
+Camera_01 31 MB
+american_walnut_veneer 30 MB
+beige_wall_001 2 MB
+leather_white 12 MB
+kloofendal_48d_partly_cloudy_puresky 20 MB
+dresden_station_night 1 MB
+fir_tree_01 274 MB
+fir_sapling_medium 63 MB
+OK [('NurbsPath.003', 88980), ('NurbsPath.005', 64508), ('NurbsPath.007', 34656)]
+OK [('NurbsPath.003', 6013), ('NurbsPath.004', 5613), ('NurbsPath.002', 9588)]
+Daten geladen
+zuerich tisch 00:12.755  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+zuerich tisch Karte OPTIX ['NVIDIA L4']
+zuerich tisch BILD 209 4.8
+zuerich tisch BILD 210 1.3
+zuerich tisch BILD 211 1.4
+zuerich tisch BILD 212 1.4
+zuerich tisch BILD 213 1.4
+zuerich tisch BILD 214 1.4
+zuerich tisch BILD 215 1.4
+zuerich tisch BILD 216 1.4
+zuerich tisch BILD 217 1.5
+zuerich tisch BILD 218 1.5
+zuerich tisch BILD 219 1.5
+zuerich tisch BILD 220 1.4
+zuerich tisch BILD 221 1.4
+zuerich tisch BILD 222 1.5
+zuerich tisch BILD 223 1.5
+zuerich tisch BILD 224 1.5
+zuerich tisch BILD 225 1.5
+zuerich tisch BILD 226 1.5
+zuerich tisch BILD 227 1.5
+zuerich tisch BILD 228 1.5
+zuerich tisch BILD 229 1.7
+zuerich tisch BILD 230 1.5
+zuerich tisch BILD 231 1.5
+zuerich tisch BILD 232 1.5
+zuerich tisch BILD 233 1.5
+zuerich tisch BILD 234 1.5
+zuerich tisch BILD 235 1.5
+zuerich tisch BILD 236 1.5
+zuerich tisch BILD 237 1.5
+zuerich tisch BILD 238 1.5
+zuerich tisch BILD 239 1.5
+## zuerich tisch: 31/31 Bilder in 1.1 Minuten, 2.1 s je Bild, Ende 0
+zuerich welt 00:13.723  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+zuerich welt Karte OPTIX ['NVIDIA L4']
+zuerich welt BILD 42 6.8
+zuerich welt BILD 43 5.3
+zuerich welt BILD 44 5.2
+zuerich welt BILD 45 5.3
+zuerich welt BILD 46 5.2
+zuerich welt BILD 47 5.2
+zuerich welt BILD 48 5.3
+zuerich welt BILD 49 5.3
+zuerich welt BILD 50 5.3
+zuerich welt BILD 51 5.3
+zuerich welt BILD 52 5.2
+zuerich welt BILD 53 5.1
+zuerich welt BILD 54 5.1
+zuerich welt BILD 55 5.1
+zuerich welt BILD 56 5.1
+zuerich welt BILD 57 5.1
+zuerich welt BILD 58 5.1
+zuerich welt BILD 59 5.1
+zuerich welt BILD 60 5.1
+zuerich welt BILD 61 5.1
+zuerich welt BILD 62 5.1
+zuerich welt BILD 63 5.2
+zuerich welt BILD 64 5.1
+zuerich welt BILD 65 5.1
+zuerich welt BILD 66 5.1
+zuerich welt BILD 67 5.1
+zuerich welt BILD 68 5.1
+zuerich welt BILD 69 5.1
+zuerich welt BILD 70 5.1
+zuerich welt BILD 71 5.1
+zuerich welt BILD 72 5.1
+zuerich welt BILD 73 5.1
+zuerich welt BILD 74 5.1
+zuerich welt BILD 75 5.1
+zuerich welt BILD 76 5.1
+zuerich welt BILD 77 5.1
+zuerich welt BILD 78 5.1
+zuerich welt BILD 79 5.1
+zuerich welt BILD 80 5.1
+zuerich welt BILD 81 5.1
+zuerich welt BILD 82 5.1
+zuerich welt BILD 83 5.1
+zuerich welt BILD 84 5.1
+zuerich welt BILD 85 5.1
+zuerich welt BILD 86 5.2
+zuerich welt BILD 87 5.1
+zuerich welt BILD 88 5.1
+zuerich welt BILD 89 5.1
+## zuerich welt: 48/48 Bilder in 4.4 Minuten, 5.5 s je Bild, Ende 0
+ENDE 0 nach 7.1 Minuten

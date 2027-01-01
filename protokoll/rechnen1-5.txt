@@ -1,0 +1,94 @@
+Paket /daten/pakete/teaser-vorschau.zip 0.3 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+wind welt 00:16.413  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+wind welt Karte OPTIX ['NVIDIA L4']
+wind welt BILD 103 9.0
+wind welt BILD 104 5.7
+wind welt BILD 105 5.7
+wind welt BILD 106 5.7
+wind welt BILD 107 5.7
+wind welt BILD 108 5.7
+wind welt BILD 109 5.8
+wind welt BILD 110 5.7
+wind welt BILD 111 5.7
+wind welt BILD 112 5.8
+wind welt BILD 113 5.7
+wind welt BILD 114 5.7
+wind welt BILD 115 5.8
+wind welt BILD 116 5.8
+wind welt BILD 117 5.8
+wind welt BILD 118 5.8
+wind welt BILD 119 5.8
+wind welt BILD 120 5.8
+wind welt BILD 121 5.7
+wind welt BILD 122 5.8
+wind welt BILD 123 5.8
+wind welt BILD 124 5.7
+wind welt BILD 125 5.8
+wind welt BILD 126 5.7
+wind welt BILD 127 5.8
+wind welt BILD 128 5.8
+wind welt BILD 129 5.8
+wind welt BILD 130 5.8
+wind welt BILD 131 5.8
+wind welt BILD 132 5.8
+wind welt BILD 133 5.8
+wind welt BILD 134 5.7
+wind welt BILD 135 5.8
+wind welt BILD 136 5.9
+wind welt BILD 137 6.0
+wind welt BILD 138 5.9
+wind welt BILD 139 5.9
+wind welt BILD 140 5.8
+wind welt BILD 141 5.9
+wind welt BILD 142 6.0
+wind welt BILD 143 6.1
+wind welt BILD 144 6.0
+## wind welt: 42/42 Bilder in 4.4 Minuten, 6.3 s je Bild, Ende 0
+see tisch 00:11.758  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+see tisch Karte OPTIX ['NVIDIA L4']
+see tisch BILD 0 3.0
+see tisch BILD 1 1.3
+see tisch BILD 2 1.3
+see tisch BILD 3 1.3
+see tisch BILD 4 1.3
+see tisch BILD 5 1.3
+see tisch BILD 6 1.3
+see tisch BILD 7 1.3
+see tisch BILD 8 1.3
+see tisch BILD 9 1.3
+see tisch BILD 10 1.3
+see tisch BILD 11 1.7
+see tisch BILD 12 1.5
+see tisch BILD 13 1.5
+see tisch BILD 14 1.5
+see tisch BILD 15 1.5
+see tisch BILD 16 1.4
+see tisch BILD 17 1.5
+see tisch BILD 18 1.4
+see tisch BILD 19 1.5
+see tisch BILD 20 1.4
+see tisch BILD 21 1.4
+see tisch BILD 22 1.4
+see tisch BILD 23 1.4
+see tisch BILD 24 1.4
+see tisch BILD 25 1.5
+see tisch BILD 26 1.4
+see tisch BILD 27 1.5
+see tisch BILD 28 1.4
+see tisch BILD 29 1.4
+see tisch BILD 30 1.5
+see tisch BILD 31 1.4
+see tisch BILD 32 1.4
+see tisch BILD 33 1.4
+see tisch BILD 34 1.4
+see tisch BILD 35 1.4
+see tisch BILD 36 1.4
+see tisch BILD 37 1.4
+see tisch BILD 38 1.4
+see tisch BILD 39 1.4
+see tisch BILD 40 1.5
+see tisch BILD 41 1.5
+## see tisch: 42/42 Bilder in 1.3 Minuten, 1.8 s je Bild, Ende 0
+ENDE 0 nach 6.4 Minuten

@@ -1,0 +1,55 @@
+Paket /daten/pakete/teaser-vorschau.zip 0.4 s
+[notice] To update, run: pip install --upgrade pip
+143 143 143 {'2025'}
+00:00.880  system.path      | WARNING Could not get a list of mounted file-systems
+155 155 155 {'2024', '2023'}
+97 97 97 {'2024', '2023'}
+desk_lamp_arm_01 16 MB
+potted_plant_04 9 MB
+binder_notebook 6 MB
+Camera_01 31 MB
+american_walnut_veneer 30 MB
+beige_wall_001 2 MB
+leather_white 12 MB
+cliff_side 34 MB
+rock_face_03 44 MB
+kloofendal_48d_partly_cloudy_puresky 20 MB
+dresden_station_night 1 MB
+fir_tree_01 274 MB
+fir_sapling_medium 63 MB
+OK [('NurbsPath.003', 88980), ('NurbsPath.005', 64508), ('NurbsPath.007', 34656)]
+OK [('NurbsPath.003', 6013), ('NurbsPath.004', 5613), ('NurbsPath.002', 9588)]
+Daten geladen
+wind welt Baeume 8239 3531
+wind welt 00:17.794  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+wind welt Karte OPTIX ['NVIDIA L4']
+wind welt BILD 41 12.4
+wind welt BILD 42 8.6
+wind welt BILD 43 8.7
+wind welt BILD 44 8.4
+wind welt BILD 45 7.8
+wind welt BILD 46 8.0
+wind welt BILD 47 7.6
+wind welt BILD 48 7.7
+wind welt BILD 49 7.5
+wind welt BILD 50 7.9
+wind welt BILD 51 8.0
+wind welt BILD 52 7.8
+wind welt BILD 53 7.8
+wind welt BILD 54 7.8
+wind welt BILD 55 7.8
+wind welt BILD 56 7.7
+wind welt BILD 57 7.7
+wind welt BILD 58 7.8
+wind welt BILD 59 7.7
+wind welt BILD 60 7.8
+wind welt BILD 61 7.8
+wind welt BILD 62 7.8
+wind welt BILD 63 7.8
+wind welt BILD 64 7.8
+wind welt BILD 65 7.8
+wind welt BILD 66 7.7
+wind welt BILD 67 7.7
+wind welt BILD 68 7.9
+## wind welt: 28/28 Bilder in 4.2 Minuten, 9.1 s je Bild, Ende 0
+ENDE 0 nach 6.2 Minuten
