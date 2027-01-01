@@ -1,0 +1,17 @@
+Paket /daten/pakete/teaser-voll.zip 0.4 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+see tisch 00:12.058  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+see tisch Karte OPTIX ['NVIDIA L4']
+see tisch BILD 83 10.1
+see tisch BILD 365 4.1
+see tisch BILD 445 6.3
+## see tisch: 3/3 Bilder in 0.6 Minuten, 11.5 s je Bild, Ende 0
+see welt Baeume 12622 6033
+see welt 00:17.780  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+see welt Karte OPTIX ['NVIDIA L4']
+see welt BILD 127 31.3
+see welt BILD 207 29.4
+see welt BILD 287 22.3
+## see welt: 3/3 Bilder in 1.7 Minuten, 34.6 s je Bild, Ende 0
+ENDE 0 nach 3.0 Minuten

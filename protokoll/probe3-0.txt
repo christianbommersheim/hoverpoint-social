@@ -1,0 +1,43 @@
+Paket /daten/pakete/teaser-voll.zip 0.6 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+zuerich mon 00:21.284  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+zuerich mon Karte OPTIX ['NVIDIA L4']
+zuerich mon BILD 0 7.9
+zuerich mon BILD 1 5.1
+zuerich mon BILD 2 5.1
+zuerich mon BILD 3 5.2
+zuerich mon BILD 4 5.2
+zuerich mon BILD 5 5.2
+zuerich mon BILD 6 3.7
+zuerich mon BILD 7 3.2
+zuerich mon BILD 8 3.1
+zuerich mon BILD 9 3.1
+zuerich mon BILD 10 3.1
+zuerich mon BILD 11 3.1
+zuerich mon BILD 12 3.1
+zuerich mon BILD 13 3.1
+zuerich mon BILD 14 3.3
+zuerich mon BILD 15 3.4
+zuerich mon BILD 16 3.6
+zuerich mon BILD 17 3.8
+zuerich mon BILD 18 4.1
+zuerich mon BILD 19 4.1
+zuerich mon BILD 20 4.2
+zuerich mon BILD 21 4.4
+zuerich mon BILD 22 4.6
+zuerich mon BILD 23 4.8
+zuerich mon BILD 24 4.9
+zuerich mon BILD 25 5.1
+zuerich mon BILD 26 5.1
+zuerich mon BILD 27 5.1
+zuerich mon BILD 28 5.2
+zuerich mon BILD 29 5.2
+zuerich mon BILD 30 5.2
+zuerich mon BILD 31 5.3
+## zuerich mon: 32/32 Bilder in 2.8 Minuten, 5.2 s je Bild, Ende 0
+fehlende Bilder 0 [] Linsenflug 0 []
+00:00.087  system.path      | WARNING Could not get a list of mounted file-systems
+4830000 99.625
+FERTIG probe-makro2.mp4 26 MB
+ENDE 0 nach 9.8 Minuten

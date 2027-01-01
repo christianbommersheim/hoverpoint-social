@@ -1,0 +1,124 @@
+Paket /daten/pakete/teaser-voll.zip 0.5 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+linse lin 00:03.761  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+linse lin Karte OPTIX ['NVIDIA L4']
+linse lin BILD 0 26.0
+linse lin BILD 1 27.8
+linse lin BILD 2 30.5
+linse lin BILD 3 32.6
+linse lin BILD 4 34.0
+linse lin BILD 5 34.8
+linse lin BILD 6 34.5
+linse lin BILD 7 31.4
+linse lin BILD 8 31.9
+linse lin BILD 9 33.8
+linse lin BILD 10 35.3
+linse lin BILD 11 35.3
+linse lin BILD 12 30.5
+linse lin BILD 13 27.1
+linse lin BILD 14 28.5
+linse lin BILD 15 31.8
+linse lin BILD 16 35.7
+linse lin BILD 17 30.2
+linse lin BILD 18 35.6
+linse lin BILD 19 38.9
+linse lin BILD 20 34.7
+linse lin BILD 21 34.9
+linse lin BILD 22 35.7
+linse lin BILD 23 37.5
+linse lin BILD 24 39.0
+linse lin BILD 25 40.5
+linse lin BILD 26 41.4
+linse lin BILD 27 41.3
+linse lin BILD 28 39.9
+linse lin BILD 29 27.4
+linse lin BILD 30 15.3
+linse lin BILD 31 12.3
+linse lin BILD 32 11.5
+linse lin BILD 33 11.1
+linse lin BILD 34 10.5
+linse lin BILD 35 9.2
+linse lin BILD 36 8.0
+linse lin BILD 37 3.6
+linse lin BILD 38 1.9
+linse lin BILD 39 1.8
+linse lin BILD 40 1.8
+linse lin BILD 41 1.8
+linse lin BILD 42 1.8
+linse lin BILD 43 1.8
+linse lin BILD 44 1.8
+## linse lin: 45/45 Bilder in 18.7 Minuten, 24.9 s je Bild, Ende 0
+zuerich lin 00:22.893  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+zuerich lin Karte OPTIX ['NVIDIA L4']
+zuerich lin Flugzeuge BILDTEIL 69
+zuerich lin Linse BILDTEIL <Vector (0.0000, 0.2439, -0.0400)> Radius 0.0048785048368893726
+zuerich lin BILD 408 15.0
+zuerich lin BILD 409 12.5
+zuerich lin BILD 410 12.4
+zuerich lin BILD 411 12.8
+zuerich lin BILD 412 12.3
+zuerich lin BILD 413 12.6
+zuerich lin BILD 414 12.3
+zuerich lin BILD 415 12.4
+zuerich lin BILD 416 12.5
+zuerich lin BILD 417 12.6
+zuerich lin BILD 418 12.6
+zuerich lin BILD 419 12.7
+zuerich lin BILD 420 12.7
+zuerich lin BILD 421 12.7
+zuerich lin BILD 422 12.8
+zuerich lin BILD 423 13.0
+zuerich lin BILD 424 13.0
+zuerich lin BILD 425 13.5
+zuerich lin BILD 426 13.7
+zuerich lin BILD 427 13.3
+zuerich lin BILD 428 13.3
+zuerich lin BILD 429 13.4
+zuerich lin BILD 430 13.5
+zuerich lin BILD 431 13.8
+zuerich lin BILD 432 13.9
+zuerich lin BILD 433 13.5
+zuerich lin BILD 434 13.5
+zuerich lin BILD 435 14.0
+zuerich lin BILD 436 14.1
+zuerich lin BILD 437 13.7
+zuerich lin BILD 438 13.8
+zuerich lin BILD 439 13.9
+zuerich lin BILD 440 13.3
+zuerich lin BILD 441 13.6
+zuerich lin BILD 442 13.2
+zuerich lin BILD 443 12.9
+zuerich lin BILD 444 13.0
+zuerich lin BILD 445 12.4
+zuerich lin BILD 446 12.0
+zuerich lin BILD 447 11.8
+zuerich lin BILD 448 12.0
+zuerich lin BILD 449 11.4
+zuerich lin BILD 450 11.3
+zuerich lin BILD 451 11.5
+zuerich lin BILD 452 11.5
+zuerich lin BILD 453 11.8
+zuerich lin BILD 454 12.2
+zuerich lin BILD 455 12.2
+zuerich lin BILD 456 12.8
+zuerich lin BILD 457 13.0
+zuerich lin BILD 458 13.5
+zuerich lin BILD 459 13.9
+zuerich lin BILD 460 14.3
+zuerich lin BILD 461 14.3
+zuerich lin BILD 462 14.5
+zuerich lin BILD 463 15.1
+zuerich lin BILD 464 14.9
+zuerich lin BILD 465 15.0
+zuerich lin BILD 466 15.6
+zuerich lin BILD 467 15.9
+zuerich lin BILD 468 15.8
+zuerich lin BILD 469 15.8
+zuerich lin BILD 470 16.0
+## zuerich lin: 63/63 Bilder in 14.5 Minuten, 13.9 s je Bild, Ende 0
+fehlende Bilder 0 [] Linsenflug 0 []
+00:00.087  system.path      | WARNING Could not get a list of mounted file-systems
+4620000 95.25
+FERTIG probe-linse.mp4 22 MB
+ENDE 0 nach 39.8 Minuten

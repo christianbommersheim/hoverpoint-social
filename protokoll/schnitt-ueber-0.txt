@@ -1,0 +1,13 @@
+Paket /daten/pakete/teaser-voll.zip 0.6 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+Lungernsee aus Archiv
+fehlende Bilder 0 [] Linsenflug 0 []
+00:00.091  system.path      | WARNING Could not get a list of mounted file-systems
+4550000 93.79166666666667
+FERTIG u-wind.mp4 7 MB
+fehlende Bilder 0 [] Linsenflug 0 []
+00:00.091  system.path      | WARNING Could not get a list of mounted file-systems
+4550000 93.79166666666667
+FERTIG u-see.mp4 8 MB
+ENDE 0 nach 5.8 Minuten

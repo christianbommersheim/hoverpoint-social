@@ -1,0 +1,63 @@
+Paket /daten/pakete/teaser-voll.zip 0.6 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+Lungernsee aus Archiv
+d 01:26.987  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+d Karte OPTIX ['NVIDIA L4']
+d BILD 291 17.6
+d BILD 292 13.1
+d BILD 293 12.7
+d BILD 294 13.2
+d BILD 295 12.6
+d BILD 296 13.4
+d BILD 297 12.8
+d BILD 298 13.2
+d BILD 299 13.4
+d BILD 300 13.4
+d BILD 301 13.4
+d BILD 302 12.9
+d BILD 303 12.7
+d BILD 304 13.5
+d BILD 305 13.1
+d BILD 306 12.8
+d BILD 307 12.8
+d BILD 308 12.9
+d BILD 309 12.9
+d BILD 310 13.0
+d BILD 311 13.0
+d BILD 312 13.1
+d BILD 313 13.1
+d BILD 314 13.1
+d BILD 315 13.2
+d BILD 316 13.2
+d BILD 317 13.3
+d BILD 318 13.3
+d BILD 319 13.4
+d BILD 320 13.6
+d BILD 321 13.6
+d BILD 322 13.8
+d BILD 323 13.9
+d BILD 324 13.9
+d BILD 325 14.2
+d BILD 326 14.1
+d BILD 327 14.2
+d BILD 328 14.2
+d BILD 329 14.3
+d BILD 330 14.4
+d BILD 331 14.4
+d BILD 332 14.6
+d BILD 333 14.6
+d BILD 334 14.8
+d BILD 335 14.8
+d BILD 336 14.8
+d BILD 337 14.9
+d BILD 338 15.0
+d BILD 339 15.1
+d BILD 340 15.6
+d BILD 341 15.8
+d BILD 342 15.3
+d BILD 343 15.3
+d BILD 344 15.3
+d BILD 345 15.3
+## d: 55/55 Bilder in 14.4 Minuten, 15.7 s je Bild, Ende 0
+ENDE 0 nach 15.4 Minuten

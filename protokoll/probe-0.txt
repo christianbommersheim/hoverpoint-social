@@ -1,0 +1,21 @@
+Paket /daten/pakete/teaser-voll.zip 0.3 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+zuerich tisch 00:19.629  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+zuerich tisch Karte OPTIX ['NVIDIA L4']
+zuerich tisch BILD 0 8.9
+zuerich tisch BILD 305 5.1
+zuerich tisch BILD 410 4.6
+## zuerich tisch: 3/3 Bilder in 0.7 Minuten, 13.3 s je Bild, Ende 0
+zuerich welt Baeume 2784 584
+zuerich welt 00:21.766  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+zuerich welt Karte OPTIX ['NVIDIA L4']
+zuerich welt Flugzeuge BILDTEIL 69
+zuerich welt BILD 119 14.2
+zuerich welt BILD 224 12.2
+## zuerich welt: 2/2 Bilder in 0.8 Minuten, 25.1 s je Bild, Ende 0
+wind tisch 00:13.330  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+wind tisch Karte OPTIX ['NVIDIA L4']
+wind tisch BILD 40 8.1
+## wind tisch: 1/1 Bilder in 0.4 Minuten, 24.6 s je Bild, Ende 0
+ENDE 0 nach 2.8 Minuten

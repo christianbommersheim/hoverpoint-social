@@ -1,0 +1,42 @@
+Paket /daten/pakete/teaser-voll.zip 0.5 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+zuerich mak 00:18.649  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+zuerich mak Karte OPTIX ['NVIDIA L4']
+zuerich mak BILD 85 25.2
+zuerich mak BILD 86 18.8
+zuerich mak BILD 87 19.6
+zuerich mak BILD 88 19.6
+zuerich mak BILD 89 14.7
+zuerich mak BILD 90 15.3
+zuerich mak BILD 91 17.0
+zuerich mak BILD 92 19.8
+zuerich mak BILD 93 20.1
+zuerich mak BILD 94 19.2
+zuerich mak BILD 95 18.5
+zuerich mak BILD 96 18.4
+zuerich mak BILD 97 19.1
+zuerich mak BILD 98 19.6
+zuerich mak BILD 99 17.6
+zuerich mak BILD 100 17.0
+zuerich mak BILD 101 17.9
+zuerich mak BILD 102 17.9
+zuerich mak BILD 103 14.9
+zuerich mak BILD 104 13.7
+zuerich mak BILD 105 11.4
+zuerich mak BILD 106 11.2
+zuerich mak BILD 107 11.5
+zuerich mak BILD 108 14.4
+zuerich mak BILD 109 17.1
+zuerich mak BILD 110 15.2
+zuerich mak BILD 111 14.9
+zuerich mak BILD 112 14.6
+zuerich mak BILD 113 14.4
+zuerich mak BILD 114 14.2
+zuerich mak BILD 115 13.7
+zuerich mak BILD 116 13.3
+zuerich mak BILD 117 12.8
+zuerich mak BILD 118 12.9
+zuerich mak BILD 119 13.6
+## zuerich mak: 35/35 Bilder in 9.9 Minuten, 16.9 s je Bild, Ende 0
+ENDE 0 nach 10.6 Minuten

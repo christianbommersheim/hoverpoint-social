@@ -1,0 +1,111 @@
+Paket /daten/pakete/teaser-voll.zip 0.5 s
+[notice] To update, run: pip install --upgrade pip
+Daten aus Archiv
+Lungernsee aus Archiv
+a 01:16.414  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+a Karte OPTIX ['NVIDIA L4']
+a BILD 167 20.9
+## a: 1/1 Bilder in 1.7 Minuten, 99.1 s je Bild, Ende 0
+b 01:04.270  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+b Karte OPTIX ['NVIDIA L4']
+b BILD 168 20.8
+b BILD 169 17.9
+b BILD 170 17.9
+b BILD 171 17.9
+b BILD 172 18.0
+b BILD 173 18.1
+b BILD 174 18.1
+b BILD 175 18.0
+b BILD 176 18.1
+b BILD 177 18.1
+b BILD 178 18.1
+b BILD 179 18.2
+b BILD 180 18.1
+b BILD 181 18.0
+b BILD 182 18.1
+b BILD 183 18.0
+b BILD 184 18.0
+b BILD 185 18.1
+b BILD 186 18.0
+b BILD 187 18.1
+b BILD 188 18.0
+b BILD 189 18.1
+b BILD 190 17.9
+b BILD 191 18.0
+b BILD 192 18.0
+b BILD 193 18.0
+b BILD 194 18.1
+b BILD 195 18.1
+b BILD 196 18.0
+b BILD 197 18.0
+b BILD 198 17.9
+b BILD 199 17.9
+b BILD 200 17.9
+b BILD 201 17.8
+b BILD 202 17.9
+b BILD 203 17.9
+b BILD 204 17.7
+b BILD 205 17.8
+b BILD 206 17.7
+b BILD 207 17.7
+b BILD 208 17.8
+b BILD 209 17.7
+b BILD 210 17.7
+b BILD 211 17.8
+b BILD 212 17.8
+b BILD 213 17.8
+b BILD 214 17.7
+b BILD 215 17.7
+b BILD 216 17.7
+b BILD 217 17.6
+b BILD 218 17.6
+b BILD 219 17.8
+b BILD 220 17.5
+b BILD 221 17.6
+b BILD 222 17.6
+b BILD 223 17.5
+b BILD 224 17.7
+b BILD 225 17.5
+b BILD 226 17.5
+b BILD 227 17.4
+b BILD 228 17.4
+b BILD 229 17.4
+b BILD 230 17.4
+b BILD 231 17.4
+b BILD 232 17.3
+b BILD 233 17.3
+b BILD 234 17.3
+b BILD 235 17.3
+b BILD 236 17.3
+b BILD 237 17.2
+## b: 70/70 Bilder in 22.2 Minuten, 19.0 s je Bild, Ende 0
+c 00:58.787  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+c Karte OPTIX ['NVIDIA L4']
+c BILD 238 16.9
+c BILD 239 14.0
+c BILD 240 14.0
+c BILD 241 14.0
+c BILD 242 14.1
+c BILD 243 14.0
+c BILD 244 14.1
+c BILD 245 14.0
+c BILD 246 14.0
+c BILD 247 14.1
+c BILD 248 14.1
+c BILD 249 14.1
+c BILD 250 14.1
+c BILD 251 14.2
+c BILD 252 14.2
+c BILD 253 14.1
+c BILD 254 14.1
+c BILD 255 14.1
+c BILD 256 14.1
+c BILD 257 14.2
+c BILD 258 14.1
+c BILD 259 14.1
+c BILD 260 14.1
+c BILD 261 14.0
+c BILD 262 14.1
+c BILD 263 14.1
+## c: 26/26 Bilder in 7.2 Minuten, 16.7 s je Bild, Ende 0
+ENDE 0 nach 32.0 Minuten
