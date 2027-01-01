@@ -22,6 +22,21 @@ def mann(ort,dreh=0,nick=0,dr=0,funke=False):
     if nick or dr:kopf(G,nick,dr)
     return e,G
 PILOT=(-.98,-4.3,0)
+def weit():
+    # grosse Wiese fuer den Blick von oben: versetzt gestreute Flicken, damit kein Raster sichtbar wird
+    for o in list(bpy.data.objects):
+        if o.name.startswith('traeger'):
+            V=o.data.vertices
+            if max(abs(v.co.x) for v in V)>20:[bpy.data.objects.remove(c) for c in list(o.children)];bpy.data.objects.remove(o)
+    pr(bpy.data.materials['erde']).inputs['Base Color'].default_value=(.050,.062,.018,1);g=R(17);k7.CA.clear();M=[k7.flicken(60+i,2.0,620,'LOD2',0,.5) for i in range(6)];P=[[] for _ in M];st=1.45
+    for y in np.arange(-46,128,st):
+        br=min(92,24+.42*(150-y)) if y>3 else 92
+        for x in np.arange(-br,br,st):
+            X_,Y_=x+g.uniform(-.55,.55),y+g.uniform(-.55,.55)
+            if abs(X_)<14.4 and Y_<2.6 or Y_<-46.2:continue
+            P[g.integers(6)].append((X_,Y_,-.015,g.uniform(.8,1.3),g.random()*6.3))
+    for m,p in zip(M,P):streu(m,p)
+    k7.wiese(0,.1,300,300.1,n=3);[bpy.data.objects.remove(o) for o in [o for o in bpy.data.objects if o.name.startswith('boden.')]]   # macht die Halme durchscheinend
 def szene(k):
     A=[];JE=[];t0,t1=CU['ABCDEF'.index(k)],CU['ABCDEF'.index(k)+1];U=lambda t:(t-t0)/(t1-t0);X=lambda t:t-t0
     if k=='A':
@@ -32,10 +47,10 @@ def szene(k):
         def kam(t):q=ss(-.2,1.2,U(t));return Vector((.10-.08*q,.15-.30*q,1.42-.10*q))+hand(t,.004),(-.05,-10,1.55-.05*q),31,4.0,(-.2,-3.6,.8),0
         A.append(Kam(kam))
     if k=='B':
-        s,setz=welt(['abend','daemmer','nacht','dawn'],.1);TS=tal(setz);anhoehe(setz,TS,-45,45,-47,118,None,.5,n=260);ku=Kuppel()
+        s,setz=welt(['abend','daemmer','nacht','dawn'],.1);TS=tal(setz);anhoehe(setz,TS);weit();ku=Kuppel()
         def zeit(t,fr):
             x=X(t);a=1-ss(.0,1.15,x);b=ss(.0,1.0,x)*(1-ss(.9,2.1,x));n=ss(.9,2.1,x)*(1-ss(4.75,5.9,x));d=ss(4.7,6.0,x);g=dict(abend=a,daemmer=b,nacht=n,dawn=d);lo=ss(.0,1.15,x)
-            setz(g,fr,[(-15-5*lo,6.5-7.5*lo,5.2*a*(1-.6*lo),(1,.60-.15*lo,.28-.12*lo)) if x<2.5 else (26,2+3*d,1.6*d,(1,.62,.38)),(50-50*ss(1,6,x),38,2.4*n,(.55,.72,1))],stern=-.13*x);h=mix(92,0,1-(1-cl((x-1.35)/2.55))**2.1) if x>1.35 else 92;la=max(0,x-3.9)
+            setz(g,fr,[(-15-5*lo,6.5-7.5*lo,5.2*a*(1-.6*lo),(1,.60-.15*lo,.28-.12*lo)) if x<2.5 else (26,2+4*d,4.2*d,(1,.62,.38)),(50-50*ss(1,6,x),38,2.4*n,(.55,.72,1))],stern=-.13*x);h=mix(92,0,1-(1-cl((x-1.35)/2.55))**2.1) if x>1.35 else 92;la=max(0,x-3.9)
             ku.setz(h,(ss(1.3,2.0,x)*(1+.9*math.exp(-la*3.2)*(x>3.9)))*(1-ss(4.9,6.05,x)),fr)
         A.append(zeit)
         def kam(t):
