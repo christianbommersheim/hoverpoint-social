@@ -55,7 +55,7 @@ G=np.full((nn*500+1,ne*500+1),np.nan,'f4')
 for e,n in ks:
     s=f'{ORT}/dsm_{e}-{n}.npy';h=np.load(f'{ORT}/dem_{e}-{n}.npy')
     if os.path.exists(s):
-            q=np.load(s);q=np.maximum(np.maximum(q[::2,::2],q[1::2,1::2]),h);kr=np.clip(q-h,0,45);X_=(np.arange(500)*2+1)+e*1000-E0;Y_=(1000-np.arange(500)*2-1)+n*1000-N0;XX,YY=np.meshgrid(X_,Y_);dd=np.hypot(XX-P.x,YY-P.y);kr_=gaussian_filter(kr,.8);mx=(kr_==maximum_filter(kr_,size=3))&(kr>3.5)&(dd<BW)&(kr<42)
+            q=np.load(s);q=np.maximum(np.maximum(q[::2,::2],q[1::2,1::2]),h);kr=np.clip(q-h,0,45);X_=(np.arange(500)*2+1)+e*1000-E0;Y_=(1000-np.arange(500)*2-1)+n*1000-N0;XX,YY=np.meshgrid(X_,Y_);dd=np.hypot(XX-P.x,YY-P.y);kr_=gaussian_filter(kr,.8);mx=(kr_==maximum_filter(kr_,size=3))&(kr>(3.5 if SZ!='see' else 1.8))&(dd<BW)&(kr<42)
             img=np.asarray(__import__('PIL.Image',fromlist=['x']).open(f'{ORT}/ortho_{e}-{n}.jpg').resize((500,500))).astype('f4');gr_=(img[...,1]>=img[...,2]*1.0)&(img.mean(-1)<(160 if SZ=='see' else 135));mx&=gr_
             for i_,j_ in zip(*np.nonzero(mx)):BA.append((X_[j_],Y_[i_],h[i_,j_]-LV,kr[i_,j_],img[i_,j_].mean()))
             f_=0. if BW>50 else 1.;h=h+np.where((q-h<45)&(gruen(gr_) if SZ=='zuerich' else True),q-h,0)*(f_ if SZ!='see' else np.maximum(f_,np.clip((dd-BW)/30,0,1)))
@@ -80,12 +80,12 @@ if BW>50:
         if '/textures/' in im.filepath:im.filepath='/home/claude/ph/'+im.filepath.split('ph/')[-1]
     for mt in {m for o,_ in TR+KL for m in o.materials if m}:dunst(mt)
     blick=(Z-P);blick.z=0;blick.normalize();nb=0;CB=D.collections.new('wald');sc.collection.children.link(CB)
-    LA=quell('tree_small_02')+quell('island_tree_02') if SZ=='see' else []
-    [dunst(m) for m in {m for o,_ in LA for m in o.materials if m}]
+    LA=__import__('laub').bauen(dunst) if SZ=='see' else []
     for x_,y_,z_,k_,hl in BA:
+        if SZ=='see' and z_<689.3:continue
         d_=Vector((x_-P.x,y_-P.y,0));
         if d_.length>60 and d_.normalized().dot(blick)<.25 and 'PANO' not in os.environ:continue
-        o,hz=LA[int(rg.integers(len(LA)))] if LA and hl>66 else (KL if k_<9 or d_.length>160 else TR)[int(rg.integers(3))];q=D.objects.new('b',o);s_=k_/hz;q.scale=(s_*rg.uniform(.9,1.2),s_*rg.uniform(.9,1.2),s_*rg.uniform(1.,1.12));q.location=(x_+rg.uniform(-.8,.8),y_+rg.uniform(-.8,.8),z_-.3);q.rotation_euler=(rg.normal(0,.02),rg.normal(0,.02),rg.uniform(0,6.28));CB.objects.link(q);nb+=1
+        o,hz=LA[int(rg.integers(len(LA)))] if LA and hl>52 else (KL if k_<9 or d_.length>160 else TR)[int(rg.integers(3))];q=D.objects.new('b',o);s_=k_/hz;q.scale=(s_*rg.uniform(.9,1.2),s_*rg.uniform(.9,1.2),s_*rg.uniform(1.,1.12));q.location=(x_+rg.uniform(-.8,.8),y_+rg.uniform(-.8,.8),z_-.3);q.rotation_euler=(rg.normal(0,.02),rg.normal(0,.02),rg.uniform(0,6.28));CB.objects.link(q);nb+=1
     print('Baeume',len(BA),nb)
 if os.environ.get('SPAR'):
     for im in D.images:

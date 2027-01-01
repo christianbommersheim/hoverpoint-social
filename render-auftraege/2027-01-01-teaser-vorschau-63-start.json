@@ -1,0 +1,4 @@
+{"art":"start","name":"teaser-vorschau","lauf":"urlaub-mess","aufgaben":1,"minuten":60,"leeren":false,"ordner":"/home/claude/geo",
+ "befehl":"bash vorbereiten.sh && rm -rf $ZIEL/see/welt7 && ZIEL=$ZIEL/mess BREITE=1920 STRAHLEN=160 NUR=a,b,c,d,e JEDES=17 python3 gpu.py neu",
+ "umgebung":{"FPS":24,"BREITE":1280,"STRAHLEN":64},
+ "paket_datei":"werkstatt/kino3d/schreibtisch/gpu/teaser-16.zip"}
