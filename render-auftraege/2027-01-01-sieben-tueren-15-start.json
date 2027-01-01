@@ -1,0 +1,19 @@
+{
+ "art": "start",
+ "name": "sieben-tueren",
+ "aufgaben": 1,
+ "minuten": 15,
+ "ordner": "/home/claude/tueren",
+ "befehl": "python3 t8.py schnitt",
+ "umgebung": {},
+ "inhalt": {
+  "tueren": "werkstatt/kino3d/reel-08-sieben-tueren",
+  "klartext": "werkstatt/kino3d/reel-07-klartext",
+  "runden/b6.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/b6.py",
+  "runden/film6.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/film6.py",
+  "runden/look.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/look.py",
+  "runden/hoverpoint-drohne.glb": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/hoverpoint-drohne.glb",
+  "runden/spur.png": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/spur.png",
+  "hoverpoint-social/werkstatt/signal3d/meter/pilot.blend": "werkstatt/signal3d/meter/pilot.blend"
+ }
+}
