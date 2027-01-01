@@ -1,0 +1,4 @@
+{"art":"start","name":"teaser-voll","lauf":"makro-probe","aufgaben":3,"minuten":60,"ordner":"/home/claude/geo",
+ "befehl":"bash vorbereiten.sh && SZENEN=zuerich python3 gpu.py makro",
+ "umgebung":{"FPS":24,"BREITE":1920,"STRAHLEN":160},
+ "paket_datei":"werkstatt/kino3d/schreibtisch/gpu/teaser-11.zip"}

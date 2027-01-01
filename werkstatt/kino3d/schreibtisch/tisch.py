@@ -169,7 +169,39 @@ def pose(t):
     u=feder(t-13.4-DX)*(1-ss(15.5+DX,15.9+DX,t));K1.scale=(max(.001,u),)*3;xy=C_['xy'];K1.location=(-.19+xy[0]*u,.09-xy[1]*u,.004+.075*u);v=feder(t-18.3-DX);K2.scale=(max(.001,v),)*3;K2.location=(0-.038*v,.078+.004*v,.006+.040*v)
     return (q-p).length,d
 Q_=os.environ['SZ1']
+MON=int(os.environ.get('MON','0'))      # Flug rueckwaerts aus den Pixeln des Monitors: MON Bilder, danach geht es mit Bild MONZ weiter
+if MON:
+    cam.clip_start=.0004;bpy.context.view_layer.update();SM=D.objects['schirm'].matrix_world.copy();PU=dict(zuerich=(.045,-.01),wind=(.03,-.02),see=(.05,.0))[W1.SZ];PM=SM@Vector((*PU,.0005));NM=(SM.to_3x3()@Vector((0,0,1))).normalized();TE=int(os.environ.get('MONZ','451'))/FPS
+    t_=D.materials['web'].node_tree;N=t_.nodes.new;L=t_.links.new;im_=[n for n in t_.nodes if n.type=='TEX_IMAGE'][0];uv_=N('ShaderNodeUVMap');sp_=N('ShaderNodeSeparateXYZ');L(uv_.outputs[0],sp_.inputs[0])
+    def mt(op,*v):
+        q=N('ShaderNodeMath');q.operation=op
+        for j,a_ in enumerate(v):(L(a_,q.inputs[j]) if hasattr(a_,'node') else setattr(q.inputs[j],'default_value',a_))
+        return q.outputs[0]
+    fx=mt('FRACT',mt('MULTIPLY',sp_.outputs[0],2560.));fy=mt('FRACT',mt('MULTIPLY',sp_.outputs[1],1440.));cc_=N('ShaderNodeCombineColor')
+    for c_ in range(3):
+        q=mt('ABSOLUTE',mt('SUBTRACT',fx,(c_+.5)/3));mr_=N('ShaderNodeMapRange');mr_.interpolation_type='SMOOTHSTEP';mr_.inputs[1].default_value=.155;mr_.inputs[2].default_value=.095;L(q,mr_.inputs[0]);L(mr_.outputs[0],cc_.inputs[c_])
+    q=mt('ABSOLUTE',mt('SUBTRACT',fy,.5));mr_=N('ShaderNodeMapRange');mr_.interpolation_type='SMOOTHSTEP';mr_.inputs[1].default_value=.46;mr_.inputs[2].default_value=.38;L(q,mr_.inputs[0]);PV=N('ShaderNodeValue');mi_=N('ShaderNodeMix');mi_.data_type='RGBA';L(PV.outputs[0],mi_.inputs[0]);mi_.inputs[6].default_value=(.285,.285,.285,1);vm=N('ShaderNodeVectorMath');vm.operation='SCALE';L(cc_.outputs[0],vm.inputs[0]);L(mr_.outputs[0],vm.inputs['Scale']);L(vm.outputs[0],mi_.inputs[7]);v2_=N('ShaderNodeVectorMath');v2_.operation='MULTIPLY';L(im_.outputs[0],v2_.inputs[0]);L(mi_.outputs[2],v2_.inputs[1]);v3_=N('ShaderNodeVectorMath');v3_.operation='SCALE';v3_.inputs['Scale'].default_value=1/.285;L(v2_.outputs[0],v3_.inputs[0]);L(v3_.outputs[0],t_.nodes['Principled BSDF'].inputs['Emission Color'])
+    def mpose(j):
+        u=min(1.,max(0.,j/MON));e=1-(1-u)**2.1;t=TE-(MON-j)/FPS;c,z,_=W1.lage(max(W1.T_ZUR,t));p,q=W1.tisch(c),W1.tisch(z);V=p-PM;d=math.exp(math.log(.0032)*(1-e)+math.log(V.length)*e);r_=NM.lerp(V.normalized(),W1.ss(.35,1.,e)).normalized();o=PM+r_*d;f=(-NM).lerp((q-p).normalized(),W1.ss(.45,1.,e)).normalized();CO.location=o;CO.rotation_euler=f.to_track_quat('-Z','Y').to_euler();return d
+    pose0=pose
 for f in (range(*map(int,Q_.split(':'))) if ':' in Q_ else map(int,Q_.split(','))):
+    if MON:
+        zi=f'{AUS}/{f:04d}.png';t=TE;sc.cycles.seed=f
+        if os.path.exists(zi):continue
+        for o in be:o.animation_data_clear()
+        for k in(-1,1,0):
+            pose0(TE);d=mpose(f+k)
+            for o in be:
+                for p in('location','rotation_euler','scale'):o.keyframe_insert(p,frame=10+k)
+        K1.hide_render=K2.hide_render=True;MD.hide_render=False;[setattr(o,'hide_render',False) for o in MD.children_recursive]
+        if W1.SZ!='zuerich':
+            MI.scale=(1,1,1)
+            for o in ALT:o.hide_render=True
+        for k_ in UK:k_.value=W1.ss(11.7+DX,12.5+DX,t)
+        for n_,z_ in WZ:n_.location.z=z_+max(0,z_-.034)*(UEB-1)
+        if W1.SZ=='wind':wka.drehen(WN,t);[setattr(n.parent,'scale',(5.5,)*3) for n,_ in WN]
+        if WISCH:WISCH(t)
+        PV.outputs[0].default_value=1-W1.ss(.008,.035,d);cam.lens=25;cam.dof.use_dof=d>.25;cam.dof.focus_distance=d;RL.default_value=16;ZM.default_value=.55;sc.frame_set(10);r.filepath=f'/tmp/mon_{W1.SZ}_{os.getpid()}.png';t0=time.time();bpy.ops.render.render(write_still=True);shutil.copyfile(r.filepath,zi+'.t');os.replace(zi+'.t',zi);print('BILD',f,round(time.time()-t0,1),flush=True);continue
     t=f/FPS;zi=f'{AUS}/{f:04d}.png';sc.cycles.seed=f
     if W1.anteil(t)>=1 or os.path.exists(zi):continue
     for o in be:o.animation_data_clear()

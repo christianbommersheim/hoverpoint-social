@@ -138,7 +138,7 @@ def pose(t):
     c,z,d=W1.lage(t);CO.location=c;CO.rotation_euler=(z-c).to_track_quat('-Z','Y').to_euler();p,nk=W1.drohne(t);g.location=p;g.rotation_euler=(nk,W1.rolle(t),-math.atan2(W1.DIR.x,W1.DIR.y));[setattr(o,'rotation_euler',(PB[o.name].x,PB[o.name].y,PB[o.name].z+(1 if i%2 else -1)*t*37)) for i,o in enumerate(PRO)];return d
 if 'PANO' in os.environ:      # Rundumbild vom Ort der Drohne beim Einfrieren, Umgebung fuer makro.py
     W=int(os.environ['PANO']);P_=W1.drohne(W1.T_RAUS)[0];g.hide_render=True;[setattr(o,'hide_render',True) for o in g.children_recursive];CO.location=P_;CO.rotation_euler=(math.pi/2,0,0);cam.type='PANO';cam.panorama_type='EQUIRECTANGULAR';cam.dof.use_dof=False;cam.clip_start=1.;r.resolution_x=W;r.resolution_y=W//2;r.use_motion_blur=False
-    for i,cu in enumerate(CU):cu.bevel_depth=.24 if i in(0,3) else .12
+    for i,cu in enumerate(CU):cu.bevel_depth=.19 if i in(0,3) else .09
     for o in KU+[ZO]:o.scale.z=.46
     mx.inputs[0].default_value=.012
     if WN:wka.drehen(WN,W1.T_RAUS)
