@@ -129,7 +129,7 @@ def schirm(ort,h=2.75,r=1.45,hm=None,sm=None,kipp=.10):
     zyl(.24,.09,bpy.data.materials.get('rand') or hm,e,(0,0,.05),(0,0,0),.01);return e
 # ---------- Haus (Gartenseite)
 def haus():
-    X,Y,B,T=HAUS;ho=2.95;fi=ho+T/2*.86;pu=tex('putz','white_stucco_02',2.2,(1.10,1.03,.90),(.8,1),1.);zi=tex('ziegel','clay_roof_tiles_02',1.,(.44,.33,.27),(.55,.95),1.2,1,1.);we=mat('weiss',(.72,.70,.66),.45);gl=mat('scheibe',(.012,.016,.020),.04);pr(gl).inputs['Specular IOR Level'].default_value=.8;wa=mat('warm',(.02,.02,.02),.05);pr(wa).inputs['Emission Color'].default_value=(1,.60,.27,1);pr(wa).inputs['Emission Strength'].default_value=.30;dk=mat('holzdach',(.10,.065,.04),.7)
+    X,Y,B,T=HAUS;ho=2.95;fi=ho+T/2*.86;pu=tex('putz','white_stucco_02',2.2,(1.10,1.03,.90),(.8,1),1.);zi=tex('ziegel','clay_roof_tiles_02',1.,(.44,.33,.27),(.55,.95),1.2,1,1.);we=mat('weiss',(.72,.70,.66),.45);gl=mat('scheibe',(.012,.016,.020),.04);pr(gl).inputs['Specular IOR Level'].default_value=.8;wa=mat('warm',(.02,.02,.02),.05);pr(wa).inputs['Emission Color'].default_value=(1,.60,.27,1);pr(wa).inputs['Emission Strength'].default_value=.06;dk=mat('holzdach',(.10,.065,.04),.7)
     x0,x1=X-B/2,X+B/2;V=[(x0,Y,0),(x1,Y,0),(x1,Y,ho),(x0,Y,ho),(x0,Y-T,0),(x1,Y-T,0),(x1,Y-T,ho),(x0,Y-T,ho),(x0,Y-T/2,fi),(x1,Y-T/2,fi)];netz('haus',V,[(1,0,3,2),(4,5,6,7),(0,4,7,8,3),(5,1,2,9,6)],pu)
     ue,uo=.55,.45;sl=math.hypot(T/2+ue,(T/2+ue)*.86);z0=ho-ue*.86+.14;z1=fi+.14
     for s in(1,-1):
@@ -188,11 +188,11 @@ def garten(setz,TS,frei=(),cx=-1.,nah=True,vorn=1):
     vorlage('potted_plant_01',(X+3.3,Y+.6,.05),.4,1.1);vorlage('potted_plant_02',(X-1.4,Y+.6,.05),1.4,1.2);streifen(-10,ZX0-.2,-6.0,-5.55);streifen(X-5,X-2.3,Y+.15,Y+.7,seed=6);streifen(ZX1,12,-6.1,-5.55,seed=7)
     for p,s,r in(((8.4,-17.5),1.9,2.2),((-8.6,-14.0),1.7,.4),((10.4,-25),2.2,1.2)):b=ob('baum',TS[0].data);b.location=(*p,-.1);b.scale=(s,)*3;b.rotation_euler=(0,0,r)
 # ---------- Grenze aus Licht ueber der Hecke
-def grenze(farbe=(1,.36,.05),y=HY,x0=-14,x1=13,h=7):
+def grenze(farbe=(1,.36,.05),y=HY,x0=-14,x1=13,h=7,HH=HH):
     m=bpy.data.materials.new('grenze');t=nodes(m);t.nodes.clear();ou=N(m,'ShaderNodeOutputMaterial');tr=N(m,'ShaderNodeBsdfTransparent');em=N(m,'ShaderNodeEmission');s=N(m,'ShaderNodeSeparateXYZ');po=N(m,'ShaderNodeNewGeometry').outputs['Position'];L(m,po,s.inputs[0]);x,_,z=s.outputs;k=N(m,'ShaderNodeValue');ho=N(m,'ShaderNodeValue');ho.outputs[0].default_value=1
     li=lambda v,n,b:math_(m,'LESS_THAN',math_(m,'ABSOLUTE',math_(m,'SUBTRACT',math_(m,'FRACT',math_(m,'MULTIPLY',v,n)),.5)),b)
     a=math_(m,'MAXIMUM',li(x,2.,.009),li(z,2.,.009));fu=math_(m,'EXPONENT',math_(m,'MULTIPLY',math_(m,'SUBTRACT',z,HH-.05),-5.5));fa=math_(m,'EXPONENT',math_(m,'MULTIPLY',math_(m,'SUBTRACT',z,HH),-.55));q=math_(m,'ADD',math_(m,'MULTIPLY',fu,.55),math_(m,'MULTIPLY',fa,math_(m,'ADD',math_(m,'MULTIPLY',a,.55),math_(m,'MULTIPLY',rng(m,noi(m,po,.5,4),.35,.7,.3,1.3),.10))));q=math_(m,'MULTIPLY',q,math_(m,'GREATER_THAN',z,HH-.10));L(m,math_(m,'MULTIPLY',q,k.outputs[0]),em.inputs[1]);em.inputs[0].default_value=(*farbe,1);ad=N(m,'ShaderNodeAddShader');L(m,tr.outputs[0],ad.inputs[0]);L(m,em.outputs[0],ad.inputs[1]);L(m,ad.outputs[0],ou.inputs[0])
-    o=netz('grenze',[(x0,y,1.5),(x1,y,1.5),(x1,y,h+2),(x0,y,h+2)],[(0,1,2,3)],m);o.visible_shadow=False
+    o=netz('grenze',[(x0,y,HH-.3),(x1,y,HH-.3),(x1,y,h+2),(x0,y,h+2)],[(0,1,2,3)],m);o.visible_shadow=False
     def setz(v,fr):k.outputs[0].default_value=v;k.outputs[0].keyframe_insert('default_value',frame=fr)
     return setz
 # ---------- Haustuer von der Strasse

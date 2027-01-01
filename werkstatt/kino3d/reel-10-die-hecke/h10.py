@@ -18,7 +18,7 @@ def nachbar(ort_,dreh=0,nick=0,dr=0,hut=1):
             if v is not None:bw=N(m,'ShaderNodeRGBToBW');L(m,v,bw.inputs[0]);L(m,mixf(m,1.,f,rng(m,bw.outputs[0],0,.10,.65,1.25),'MULTIPLY'),i)
             else:i.default_value=(*f,1)
     if hut:
-        h,q=vorlage('fishermans_hat',(0,0,0),math.pi,1.0);h.parent=e;h.location=(0,-.022,1.762);h.rotation_euler=(-.06,0,math.pi)
+        h,q=vorlage('fishermans_hat',(0,0,0),math.pi,1.0);h.parent=e;h.location=(0,-.016,1.744);h.rotation_euler=(-.06,0,math.pi)
         if nick:p=Vector((0,.03,1.50));r=Matrix.Rotation(nick,3,'X');h.location=p+r@(Vector(h.location)-p);h.rotation_euler=(r@h.rotation_euler.to_matrix()).to_euler()
     e.scale=(.965,)*3
     if nick or dr:kopf(G,nick,dr)
@@ -88,7 +88,7 @@ def szene_(k):
         def kam(t):q=ss(-.1,1.1,U(t));return Vector((-.12+.05*q,.95-.45*q,1.50+.02*q))+hand(t,.004),(-.02,-10,1.16),32,2.0,(.25,-1.9,1.3),0
         A.append(Kam(kam))
     if k=='F':
-        s,setz=welt(['morgen'],-.3);TS=tal(setz);setz({'morgen':1});CF=5.55;garten(setz,TS,cx=CF,nah=True);mann((CF-.52,-4.28,0),.12,-.34,funke=True);nachbar((CF+.42,-4.36,0),-.16,-.36);gz=grenze((.03,.75,.70));A.append(lambda t,fr:gz(.55*(1-ss(.2,2.4,X(t))),fr));A.append(zeit);d=Drohne((0,0,0),0,led=3);d.w.rotation_mode='XYZ';props(d,A)
+        s,setz=welt(['morgen'],-.02);TS=tal(setz);setz({'morgen':1});CF=5.55;garten(setz,TS,cx=CF,nah=True);mann((CF-.52,-4.28,0),.12,-.34,funke=True);nachbar((CF+.42,-4.36,0),-.16,-.36);gz=grenze((.03,.75,.70),HH=1.12);A.append(lambda t,fr:gz(.55*(1-ss(.2,2.4,X(t))),fr));A.append(zeit);d=Drohne((0,0,0),0,led=3);d.w.rotation_mode='XYZ';props(d,A)
         def flug(t,fr):x=X(t);d.w.location=Vector((CF-.50+.25*math.sin(x*.35),-6.6-.08*x,3.30+.08*x))+hand(t*1.5,.010);d.w.rotation_euler=(.05+.02*math.sin(t*1.7),.03*math.sin(t*1.3),math.pi+.5-.12*x);kf(d.w,fr,'location','rotation_euler')
         A.append(flug)
         def kam(t):q=ss(-.1,1.15,U(t));return Vector((CF+.08-.06*q,-.35+.25*q,1.28+.04*q))+hand(t,.003),(CF-.35,-10,2.60+.12*q),30,5.0,(CF,-4.4,1.3),0
