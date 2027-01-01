@@ -1,0 +1,4 @@
+{"art":"start","name":"teaser-voll","lauf":"schnitt-probe2","aufgaben":1,"minuten":40,"ordner":"/home/claude/geo",
+ "befehl":"bash vorbereiten.sh && BIS=31 FILM=probe-makro.mp4 python3 gpu.py schnitt",
+ "umgebung":{"FPS":24,"BREITE":1920,"STRAHLEN":160,"HOEHE":1080,"TISCH":"tisch6","WELT":"welt6"},
+ "paket_datei":"werkstatt/kino3d/schreibtisch/gpu/teaser-12.zip"}

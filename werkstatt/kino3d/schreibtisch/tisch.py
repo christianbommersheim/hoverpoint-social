@@ -171,7 +171,7 @@ def pose(t):
 Q_=os.environ['SZ1']
 MON=int(os.environ.get('MON','0'))      # Flug rueckwaerts aus den Pixeln des Monitors: MON Bilder, danach geht es mit Bild MONZ weiter
 if MON:
-    cam.clip_start=.0004;bpy.context.view_layer.update();SM=D.objects['schirm'].matrix_world.copy();PU=dict(zuerich=(.045,-.01),wind=(.03,-.02),see=(.05,.0))[W1.SZ];PM=SM@Vector((*PU,.0005));NM=(SM.to_3x3()@Vector((0,0,1))).normalized();TE=int(os.environ.get('MONZ','451'))/FPS
+    cam.clip_start=.0004;bpy.context.view_layer.update();SM=D.objects['schirm'].matrix_world.copy();PU=dict(zuerich=(.045,-.01),wind=(-.083,.1057),see=(.1837,-.045))[W1.SZ];PM=SM@Vector((*PU,.0005));NM=(SM.to_3x3()@Vector((0,0,1))).normalized();TE=int(os.environ.get('MONZ','451'))/FPS
     t_=D.materials['web'].node_tree;N=t_.nodes.new;L=t_.links.new;im_=[n for n in t_.nodes if n.type=='TEX_IMAGE'][0];uv_=N('ShaderNodeUVMap');sp_=N('ShaderNodeSeparateXYZ');L(uv_.outputs[0],sp_.inputs[0])
     def mt(op,*v):
         q=N('ShaderNodeMath');q.operation=op
