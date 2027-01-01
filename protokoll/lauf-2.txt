@@ -1,0 +1,59 @@
+Paket /daten/pakete/ueber-nacht.zip 0.8 s
+grass_medium_01 21 MB
+dandelion_01 8 MB
+grass_medium_02 5 MB
+modified_thermos 10 MB
+qwantani_dawn_puresky 65 MB
+qwantani_morning_puresky 68 MB
+qwantani_night_puresky 81 MB
+qwantani_sunset_puresky 66 MB
+qwantani_dusk_2_puresky 69 MB
+tree_small_02 129 MB
+wooden_picnic_table 301 MB
+fir_tree_01 274 MB
+00:00.862  system.path      | WARNING Could not get a list of mounted file-systems
+00:04.333  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+14:20:42 | INFO: Data are loaded, start creating Blender stuff
+14:20:42 | INFO: Blender create Mesh node buegel.002
+14:20:43 | INFO: Blender create Mesh node blatt.008
+14:20:43 | INFO: Blender create Mesh node blatt.010
+14:20:43 | INFO: Blender create Mesh node blatt.012
+14:20:43 | INFO: Blender create Mesh node blatt.014
+14:20:43 | INFO: Blender create Mesh node arm.004
+14:20:43 | INFO: glTF import finished in 0.33s
+A Aufbau 5.6 s
+BILD A 22 30.1 s
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+B Aufbau 8.8 s
+BILD B 132 20.9 s
+BILD B 144 18.5 s
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+C Aufbau 3.9 s
+BILD C 275 28.7 s
+BILD C 287 23.7 s
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+Sitz 0.742
+D Aufbau 5.1 s
+BILD D 399 24.0 s
+BILD D 411 19.8 s
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+E Aufbau 9.3 s
+BILD E 523 24.3 s
+BILD E 535 19.3 s
+KARTE OPTIX ['NVIDIA L4']
+Haeuser 164
+Baeume 16900
+F Aufbau 9.4 s
+BILD F 642 28.7 s
+ENDE 0 nach 29.6 Minuten
