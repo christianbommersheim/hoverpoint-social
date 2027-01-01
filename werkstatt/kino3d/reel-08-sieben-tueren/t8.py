@@ -165,10 +165,10 @@ def szene(k):
         def kam(t):e=ss(0,.62,U(t));return Vector((mix(.10,.012,e),mix(.62,.435,e)-.012*U(t),z0+mix(.175,.128,e)))+hand(t,.0009),(mix(.02,-.002,e),.0,z0+mix(.092,.090,e)),45,5.0,(-.004,.018,z0+.08),0
         A.append(Kam(kam))
     if k=='D':
-        s=himmel(.42,.9,.25,hoch=5,tint=(.93,.95,1.08));gem();D_=1.80;O=['turm','fluss','gleis','klinik','natur','strom','haus'];T=[Tuer(n,(.25-i*D_,-i*.55),0) for i,n in enumerate(O)];[q.an(1.5) for q in T]
+        s=himmel(.46,1.0,.35,hoch=5,tint=(.93,.95,1.08));gem();D_=1.80;O=['turm','fluss','gleis','klinik','natur','strom','haus'];T=[Tuer(n,(.25-i*D_,-i*.55),0) for i,n in enumerate(O)];[q.an(1.5) for q in T]
         rasen(-16,7,-30,3.2,[(.25-i*D_,-i*.55+.25,.85,.6) for i in range(7)],(-5,3,7),.42);grosswiese(-16,7,-30,3.2);bm=briefmat()
         for i,q in enumerate(T):
-            b=brief(bm,.324,.185,.004,.007);z=R(40+i).random(6);tl=1.05+i*.50;x0,y0=q.e.location[:2]
+            b=brief(bm,.324,.185,.004,.007);z=R(40+i).random(6);tl=(.5,1.15,2.75,3.5,3.9,4.3,4.7)[i];x0,y0=q.e.location[:2]
             def fl(t,fr,b=b,z=z,tl=tl,x0=x0,y0=y0):
                 x=W_(t)-tl;g=cl((x+1.7)/1.7);e=1-(1-g)**1.7;y=y0+mix(2.5,.52,e) if x<0 else y0+.52-.40*x;h=ZS+.007+.62*(1-ss(.15,1,g))*(.7+.5*z[0]);b.location=(x0+(z[1]-.5)*.16+(z[2]-.5)*.9*(1-e),max(y,y0-.20),h if y>y0-.19 else -3);f=1-g;b.rotation_euler=(-1.0*ss(0,.55,f)+.18*f*math.sin(t*4+z[3]*6),.45*f*math.sin(t*3.1+z[4]*6),(z[5]-.5)*.22+.9*f*(z[2]-.5));kf(b,fr,'location','rotation_euler')
             A.append(fl)
@@ -178,7 +178,8 @@ def szene(k):
         s=himmel(.30,.45,.1,hoch=5,tint=(.92,.95,1.08));gem();T=Tuer('turm',(0,-3.2),0,1);po=portal(T);pass
         rasen(-9,9,-26,2.4,[(0,-2.95,.85,.6)],(-3.5,2,5),.46);grosswiese(-9,9,-26,2.4)
         l=licht((0,-4.15,1.55),(0,0,.25),0,(.90,1.9),(1,.66,.38),1.9);l.visible_camera=False;dunst((0,-1.2,1.3),(5,3.2,2.8),.0015)
-        def auf(t,fr):x=W_(t);w=1.42*ss(.35,3.7,x);T.b.rotation_euler=(0,0,w);kf(T.b,fr,'rotation_euler');l.data.energy=170*ss(.1,1.2,w);l.data.keyframe_insert('energy',frame=fr);T.an(1.4*(1-ss(0,.25,w)),fr)
+        # Tuerblatt bewegt sich minimal weiter: Beim Wechsel von bewegt zu still rechnet Cycles ein Bild mit falschem Licht
+        def auf(t,fr):x=W_(t);w=1.41*ss(.35,3.7,x)+.003*max(0,x);T.b.rotation_euler=(0,0,w);kf(T.b,fr,'rotation_euler');l.data.energy=170*ss(.1,1.2,w);l.data.keyframe_insert('energy',frame=fr);T.an(1.4*(1-ss(0,.25,w)),fr)
         A.append(auf);zi=T.rz
         def kam(t):q=ss(-.05,1.1,U(t));return Vector((.10*(1-q),1.75-1.15*q,1.42+.10*q))+hand(t,.004),(0,-3.2,1.36+.06*q),35,4.0,(0,-3.1,1.4),0
         A.append(Kam(kam))
