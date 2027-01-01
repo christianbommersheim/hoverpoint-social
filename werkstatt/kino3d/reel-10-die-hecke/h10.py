@@ -1,7 +1,7 @@
 # Reel 10 "Die Hecke" (Blender/Cycles). python3 h10.py A,B,C,D,E,F|alle|schnitt   Umgebung wie film6.py, HD=8k|1k Himmel, WALD=Zahl der Baeume
 from garten import *
 def sonne(a,h):
-    z=ort.ZEIT['abend'];z['a']=a;z['so']=(a,h,5.4,(1,.62,.30))
+    z=ort.ZEIT['abend'];z['ti']=(1.0,.97,.98);z['st']=.78;z['a']=a;z['so']=(a,h,5.4,(1,.62,.30))
 NAMEN='Koerper Kappe Schirm Haar Brauen Augel Auger Sphere Kragen Fernsteuerung PILOT griff Jacke Hose'.split()
 def nachbar(ort_,dreh=0,nick=0,dr=0,hut=1):
     # zweite Person: gleiche Figur ohne Rucksack und Fernsteuerung, Strickjacke, Gartenhut
@@ -37,6 +37,11 @@ def klemmbrett(ort_,rot,sk=1.,papier=True):
     return e
 CX=-1.15;SO=float(os.environ.get('SO',-100));EX=float(os.environ.get('EX',.0))
 def szene(k):
+    r=szene_(k)
+    for m in bpy.data.materials:
+        if m.name.split('.')[0] in('p_screen','P1_p_screen'):t=m.node_tree;t.nodes.clear();e=N(m,'ShaderNodeEmission');e.inputs[0].default_value=(.10,.22,.26,1);e.inputs[1].default_value=.8;L(m,e.outputs[0],N(m,'ShaderNodeOutputMaterial').inputs[0])
+    return r
+def szene_(k):
     A=[];JE=[];t0,t1=CU['ABCDEF'.index(k)],CU['ABCDEF'.index(k)+1];U=lambda t:(t-t0)/(t1-t0);X=lambda t:t-t0
     if k=='A':
         sonne(SO,14);s,setz=welt(['abend'],EX);TS=tal(setz);setz({'abend':1});garten(setz,TS,cx=CX);d=Drohne((0,0,0),0,led=3);d.w.rotation_mode='XYZ';props(d,A)
@@ -46,8 +51,8 @@ def szene(k):
         def kam(t):q=ss(-.2,1.15,U(t));return Vector((CX+.12-.10*q,.10-.35*q,1.42+.08*q))+hand(t,.004),(CX-.02,-10,1.72+.50*q),32,3.5,(CX,-2.6,1.5),0
         A.append(Kam(kam))
     if k=='B':
-        sonne(SO,14);s,setz=welt(['abend'],EX);TS=tal(setz);setz({'abend':1});garten(setz,TS,cx=CX,nah=False);gz=grenze();A.append(zeit);A.append(lambda t,fr:gz(.75*ss(2.1,3.3,X(t))*(1+.5*math.exp(-max(0,X(t)-3.0)*2)),fr))
-        def kam(t):q=ss(.0,.62,U(t));r=ss(.55,1.1,U(t));return Vector((CX+.10,-2.1+.25*q,1.30+2.95*q+.06*r))+hand(t,.004),(CX-.05,-11,mix(1.25,.45,q)),27,5.6,(CX,mix(-4.6,-10,q),mix(1.3,.4,q)),0
+        sonne(SO,14);s,setz=welt(['abend'],EX);TS=tal(setz);setz({'abend':1});garten(setz,TS,cx=CX);gz=grenze();A.append(zeit);A.append(lambda t,fr:gz(.75*ss(2.1,3.3,X(t))*(1+.5*math.exp(-max(0,X(t)-3.0)*2)),fr))
+        def kam(t):q=ss(.0,.62,U(t));r=ss(.55,1.1,U(t));return Vector((CX+.10,-2.1-1.55*q,1.30+2.75*q+.06*r))+hand(t,.004),(CX-.05,-11,mix(1.25,.45,q)),27,5.6,(CX,mix(-4.6,-10,q),mix(1.3,.4,q)),0
         A.append(Kam(kam))
     if k=='C':
         sonne(SO,14);s,setz=welt(['abend'],EX);TS=tal(setz);setz({'abend':1});PD=(CX+.42,-2.75);garten(setz,TS,cx=CX,frei=[(*PD,.24,.24)]);matte((*PD,.045));mann((CX-.50,-2.45,0),.52,-.03,funke=True);d=Drohne((0,0,0),0,led=3);d.w.rotation_mode='XYZ';props(d,A);un=-d.unten+.052;A.append(zeit)

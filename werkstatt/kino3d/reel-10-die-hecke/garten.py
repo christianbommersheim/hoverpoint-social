@@ -34,7 +34,7 @@ def tab(p0,p1,m,rot=0):
 def blattm(n='hblatt',hell=1.):
     m=mat(n,(.06,.11,.02),.42);p=pr(m);uv=N(m,'ShaderNodeUVMap');sp=N(m,'ShaderNodeSeparateXYZ');L(m,uv.outputs[0],sp.inputs[0]);u,v=sp.outputs[0],sp.outputs[1];at=N(m,'ShaderNodeVertexColor');at.layer_name='z';sc=N(m,'ShaderNodeSeparateColor');L(m,at.outputs[0],sc.inputs[0]);z,w,tief=sc.outputs
     s=math_(m,'ABSOLUTE',math_(m,'SUBTRACT',u,.5));ad=math_(m,'ABSOLUTE',math_(m,'SUBTRACT',math_(m,'FRACT',math_(m,'MULTIPLY',math_(m,'SUBTRACT',v,math_(m,'MULTIPLY',s,.62)),9)),.5));ri=rng(m,ad,0,.13,1,0);mi=rng(m,s,.0,.035,1,0);ad=math_(m,'MAXIMUM',ri,mi)
-    f=mixf(m,z,tuple(hell*c for c in(.030,.072,.012)),tuple(hell*c for c in(.085,.135,.020)));f=mixf(m,rng(m,w,.90,1,0,.8),f,(.17,.15,.03));f=mixf(m,math_(m,'MULTIPLY',ad,.40),f,(.16,.22,.06));f=mixf(m,tief,mixf(m,1.,f,(.22,.24,.22),'MULTIPLY'),f);L(m,f,p.inputs['Base Color'])
+    f=mixf(m,z,tuple(hell*c for c in(.030,.072,.012)),tuple(hell*c for c in(.085,.135,.020)));f=mixf(m,rng(m,w,.94,1,0,.5),f,(.15,.14,.03));f=mixf(m,math_(m,'MULTIPLY',ad,.40),f,(.16,.22,.06));f=mixf(m,tief,mixf(m,1.,f,(.22,.24,.22),'MULTIPLY'),f);L(m,f,p.inputs['Base Color'])
     b=N(m,'ShaderNodeBump');b.invert=True;b.inputs['Distance'].default_value=.0006;b.inputs['Strength'].default_value=.7;L(m,ad,b.inputs['Height']);L(m,b.outputs[0],p.inputs['Normal']);tr=N(m,'ShaderNodeBsdfTranslucent');L(m,mixf(m,1.,f,(1.9,2.1,.9),'MULTIPLY'),tr.inputs[0]);mx=N(m,'ShaderNodeMixShader');mx.inputs[0].default_value=.38;L(m,p.outputs[0],mx.inputs[1]);L(m,tr.outputs[0],mx.inputs[2]);o=next(x for x in m.node_tree.nodes if x.type=='OUTPUT_MATERIAL');L(m,mx.outputs[0],o.inputs[0]);return m
 def blaetter(P,Nn,gr,g,m,tief):
     # P Orte, Nn Richtung der Blattflaeche, gr Laenge; Blatt: 3 x 6 Punkte, gefaltet und gebogen
@@ -168,7 +168,7 @@ def zaun(x0,x1,y=HY):
         me.materials.append(m);o=ob('latte',me);o.location=(c,y,0);o.rotation_euler=(g.normal()*.006,g.normal()*.006,0);q=o.modifiers.new('b','BEVEL');q.width=.003;q.segments=2
     for x in(x0-.02,x1+.02,(x0+x1)/2):tab((x-.045,y-.15,0),(x+.045,y-.06,1.16),m)
 def boden(loch=()):
-    er=bpy.data.materials['erde']
+    er=bpy.data.materials['erde'];pr(er).inputs['Base Color'].default_value=(.040,.031,.017,1)
     for o in [o for o in bpy.data.objects if o.name.startswith('boden')]:bpy.data.objects.remove(o)
     a,b,c,d=PX-PB/2-.1,PX+PB/2+.1,PY-PL/2-.1,PY+PL/2+.1;X=[-120,a,b,120];Y=[-46.3,c,d,220];V=[(x,y,-.03) for y in Y for x in X];F=[(j*4+i,j*4+i+1,j*4+i+5,j*4+i+4) for j in range(3) for i in range(3) if (i,j)!=(1,1)];netz('boden',V,F,er)
 def garten(setz,TS,frei=(),cx=-1.,nah=True,vorn=1):
