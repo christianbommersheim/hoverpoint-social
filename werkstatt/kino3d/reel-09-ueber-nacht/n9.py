@@ -82,7 +82,7 @@ def szene(k):
         A.append(Kam(kam))
     if k=='F':
         s,setz=welt(['morgen'],-.2);TS=tal(setz);setz({'morgen':1});anhoehe(setz,TS);SP_=[Springer(f) for f in FB];mann((-.92,-4.7,0),.34,-.16);ku=Kuppel();A.append(lambda t,fr:ku.setz(0,.5,fr,120))
-        JU=[((6.0,-31,7.2),.3,-.55,4.4),((-7.5,-58,20),-.55,-1.1,5.5),((17,-92,46),.75,-1.1,5.5),((-3.5,-104,50),-.3,-1.2,5.5),((-22,-112,33),.2,-1.1,5.5)]
+        JU=[((6.0,-31,7.2),.3,-.55,4.4),((-7.5,-58,20),-.55,-1.1,5.5),((20,-96,34),.75,-1.1,5.5),((-2.5,-112,40),-.3,-1.2,5.5),((-22,-112,33),.2,-1.1,5.5)]
         for i,(p,ri,vz,vh) in enumerate(JU):
             S=SP_[i]
             def fl(t,fr,S=S,p=p,ri=ri,vz=vz,vh=vh,i=i):
