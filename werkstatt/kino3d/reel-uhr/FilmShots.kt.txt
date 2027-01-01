@@ -86,7 +86,7 @@ class FilmShots {
     )
     private val snap = Snapshot.from(raw, now)
 
-    private fun shot(name: String, klick: String? = null, zu: Int? = null, content: @Composable () -> Unit) {
+    private fun shot(name: String, klick: String? = null, klick2: String? = null, zu: Int? = null, content: @Composable () -> Unit) {
         rule.setContent {
             MaterialTheme {
                 Scaffold(timeText = { TimeText(timeSource = FilmTime) }, modifier = Modifier.background(Color.Black)) {
@@ -98,6 +98,7 @@ class FilmShots {
         rule.mainClock.advanceTimeBy(1500)
         if (zu != null) { rule.onNode(androidx.compose.ui.test.hasScrollAction()).performScrollToIndex(zu); rule.waitForIdle(); rule.mainClock.advanceTimeBy(1500) }
         if (klick != null) { rule.onNodeWithText(klick).performClick(); rule.waitForIdle(); rule.mainClock.advanceTimeBy(1500) }
+        if (klick2 != null) { rule.onNodeWithText(klick2, substring = true).performClick(); rule.waitForIdle(); rule.mainClock.advanceTimeBy(1500) }
         val v = rule.activity.window.decorView
         val bmp = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
         v.draw(Canvas(bmp))
@@ -129,4 +130,9 @@ class FilmShots {
     @Test fun a8() { ort(19, 30); fly(960); shot("n_licht") { SkyPage(film) } }
     @Test fun a9() { ort(19, 36); frei(); shot("n_nachweis") { ProofPage(Snapshot.from(raw + mapOf("hp_proof_fields" to "name,operatorId,a1a3,insurance", "hp_proof_until" to (now + 3600000L * 2).toString()), now), SnapshotRepository(LocalContext.current), visible = false) } }
     @Test fun b1() { ort(19, 36); fly(1284); shot("n_ende", "Stopp") { FlightPage(film) } }
+    @Test fun b2() { ort(19, 36); val st = System.currentTimeMillis() - 1284000L; fly(1284)
+        ctx.getSharedPreferences("hp_flight", Context.MODE_PRIVATE).edit().putLong("start_ms", st).commit()
+        val sn = Snapshot.from(raw + mapOf("hp_drone" to "Meine Drohne", "hp_flightlog" to "ok|$st"), now)
+        shot("n_gespeichert", "Stopp", "Ins Flugbuch") { FlightPage(sn) } }
+    @Test fun b3() { frei(); ort(19, 38); shot("n_schluss") { StatusPage(film, RefreshState.Idle, groups = alle()) {} } }
 }
