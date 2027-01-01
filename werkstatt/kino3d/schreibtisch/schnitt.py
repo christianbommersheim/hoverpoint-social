@@ -10,7 +10,7 @@ S=W['see'].ss
 TX=dict(zuerich=[(.5,2.6,'Du willst fliegen.'),(6.4,11.6,'Darf ich hier fliegen?'),(14.9,17.1,'Stopp.'),(19.2,21.7,'Hoverpoint zeigt es dir.'),(24.2,26.8,'Im Web und auf dem Handy.')],
     wind=[(6.2,11.2,'Und der Wind da oben?'),(13.8,17.2,'Zu stark.'),(19.2,21.7,'Du weißt es vorher.'),(24.2,26.8,'Für jede Höhe.')],
     see=[(6.6,12.6,'Und im Urlaub?'),(19.2,21.7,'Regeln für rund 140 Länder.'),(24.2,26.8,'Alles für deinen Flug.')])
-SQ=os.environ.get('BILDER','/home/claude/film');FE=FPS/24;L0,L1,L2,L3=[round(v*FE) for v in(408,471,516,442)];LX=L2-L3;LD=LX/FPS;MS=27*FPS+LX      # Linsenflug: L0 bis L1 aussen, bis L2 im Objektiv, dann Tischbild L3
+SQ=os.environ.get('BILDER','/home/claude/film');FE=FPS/24;L0,L1,L2,L3=[round(v*FE) for v in(408,471,516,451)];LX=L2-L3;LD=LX/FPS;MS=27*FPS+LX      # Linsenflug: L0 bis L1 aussen, bis L2 im Objektiv, dann Tischbild L3
 SZ=[(z,f'{SQ}/{z}',MS) for z in('zuerich','wind','see')];EN=5*FPS;N=sum(x[2] for x in SZ)+EN;END=cv2.imread('/home/claude/geo/web/endbild.jpg')
 def lade(p):
     i=cv2.imread(p);return None if i is None else cv2.resize(i,(BB,HB),interpolation=cv2.INTER_LANCZOS4).astype('f4')/255
@@ -32,7 +32,7 @@ def szene(z,O,q):
     li=lambda j:ton_(z,lade(f'{O}/{os.environ.get("LINO","lin7")}/{j:04d}.png'))
     if q<L1:return li(q),min(18.9,q/FPS)
     j=q-L1;t=j/FPS;y=LN.weg(t);u=t/LN.A1;d=max(.02,LN.SENS-y);sk=min(1.,LN.SW*1.06/d/math.tan(math.radians(LN.FOV)/2));ro=math.degrees(.55*(1-S(.05,.9,u))) if sk<1 else 0.
-    hin=cv2.warpAffine(roh(z,O,L3),cv2.getRotationMatrix2D((BB/2,HB/2),ro,max(sk,.02)),(BB,HB),flags=cv2.INTER_AREA if sk<1 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);i=cv2.imread(f'{SQ}/linse/{os.environ.get("LINO","lin7")}/linse_{j:04d}.png',cv2.IMREAD_UNCHANGED);i=cv2.resize(i,(BB,HB),interpolation=cv2.INTER_AREA).astype('f4')/65535;al=np.clip(cv2.GaussianBlur(cv2.medianBlur(i[...,3],5),(0,0),.8*Q),0,1)[...,None];v=i[...,:3]*al+hin*(1-al);k=S(0,3.2/24,t+1/24)
+    hin=cv2.warpAffine(roh(z,O,L3-round(9*FE)+max(0,j-round(36*FE))),cv2.getRotationMatrix2D((BB/2,HB/2),ro,max(sk,.02)),(BB,HB),flags=cv2.INTER_AREA if sk<1 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);i=cv2.imread(f'{SQ}/linse/{os.environ.get("LINO","lin7")}/linse_{j:04d}.png',cv2.IMREAD_UNCHANGED);i=cv2.resize(i,(BB,HB),interpolation=cv2.INTER_AREA).astype('f4')/65535;al=np.clip(cv2.GaussianBlur(cv2.medianBlur(i[...,3],5),(0,0),.8*Q),0,1)[...,None];v=i[...,:3]*al+hin*(1-al);k=S(0,3.2/24,t+1/24)
     return (v if k>=1 else v*k+li(L1-1)*(1-k)),18.9
 def bild(n):
     q=n
