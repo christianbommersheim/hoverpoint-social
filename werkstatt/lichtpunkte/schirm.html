@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Arch;src:url(archivo.ttf);font-weight:100 900}@font-face{font-family:Plex;src:url(plex.ttf)}
+*{box-sizing:border-box;margin:0}body{width:485px;height:992px;background:#eceee6;font-family:Plex;color:#1b2a30;overflow:hidden;position:relative}
+.h{height:92px;background:linear-gradient(100deg,#27434f 0%,#2b5a66 25%,#0a7484 58%,#9a5a2c 86%,#c05a1c 100%);color:#fff;position:relative}.h b{position:absolute;left:54px;top:47px;font:800 21px Arch}.h svg{position:absolute;top:46px;left:18px}
+.c{background:#fff;border-radius:20px;margin:12px 14px 0;padding:13px 15px;box-shadow:0 2px 10px #0001}
+.r{display:flex;gap:10px}.f{flex:1;min-width:0}.f span{font-size:12px;color:#66757b}.f div{border:1.5px solid #ccd5d6;border-radius:10px;padding:8px 10px;font-size:15px;margin-top:3px;background:#f7f8f3}
+.b{margin-top:11px;height:44px;border-radius:14px;background:#0a6b78;color:#fff;font:800 16px/44px Arch;text-align:center}
+.s{font-size:13.5px;color:#55656b;margin:12px 18px 0}
+#m{display:block;margin:10px 14px 0;border-radius:20px}
+.l{display:flex;align-items:center;gap:13px;padding:12.5px 0;border-bottom:1px solid #e3e7e4}.l:last-child{border:0}.l i{width:32px;height:32px;border-radius:50%;background:#0a8d9a;color:#fff;font:800 16px/32px Arch;text-align:center;flex:none}.l b{font:700 16px Arch;display:block}.l span{font-size:13px;color:#66757b}</style>
+<div class=h><svg width=22 height=24><path d="M14 4L6 12L14 20" stroke=#fff stroke-width=2.6 fill=none /></svg><b>Spots entlang einer Route</b></div>
+<div class=c><div class=r><div class=f><span>Start</span><div>Mein Standort</div></div><div class=f><span>Ziel</span><div>Beispielort</div></div></div><div class=b id=b>Spots suchen</div></div>
+<p class=s id=s>Route 84 km, etwa 1 h 5 min · 4 Spots bis 5 km neben der Strecke</p>
+<svg id=m width=457 height=398  viewBox="0 -34 457 398"></svg><div class=c id=l style="padding:5px 15px"></div>
+<script>const cl=x=>Math.min(1,Math.max(0,x)),$=i=>document.getElementById(i);
+const SP=[[.18,'Aussicht am See','bei km 15 · 1,2 km abseits',-34],[.42,'Alte Steinbrücke','bei km 35 · 0,4 km abseits',26],[.64,'Burgruine','bei km 54 · 2,1 km abseits',-36],[.85,'Flussschleife','bei km 71 · 0,9 km abseits',30]];
+$('m').innerHTML=`<rect y=-34 width=457 height=398 fill=#e6ead6 /><path d="M0 -34H205L130 110L0 150Z" fill=#d3e2b8 /><path d="M457 150L330 220L380 364H457Z" fill=#dbe7c3 /><path d="M140 364Q190 240 260 250T345 364Z" fill=#cfe0b0 /><path d="M60 60q50-34 88 6q-12 44-60 36t-28-42z" fill=#9fcfdd /><path d="M-5 250Q110 210 200 235T330 130T462 90" stroke=#9fcfdd stroke-width=13 fill=none /><path d="M-5 120L150 190L300 60L460 200M218 -40L242 370" stroke=#fff stroke-width=5 fill=none /><path id=p d="M34 292C90 250 60 190 130 180S220 210 262 160S300 70 360 90S410 60 424 34" stroke=#fff stroke-width=10 fill=none stroke-linecap=round /><path id=q d="M34 292C90 250 60 190 130 180S220 210 262 160S300 70 360 90S410 60 424 34" stroke=#0a8d9a stroke-width=6 fill=none stroke-linecap=round /><circle cx=34 cy=292 r=9 fill=#1b2a30 stroke=#fff stroke-width=3 /><circle id=z cx=424 cy=34 r=9 fill=#c05a1c stroke=#fff stroke-width=3 /><g id=g></g>`;
+$('l').innerHTML=SP.map((s,i)=>`<div class=l id=l${i}><i>${i+1}</i><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('');
+const q=$('q'),L=q.getTotalLength();q.style.strokeDasharray=L;
+window.zeig=t=>{$('b').style.transform=`scale(${1-.04*Math.max(0,1-Math.abs(t-.55)/.15)})`;const k=cl((t-.7)/1.5),e=k*k*(3-2*k);q.style.strokeDashoffset=L*(1-e);$('p').style.opacity=cl((t-.6)/.2);$('s').style.opacity=cl((t-.8)/.3);let g='';
+SP.forEach((s,i)=>{const o=cl((e-s[0])/.07),b=o*(1+.35*Math.sin(Math.PI*o)),p=q.getPointAtLength(L*s[0]),p2=q.getPointAtLength(L*s[0]+2),n=Math.hypot(p2.x-p.x,p2.y-p.y)||1,x=p.x-(p2.y-p.y)/n*s[3],y=p.y+(p2.x-p.x)/n*s[3];
+g+=`<g transform="translate(${x} ${y}) scale(${b})"><circle r=16 fill=#0a5f6b stroke=#fff stroke-width=3.2 /><text y=6 text-anchor=middle font-family=Arch font-weight=800 font-size=17 fill=#fff>${i+1}</text></g>`;
+const l=$('l'+i);l.style.opacity=o;l.style.transform=`translateY(${(1-o)*14}px)`});$('g').innerHTML=g;$('l').style.opacity=cl((t-.8)/.3)};zeig(9)</script>
