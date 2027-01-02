@@ -52,7 +52,7 @@ def halle(hell=1.,ex=0.,dreh=None,hk=1.62,bg=1.9):
 def strahlen(ziel=(0,0,1.0),watt=900,von=(-2.6,3.4,3.9),dicht=.0035):
     licht(von,ziel,watt,.22,(1,.80,.56),math.radians(38),'SPOT');
     for l in(licht((2.6,2.6,2.9),ziel,38,(.5,1.6),(.72,.85,1),2.2),licht((1.6,-3.0,2.6),ziel,26,1.2,(1,.90,.78),2.4)):l.visible_glossy=False;l.visible_transmission=False;l.visible_camera=False
-    if dicht:dunst((0,1.0,1.9),(5.6,5.6,3.8),dicht,(1,.95,.88))
+    if dicht:dunst((0,1.0,1.94),(5.6,5.6,3.8),dicht,(1,.95,.88))
 # ---------- Sanduhr
 def uhr(deckel=0):
     M=dict(g=m_glas(),me=m_metall('messing',(.62,.41,.16),.20,.42,(.28,.17,.07)),ei=m_metall('eisen',(.085,.080,.076),.36,.62,(.15,.085,.05)),h=m_holz());G=ob('UHR',None);G.location=C0;q=np.r_[np.linspace(-SE,-.1,70),np.linspace(-.1,.1,60)[1:-1],np.linspace(.1,SE,70)];I=ri(abs(q));dicke=.0055+.006*np.exp(-(q/.05)**2)
