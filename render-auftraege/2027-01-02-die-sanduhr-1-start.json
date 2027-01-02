@@ -1,0 +1,21 @@
+{
+ "art": "start",
+ "name": "die-sanduhr",
+ "aufgaben": 1,
+ "minuten": 45,
+ "ordner": "/home/claude/sanduhr",
+ "befehl": "bash holen.sh && NUR='60;190;270;360;410;475;550;600;690' python3 s12.py alle",
+ "umgebung": {
+  "W": 1080,
+  "SP": 160,
+  "NEU": 1
+ },
+ "inhalt": {
+  "runden/b6.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/b6.py",
+  "runden/film6.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/film6.py",
+  "runden/look.py": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/look.py",
+  "runden/hoverpoint-drohne.glb": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/hoverpoint-drohne.glb",
+  "runden/spur.png": "werkstatt/kino3d/reel-06-zehntausend-runden/blender/spur.png",
+  "sanduhr": "werkstatt/kino3d/reel-12-die-sanduhr"
+ }
+}
