@@ -1,0 +1,8 @@
+{
+ "art": "start",
+ "name": "der-schatten",
+ "aufgaben": 1,
+ "minuten": 15,
+ "ordner": "/home/claude/schatten",
+ "befehl": "python3 s11.py schnitt"
+}
