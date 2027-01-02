@@ -22,6 +22,12 @@ class Pruefer:
                 i=pr(m).inputs['Base Color']
                 for l in list(i.links):m.node_tree.links.remove(l)
                 co=N(m,'ShaderNodeTexCoord').outputs['Object'];f=F[k];L(m,mixf(m,rng(m,noi(m,co,7,5),.3,.7,0,1),tuple(.75*c for c in f),tuple(1.3*c for c in f)),i);pr(m).inputs['Roughness'].default_value=.85
+        for m in {q.material for o in G.values() if o.type=='MESH' for q in o.material_slots if q.material and 'p_haut' in q.material.name}:
+            for n in m.node_tree.nodes:
+                if n.type=='BSDF_PRINCIPLED':
+                    i=n.inputs['Subsurface Weight']
+                    for l in list(i.links):m.node_tree.links.remove(l)
+                    print('Haut',i.default_value,n.inputs['Subsurface Scale'].default_value,flush=True);i.default_value=.12;n.inputs['Subsurface Scale'].default_value=.004
         a=bpy.data.armatures.new('skelett');r=s.r=ob('SKELETT',a,s.e);bpy.context.view_layer.objects.active=r;r.select_set(True);bpy.ops.object.mode_set(mode='EDIT');E=a.edit_bones;sp=lambda v,q:Vector((v.x*q,v.y,v.z))
         def kn(n,h,t,par=None):
             b=E.new(n);b.head=h;b.tail=t;b.roll=0

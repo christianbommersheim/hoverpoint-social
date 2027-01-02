@@ -98,17 +98,18 @@ def szene_(k):
     if k in('D','E'):
         s,S=platz(None,17,-.05,.55);bx,by,z0=tisch(s);P=Pruefer()
     if k=='D':
-        by+=.02;T=[]
+        by+=.02;dg=bpy.context.evaluated_depsgraph_get()
         def leg(o,ziel,rot,von,t_):
+            zl=float(np.median([s.ray_cast(dg,Vector((ziel[0]+a,ziel[1]+b,1.2)),Vector((0,0,-1)))[1].z for a in np.linspace(-.035,.035,8) for b in np.linspace(-.02,.02,6)]));print('Hoehe',round(zl-z0,4),flush=True)
             e=ob('L',None);o.parent=e
-            def f(t,fr):x=X(t)-t_;q=1-(1-cl(x/.62))**3;e.location=Vector((mix(von[0],ziel[0],q),mix(von[1],ziel[1],q),z0+.0006+.030*(1-q)**2+.00003*max(0,x)));e.rotation_euler=(0,0,rot+.5*(1-q)+.0004*x);kf(e,fr,'location','rotation_euler')
+            def f(t,fr):x=X(t)-t_;q=1-(1-cl(x/.62))**3;e.location=Vector((mix(von[0],ziel[0],q),mix(von[1],ziel[1],q),zl+.0004+.030*(1-q)**2+.00003*max(0,x)));e.rotation_euler=(0,0,rot+.5*(1-q)+.0004*x);kf(e,fr,'location','rotation_euler')
             A.append(f)
-        leg(karte_('nachweis',.0856,.054,.0009,.0032,SCH+'schirm/nachweis.png',None),(bx+.053,by-.082),math.pi+.015,(bx+.35,by+.15),.25)
-        leg(bogen(None,.168,.1184),(bx+.004,by+.024),math.pi-.012,(bx-.40,by+.05),.95)
-        leg(karte_('plakette',.060,.024,.0012,.0022,SCH+'schirm/plakette.png',None,.3,1),(bx+.055,by+.118),math.pi+.02,(bx+.30,by+.30),1.65)
-        leg(karte_('ausweis',.0856,.054,.0009,.0032,SCH+'schirm/ausweis.png',None),(bx-.050,by-.080),math.pi-.02,(bx-.32,by-.02),2.35)
+        leg(karte_('nachweis',.0856,.054,.0009,.0032,SCH+'schirm/nachweis.png',None),(bx+.053,by-.070),math.pi+.015,(bx+.35,by+.15),.25)
+        leg(bogen(None,.168,.1184),(bx+.004,by+.054),math.pi-.012,(bx-.40,by+.05),.95)
+        leg(karte_('plakette',.060,.024,.0012,.0022,SCH+'schirm/plakette.png',None,.3,1),(bx+.055,by+.142),math.pi+.02,(bx+.30,by+.30),1.65)
+        leg(karte_('ausweis',.0856,.054,.0009,.0032,SCH+'schirm/ausweis.png',None),(bx-.050,by-.068),math.pi-.02,(bx-.32,by-.02),2.35)
         d=Drohne((bx+.03,by-.40,z0),math.pi+.35,led=2);G0=Vector((bx,by,0))+S*3.3+Vector((.1,-.2,0));A.append(lambda t,fr:P.setz(G0,ri_(-S),0,0,fr,0,t=t))
-        def kam(t):q=ss(-.1,1.1,U(t));return Vector((bx+.03-.03*q,by+.36-.04*q,z0+.40-.03*q))+hand(t,.0010),(bx,by-.035,z0),40,8.,(bx,by+.01,z0),0
+        def kam(t):q=ss(-.1,1.1,U(t));return Vector((bx+.03-.03*q,by+.385-.04*q,z0+.41-.03*q))+hand(t,.0010),(bx,by-.022,z0),40,8.,(bx,by+.01,z0),0
         A.append(Kam(kam))
     if k=='E':
         yl=by+.02;xl=bx;ph=telefon(SCH+'schirm/47.jpg',(xl,yl),.24,math.pi+.05);ph.location.z+=z0-.0003;pr(bpy.data.materials['schirm']).inputs['Emission Strength'].default_value=1.0;no=next(x for x in bpy.data.materials['schirm'].node_tree.nodes if x.type=='TEX_IMAGE')
