@@ -1,0 +1,5 @@
+Paket /daten/pakete/der-schatten.zip 1.4 s
+00:00.742  system.path      | WARNING Could not get a list of mounted file-systems
+fehlende Bilder 0 []
+Rohfilm 173 MB
+ENDE 0 nach 1.6 Minuten
