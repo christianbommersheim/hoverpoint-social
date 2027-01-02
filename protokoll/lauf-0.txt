@@ -1,0 +1,49 @@
+Paket /daten/pakete/die-sanduhr.zip 0.6 s
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+old_hall 99 MB
+wooden_stool_01 40 MB
+dark_wood 34 MB
+Lantern_01 165 MB
+00:00.858  system.path      | WARNING Could not get a list of mounted file-systems
+00:06.189  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+KARTE OPTIX ['NVIDIA L4']
+11:34:36 | INFO: Data are loaded, start creating Blender stuff
+11:34:36 | INFO: Blender create Mesh node buegel.002
+11:34:36 | INFO: Blender create Mesh node blatt.008
+11:34:36 | INFO: Blender create Mesh node blatt.010
+11:34:36 | INFO: Blender create Mesh node blatt.012
+11:34:36 | INFO: Blender create Mesh node blatt.014
+11:34:36 | INFO: Blender create Mesh node arm.004
+11:34:36 | INFO: glTF import finished in 0.32s
+B Aufbau 3.6 s
+BILD B 190 23.4 s
+KARTE OPTIX ['NVIDIA L4']
+11:35:02 | INFO: Data are loaded, start creating Blender stuff
+11:35:02 | INFO: Blender create Mesh node buegel.002
+11:35:02 | INFO: Blender create Mesh node blatt.008
+11:35:02 | INFO: Blender create Mesh node blatt.010
+11:35:02 | INFO: Blender create Mesh node blatt.012
+11:35:02 | INFO: Blender create Mesh node blatt.014
+11:35:02 | INFO: Blender create Mesh node arm.004
+11:35:03 | INFO: glTF import finished in 0.32s
+Haube 1253
+Hocker 0.421
+Laterne [-0.065 -1.044  0.421] [ 0.085 -0.906  0.716]
+D Aufbau 12.8 s
+BILD D 410 30.7 s
+BILD D 475 26.3 s
+KARTE OPTIX ['NVIDIA L4']
+11:36:12 | INFO: Data are loaded, start creating Blender stuff
+11:36:12 | INFO: Blender create Mesh node buegel.002
+11:36:12 | INFO: Blender create Mesh node blatt.008
+11:36:12 | INFO: Blender create Mesh node blatt.010
+11:36:12 | INFO: Blender create Mesh node blatt.012
+11:36:12 | INFO: Blender create Mesh node blatt.014
+11:36:12 | INFO: Blender create Mesh node arm.004
+11:36:12 | INFO: glTF import finished in 0.32s
+E Aufbau 3.1 s
+BILD E 552 25.2 s
+ENDE 0 nach 2.4 Minuten
