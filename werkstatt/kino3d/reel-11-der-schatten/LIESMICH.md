@@ -11,3 +11,4 @@ Schnitte auf 116,2 BPM wie Reel 03 bis 10 (719 Bilder). Name in der Automatik: `
 - Unterlagen `papiere.html` sind frei erfundene Muster ohne amtliche Gestaltung.
 - Gemessen bei 1080x1920, 128 Strahlen: A 27, B 19 bis 24, C 25, D 23, E 19 bis 25, F 25 s je Bild.
 - Anatomie (Hinweis Christian, 02.01.2027: winkender Arm sah falsch aus): Die Gewichte an Achsel und Ellbogen werden auf dem Stoffnetz glatt berechnet (`harmonisch`), der Ellbogen beugt nur in seinem Scharnier, die Hand hat einen eigenen Knochen. `ruecken_glatt` lässt die Jacke hinten glatt fallen. Bei neuen Posen zuerst die Figur groß aus drei Richtungen ansehen, nicht nur im fertigen Bildausschnitt.
+- Film gerechnet am 02.01.2027: 719 Bilder, 9 Aufgaben, 88 Minuten, höchstens 3 Karten (also höchstens 4,4 Kartenstunden). Kein Flackern gefunden. Zusammenbau: `s11.py schnitt`, `titel.py ORDNER full`, `ton.py Weitblick.mp3`, `../reel-06-zehntausend-runden/film.sh` mit `../end-screen/End-Screen-3D.mp4`.
