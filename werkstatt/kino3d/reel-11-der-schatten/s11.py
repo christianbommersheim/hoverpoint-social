@@ -69,6 +69,8 @@ def bogen(par,w=.210,h=.148):
 def tisch(s):
     # Hoehe der Tischplatte an der Arbeitsstelle
     bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();bx,by=BANK[0],BANK[1];z=[s.ray_cast(dg,Vector((bx+a,by+b,1.5)),Vector((0,0,-1)))[1].z for a in np.linspace(-.35,.35,9) for b in np.linspace(-.2,.2,9)];z0=float(np.percentile(z,90));print('Tisch',round(z0,3),round(max(z),3),flush=True);return bx,by,z0
+def pilot(*a,**k):
+    r=mann(*a,**k);o=r[1]['Jacke'];o.data=o.data.copy();ruecken_glatt(o);return r
 def szene(k):
     r=szene_(k)
     for m in bpy.data.materials:
@@ -89,7 +91,7 @@ def szene_(k):
         def kam(t):x=X(t);q=ss(-.1,1.1,U(t));p=puls(x)*ss(2.1,2.5,x);return Vector((.16-.06*q,.10-.24*q,.20+.02*q+.0025*p))+hand(t,.002),(-.14,-10,.50-.10*q),58+.6*p,4.0,(Z.x,Z.y+.15,.1),0
         A.append(Kam(kam))
     if k=='C':
-        PD=(.02,-4.55);s,S=platz(PD,13,.1);mann((.66,-2.75,0),-.24,-.02,funke=True);P=Pruefer();d=Drohne((0,0,0),0,led=3);d.w.rotation_mode='XYZ';props(d,A);un=unten(d)
+        PD=(.02,-4.55);s,S=platz(PD,13,.1);pilot((.66,-2.75,0),-.24,-.02,funke=True);P=Pruefer();d=Drohne((0,0,0),0,led=3);d.w.rotation_mode='XYZ';props(d,A);un=unten(d)
         A.append(lambda t,fr:P.setz((-.68,-3.02),.20,0,0,fr,0,t=t))
         def flug(t,fr):x=X(t);q=ss(-.6,3.9,x);h=mix(1.9,0,q);d.w.location=Vector((PD[0]-.25*(1-q)**2,PD[1]-.4*(1-q)**2,un+h))+hand(t*1.6,.010*min(1,h*3))+Vector((.0004*x,.0002*x,0));d.w.rotation_euler=(.04*(1-q)+.02*math.sin(t*1.7)*min(1,h*2),.025*math.sin(t*1.3)*min(1,h*2),math.pi-.4+.03*x);kf(d.w,fr,'location','rotation_euler')
         A.append(flug)
@@ -120,8 +122,8 @@ def szene_(k):
         def kam(t):e=ss(0,.62,U(t));return Vector((mix(xl+.10,xl+.008,e),mix(yl+.56,yl+.375,e)-.010*U(t),z0+mix(.23,.150,e)))+hand(t,.0009),(mix(xl-.01,xl-.001,e),yl,z0+mix(.085,.078,e)),44,11,(xl,yl,z0+.08),0
         A.append(Kam(kam))
     if k=='F':
-        PD=(.10,-4.4);s,S=platz(PD,12,.1);mann((.72,-2.95,0),.06,-.02,funke=True);d=Drohne((0,0,0),0,led=2);d.w.location=(PD[0],PD[1],unten(d));d.w.rotation_euler=(0,0,math.pi-.3);P=Pruefer();g=Vector((-.10,-1,0)).normalized();W=7.;G0=Vector((-.52,-4.25,0))
-        A.append(lambda t,fr:P.setz(G0,ri_(g),1.16*(X(t)+.75),W,fr,ss(.55,1.35,X(t))*(1-.0*X(t)),.9*math.sin(max(0,X(t)-1.1)*5.2)*ss(1.1,1.5,X(t))*(1-ss(2.6,3.2,X(t))),t=t))
+        PD=(.10,-4.4);s,S=platz(PD,12,.1);pilot((.72,-2.95,0),.06,-.02,funke=True);d=Drohne((0,0,0),0,led=2);d.w.location=(PD[0],PD[1],unten(d));d.w.rotation_euler=(0,0,math.pi-.3);P=Pruefer();g=Vector((-.10,-1,0)).normalized();W=7.;G0=Vector((-.52,-4.25,0))
+        A.append(lambda t,fr:P.setz(G0,ri_(g),1.16*(X(t)+.75),W,fr,ss(.50,1.55,X(t))*(1-.0*X(t)),.9*math.sin(max(0,X(t)-1.1)*5.2)*ss(1.1,1.5,X(t))*(1-ss(2.6,3.2,X(t))),t=t))
         def kam(t):q=ss(-.1,1.15,U(t));return Vector((.03-.02*q,.35+.12*q,1.50+.03*q))+hand(t,.003),(-.02,-10,1.95+.10*q),31,5.0,(-.3,-5,1.3),0
         A.append(Kam(kam))
     return s,A,JE

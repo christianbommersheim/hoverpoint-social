@@ -10,3 +10,4 @@ Schnitte auf 116,2 BPM wie Reel 03 bis 10 (719 Bilder). Name in der Automatik: `
 - Handybild `schirm11.html` nach der App (`proof_share_screen.dart`, `proof_share_qr_screen.dart`, `proofshare_de.i18n.json`, 01.01.2027), Beispieldaten, gekürzt. Der QR-Code führt auf https://hoverpoint.info. Die Funktion ist kostenlos.
 - Unterlagen `papiere.html` sind frei erfundene Muster ohne amtliche Gestaltung.
 - Gemessen bei 1080x1920, 128 Strahlen: A 27, B 19 bis 24, C 25, D 23, E 19 bis 25, F 25 s je Bild.
+- Anatomie (Hinweis Christian, 02.01.2027: winkender Arm sah falsch aus): Die Gewichte an Achsel und Ellbogen werden auf dem Stoffnetz glatt berechnet (`harmonisch`), der Ellbogen beugt nur in seinem Scharnier, die Hand hat einen eigenen Knochen. `ruecken_glatt` lässt die Jacke hinten glatt fallen. Bei neuen Posen zuerst die Figur groß aus drei Richtungen ansehen, nicht nur im fertigen Bildausschnitt.

@@ -8,12 +8,35 @@ def sm(a,b,x):k=np.clip((x-a)/(b-a),0,1);return k*k*(3-2*k)
 def leder():
     m=mat('leder',(.012,.011,.011),.36);p=pr(m);co=N(m,'ShaderNodeTexCoord').outputs['Object'];L(m,rng(m,noi(m,co,22,5,.6),.3,.72,.26,.58),p.inputs['Roughness']);b=N(m,'ShaderNodeBump');b.inputs['Distance'].default_value=.0016;b.inputs['Strength'].default_value=.5;L(m,noi(m,co,55,5,.65),b.inputs['Height']);c=N(m,'ShaderNodeBump');c.inputs['Distance'].default_value=.0003;c.inputs['Strength'].default_value=.45;L(m,noi(m,co,900,3),c.inputs['Height']);L(m,b.outputs[0],c.inputs['Normal']);L(m,c.outputs[0],p.inputs['Normal'])
     L(m,mixf(m,rng(m,noi(m,co,9,6,.7),.52,.74,0,.5),(.012,.011,.011),(.075,.058,.040)),p.inputs['Base Color']);return m     # trockener Staub vom Feldweg
+def netzgraph(o,v):
+    import scipy.sparse as sp
+    _,inv=np.unique(np.round(v,4),axis=0,return_inverse=True);inv=inv.ravel();m=inv.max()+1;e=np.empty(len(o.data.edges)*2,'i4');o.data.edges.foreach_get('vertices',e);e=inv[e.reshape(-1,2)];e=e[e[:,0]!=e[:,1]];p=np.zeros((m,3));p[inv]=v;l=np.linalg.norm(p[e[:,0]]-p[e[:,1]],axis=1)+1e-5
+    W=sp.coo_matrix((np.r_[l,l],(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(m,m)).tocsr();return inv,p,W
+def harmonisch(W,eins,null):
+    # glatter Uebergang auf dem Stoff zwischen festen Bereichen (Laplace), ohne Risse und Zipfel
+    import scipy.sparse as sp,scipy.sparse.linalg as sl
+    A=W.copy();A.data=1/A.data;A=A.maximum(A.T);D=sp.diags(np.asarray(A.sum(1)).ravel());Lp=(D-A).tocsr();fest=eins|null;f=~fest;x=eins*1.;x[f]=sl.spsolve(Lp[f][:,f].tocsc(),-Lp[f][:,fest]@x[fest]);return np.clip(x,0,1)
+def ruecken_glatt(o,z0=.88,z1=1.45):
+    # Jacke faellt hinten glatt, statt sich in die Koerpermitte zu legen
+    v=np.empty(len(o.data.vertices)*3,'f4');o.data.vertices.foreach_get('co',v);v=v.reshape(-1,3);h=(v[:,1]>-.02)&(abs(v[:,0])<.17)&(v[:,2]>z0-.03)&(v[:,2]<z1+.05);xs=np.linspace(-.165,.165,45);zs=np.linspace(z0-.03,z1+.05,48);H=np.full((len(zs),len(xs)),np.nan)
+    from scipy.spatial import ConvexHull;from scipy.ndimage import gaussian_filter;from scipy.interpolate import RegularGridInterpolator
+    for i,z in enumerate(zs):
+        q=h&(abs(v[:,2]-z)<.012);P=v[q][:,:2]
+        if len(P)<8:continue
+        o_=P[np.argsort(P[:,0])];st=[]
+        for a in o_:                                                                       # obere konvexe Huelle
+            while len(st)>1 and (st[-1][0]-st[-2][0])*(a[1]-st[-2][1])-(st[-1][1]-st[-2][1])*(a[0]-st[-2][0])>=0:st.pop()
+            st.append(a)
+        st=np.array(st);H[i]=np.interp(xs,st[:,0],st[:,1])
+    gut=~np.isnan(H[:,0])
+    for j in range(len(xs)):H[:,j]=np.interp(zs,zs[gut],H[gut,j])
+    H=gaussian_filter(H,(3.0,2.5),mode='nearest');F=RegularGridInterpolator((zs,xs),H,bounds_error=False,fill_value=None);q=np.where(h)[0];z=v[q,2];x=v[q,0];w=sm(z0-.03,z0+.0,z)*(1-sm(z1-.06,z1+.05,z))*(1-sm(.10,.165,abs(x)));y=F(np.c_[z,x]);d=y-v[q,1];w=w*(d<.06);v[q,1]+=w*d;o.data.vertices.foreach_set('co',v.ravel());o.data.update()
 class Pruefer:
     def __init__(s,x=0,y=0,dreh=0,stiefel=True,hut=False):
         s.e,G=nachbar((x,y,0),dreh,hut=0);s.e.scale=(1,1,1);s.G=G;s.dreh=dreh
         for o in G.values():
             n=o.name.replace('P1_','').split('.')[0]
-            if n in('Kappe','Schirm','Sphere','KragenKante'):o.hide_render=False
+            if n in('Kappe','Schirm','Sphere','Kapuze','Kragen','KragenKante'):o.hide_render=False
             if n in('Saum','TaL','TaZ','TaG','Zip','Leiste','KrL','BrL','BrZ'):pass
         F=dict(p_jacke=(.020,.027,.040),p_jd=(.014,.018,.027),p_hose=(.017,.020,.028),p_kappe=(.014,.018,.027))
         for m in {q.material for o in G.values() if o.type=='MESH' for q in o.material_slots if q.material}:
@@ -35,12 +58,14 @@ class Pruefer:
         kn('rumpf',Vector((0,0,.93)),Vector((0,0,1.5)))
         for q,c in((1,'L'),(-1,'R')):
             kn('ob'+c,sp(HUE,q),sp(KNI,q),'rumpf');kn('us'+c,sp(KNI,q),sp(KNO,q),'ob'+c);kn('fu'+c,sp(KNO,q),sp(KNO,q)+Vector((0,-.1,-.04)),'us'+c)
-            kn('oa'+c,sp(SCHU,q),sp(ELL,q),'rumpf');kn('ua'+c,sp(ELL,q),sp(HGL,q),'oa'+c)
+            kn('oa'+c,sp(SCHU,q),sp(ELL,q),'rumpf');kn('oe'+c,sp(SCHU,q),sp(ELL,q),'oa'+c);kn('ua'+c,sp(ELL,q),sp(HGL,q),'oa'+c);kn('ha'+c,sp(HGL,q),sp(HGL+(HGL-ELL)*.3,q),'ua'+c)
         bpy.ops.object.mode_set(mode='OBJECT')
         for b in r.pose.bones:b.rotation_mode='QUATERNION'
         s.ruhe={b.name:b.matrix_local.to_3x3() for b in a.bones}
         bpy.context.view_layer.update();inv=s.e.matrix_world.inverted()
         if stiefel:s.stiefel()
+        kr=G['Kragen'].data
+        for a in kr.vertices:a.co.x*=1.035;a.co.y=-.02+(a.co.y+.02)*1.035;a.co.z+=.004
         for o in list(G.values()):
             n=o.name.replace('P1_','').split('.')[0]
             if o.type!='MESH' or o.hide_render:continue
@@ -52,7 +77,7 @@ class Pruefer:
         while len(l):l.remove(l[0])
         bm.to_mesh(o.data);bm.free();o.vertex_groups.clear()
     def mod(s,o):
-        m=o.modifiers.new('sk','ARMATURE');m.object=s.r;o.modifiers.move(len(o.modifiers)-1,0)
+        m=o.modifiers.new('sk','ARMATURE');m.object=s.r;m.use_deform_preserve_volume=True;o.modifiers.move(len(o.modifiers)-1,0)
     def fest(s,o,n):o.data=o.data.copy();s.leer(o);g=o.vertex_groups.new(name=n);g.add(list(range(len(o.data.vertices))),1,'REPLACE');s.mod(o)
     def haut(s,o,inv,n):
         o.data=o.data.copy();s.leer(o);M=inv@o.matrix_world;k=len(o.data.vertices);v=np.empty(k*3,'f4');o.data.vertices.foreach_get('co',v);v=v.reshape(-1,3)@np.array(M.to_3x3()).T+np.array(M.translation);W_={}
@@ -61,26 +86,36 @@ class Pruefer:
                 j=(v[:,0]*q>0)&(v[:,2]<.48);t=1-sm(.10,.48,v[j,2]);cx,cy=q*.150,-.005;v[j,0]=cx+(v[j,0]-cx)*(1+.34*t);v[j,1]=cy+(v[j,1]-cy)*(1+.34*t);v[j,2]-=.012*t
             q_=(v-np.array(M.translation))@np.linalg.inv(np.array(M.to_3x3()).T);o.data.vertices.foreach_set('co',q_.astype('f4').ravel())
         if n=='Koerper':                                                                  # unter der Kleidung weglassen
-            import bmesh;bm=bmesh.new();bm.from_mesh(o.data);bm.verts.ensure_lookup_table();weg=(v[:,2]<1.455)&(v[:,1]>-.235);bmesh.ops.delete(bm,geom=[bm.verts[int(i)] for i in np.where(weg)[0]],context='VERTS');bm.to_mesh(o.data);bm.free();v=v[~weg];k=len(v)
-        x,y,z=v.T;rest=np.ones(k)
+            import bmesh;bm=bmesh.new();bm.from_mesh(o.data);bm.verts.ensure_lookup_table();vq=np.c_[abs(v[:,0]),v[:,1:]];tf_=(vq-np.array(ELL))@np.array(HGL-ELL)/(HGL-ELL).length_squared;weg=((v[:,2]<1.455)|((v[:,2]<1.565)&(abs(v[:,0])>.072)))&~((tf_>.80)&(v[:,2]>.95)&(v[:,2]<1.25)&(v[:,1]<-.15));bmesh.ops.delete(bm,geom=[bm.verts[int(i)] for i in np.where(weg)[0]],context='VERTS');bm.to_mesh(o.data);bm.free();v=v[~weg];k=len(v)
+        if n=='Jacke':ruecken_glatt(o);o.data.vertices.foreach_get('co',(q_:=np.empty(k*3,'f4')));v=q_.reshape(-1,3)@np.array(M.to_3x3()).T+np.array(M.translation)
+        x,y,z=v.T;rest=np.ones(k);GL=np.zeros(k)
         for q,c in((1,'L'),(-1,'R')):
             X=x*q
             # Arm
             if n in('Jacke','Koerper','BundL','BundR'):
-                P_=np.c_[X,y,z];ab=lambda a,b:np.linalg.norm(P_-(np.array(a)+np.clip(((P_-np.array(a))@np.array(b-a))/(b-a).length_squared,0,1)[:,None]*np.array(b-a)),axis=1)
-                nah=(ab(SCHU,ELL)<.074)|(ab(ELL,HGL+(HGL-ELL)*.5)<.066)|((y<-.185)&(z<1.2))|((np.abs(X)/.178)**3+(np.abs(y+.028)/.14)**3>1.35);arm=np.where(z>1.34,sm(.165,.255,X+(1.43-np.minimum(z,1.43))*.35),nah*1.);arm=np.where((z<1.0)|(z>1.56)|(X<0),0,arm)
-                if n.startswith('Bund'):arm=(X>0)*1.
-                E_=np.array(ELL);u=np.array((ELL-SCHU).normalized());f=np.array((HGL-ELL).normalized());nn=(u+f)/np.linalg.norm(u+f);d=(np.c_[X,y,z]-E_)@nn;w=sm(-.055,.055,d);W_['oa'+c]=arm*(1-w);W_['ua'+c]=arm*w;rest-=arm
+                if n=='Koerper' or n.startswith('Bund'):kn_=('ha' if n=='Koerper' else 'ua')+c;W_[kn_]=((X>0)&(z<1.4))*1.;rest-=W_[kn_]
+                else:
+                    import scipy.sparse.csgraph as cg
+                    inv_,p_,Wg=netzgraph(o,v);pX=p_*np.array((q,1,1));E_=np.array(ELL);S_=np.array(SCHU);H_=np.array(HGL);start=int(np.argmin(np.linalg.norm(pX-H_,axis=1)));geo=cg.dijkstra(Wg,indices=start,limit=.75);geo[np.isinf(geo)]=9
+                    tu=(pX-S_)@(E_-S_)/((E_-S_)@(E_-S_));du=np.linalg.norm(pX-S_-np.clip(tu,0,1)[:,None]*(E_-S_),axis=1);tf=(pX-E_)@(H_-E_)/((H_-E_)@(H_-E_));df=np.linalg.norm(pX-E_-np.clip(tf,0,1)[:,None]*(H_-E_),axis=1)
+                    arm1=((geo<.33)&(pX[:,0]>.0)&(df<.11))|((tu>.42)&(tu<1.1)&(du<.085)&(pX[:,0]>.2)&(geo<.60));tor=((pX[:,0]<.135)&(geo>.34))|((pX[:,2]<1.16)&(geo>.40))|((pX[:,0]<.172)&(pX[:,2]<1.30)&(geo>.40))
+                    arm1&=~tor;wa=harmonisch(Wg,arm1,tor);ua1=arm1&(tf>.40)&(geo<.20);oa1=tor|((tu<.66)&(du<.085)&(geo>.30));oa1&=~ua1;wu=harmonisch(Wg,ua1,oa1);print('Arm',c,arm1.sum(),tor.sum(),ua1.sum(),oa1.sum(),flush=True)
+                    wa=wa[inv_];wu=np.minimum(wu[inv_],wa);to=sm(.05,.80,tu[inv_]);W_['oa'+c]=(wa-wu)*(1-to);W_['oe'+c]=(wa-wu)*to;W_['ua'+c]=wu;rest-=wa;GL=np.maximum(GL,np.maximum(4*wa*(1-wa),4*np.clip(wu/np.maximum(wa,1e-3),0,1)*(1-np.clip(wu/np.maximum(wa,1e-3),0,1))*wa))
             if n in('Hose','Koerper','Beinb1','Beinb-1','Schuh'):
                 se=sm(-.012,.012,X) if n!='Schuh' else (X>0)*1.;b=(1-sm(.80,.97,z))*se;kn=1-sm(.44,.56,z);fu=1-sm(.075,.115,z) if n in('Koerper','Schuh') else 0*z
-                W_['ob'+c]=b*(1-kn);W_['us'+c]=b*kn*(1-fu);W_['fu'+c]=b*kn*fu;rest-=b
+                W_['ob'+c]=b*(1-kn);W_['us'+c]=b*kn*(1-fu);W_['fu'+c]=b*kn*fu;rest-=b;GL=np.maximum(GL,np.maximum(4*b*(1-b),4*b*kn*(1-kn)))
         W_['rumpf']=np.clip(rest,0,1)
         for g,w in W_.items():
             vg=o.vertex_groups.new(name=g);w=np.round(w,2)
             for a in np.unique(w):
                 if a>0:vg.add([int(i) for i in np.where(w==a)[0]],float(a),'REPLACE')
         s.mod(o)
-    sch=()
+        if n in('Jacke','Hose'):                                                        # Beugefalten an Achsel, Ellbogen, Knie glaetten
+            vg=o.vertex_groups.new(name='glatt');w=np.round(np.clip(GL*1.6,0,1),2)
+            for a in np.unique(w):
+                if a>0:vg.add([int(i) for i in np.where(w==a)[0]],float(a),'REPLACE')
+            m=o.modifiers.new('gl','SMOOTH');m.factor=.5;m.iterations=14;m.vertex_group='glatt';o.modifiers.move(len(o.modifiers)-1,1)
+    sch=();HAND=float(os.environ.get('HAND',math.radians(-20)));GRUSS=float(os.environ.get('GRUSS',math.radians(-75)))
     def stiefel(s):
         # gescannter Stiefel, Schaft gekuerzt, schwarzes Leder mit Schnuerung
         with bpy.data.libraries.load(f'{PH}rubber_boots/rubber_boots.blend') as(a,b):b.objects=a.objects
@@ -138,6 +173,10 @@ class Pruefer:
             # Arm: Unterarm haengt, leichtes Pendeln gegen das Bein
             pe=.30*g*math.sin(math.pi*weg/LS)*(-q)+.02*math.sin(t*1.1+q);lo=Matrix.Rotation(.08*q,3,'Y')@Matrix.Rotation(pe,3,'X');u0=(ELL-SCHU).normalized();f0=(HGL-ELL).normalized();u0.x*=q;f0.x*=q
             zu=Vector((.02*q,-.22-.15*max(0,-pe),-1)).normalized();hae=f0.rotation_difference(zu).to_matrix();OA,UA=lo,lo@hae
+            dr=s.HAND*q;OE=OA
             if c=='R' and gruss>0:
-                zo=Vector((-.93,-.10,.02+.30*gruss)).normalized();zf=Vector((-.10+.16*wink,-.08,1)).normalized();A1=u0.rotation_difference(zo).to_matrix();A2=f0.rotation_difference(zf).to_matrix();OA=lo.to_quaternion().slerp(A1.to_quaternion(),gruss).to_matrix();UA=(lo@hae).to_quaternion().slerp(A2.to_quaternion(),gruss).to_matrix()
-            s.pose('oa'+c,OA,fr,RU);s.pose('ua'+c,UA,fr,OA)
+                k_=sm(0,1,gruss);OB=lambda a:Vector((-math.sin(a)*.93,-math.sin(a)*.36,-math.cos(a))).normalized()
+                zo=OB(.08+1.30*k_);be=.25+1.50*sm(0,.8,gruss);hoch=Vector((-.22+.16*wink,-.10,1)).normalized();D=Vector((.30,-1,.10)).lerp(hoch,sm(.25,.95,gruss));D=(D-zo*D.dot(zo)).normalized();zf=(zo*math.cos(be)+D*math.sin(be)).normalized()     # Beuge immer im Scharnier des Ellbogens
+                FR=lambda a,nn:Matrix((a,nn,a.cross(nn))).transposed();n0=u0.cross(f0).normalized();n1=zo.cross(zf).normalized();OE=FR(zo,n1)@FR(u0,n0).transposed();UA=FR(zf,n1)@FR(f0,n0).transposed();OA=u0.rotation_difference(zo).to_matrix();a_=sm(0,.25,gruss);OA=lo.to_quaternion().slerp(OA.to_quaternion(),a_).to_matrix();UA=(lo@hae).to_quaternion().slerp(UA.to_quaternion(),a_).to_matrix();OE=lo.to_quaternion().slerp(OE.to_quaternion(),a_).to_matrix();dr=mix(dr,s.GRUSS,k_)
+            HA=UA@Matrix.Rotation(dr,3,f0)
+            s.pose('oa'+c,OA,fr,RU);s.pose('oe'+c,OE,fr,OA);s.pose('ua'+c,UA,fr,OA);s.pose('ha'+c,HA,fr,UA)
